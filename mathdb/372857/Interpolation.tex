@@ -1,0 +1,333 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=26mm,headheight=15pt,headsep=9mm,footskip=13mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=0.95]{sourcesanspro}
+\usepackage{microtype,enumitem,booktabs,fancyhdr,xcolor}
+\definecolor{navy}{HTML}{142E49}
+\definecolor{teal}{HTML}{006B68}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\small\color{teal}\project}
+\fancyhead[R]{\sffamily\small\color{navy}Research note\enspace / \enspace December 2026}
+\fancyfoot[L]{\sffamily\small\color{navy}\shortname}
+\fancyfoot[R]{\sffamily\bfseries\small\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlist{leftmargin=*,itemsep=4pt,topsep=3pt,parsep=0pt}
+\newcommand{\heading}[1]{\par\addvspace{8pt}{\color{navy}\sffamily\bfseries\Large #1\par}\nopagebreak}
+\newcommand{\topline}[1]{{\color{navy}\sffamily\bfseries\fontsize{23}{25}\selectfont #1\par}\vspace{3pt}}
+\newcommand{\lead}[1]{\textcolor{teal}{\sffamily\bfseries #1}\enspace}
+\newcommand{\source}[2]{\href{#1}{#2}}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\fr}[1]{\{#1\}}
+\newcommand{\cl}[1]{\lceil #1\rceil}
+\newcommand{\ds}{\displaystyle}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\project}{MATHDB 372857\enspace / \enspace GAMMA INEQUALITIES}
+\newcommand{\shortname}{Sharp logarithmic interpolation of the gamma function}
+\hypersetup{pdftitle={Sharp logarithmic interpolation of the gamma function},pdfsubject={The normalized deficit, its unique minimum and the full range of the inequality}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ph}{\Phi}
+\newcommand{\ps}{\psi}
+\newcommand{\half}{\tfrac12}
+\newcommand{\ee}{\mathrm e}
+\begin{document}
+\topline{Sharp logarithmic interpolation\\of the gamma function}
+Let $x\ge0$ and $0\le\alpha\le1$. Schmidlin [1, Conjecture 36] asked for the upper bound in
+\[
+ I(x,\alpha)=\log\frac{\Gamma(x+1)(x+1)^\alpha}{\Gamma(x+\alpha+1)}
+ \ <\ \frac{1}{8(x+\alpha)+4}.
+\]
+Principia [2] proved the inequality and the optimality of the additive constant $4$. We answer the four follow-up questions in [2]. The direct integral proof of the original inequality in Sections 1--2 is independent of all numerical tests in this note.
+
+Put $u=x+1$, $w=u+\alpha-1/2$ and define
+\[
+ \ph(u,w)=\frac1{8w}+\log\Gamma(w+\half)-\log\Gamma(u)
+                    -(w+\half-u)\log u,\qquad D(u,w)=w^3\ph(u,w).
+\]
+
+\lead{Theorem 1.} The following refinement holds with best possible constant $d$.
+\[
+ \boxed{\quad I(x,\alpha)\le\frac1{8w}-\frac d{w^3},\qquad
+        0.0010001676272585<d<0.0010001676272586 .\quad}
+\]
+Equality holds only at $x=0$, $\alpha=w_0-1/2$, where $w_0$ is the unique root in $(1,3/2)$ of
+\[
+ 3\ph(1,w)+w\ph_w(1,w)=0,\qquad
+ 1.076456409483596595<w_0<1.076456409483596596.
+\]
+In particular $d=D(1,w_0)$. Every minimizing sequence converges to this pair. The sharp lower limit at infinity is $1/576$.
+
+\lead{Theorem 2.} For each $u\ge1$ the unique maximizer of $I-1/(8w)$ occurs at $\alpha_*=\half+m(u)-u$, where
+\[
+ \ps(m+\half)-\frac1{8m^2}=\log u,\qquad \ps=\Gamma'/\Gamma.
+\]
+The function $\alpha_*$ decreases strictly to $1/2$, while $u(\alpha_*-1/2)$ increases strictly to $1/12$. Uniformly for $u\ge1$,
+\[
+ \left|\alpha_*-\left(\half+\frac1{12u}-\frac1{320u^3}\right)\right|<\frac1{100u^5}.
+\]
+We give a procedure for expansions with remainders of arbitrary fixed order.
+
+\newpage
+\heading{The extended domain}
+\lead{Theorem 3.} Allow $x>-1$, $0\le\alpha\le1$, $w>0$. There is a unique $u_c$ with $\ph(u_c,m(u_c))=0$, and
+\[
+ 0.43305100085<u_c<0.43305100087 .
+\]
+For $u>u_c$ the strict bound holds throughout. At $u=u_c$ there is equality exactly at $w=m(u_c)$. For $0<u<u_c$ the equation $\ph(u,w)=0$ has exactly two solutions in $0<w\le u+1/2$, one on either side of $m(u)$. Outside the interval between these roots the strict bound holds. In its interior the reverse strict inequality holds. This also specifies the non-strict version at every point.
+
+\heading{1\quad Three positive integrals}
+Use $s=u^{-2}$ and introduce
+\begin{align*}
+ A(s)&=u^3\ph(u,u)
+   =2\int_0^\infty\frac{1}{\sinh(2\pi t)}
+                         \int_0^t\frac{r^2}{1+sr^2}\,\dd r\,\dd t,\\
+ B(s)&=\tfrac18-u^2\big(\ps(u+\half)-\log u\big)
+   =\frac18-\int_0^\infty\frac{\dd\nu(t)}{1+st^2},
+       \qquad \dd\nu(t)=\frac{2t\,\dd t}{e^{2\pi t}+1},\\
+ J(s)&=u^2\big(\log u-\ps(u)-1/(2u)\big)
+   =\int_0^\infty\frac{2t\,\dd t}{(1+st^2)(e^{2\pi t}-1)}.
+\end{align*}
+For the first formula write $R(u)$ for the remainder after the main Stirling terms. Duplication and Binet's formula [3] give
+\[
+ \log\Gamma(u)+\half\log u-\log\Gamma(u+\half)
+ =2R(u)-R(2u)=2\int_0^\infty\frac{\arctan(t/u)}{\sinh(2\pi t)}\,\dd t .
+\]
+Replace the arctangent by $t/u$ to obtain $1/(8u)$ and integrate their difference. Differentiation of Binet's formula gives $J$. The digamma duplication formula then gives $B$. Every differentiation under these integrals on $s\ge0$ is justified by finite moments.
+
+Expanding the exponential denominators and integrating gives
+\[
+ A(0)=\frac1{192},\quad -A'(0)=\frac1{640},\quad
+ J(0)=B(0)=\frac1{12},\quad
+ \int (1,t^2,t^4)\,\dd\nu(t)
+ =\left(\frac1{24},\frac7{960},\frac{31}{8064}\right).
+\]
+In particular $-A', B', J$ are positive decreasing functions and $B$ increases to $1/8$.
+
+\newpage
+\heading{2\quad A direct proof of the original bound}
+Define $L(w)=w^{-2}B(w^{-2})$. For $u,w>0$,
+\[
+ \ph_w=\log(w/u)-L(w),\qquad
+ \ph_{ww}=\frac1w-L'(w)\ge\frac1w+\frac1{6w^3}.
+\]
+Indeed $-wL'(w)\ge2L(w)\ge1/(6w^2)$. At $w=u$ the first derivative is negative. At $w=u+1/2$ we have $\log(w/u)>1/(2w)>1/(8w^2)>L(w)$. Hence the minimum of $\ph$ at fixed $u$ is attained at precisely one point $m=m(u)$, with $u<m<u+1/2$. This includes $0<u<1$.
+
+Suppose now $u\ge1$. Jensen's inequality applied to the two positive measures in the first two integrals gives
+\[
+ A(s)\ge\frac{1}{192(1+3s/10)},\qquad
+ B(s)\le\frac18-\frac{1}{24(1+7s/40)}<\frac9{100}\quad (s\le1).
+\]
+Since $(m-u)/m\le\log(m/u)=L(m)$, we have $m-u<0.09/u$. Throughout $u\le w\le m$,
+\[
+ u\ph_{ww}\ \ge\ \frac1{1+0.09s}+\frac{s}{6(1+0.09s)^3}
+ \ \ge\ 1+s\left(\frac1{6(1.09)^3}-0.09\right)>1+0.03s.
+\]
+Integrate twice from $u$ and minimize the resulting quadratic to get
+\[
+ u^3\ph(u,m)\ge A(s)-\frac{B(s)^2}{2(1+0.03s)}
+ >\frac{1}{192(1+0.30s)}-\frac{(0.09)^2}{2(1+0.03s)}>0 .
+\]
+For the last comparison the ratio $(1+0.30s)/(1+0.03s)$ is increasing and it suffices to put $s=1$. This proves the conjectured strict inequality.
+
+At $\alpha=1/2$ the deficit is $A(s)/u^3\sim1/(192u^3)$. Increasing the additive constant by any fixed $c>0$ reduces the right side by $c/(8u(8u+c))$, which is eventually larger. This also recovers sharpness.
+
+\heading{Two distinct optimization problems}
+The minimum of $\ph$ at fixed $u$ need not minimize $D$ at that $u$. In fact the two first derivatives in $w$ cannot both vanish for $u\ge1$, by strict positivity. The normalized problem will also require a derivative in $u$.
+\newpage
+\heading{3\quad The maximizing parameter}
+Write $z=m^{-2}$, $l=zB(z)$, so that $u=m e^{-l}$. Implicit differentiation gives
+\[
+ m'=\frac{e^l}{1-m L'(m)}\le\frac{e^l}{1+2l}.
+\]
+For $u\ge1$, $0<l\le1/8$ implies $e^l<1+2l$, proving strict decrease of $m-u$. The function $m$ itself increases for every $u>0$ by the same formula. We have
+\[
+ u(m-u)=K(z)=B(z)\int_1^2 e^{-tl}\,\dd t,\qquad s=z e^{2l}.
+\]
+In fact $K$ is strictly decreasing in $z$ on the whole positive axis. If $l\ge\log2$, this follows from $K(z)=(e^{-l}-e^{-2l})/z$. Otherwise the mean of $t$ on $[1,2]$ with density proportional to $e^{-tl}$ is at least $5/4$. To see this, shift the interval to $[0,1]$ and use $1/2\le e^{-tl}\le1$ there. Therefore
+\[
+ \frac{K'}{K}\le\frac{B'}B-\frac54(B+zB')<0,
+ \qquad B'\le\frac7{960}<\frac54\left(\frac1{12}\right)^2.
+\]
+The two limits follow at once.
+
+\heading{An expansion with an absolute remainder}
+For $b=1/12$, $c=7/960$, $e=31/8064$ we have $0\le b+cz-B(z)\le ez^2$ by the geometric identity in the integral. Taylor's formula for $e^{-tl}$ now yields
+\[
+ \left|K(z)-b-(c-\tfrac32 b^2)z\right|
+ \le\left(e+\tfrac32 c(\tfrac18+b)+\tfrac76(\tfrac18)^3\right)z^2
+ <0.009z^2 .
+\]
+Indeed $|B^2-b^2|\le cz(1/8+b)$ and the exponential remainder is at most $t^2l^2/2$. Since $c-\frac32b^2=-1/320$ and $0\le s-z=s(1-e^{-2l})\le s^2/4$, this proves Theorem 2.
+
+For any fixed order one may differentiate with respect to $s$ by applying the operator
+\[
+ \frac{e^{-2l}}{1+2zl'}\frac{\dd}{\dd z}
+\]
+repeatedly to $K$. At zero this gives every Taylor coefficient of $u(m-u)$ as a function of $s$ after division by the appropriate factorial. On $0\le z\le1$, bound inverse denominators by one, negative exponentials by one and $|B^{(j)}|$ by $j!\int t^{2j}\,\dd\nu$ for $j\ge1$. Use $B\le1/8$ for $j=0$. The triangle inequality on the next derivative gives an explicit uniform Taylor remainder. Convergence of an infinite series is not required.
+
+\newpage
+\heading{4\quad A stationary point test for the normalized deficit}
+Set
+\[
+ h(u)=u(1+\log u-\ps(u))-\half,\qquad v=u(w-u).
+\]
+The partial derivative at fixed $w$ is $\ph_u=(h(u)-w)/u$. Thus at any interior stationary point of $D$ we have $w=h(u)$ and $v=J(s)$. In coordinates $(s,v)$ put $P_t=1+svt$ and $Q=u^3\ph$. Integration of $\ph_w$ from $u$ to $w$ gives
+\begin{align}
+ D&=P_1^3 Q,\notag\\
+ Q(s,v)&=A(s)-v\int_0^1\frac{B(s/P_t^2)}{P_t^2}\,\dd t
+                  +v^2\int_0^1\frac{1-t}{P_t}\,\dd t . \label{eq:q}
+\end{align}
+The last term follows by integrating the derivative of $\log(w/u)$ once more. The formula holds for either sign of $v$ if $u,w>0$.
+
+\lead{The test.} For $0\le sv<1$ and $v>0$ we have
+\begin{equation}
+ Q_s\le A'(s)+\frac{B(s)v^2}{(1+sv)^2}
+ -v B'(s)\frac{1-sv/2}{(1+sv/2)^5}
+ -\frac{v^3}{6(1+sv)^2}. \label{eq:s}
+\end{equation}
+Here $v$ is held fixed during differentiation. The positive term uses $2\int_0^1 t/P_t^3\,\dd t=(1+sv)^{-2}$. In the term with $B'$ use $B'(s/P_t^2)\ge B'(s)$ and Jensen's inequality for the convex function $(1-x)/(1+x)^5$ on $[0,1]$. The last term uses $P_t\le P_1$.
+
+At an interior minimum of $D$ one must have
+\begin{equation}
+ 0=P_1^{-3}D_s=Q_s+\frac{3vD}{P_1^4}. \label{eq:stat}
+\end{equation}
+The following scalar bounds suffice to rule this out in the ranges needed. Each row gives strict lower or upper bounds in the indicated direction. Section 8 details their rational verification.
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+ $s$ & $10^7(-A')>$ & $10^5 B<$ & $10^6 B'>$ & $10^5 J>$ & $10^5 J<$\\
+\midrule
+ 1 & 6794 & 8852 & 3891 & 7721 & 7722\\
+ 2 & 4366 & 9175 & 2726 & 7318 & 7319\\
+ 3 & 3174 & 9414 & 2096 & 7009 & 7010\\
+ 4 & 2464 & 9602 & 1697 & 6759 & 6760\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+\heading{5\quad The unique minimum on the original domain}
+Suppose $u>1$ at an interior stationary point with $D\le0.001001$. By Section 2, $D>0$. Here $0<s<1$, $0.077<v=J(s)<1/12$. Substitution in \eqref{eq:s} gives
+\begin{align*}
+ Q_s+\frac{3vD}{P_1^4}
+ &\le -0.00067+\frac{0.09}{12^2}
+ -0.077(0.0038)\frac{1-1/24}{(1+1/24)^5}\\
+ &\hspace{8mm}-\frac{(0.077)^3}{6(1+1/12)^2}
+             +\frac{0.003003}{12}<0 .
+\end{align*}
+This contradicts \eqref{eq:stat}.
+
+\heading{Limits at infinity}
+For $u\ge1$ the curvature bound in Section 2 gives
+\[
+ Q(s,v)\ge A(s)-B(s)v+\frac{u}{2(u+1/2)}v^2
+          \ge -|v|/8+v^2/3 .
+\]
+Since $w/u\to1$ as $u\to\infty$ uniformly in the admissible range, $v$ must stay bounded on any such sequence with bounded $D$. Along $v\to v_0$, formula \eqref{eq:q} gives
+\[
+ \lim D=\frac1{192}-\frac{v_0}{12}+\frac{v_0^2}{2}
+ =\frac1{576}+\half(v_0-1/12)^2 .
+\]
+The least value is realized in the limit by $w=u+1/(12u)$. In particular any sublevel set $D\le0.001001$ is compact in the original domain.
+
+\heading{The finite boundary}
+At $\alpha=0,1$ we have $D=w^2/8\ge1/32$. At $u=1$, for $1/2\le w\le1$ the bound $\ph(1,1)>0.004$ and curvature give $\ph(1,w)>0.004+(1-w)^2/2$. Use the first term for $w\ge3/4$ and the second for $w\le3/4$ to obtain $D>0.001001$.
+
+On $1\le w\le3/2$, put $G(w)=3\ph(1,w)+w\ph_w(1,w)$. Then
+\[
+ G'(w)=4\ph_w+w\ph_{ww}>1-4(0.09)>0 .
+\]
+The signs at the two stated endpoints for $w_0$ are negative and positive, respectively. Section 8 also encloses $D(1,w_0)$ as in Theorem 1. As $D_w=w^2G$ on this side, the unique minimum follows. Compactness and uniqueness force every minimizing sequence to converge to the stated point. \hfill$\square$
+\newpage
+\heading{6\quad Extending the bound down to $u=1/2$}
+At $u=1/2$ one has $\ph(1/2,m(1/2))>0.0007$. For example take the tangent line in $w$ at $0.63142$ and subtract the absolute value of its slope from the value there. This is a lower bound since $0<w\le1$.
+
+On $1/2\le u\le1$ include $w=0$ at $u=1/2$ by continuity for $D$, giving it value zero. At both ends $\alpha=0,1$ the value $w^2/8$ is positive for $w>0$. A failure of strict positivity with $w>0$ would therefore give an interior minimum with $D\le0$. Indeed if any negative value occurs, take a global minimum on the compact domain. Otherwise a zero with $w>0$ already minimizes $D$.
+
+At this point $1\le s\le4$, $v=J(s)$, and $sv\le1/3$. On each interval $a\le s\le b$ in the table below, let $p,q,r,v_-$ be the displayed bounds of Section 4 for $-A'(b), B(b), B'(b),J(b)$, respectively, after undoing the powers of ten. Use the upper bound at $a$ for $v_+$. By monotonicity and \eqref{eq:s},
+\[
+ Q_s\le -p+q\left(\frac{v_+}{1+av_+}\right)^2
+ -v_-r\frac{1-bv_+/2}{(1+bv_+/2)^5}
+ -\frac{v_-^3}{6(1+bv_+)^2}.
+\]
+Here the second term uses that $v/(1+sv)$ increases in $v$ and decreases in $s$. The rational upper bounds are
+\begin{center}
+\begin{tabular}{@{}crrr@{}}
+\toprule
+ $[a,b]$ & $[1,2]$ & $[2,3]$ & $[3,4]$\\
+\midrule
+ $10^6 Q_s <$ & $-141$ & $-49$ & $-6$\\
+\bottomrule
+\end{tabular}
+\end{center}
+This contradicts \eqref{eq:stat}, since $3vD/P_1^4\le0$. We have now proved strict positivity on $u\ge1/2$.
+
+\heading{7\quad Below $u=1/2$}
+Let $M(u)=\ph(u,m(u))$. Its derivative is $(h(u)-m(u))/u$. We will show $h(u)>m(u)$ on $0<u\le1/2$. First $h$ is strictly convex, since
+\[
+ h''(u)=\frac1u-2\sum_{n\ge1}\frac{n}{(u+n)^3}
+ =\int_0^\infty e^{-ut}\left(1-\frac{t^2}{4\sinh^2(t/2)}\right)\dd t>0.
+\]
+We use the increasing derivative of $h$ to compare it with $m'$.
+
+\newpage
+\heading{The comparison of slopes}
+With $z=1/m^2$ and $l=zB(z)$ we have
+\[
+ m'=\frac{e^l}{1+z/4-2z\int(1+zt^2)^{-2}\dd\nu(t)}
+ \ge\frac{e^{z/12}}{1+z/4}\ge\frac{e^{2/3}}3 .
+\]
+The last minimum occurs at $z=8$. Thus $m'>h'$ for $u\le1/4$, since $h'(1/4)<0.55$.
+
+For $1/4\le u\le1/2$ the following scalar tests give $5/2<z<11/2$. We use $m(1/2)<0.632$ and, in each row below, the test $\ph_w(a,1/\sqrt c)<0$ to obtain $z<c$ for $u\ge a$. We also have $B(5/2)>0.093$. On this range Jensen's inequality gives
+\[
+ 2z\int(1+zt^2)^{-2}\dd\nu(t)
+ \ \ge\ \frac{z}{12(1+7z/40)^2}>0.10 .
+\]
+The last fraction increases up to $z=40/7$. Hence $m'>f(z)=e^{0.093z}/(0.9+z/4)$ and $f$ decreases on this interval. The table gives $h'(b)<d_*<f(c)$, proving $m'>h'$ on all three intervals.
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+ $a$ & $b$ & $c$ & $d_*$\\
+\midrule
+ 0.25 & 0.375 & 5.5 & 0.714\\
+ 0.375 & 0.45 & 3.6 & 0.773\\
+ 0.45 & 0.5 & 2.9 & 0.804\\
+\bottomrule
+\end{tabular}
+\end{center}
+As $h(1/2)>0.635>m(1/2)$, this proves $M'>0$ up to $1/2$.
+
+\heading{Crossing the threshold}
+At $w=1/4$, $\ph(u,w)=\tfrac14\log u+O(1)$ as $u\downarrow0$ by the gamma recurrence. Consequently $M(u)\to-\infty$. The strict increase, continuity and $M(1/2)>0$ give exactly one zero. Section 8 brackets it by two rational tests. For fixed $0<u<u_c$, $\ph(u,w)$ tends to $+\infty$ as $w\downarrow0$, attains its negative minimum at $m(u)$ and is positive at $u+1/2$. Strict convexity proves the claimed two-root classification. \hfill$\square$
+
+\newpage
+\heading{8\quad Checking the scalar inequalities}
+The companion \texttt{check\_schmidlin.py} uses Python integer arithmetic with outward rounding on the grid $10^{-48}\ZZ$. It checks finitely many scalar bounds, including the rational arithmetic after \eqref{eq:s}. The extension to intervals in $u,w$ uses the analytic arguments above.
+
+For reproducibility, compute $\log\Gamma(x)-\half\log(2\pi)$ and its first two derivatives at $x+24$, then shift back by the recurrence. The constant drops out of all differences. At $y=x+24$ use
+\[
+ (y-\half)\log y-y+
+ \sum_{k=1}^{10}\frac{B_{2k}}{2k(2k-1)y^{2k-1}},
+\]
+where $B_{2k}$ are Bernoulli numbers. For each of the three evaluations the remainder lies between zero and the corresponding term at $k=11$, in either order. Indeed the arctangent in Binet's formula has the integrated geometric remainder. Its first and second derivatives in $y$ have kernels $-t/(y^2+t^2)$ and $2ty/(y^2+t^2)^2$. Taylor expansion of $(1+r)^{-1}$ and $(1+r)^{-2}$ on $r\ge0$ bounds each remainder by its first omitted term with its sign. The same integration yields the differentiated coefficients.
+
+For a logarithm, reduce by powers of two and sum $2\sum_{j=0}^{59} t^{2j+1}/(2j+1)$, with $t=(x-1)/(x+1)$ for the reduced argument. The check $|t|<0.34$ makes the tail less than $10^{-48}$. The values $f(c)$ in Section 7 only need the degree-six lower Taylor sum for the exponential. Square roots use integer square roots.
+
+Write $a=0.43305100085$ and $b=0.43305100087$ for the endpoints of the bracket for $u_c$. At the lower endpoint we use $\ph(a,0.57548429112)<0$. At $b$ the derivative in $w$ changes sign between $y=0.57548429110$ and $z=0.57548429115$. The tangent line gives $\ph(b,m(b))\ge\ph(b,y)+(z-y)\ph_w(b,y)>0$. For Theorem 1, evaluate $G$ at both stated endpoints and enclose $D(1,w)$ over the entire bracket.
+
+\heading{References}
+{\small
+\begin{enumerate}[label={[\arabic*]},itemsep=4pt]
+\item M. Schmidlin, \href{https://arxiv.org/abs/2601.21906v1}{\emph{On Gautschi \& Stirling Identities, Asymptotics and Inequalities for the Pi (or Gamma) Function}}, 2026. See Theorem 6 and Conjecture 36.
+\item Principia Math In Progress, \href{https://github.com/PrincipiaMathOrg/math-solutions/blob/a1b33719539381f690f2658716ce496d796bd7c9/site-backup/mathdb-372857/mathdb-372857-solution.tex}{\emph{The optimal logarithmic interpolation bound}}, MathDB 372857, in particular follow-up Tasks 2--5.
+\item NIST Digital Library of Mathematical Functions, \href{https://dlmf.nist.gov/5.9\#E10}{Binet's formula, Eq. 5.9.10} and \href{https://dlmf.nist.gov/5.5\#E5}{duplication, Eq. 5.5.5}.
+\end{enumerate}}
+\end{document}
