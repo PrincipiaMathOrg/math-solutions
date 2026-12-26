@@ -1,0 +1,416 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=26mm,headheight=15pt,headsep=9mm,footskip=13mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=0.95]{sourcesanspro}
+\usepackage{microtype,enumitem,booktabs,fancyhdr,xcolor}
+\definecolor{navy}{HTML}{142E49}
+\definecolor{teal}{HTML}{006B68}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\small\color{teal}\project}
+\fancyhead[R]{\sffamily\small\color{navy}Research note\enspace / \enspace December 2026}
+\fancyfoot[L]{\sffamily\small\color{navy}\shortname}
+\fancyfoot[R]{\sffamily\bfseries\small\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlist{leftmargin=*,itemsep=4pt,topsep=3pt,parsep=0pt}
+\newcommand{\heading}[1]{\par\addvspace{8pt}{\color{navy}\sffamily\bfseries\Large #1\par}\nopagebreak}
+\newcommand{\topline}[1]{{\color{navy}\sffamily\bfseries\fontsize{23}{25}\selectfont #1\par}\vspace{3pt}}
+\newcommand{\lead}[1]{\textcolor{teal}{\sffamily\bfseries #1}\enspace}
+\newcommand{\source}[2]{\href{#1}{#2}}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\fr}[1]{\{#1\}}
+\newcommand{\cl}[1]{\lceil #1\rceil}
+\newcommand{\ds}{\displaystyle}
+\allowdisplaybreaks[1]
+\linespread{1.035}\raggedbottom
+\newcommand{\project}{MAHONIAN WORDS\enspace / \enspace LOCAL LIMITS}
+\newcommand{\shortname}{Uniform local limits and interior inequalities for $q$-multinomials}
+\hypersetup{pdftitle={Uniform local limits and interior inequalities for q-multinomials},pdfsubject={Inversions of words, log-concavity and Jensen polynomials}}
+\newcommand{\gb}[2]{\genfrac{[}{]}{0pt}{}{#1}{#2}_{\!q}}
+\newcommand{\coef}[1]{[q^{#1}]}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Real}{\operatorname{Re}}
+\newcommand{\He}{\operatorname{He}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\ep}{\varepsilon}
+\begin{document}
+\topline{Uniform local limits and interior\\inequalities for $q$-multinomials}
+
+Consider a uniform random word with $a_i\ge1$ copies of letter $i$, $1\le i\le l$, $l\ge2$. Write $N=\sum_i a_i$, $K=N-\max_i a_i$ and $D=\sum_{i<j}a_i a_j$. The inversion count $X$ has generating function $F(q)/F(1)$, where
+\[
+ F(q)=\frac{(q)_N}{\prod_i(q)_{a_i}}=\sum_{j=0}^D c_j q^j,
+ \qquad (q)_n=\prod_{v=1}^n(1-q^v).
+\]
+This follows by successively inserting each letter and recording its positions. We allow arbitrary multiplicities and any number of letters. In particular no restriction is imposed on how fast the largest multiplicity grows compared with all others combined.
+
+\heading{1\quad A uniform local limit and sharp Fourier decay}
+Let $\mu=\EE X$, $\sigma^2=\Var X$, $\lambda_4=\EE(X-\mu)^4/\sigma^4-3$, and $\He_4(x)=x^4-6x^2+3$.
+
+\lead{Theorem 1.} Uniformly in all the multiplicities and all integers $j$, as $K\to\infty$,
+\[
+ \sqrt{2\pi}\,\sigma\,\PP(X=j)=
+ e^{-x^2/2}\left(1+\frac{\lambda_4}{24}\He_4(x)\right)+O(K^{-2}),
+ \qquad x=\frac{j-\mu}{\sigma}. \tag{1}
+\]
+Here $\lambda_4=O(1/K)$. In particular this proves \href{https://arxiv.org/pdf/0908.2089\#page=4}{Conjecture 1.4 of Canfield, Janson and Zeilberger} [1]. Their Theorem 4.5 gives the local limit with error $O(1/K)$ in the scaled probability under a growth restriction on the largest multiplicity.
+
+\lead{Theorem 2.} For each positive integer $p$ there is a constant $C_p$ such that
+\[
+ \left|\EE e^{\ii\theta X}\right|\le
+ \frac{C_p}{(1+\sigma|\theta|)^p}
+ \qquad (|\theta|\le\pi,\ K\ge2p-1). \tag{2}
+\]
+For $p\ge2$, the threshold $2p-1$ is best possible, already for two letters. In particular the cubic decay asked for in [1, Remark 4.3] holds for $K\ge5$.
+
+The key to both assertions is an estimate for sampling without replacement. When the population is very large compared with the sample, a determinant expansion both controls collisions and keeps the decay in frequency. We will use the same idea after exponential tilting, far from the center.
+\newpage
+\heading{2\quad Coefficients far from the endpoints}
+For $0<k<D$ let $r>0$ be chosen so the law $p_j=c_j r^j/F(r)$ has mean $k$. Let $\tau^2$ be its variance. Put
+\[
+ J_{d,k}(z)=\sum_{j=0}^d\binom dj c_{k+j}z^j,\qquad
+ (\LL c)_j=c_j^2-c_{j-1}c_{j+1}.
+\]
+We use the probabilists' Hermite polynomial $\He_d$, defined by the generating function $e^{xv-v^2/2}=\sum_d\He_d(x)v^d/d!$.
+
+\lead{Theorem 3.} Let $\min(K,k,D-k)\to\infty$. For every fixed positive integer $d$ we have $\tau\to\infty$ and, coefficientwise,
+\[
+ \frac{\tau^d}{c_k}J_{d,k}\big(r(x/\tau-1)\big)\ \longrightarrow\ \He_d(x). \tag{3}
+\]
+Thus $J_{d,k}$ eventually has $d$ simple negative roots. In the same range,
+\[
+ (\LL^d c)_k>0,\qquad
+ \frac{\tau^{d(d-1)}}{c_k^d}\det(c_{k+j-i})_{0\le i,j<d}
+ \ \longrightarrow\ \prod_{j=0}^{d-1}j! . \tag{4}
+\]
+In particular there is $B_d$ such that for $K\ge B_d$, all minors of orders at most $d$ of any finite rectangular block of the Toeplitz matrix $(c_{j-i})$ are positive if \emph{all} its entries have indices in $[B_d,D-B_d]$.
+
+\lead{Theorem 4.} For ordinary strict log-concavity there exists an absolute $B$ such that $c_k^2>c_{k-1}c_{k+1}$ whenever $K\ge5$ and $\min(k,D-k)\ge B$. The number five is sharp. In the binary case with multiplicities $a,b$ both sufficiently large, the sharp endpoint statement is
+\[
+ \boxed{\quad c_k^2>c_{k-1}c_{k+1}\quad(26\le k\le ab-26).\quad} \tag{5}
+\]
+The inequality fails at 25 and $ab-25$. The threshold on $a,b$ is not made effective.
+
+Ono [2] studies Jensen polynomials and iterates of $\LL$ in central windows with balanced proportions. Our limits use the tilt at the index being tested. Section 9 gives the translation needed in an untilted central window. We prove the assertions on Jensen roots, iterates and minors independently. For the exponential tilting of partitions in rectangles, see also Melczer, Panova and Pemantle [3].
+
+One application is to overpartitions with a fixed number of marks. Each such row, after removing its initial monomial, is a $q$-multinomial with at most three letters [5]. Section 11 gives the exact parameters.
+\newpage
+\heading{3\quad One Gaussian factor}
+Write $\gb{P+m}m=(q)_{P+m}/((q)_P(q)_m)$ for $1\le m\le P$. Give its coefficients weights proportional to $r^j$ in degree $j$, where $r=e^{-t}$ and $t\ge0$. Let $\chi$ be the resulting characteristic function. In Sections 3--5 take $t\to0$, allowing $t=0$, and use
+\[
+ y=\min(P,1/t),\qquad h=\min(m,1/t),\qquad 1/0=\infty.
+\]
+All estimates below have constants independent of $P,m,t$ in the stated regimes.
+
+\lead{Cumulants.} For each fixed $j\ge2$ the $j$-th cumulant is $O_j(hy^j)$ and the variance is comparable to $hy^2$. The upper estimates hold for the derivatives of the log of the Gaussian factor at $q=e^{-z}$ for $z=t+\ii\theta$, $|\theta|\le\delta_0/y$ with $\delta_0$ an absolute small constant.
+
+For $tP\le1$, write the product as $\prod_{v=1}^m (1-e^{-(P+v)z})/(1-e^{-vz})$. Remove the matching singularities in the logs by using $\log((1-e^{-u})/u)$, analytic in a neighborhood of $[0,2]$. Each term costs $O_j(P^j)$ and there are $m$ pairs. For $tP\ge1$, use instead
+\[
+ \left|\partial_z^j\log(1-e^{-vz})\right|
+ \le v^j\sum_{n\ge1}n^{j-1}e^{-ntv}
+ \ll_j t^{-j}e^{-tv/2}.
+\]
+The total of the exponential weights is $O(\min(m,1/t))$.
+
+The exact variance at $t>0$ is
+\[
+ t^{-2}\sum_{v=1}^m \big(L(tv)-L(t(P+v))\big),
+ \qquad L(x)=\left(\frac{x}{2\sinh(x/2)}\right)^2 .
+\]
+The function decreases strictly for $x>0$, with $-L'(x)\gg x$ on $[0,2]$. For $tP\le1$ this gives a lower bound of order $mP^2$, including $t=0$ by continuity. For $tP\ge1$, take the terms with $v\le h/2$, each difference at least $L(1/2)-L(1)>0$. When $h<2$ and $t$ is small the first term suffices.
+
+\lead{Tail lemma.} If $h\to\infty$, then for any fixed $\delta>0$ and integer $p\ge0$,
+\[
+ |\chi(\theta)|\ll_{\delta,p} e^{-c_{\delta,p}h}
+            (1+y|\theta|)^{-p},\qquad \delta/y\le|\theta|\le\pi , \tag{6}
+\]
+where $c_{\delta,p}>0$. The next two sections prove this estimate.
+\newpage
+\heading{4\quad Sampling with a conditioning variable}
+Up to translation the Gaussian factor counts sums of $m$ distinct sites in $\{1,\ldots,P+m\}$, with a subset weighted by the product of its $r^v$. This is the finite $q$-binomial identity, obtained by subtracting $1,\ldots,m$ from the ordered sites.
+
+We will use the following bound for an interval $I$ of consecutive sites of length comparable to $y$ as $y\to\infty$. Uniformly in $u\in\RR$ and $\delta/y\le|\theta|\le\pi$,
+\[
+ \sum_{v\in I}\sin^2((u+v\theta)/2)\gg_\delta y . \tag{7}
+\]
+The minimum over $u$ is $(|I|-|\sum_{v\in I}e^{\ii v\theta}|)/2$. When $y|\theta|\to\infty$, the geometric sum is $o(y)$ by $|\sin(\theta/2)|\ge|\theta|/\pi$. Otherwise, along any subsequence on which $|I||\theta|/2\to z>0$, its ratio in modulus to $|I|$ tends to $|\sin z/z|<1$. The comparison constants for the interval length are fixed, so these alternatives give (7).
+
+\lead{Case $y\le h^4$.} Choose independent Bernoulli variables $B_v$ with probabilities
+$b_v=\lambda r^v/(1+\lambda r^v)$, fixing $\lambda>0$ so that $\EE T=m$ for $T=\sum_v B_v$. Given $T=m$, the occupied sites have exactly the desired law.
+
+We have $\Var T\asymp h$ and on some interval of length $\asymp y$,
+$b_v(1-b_v)\gg h/y$. For the variance upper bound, sum $b_v$ and, if $t>0$, also use $b_v(1-b_v)\le e^{-|tv-\log\lambda|}$, whose sum is $O(1/t)$. For the interval, if $tP\le1$ all odds are comparable and the average probability is $m/(P+m)\le1/2$. Thus every $b_v\asymp m/P$ and every $1-b_v$ is bounded below.
+
+If $tP>1$ and $b_1\le1/2$, then $b_v\asymp b_1e^{-t(v-1)}$ and $m\asymp b_1/t$. Hence $b_1\asymp h/y$ and we use the first $\fl{1/t}$ sites. Otherwise $b_1>1/2$ and $b_{P+m}\le1/2$. At a crossing of $1/2$ the log odds have step $t\to0$. A one-sided interval of length comparable to $1/t$ there has probabilities bounded away from zero and one. In all cases the interval gives the lower variance bound.
+
+Finally $\PP(T=m)\asymp h^{-1/2}$. Indeed the modulus of the characteristic function of $T$ is bounded by $\exp(-2\Var T\sin^2(u/2))$. The standardized centered characteristic function converges pointwise to $e^{-u^2/2}$ by Taylor expansion, since the sum of third absolute centered moments is at most $\Var T$. Fourier inversion at the integer mean and Gaussian domination after scaling give $\PP(T=m)\sim(2\pi\Var T)^{-1/2}$.
+\newpage
+\heading{5\quad The large-population estimate}
+To complete the first case, condition by integration in the count variable. The modulus of the joint characteristic function of the count and site sum satisfies
+\[
+ \prod_v |1-b_v+b_ve^{\ii(u+v\theta)}|
+ \le\exp\left(-2\sum_v b_v(1-b_v)\sin^2((u+v\theta)/2)\right).
+\]
+By (7) this is at most $e^{-ch}$ on the tail. Division by $\PP(T=m)$ costs $O(\sqrt h)$. As $y\le h^4$, the factor $\sqrt h(1+\pi y)^p$ is absorbed by decreasing the exponent constant. This proves (6) in the first case.
+
+\lead{Case $y>h^4$.} Now $h=m$. Draw $m$ independent sites $V_i$ with weights
+$w_v=r^v/\sum_{a=1}^{P+m}r^a$. The largest weight is $O(1/y)$ and the first $\fl y$ are $\gg1/y$. Condition on all sites being distinct, which has probability $1-O(m^2/y)$ by the union bound. After forgetting the order this again gives the desired subset.
+
+For $\phi(\theta)=\sum_v w_v e^{\ii v\theta}$, (7) applied after rotating the sum to the positive real axis gives $|\phi|\le1-c_\delta$ on the tail. The geometric series also gives
+\[
+ |\phi(\theta)|\ll(1+y|\theta|)^{-1}\quad (|\theta|\le\pi), \tag{8}
+\]
+since the denominator sum of the weights before normalization is $\asymp y$ and $|1-r e^{\ii\theta}|\gg|\theta|$ for $t$ small.
+
+The indicator of distinctness equals $\det({\bf1}_{V_i=V_j})_{i,j=1}^m$. Multiplying by the exponential of the site sum and expanding, the numerator before conditioning is
+\[
+ \sum_{\pi'\in\mathfrak S_m}\operatorname{sgn}(\pi')
+ \prod_{\mathcal C\text{ cycle of }\pi'}
+ \left(\sum_v w_v^{|\mathcal C|} e^{\ii |\mathcal C|v\theta}\right). \tag{9}
+\]
+For permutations with $m-u$ cycles the nontrivial cycles cost at most $(C_0/y)^u$ in product. There are at most $m^{2u}$ such permutations by factoring into $u$ transpositions, and each has at least $m-2u$ fixed points.
+
+If $u\le m/4$, reserve $p$ fixed points for (8). The remaining fixed points give $e^{-cm}$ for large $m$. Sum the geometric majorant with ratio $C_0m^2/y$. If $u>m/4$, extract $p$ powers of $1/y$ from this majorant. Since $C_0m^2/y=O(m^{-2})$, the remaining sum absorbs every fixed power of $m$ and is exponentially small. Use $y^{-p}\ll_p(1+y|\theta|)^{-p}$. This proves (6) in both cases.
+\newpage
+\heading{6\quad From a single factor to arbitrary alphabets}
+Sort $a_1\ge\cdots\ge a_l$ using symmetry of $F$. At $r=e^{-t}$ with $t\to0$, put
+\[
+ Y=\min(N,1/t),\qquad H=\sum_{i=2}^l\min(a_i,Y).
+\]
+Suppose $K\to\infty$, so $Y,H\to\infty$ since $H\ge\min(K,Y)$. Let $\psi$ be the centered characteristic function of the tilted law, with variance $\tau^2$. Then
+\[
+ \tau^2\asymp HY^2,\qquad
+ |\partial_z^j\log F(e^{-z})|\ll_j HY^j
+ \quad(j\ge2,\ z=t+\ii\theta,\ |\theta|\le\delta_0/Y). \tag{10}
+\]
+The derivative bounds follow from Section 3, using the product of Gaussian factors $\gb{P_i+a_i}{a_i}$ with $P_i=\sum_{v<i}a_v$ for $i\ge2$.
+
+\lead{Grouping the letters.} We need lower bounds even when many of these factors have very small $a_i$. Start with the prefix consisting of $a_1$ if $a_1\ge Y/4$. Otherwise stop at the first prefix of sum at least $Y/4$. In this second case its sum is at most $Y/2$, so at least $Y/2$ of effective mass $\sum\min(a_i,Y)$ remains, at least half of $H$.
+
+Group the remaining letters in consecutive blocks, closing a block as soon as its sum $b$ reaches $Y/8$. Retain any final shorter block for the moment. For each block let $P$ denote the total sum of all preceding letters. The full polynomial factors into internal multinomials and one Gaussian factor $\gb{P+b}b$ for each block, by cancellation of factorials. For each block,
+\[
+ \min(b,Y)\le\sum_{i\text{ in block}}\min(a_i,Y)\le\tfrac98\min(b,Y).
+\]
+For the upper bound when $b>Y$, separate the last letter. If any full blocks occur, discard the last short block, which costs at most half the remaining effective mass. Otherwise the single short block has effective mass at least $H/2$.
+
+In each selected Gaussian factor the scales of Section 3 are
+$y=\min(\max(P,b),1/t)\asymp Y$ and
+$h=\min(P,b,1/t)\asymp\min(b,Y)$, since $P\ge Y/4$. Thus the minimum selected $h$ tends to infinity and their sum is comparable to $H$. Adding the variance lower bounds proves (10). Multiplying (6) for the selected factors, taking power $p$ in one and zero in the others, gives
+\[
+ |\psi(\theta)|\ll_{\delta,p} e^{-c_{\delta,p} H}(1+Y|\theta|)^{-p}
+ \qquad (\delta/Y\le|\theta|\le\pi). \tag{11}
+\]
+Here one may use $\delta/4$ in (6). All unselected factors have modulus at most one after normalization. The product of the constant prefactors is absorbed in the exponential since the minimum selected $h$ tends to infinity.
+\newpage
+\heading{7\quad The local limit and the decay exponent}
+First take $t=0$, hence $H=K$, $Y=N$ and $\tau=\sigma$. The product gives
+\[
+ \mu=D/2,\qquad
+ \sigma^2=\frac{\sum_{v=1}^N v^2-\sum_i\sum_{v=1}^{a_i}v^2}{12}
+ =\frac{(N+1)e_2-e_3}{12}. \tag{12}
+\]
+Here $e_j$ is the elementary symmetric function of the multiplicities. One can use the second derivative of $\log((e^z-1)/z)$ at zero, equal to $1/12$. The polynomial is palindromic, so all odd centered cumulants vanish.
+
+With $u=\sigma\theta$ and $|\theta|\le\delta/N$ for $\delta>0$ small, (10) implies
+\[
+ \log\psi(u/\sigma)=-u^2/2+\lambda_4u^4/24+O(u^6/K^2),
+ \quad |\lambda_4|\ll 1/K,\quad |\psi(u/\sigma)|\le e^{-u^2/4}.
+\]
+The last bound follows by shrinking $\delta$, since $|u|\ll\delta\sqrt K$. On $|u|\le K^{1/20}$, exponentiation gives
+\[
+ \psi(u/\sigma)=e^{-u^2/2}(1+\lambda_4 u^4/24)
+       +O\big(K^{-2}(|u|^6+|u|^8)e^{-u^2/2}\big).
+\]
+The error is $O_j(K^{-2})$ in $L^1(1+|u|^j)$ on the whole real line, extending the characteristic function by zero outside $[-\pi\sigma,\pi\sigma]$. Indeed the intermediate range is Gaussian dominated, and in (11) taking $p=j+2$ bounds the outer weighted integral by $O_j(e^{-cK}K^{(j+1)/2})$. Fourier inversion against $e^{-\ii xu}$ now proves (1), uniformly in $x$. For bounded positive $K$ the scaled probabilities are bounded as well. Keep only the factor $\gb NK$. At fixed subset sum, deleting the largest site is injective. The largest probability is therefore at most $\binom N{K-1}/\binom NK=K/(N-K+1)$.
+
+\lead{Proof of Theorem 2.} For $K\to\infty$, the Gaussian bound and (11) give (2) since $\sigma\asymp\sqrt K N$. Otherwise fix $K$ and take $N\to\infty$. Again keep just $\gb NK$. Apply (9) to $K$ uniform draws from $N$ sites. The conditioning probability tends to one. A permutation with $K-u$ cycles and $f$ fixed points costs $O_K(N^{-u}(1+N|\theta|)^{-f})$. As $f\ge K-2u$, $f+u\ge\cl{K/2}\ge p$, and $\sigma\asymp_K N$. A sequence violating uniformity would have a subsequence with $K\to\infty$ or $K$ fixed. Both have now been excluded since only finitely many profiles occur for bounded $N$.
+
+For fixed $K$ and odd $N\to\infty$, the binary polynomial at $q=-1$ equals $\binom{\fl{N/2}}{\fl{K/2}}$, by pairing factors in $\prod_{v=0}^{N-1}(1+zq^v)$ and comparing the coefficient of $z^K$. After normalization this is of order $N^{-\cl{K/2}}$. Thus $K=2p-2$ cannot be included for $p\ge2$.
+\newpage
+\heading{8\quad Moving the center to a given coefficient}
+The mean is continuous and strictly increasing in $\log r$ since its derivative is the positive variance. Its endpoint limits are zero and $D$, giving the unique tilt of Section 2. Let $\psi$ denote the centered characteristic function for this tilt. We claim that under the hypotheses of Theorem 3, $\tau\to\infty$ and for every fixed integer $j\ge0$,
+\[
+ \int_\RR (1+|u|^j)
+ \left|{\bf1}_{|u|\le\pi\tau}\,\psi(u/\tau)-e^{-u^2/2}\right|\,du\longrightarrow0. \tag{13}
+\]
+
+By reflection we can assume $r\le1$ since the centered law then changes at most by sign. Write $r=e^{-t}$. Along a subsequence either $t\to0$ or $t$ is bounded below by a positive constant. It suffices to treat both regimes.
+
+\lead{Small $t$.} Use (10). As $H\ge\min(K,Y)\to\infty$, we have $\tau\asymp\sqrt H Y\to\infty$. On $|\theta|\le\delta/Y$ the centered log at $\theta=u/\tau$ is $-u^2/2+O(|u|^3/\sqrt H)$, giving pointwise convergence and domination by $e^{-u^2/4}$ for $\delta$ sufficiently small. The outer weighted integral is $O_j(e^{-cH}H^{(j+1)/2})$ by (11) with $p=j+2$. This proves (13).
+
+\lead{Tilts away from one.} Suppose $0<r\le r_0<1$. Use the $l-1$ Gaussian factors from Section 6. The coefficients at degrees zero and one of each are one, and all coefficients are bounded by the ordinary partition numbers. Since $\prod_{v\ge1}(1-r_0^v)^{-1}<\infty$ and the series is analytic inside the unit disk, their tilted laws have masses $\gg_{r_0}1$ and $\gg_{r_0}r$ at zero and one. Every fixed positive raw moment is $O_{j,r_0}(r)$. Both mean and variance per factor are therefore comparable to $r$, using half the mean squared difference of two independent copies for the variance lower bound.
+
+It follows that $\tau^2\asymp(l-1)r\asymp k\to\infty$. The sum of third absolute centered moments is $O((l-1)r)$, giving the normal limit by Lyapunov's theorem. For each factor the two masses at zero and one bound the squared modulus of its characteristic function by $1-cr\sin^2(\theta/2)$, by using two independent copies again. Thus the full product is bounded by $e^{-c'\tau^2\theta^2}$ for $|\theta|\le\pi$. Dominated convergence proves (13) in this regime too.
+
+The proofs apply to every subsequence after further extraction. Hence the convergence is uniform in the sense of Theorem 3, including when both the number of letters and the tilt vary.
+\newpage
+\heading{9\quad Jensen polynomials at moving indices}
+Under the tilted law, $c_{k+j}r^j/c_k=p_{k+j}/p_k$. Invert the numerator and denominator by Fourier integration. The left side of (3) becomes
+\[
+ \frac{\ds\int_{-\pi\tau}^{\pi\tau}\psi(u/\tau)
+    \big[\tau+(x-\tau)e^{-\ii u/\tau}\big]^d\,du}
+ {\ds\int_{-\pi\tau}^{\pi\tau}\psi(u/\tau)\,du} . \tag{14}
+\]
+The bracket tends to $x+\ii u$. Its coefficients as a polynomial in $x$ are bounded by $1+|u|$. By (13), (14) tends coefficientwise to $\EE(x+\ii Z)^d=\He_d(x)$ for a standard normal $Z$, by the exponential generating function. This proves (3). The limit has simple real zeros by Hermite orthogonality. Disjoint intervals around them with opposite signs at their ends give $d$ real simple zeros for the normalized polynomial eventually. Reversing the affine change of variables gives real simple zeros for $J_{d,k}$, necessarily negative by positivity of its coefficients.
+
+\heading{Why the untilted limit needs a translation}
+For comparison, keep the untilted variance $\sigma^2$ and take $k$ with $y=(k-\mu)/\sigma$ in a fixed bounded interval. Use $\delta=1/(\sqrt2\,\sigma)$ and let $H_d$ have generating function $e^{Xv-v^2}$. Uniformly in this window, as $K\to\infty$,
+\[
+ \frac{\delta^{-d}}{c_k}J_{d,k}(\delta X-1)
+       = H_d(X+\sqrt2\,y)+O_{d,C}(K^{-1}),\qquad |y|\le C . \tag{15}
+\]
+Indeed use (14) at the original center with an extra factor $e^{-\ii yu}$ in both integrals, and replace the bracket by $\sqrt2\,\sigma+(X-\sqrt2\,\sigma)e^{-\ii u/\sigma}$. Its difference from $X+\ii\sqrt2\,u$ is $O((u^2+|X||u|)/\sigma)$. The weighted estimate of Section 7 gives an integrated error $O_{d,C}(1/K)$ coefficientwise, since $\sigma\gg K^{3/2}$. The limiting denominator divided by $\sqrt{2\pi}$ is $e^{-y^2/2}$. The quotient of Gaussian integrals has generating function
+\[
+ e^{Xv}\frac{\EE e^{\ii(\sqrt2 v-y) Z}}{\EE e^{-\ii yZ}}
+ =e^{(X+\sqrt2 y)v-v^2}.
+\]
+
+Formula (15) clarifies the normalization in [2, arXiv v2, (1.8) and Theorem 1]. Already for $d=1$ the constant term tends to $\sqrt2 y$ along offsets tending to $y$. Also for three or more letters the variance in (12) exceeds the pairwise expression in Theorem 3 of that version by $e_3/6$. These comparisons concern the specified preprint. The real-rootedness and iterated inequalities here follow directly from (13).
+\newpage
+\heading{10\quad Iterated inequalities and Toeplitz minors}
+Define the real interpolant
+\[
+ f(z)=\frac1{2\pi}\int_{-\pi\tau}^{\pi\tau}
+    \psi(u/\tau)e^{-\ii uz}\,du,\qquad h=1/\tau .
+\]
+Thus $f(jh)=\tau p_{k+j}$ for every integer $j$. By (13), $f$ and each of its fixed-order derivatives converge uniformly on the real line to the corresponding derivatives of $\varphi(z)=e^{-z^2/2}/\sqrt{2\pi}$.
+
+\lead{Iterates.} For a smooth function $g$ put
+\[
+ \mathcal T_h g(z)=\frac{g(z)^2-g(z-h)g(z+h)}{h^2}.
+\]
+If $g$ varies with $h$ and converges to $g_0$ in $C^{v+2}$ on compact sets, then $\mathcal T_h g$ converges in $C^v$ on compact sets to $\mathcal T g_0=(g_0')^2-g_0g_0''$. Indeed write the numerator as
+\[
+ (g(z)-g(z-h))(g(z+h)-g(z))
+ -g(z)(g(z+h)-2g(z)+g(z-h)).
+\]
+Use the integral forms of the first and second differences, also after differentiation. This proves the claim and allows any fixed number of iterations. Since $\mathcal T(A\varphi^b)=b A^2\varphi^{2b}$, evaluation at zero gives
+\[
+ \frac{\tau^{2(2^d-1)}}{c_k^{2^d}}(\LL^d c)_k
+ =\frac{\mathcal T_h^d f(0)}{f(0)^{2^d}}
+ \ \longrightarrow\ 2^{\,2^d-d-1}. \tag{16}
+\]
+Here $r^j$ in a geometric rescaling of entries becomes $r^{2^d j}$ under $\LL^d$ and cancels at the tested index. This proves the first inequality in (4).
+
+\lead{Contiguous determinants.} The determinant of $f((j-i)h)$, divided by $f(0)^d$, equals the determinant in (4) divided by $c_k^d$. The tilt cancels by scaling rows and columns. Replace row $i$ by the forward difference of order $i$ at row zero, and likewise for column $j$. These triangular operations have determinant one. Dividing the resulting entries by $h^{i+j}$ removes a factor $h^{d(d-1)}$ from the determinant. By the derivative convergence the limiting entries are
+\[
+ \left.\partial_x^i\partial_y^j\varphi(y-x)\right|_{x=y=0}.
+\]
+Since $\varphi(y-x)=\varphi(0)e^{-x^2/2}e^{-y^2/2}e^{xy}$, two unit triangular product-rule transformations reduce this matrix to the diagonal with entries $\varphi(0)i!$. This proves the limit in (4).
+\newpage
+\heading{From contiguous to arbitrary minors}
+We include the needed elementary form of the contiguous-minor test. Suppose an $n\times d$ matrix, $n\ge d$, has positive determinants on each $j$ consecutive rows and the first $j$ columns for $1\le j\le d$. Then all of its maximal minors are positive.
+
+For a proof, divide each row by its first entry. Difference successive rows, keeping the later row minus the earlier one, and discard the first column. Each initial-column minor on consecutive rows of the new matrix is the corresponding normalized determinant of one order higher by subtraction and expansion in the first column. Apply induction on $d$, starting with $d=1$. For arbitrary selected rows in increasing order, difference those rows successively and expand along the first column. The remaining rows are sums of rows of the differenced matrix over successive disjoint intervals. Multilinearity gives a sum of positive maximal minors by the induction hypothesis.
+
+Now take a rectangular block as in Theorem 3. For each order $j\le d$ the contiguous determinants are positive once $B_d$ is sufficiently large, by (4) centered at their diagonal index. Take each consecutive column block of length at most $d$ and apply the test, giving positivity on arbitrary row sets of the same size. Next fix any set of at most $d$ rows and transpose. The positivity just obtained supplies the hypotheses of the test for that transpose. This gives all required minors, proving Theorem 3.
+
+\heading{11\quad The fixed-mark rows of Dousse and Kim}
+For overpartitions in an $M\times N$ rectangle with exactly $j$ marked sizes, the weight polynomial is [5, Theorem 2.2]
+\[
+ q^{j(j+1)/2}\frac{(q)_{M+N-j}}{(q)_j(q)_{M-j}(q)_{N-j}} .
+\]
+Delete zero multiplicities. After removing the initial shift, $D=MN-j^2$ and
+\[
+ K=M+N-j-\max(j,M-j,N-j).
+\]
+For $w$ in the positive support, put $k=w-j(j+1)/2$. Thus all assertions of Theorem 3 hold on these rows as $\min(K,k,D-k)\to\infty$, and Theorem 4 below applies already at $K\ge5$ away from the ends. The degenerate one-letter case has $K=0$.
+
+These statements describe variation in $w$ along one fixed-mark row. They complement the question of unimodality in the number of marks at fixed $w$. The latter involves comparing three different multiplicity vectors and is treated separately in the companion note on colored cuts.
+\newpage
+\heading{12\quad The sharp lower bound on $K$ for log-concavity}
+If no absolute $B$ in Theorem 4 existed, there would be a sequence with $K\ge5$, $\min(k,D-k)\to\infty$ and a failure of strict log-concavity. By Theorem 3 we may pass to a subsequence with $K$ fixed. Fix all minority multiplicities $a_i$ for $i\ge2$, as there are only finitely many possibilities. Put $A=a_1\to\infty$. By symmetry take $k\le D/2$ and extract a limit $x=\lim k/A\in[0,K/2]$.
+
+Write $\nabla c_j=c_j-c_{j-1}$, $Q=\prod_{i\ge2}a_i!$. We have
+\[
+ F(q)=\frac{\prod_{s=1}^K(1-q^{A+s})}{\prod_{i\ge2}(q)_{a_i}} .
+\]
+For $v=0,1,2$ and $n\to\infty$, partial fractions give
+\[
+ \coef n\frac{(1-q)^v}{\prod_{i\ge2}(q)_{a_i}}
+ =\frac{n^{K-1-v}}{Q(K-1-v)!}
+  + O_K\big(n^{K-2-v}+n^{\fl{K/2}-1}\big). \tag{17}
+\]
+Indeed the pole at one has order $K-v$ and leading constant $1/Q$. The other poles are at roots of unity of order at least two and have multiplicity at most $\fl{K/2}$. For $K\ge5$ both error exponents are strictly below $K-1-v$.
+
+If $x>0$, expanding the numerator and using (17) gives for each bounded integer shift $u$,
+\[
+ A^{-(K-1-v)}\nabla^v c_{k+u}\longrightarrow
+ \frac{S_K^{(v)}(x)}{Q},\qquad
+ S_K(x)=\frac1{(K-1)!}\sum_{j=0}^K(-1)^j\binom Kj(x-j)_+^{K-1}. \tag{18}
+\]
+An index within $o(A)$ of zero contributes zero to the limit, also at knots. The function $S_K$ is the density of the sum of $K$ independent uniforms on $[0,1]$, by inclusion-exclusion. If $x=0$, eventually $k+1<A$, so only the constant numerator term acts. Replace $A$ by $k$ and $S_K$ by $z^{K-1}/(K-1)!$ evaluated at $z=1$ in (18).
+
+Since
+\[
+ c_k^2-c_{k-1}c_{k+1}=\nabla c_k\,\nabla c_{k+1}-c_k\nabla^2 c_{k+1},
+\]
+the scaled limit after division by $A^{2K-4}$ for $x>0$ is
+$((S_K')^2-S_K S_K'')(x)/Q^2$. For $x=0$ the corresponding limit with scale $k^{2K-4}$ is strictly positive by the monomial formula. We finish by proving positivity of the density expression.
+\newpage
+\heading{Curvature of the density and two sharp examples}
+The density $S_2$ is triangular on $[0,2]$, and its log derivative is strictly decreasing, with a downward jump at one. Write $f=S_{m-1}$ and $g=S_m$, extending densities by zero. Then $g(z)=\int_{z-1}^z f(v)\,dv$ and $\rho_g=g'/g$ is the average of $\rho_f=f'/f$ with weights $f$ on this interval, restricted to the positive support of $f$. At differentiability points,
+\[
+ \rho_g'(z)=\frac{f'(z)-\rho_g(z)f(z)}{g(z)}
+      -\frac{f'(z-1)-\rho_g(z)f(z-1)}{g(z)} .
+\]
+If $\rho_f$ decreases strictly, an endpoint inside the support gives a strictly negative contribution by comparison with the weighted mean. An endpoint in the exterior contributes zero. At least one lies in the interior for $0<z<m$. For $m=3$ this proves strict decrease on the open cells, and continuity of $\rho_g$ joins the cells. For $m\ge4$, $f$ is continuously differentiable with zero derivative at its support boundaries, and the argument holds everywhere inside $(0,m)$. This gives the required strict positivity in (18).
+
+\lead{Four minority letters do not suffice.} In a binary rectangle $4\times A$ and below $A$, the coefficients are those of $1/(q)_4$. Partial fractions at $1$ and $-1$ give
+\[
+ c_j=P_3(j)+(-1)^j j/32+O(1),\qquad P_3(j)=j^3/144+O(j^2)
+\]
+with $P_3$ a fixed cubic. The leading constants follow from the limits of $(1-q)^4/(q)_4$ at one and $(1+q)^2/(q)_4$ at minus one, respectively $1/24$ and $1/32$. Thus for $j+1<A$,
+\[
+ c_j^2-c_{j-1}c_{j+1}=\frac{1+6(-1)^j}{6912}\,j^4+O(j^3).
+\]
+Odd $j\to\infty$ with $A>j+1$ disprove a uniform endpoint bound for $K=4$.
+
+\lead{The edge at 26.} In an $a\times b$ rectangle, $c_j$ equals the ordinary partition number $p(j)$ through $j=\min(a,b)$. The strict inequality $p(j)^2>p(j-1)p(j+1)$ holds for $j\ge26$ [4]. For clarity, Proposition 2.4 there gives strictness from 2600 onward. The finite part can be reproduced by the following integer computation.
+\begin{verbatim}
+p = [1] + [0]*2600
+for i in range(1, 2601):
+    for j in range(i, 2601):
+        p[j] += p[j-i]
+assert all(p[j]**2 > p[j-1]*p[j+1] for j in range(26, 2600))
+\end{verbatim}
+Take both sides larger than $B+26$. The finite edge up to $B$ follows from this partition result, the other edge by reflection, and the rest from the first part of Theorem 4. At 25 the difference is $1958^2-1575\cdot2436=-2936$. This proves (5) and its sharpness.
+\newpage
+\heading{13\quad Two checks on the normalization}
+\lead{Sharp order in the local limit.} The $O(1/K)$ correction in Conjecture 1.4 cannot be removed from the leading approximation. Take the binary case $(m,m)$ with $m$ even, so $K=m$ and $\mu=m^2/2$ is an integer. The fourth derivative at zero of $\log((e^z-1)/z)$ is $-1/120$. Consequently
+\[
+ \sigma^2=\frac{m^2(2m+1)}{12},\qquad
+ \sigma^4\lambda_4=-\frac1{120}
+ \left(\sum_{v=1}^{2m}v^4-2\sum_{v=1}^m v^4\right)
+ =-\frac{m^5}{20}+O(m^4).
+\]
+Substitution at $x=0$ in (1) gives
+\[
+ \sqrt{2\pi}\,\sigma\,\PP(X=\mu)=1-\frac{9}{40m}+O(m^{-2}).
+\]
+
+\lead{A three-letter check.} For three different letters, each occurring once, the generating polynomial is $(1+q)(1+q+q^2)$. Its variance is $1/4+2/3=11/12$, in agreement with (12). For three equal multiplicities $m$ the same prefix factorization gives
+\[
+ F(q)=\gb{2m}m\gb{3m}m,\qquad
+ \sigma^2=\frac{m^2(2m+1)+2m^2(3m+1)}{12}.
+\]
+Here $K=2m$. These examples illustrate the need to use the accumulated prefix length when appending a letter. With that variance the central limit in (15) and the moving normalization (3) agree at the center after the change between the two Hermite conventions.
+
+\heading{References}\small
+\begin{enumerate}[label={\color{teal}\bfseries[\arabic*]},leftmargin=23pt,itemsep=7pt]
+\item E.~R.~Canfield, S.~Janson and D.~Zeilberger, \href{https://arxiv.org/abs/0908.2089}{\emph{The Mahonian probability distribution on words is asymptotically normal}}, Adv. Appl. Math. \textbf{46} (2011), 109--124. See Conjecture 1.4, Remark 4.3 and Theorem 4.5. The \href{https://www2.math.uu.se/~svantejs/papers/sj239-erratum.pdf}{corrigendum} records earlier work on asymptotic normality and local estimates.
+\item K.~Ono, \href{https://arxiv.org/abs/2511.02628v2}{\emph{Hermite--Jensen limits and $d$ log-concavity of $q$-multinomials}}, arXiv:2511.02628v2, 19 April 2026. A \href{https://doi.org/10.1016/j.jcta.2026.106216}{journal version} appeared in J. Combin. Theory Ser. A \textbf{223} (2026), 106216. The formula comparisons in Section 9 refer only to the preprint version linked here.
+\item S.~Melczer, G.~Panova and R.~Pemantle, \href{https://arxiv.org/abs/1805.08375}{\emph{Counting partitions inside a rectangle}}.\\arXiv:1805.08375.
+\item S.~DeSalvo and I.~Pak, \href{https://arxiv.org/abs/1310.7982}{\emph{Log-concavity of the partition function}}, arXiv:1310.7982v2, Theorem 1.1 and Proposition 2.4.
+\item J.~Dousse and B.~Kim, \href{https://arxiv.org/abs/1701.07915}{\emph{An overpartition analogue of $q$-binomial coefficients, II}}.\\arXiv:1701.07915v2, Theorem 2.2.
+\end{enumerate}
+\end{document}
