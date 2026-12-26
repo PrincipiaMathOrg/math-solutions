@@ -1,0 +1,319 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=26mm,headheight=15pt,headsep=9mm,footskip=13mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=0.95]{sourcesanspro}
+\usepackage{microtype,enumitem,booktabs,fancyhdr,xcolor}
+\definecolor{navy}{HTML}{142E49}
+\definecolor{teal}{HTML}{006B68}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\small\color{teal}\project}
+\fancyhead[R]{\sffamily\small\color{navy}Research note\enspace / \enspace December 2026}
+\fancyfoot[L]{\sffamily\small\color{navy}\shortname}
+\fancyfoot[R]{\sffamily\bfseries\small\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlist{leftmargin=*,itemsep=4pt,topsep=3pt,parsep=0pt}
+\newcommand{\heading}[1]{\par\addvspace{8pt}{\color{navy}\sffamily\bfseries\Large #1\par}\nopagebreak}
+\newcommand{\topline}[1]{{\color{navy}\sffamily\bfseries\fontsize{23}{25}\selectfont #1\par}\vspace{3pt}}
+\newcommand{\lead}[1]{\textcolor{teal}{\sffamily\bfseries #1}\enspace}
+\newcommand{\source}[2]{\href{#1}{#2}}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\fr}[1]{\{#1\}}
+\newcommand{\cl}[1]{\lceil #1\rceil}
+\newcommand{\ds}{\displaystyle}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\project}{MATHDB 316887\enspace / \enspace HERMITE INTERPOLATION}
+\newcommand{\shortname}{Two-parameter limits and certified evaluation of Hermite means}
+\hypersetup{pdftitle={Two-parameter limits and certified evaluation of Hermite means},pdfsubject={Power generators, order splits and the harmonic limit}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\asinh}{\operatorname{arsinh}}
+\newcommand{\atanh}{\operatorname{artanh}}
+\newcommand{\logit}{\operatorname{logit}}
+\newcommand{\vp}{\varphi}
+\begin{document}
+\topline{Two-parameter limits and certified\\evaluation of Hermite means}
+
+Fix real numbers $0<a<b$ and integers $m_1>m_2\ge0$. Define
+\[
+ n=m_1+m_2+1,\quad N=n+1,\quad d=n+2,\quad k=m_1-m_2,\quad
+ \alpha=m_1+1,\quad\beta=m_2+1 .
+\]
+The two interpolants of degree at most $n$ match $f$ to multiplicities $\alpha,\beta$ at $a,b$ and in reverse order. With errors $E_P,E_Q$, Horwitz's mean $M$ solves $E_P(M)=(-1)^k E_Q(M)$ in $(a,b)$ [1]. We use the power $t^p$, with the prescribed extension $t^p\log t$ at $p\in\{0,1,\ldots,n\}$.
+
+\heading{1\quad Main results}
+Principia [2] proved Horwitz's Conjecture 22, the harmonic limit for every fixed real $p$. We address its follow-up Tasks 2, 3 and 5. Throughout, $H=2ab/(a+b)$. Put
+\[
+ A=1/a,\qquad B=1/b,\qquad D=A-B,\qquad r=(A+B)/2,\qquad
+ \tau=\frac{D}{2r} .
+\]
+
+\lead{Theorem 1.} Uniformly in all admissible splits and $p$ in a fixed compact subset of $\RR$,
+\begin{equation}
+ M=H+\frac{ab(b-a)}{(a+b)^2}\frac{p+1}{d}\,
+        \mathcal L(k/d)+O\left(\frac{|p+1|}{d^2}\right),
+ \quad \mathcal L(s)=\frac1s\log\frac{1+\tau s}{1-\tau s}.
+ \label{p:fixed}
+\end{equation}
+Set $\mathcal L(0)=2\tau$. For $p=-1$ the mean is exactly $H$. For every other fixed $p$ this is the first nonzero correction, including bounded $k$. There is a uniform expansion to every fixed order. For all sufficiently large $n$ the mean, as a function of $k$ at fixed $n$, increases strictly for $p>-1$ and decreases strictly for $p<-1$, uniformly on the same compact set.
+
+\lead{Theorem 2.} If $p/n\to\theta\in[-\infty,\infty]$ and $k/n\to\lambda\in[0,1]$, the mean has the limit $\mathcal M(\theta,\lambda)$ given in Section 2. For each split limit, it increases strictly with $\theta$ from $a$ to $b$. For finite $\theta$ the dependence on $\lambda$ is strictly monotone except when $\theta=0,1/2,1$, where the limits are the harmonic, geometric and arithmetic means, respectively.
+
+\newpage
+\heading{2\quad The limit as a function of both parameters}
+Write $\Delta=b-a$. For finite $\theta$ set
+\begin{align}
+ F(s)&=\max_{0\le u\le1}
+  \left(s\log\frac us+(1-s)\log\frac{1-u}{1-s}
+              +(\theta-1)\log(a+\Delta u)\right), \label{p:f}\\
+ s_\pm&=(1\pm\lambda)/2,\qquad
+ Y=\begin{cases}
+    (F(s_+)-F(s_-))/\lambda,&\lambda>0,\\
+    F'(1/2),&\lambda=0 .
+ \end{cases} \notag
+\end{align}
+Terms of zero weight are zero, and a positive weight on $\log0$ gives $-\infty$. Then
+\[
+ \boxed{\quad\mathcal M(\theta,\lambda)=\frac{a+b e^Y}{1+e^Y} .\quad}
+\]
+At $-\infty,+\infty$ use $a,b$ respectively. For $0<s<1$ the maximizer is the unique root $u_s$ in $(0,1)$ of
+\[
+ (s-u)(a+\Delta u)+(\theta-1)\Delta u(1-u)=0 .
+\]
+For $\lambda=0$ the limit is $a+\Delta u_{1/2}$. For $\lambda=1$ there are two transitions,
+\[
+ \theta_-=-\frac{a}{b-a},\qquad \theta_+=\frac b{b-a}.
+\]
+At $s=0$ the maximum stays at $u=0$ for $\theta\le\theta_+$ and moves inside for $\theta>\theta_+$. At $s=1$ it stays at $u=1$ for $\theta\ge\theta_-$ and moves inside for $\theta<\theta_-$. In particular $Y=(\theta-1)\log(b/a)$ between the two thresholds at $\lambda=1$.
+
+\lead{Order of the limits.} Set $c=2\theta-1$. At fixed finite $\theta$ the limit increases strictly with $\lambda$ if $c(c^2-1)>0$, and decreases strictly if $c(c^2-1)<0$. Consequently for $p/n\to\theta$ finite outside the three special values, convergence of the means is equivalent to convergence of $k/n$. At the three special values and at either infinity no condition on $k/n$ is needed.
+
+\heading{A computational consequence of the reciprocal formula}
+\lead{Theorem 3.} Fix $a,b$ and a compact set of powers. For rational inputs there is an algorithm returning a rational interval of width at most $\ep$ containing the exact mean. With $L=1+\max(0,\lceil\log_2(1/\ep)\rceil)$, it takes $O(L(L+\log d))$ rational arithmetic operations uniformly over all order splits. Section 9 includes bit bounds and an implementation.
+
+\newpage
+\heading{3\quad Two exact formulas}
+For a positive function $g$ let $D_-(g)$ be its expectation at a uniform simplex average of the $d$ nodes $(a^{[\alpha]},b^{[\beta]},x)$ and let $D_+(g)$ use the reversed multiplicities. The Hermite error formula and the Genocchi--Hermite formula [1,3] give
+\begin{equation}
+ \log\frac{x-a}{b-x}=\frac{\log D_+(g)-\log D_-(g)}{k},
+ \qquad g(t)=t^{p-N},\qquad x=M .
+ \label{p:direct}
+\end{equation}
+Indeed $f^{(N)}$ is a common nonzero constant times $g$, including the extended powers obtained by differentiating in $p$ at a simple zero of $p(p-1)\cdots(p-N+1)$.
+
+\lead{A comparison principle.} Increasing $p$ increases the mean. To see this directly, first exclude the common node $x$. The two densities on $(a,b)$ are rescaled beta densities with ratio $+$ to $-$ equal to $((t-a)/(b-t))^k$. Restoring $x$ sends the old point $t$ to $x+U(t-x)$ with independent $U$ of density $N u^{N-1}$ on $[0,1]$. Thus at $s<x$ the new ratio is the weighted average of the old ratio over $a<t<s$, with weights given by the old minus density times $|t-x|^{-N}$. At $s>x$ it is the analogous average over $s<t<b$. The common factor $N|s-x|^{N-1}$ cancels. Both ratios increase, and the left values are below the right values.
+
+Consequently $D_+(g)/D_-(g)$ increases when $g$ is multiplied by a positive increasing function. This is the nonnegative covariance of two increasing functions under the minus law weighted by $g$. The residual in \eqref{p:direct}, left side minus right side, is increasing and changes sign, as follows also from the conditional argument of Section 8. This proves the assertion, strictly for a strictly increasing multiplier.
+
+\heading{The reciprocal formula}
+Let $R_P,R_Q$ be the corresponding averages of reciprocal nodes and $Z_P=\EE R_P^q$, $Z_Q=\EE R_Q^q$, where $q=-p-1$. Then [2]
+\begin{equation}
+ y=\log\frac{(x-a)b}{(b-x)a}=\frac{\log Z_Q-\log Z_P}{k},
+ \qquad x=\vp(y)=\frac{a+b(a/b)e^y}{1+(a/b)e^y}. \label{p:recip}
+\end{equation}
+For completeness, in a simplex integral with nodes $z_i>0$ replace the weights by $(v_i/z_i)/R$, where $R=\sum v_i/z_i$. The weighted average becomes $1/R$ and the determinant lemma gives Jacobian $R^{-d}\prod z_i^{-1}$ in the first $d-1$ coordinates. Thus the exponent becomes $N-p-d=q$, and the node products in the ratio give $(a/b)^k$.
+\newpage
+\heading{4\quad An expansion uniform in the split}
+Put $h=1/d$, $s=k/d$, $c=1/x$. In $R_P$ the proportions at $A,B,c$ are $(1-h+s)/2,(1-h-s)/2,h$. Write $\mu=r+sD/2+h(c-r)$ for their mean. Replacing $s$ by $-s$ gives $R_Q$. We prove, for every integer $J\ge1$,
+\begin{equation}
+ \log Z_P=q\sum_{j=0}^{J}h^j P_j(s,c,q)+O(|q|h^{J+1}),
+ \qquad P_0=\log(r+sD/2), \label{p:split}
+\end{equation}
+where the $P_j$ are smooth up to $-1\le s\le1$, $B\le c\le A$ and on compact $q$-ranges. The assertion is only evaluated at admissible counts. The coefficient functions extend smoothly to the whole box.
+
+\lead{Centered moments.} Subtract $\mu$ from the $d$ reciprocal nodes to obtain $z_i$, so $\sum z_i=0$. Integrating simplex monomials gives
+\begin{align*}
+ \EE(R_P-\mu)^j
+ &=\frac{j!}{d(d+1)\cdots(d+j-1)}
+       [v^j]\prod_i(1-z_i v)^{-1}\\
+ &=\frac{j!}{d(d+1)\cdots(d+j-1)}
+       [v^j]\exp\left(\sum_{\ell=2}^{j}
+                      \frac{v^\ell}{\ell}\sum_i z_i^\ell\right).
+\end{align*}
+The last coefficient contains at most $\lfloor j/2\rfloor$ power-sum factors in each monomial, each equal to $d$ times a smooth function of $(h,s,c)$. Thus the moment is $h^{\lceil j/2\rceil}$ times a smooth function at $h=0$. These bounds are uniform by compactness.
+
+Expand $t^q$ about $\mu$ through degree $2J+1$. Every positive-order derivative used in the expansion or its remainder is $O(|q|)$ on $[B,A]$ uniformly for bounded $q$. The even moment of order $2J+2$ bounds the integrated remainder by $O(|q|h^{J+1})$. The finite sum at $h=0$ is $(r+sD/2)^q$, uniformly separated from zero, so we can take its logarithm and expand it in $h$. At $q=0$ that logarithm vanishes identically, giving the smooth factor $q$ in \eqref{p:split}, including in its remainder. This proves the assertion.
+
+\lead{Why one extra order helps.} Subtract the expansion for $R_P$ from that for $R_Q$ and divide by $k$. Use $1/k=h/s$ on the coefficients and $1/k\le1$ on the remainder. The latter stays $O(|q|h^{J+1})$ even at $k=1$. Each coefficient is a smooth even function of $s$ after division of $P_j(-s,c,q)-P_j(s,c,q)$ by $s$.
+
+\newpage
+\heading{The implicit equation and strict ordering}
+Discarding the term of size $O(|q|h^{J+1})$ gives
+\[
+ y=q\sum_{j=1}^{J}h^j W_j(s,1/\vp(y),q)+O(|q|h^{J+1}),
+ \qquad W_1=-\mathcal L(s).
+\]
+The finite right side has derivative $O(h)$ in $y$ on a fixed neighborhood of zero. The actual solution has $y=O(|q|h)$ by the same expansion, since $x\in[a,b]$. Thus the implicit function theorem, or iterated substitution, gives an expansion for $M=\vp(y)$ with the same error. More precisely, the derivative bound is at most $1/2$ for small $h$, so substituting the truncated series with a residual of order $|q|h^{J+1}$ costs at most twice that error in $y$. Every positive-order coefficient of $M$ is $q$ times a smooth even function of $s$. Since $\vp(0)=H$ and $\vp'(0)=ab(b-a)/(a+b)^2$, this proves \eqref{p:fixed}.
+
+Take $J=3$ and two admissible values $s_1<s_2$. Their squares differ by at least $8h^2$, because $k$ advances in steps of two starting at one or two. The series
+\[
+ \mathcal L(s)=2\sum_{i=0}^\infty\frac{\tau^{2i+1}s^{2i}}{2i+1}
+\]
+gives $\mathcal L(s_2)-\mathcal L(s_1)\ge(2\tau^3/3)(s_2^2-s_1^2)$. The higher coefficients after removing $q$ are uniformly Lipschitz in $s^2$ by smoothness and evenness. Their total contribution to the difference is $O(|q|h^2(s_2^2-s_1^2))$. The remaining $O(|q|h^4)$ error satisfies the same bound. This proves the strict ordering, including powers arbitrarily close to $-1$. At $q=0$ equation \eqref{p:recip} gives $M=H$ exactly. \hfill$\square$
+
+\heading{5\quad A general limit for changing densities}
+For clarity, allow positive densities $g_n$ with $d^{-1}\log g_n\to V$ uniformly on $[a,b]$, where $V$ is continuous. Additive constants in the logarithm may be dropped. Define $F$ by \eqref{p:f} with last term $V(a+\Delta u)$. For $\lambda>0$ the formula of Section 2 still holds. For $\lambda=0$ it holds if the maximizer at $s=1/2$ is unique. We prove both statements.
+
+Group the weights of $b,a,x$ as $U,W,T$ with parameters $j,N-j,1$. Put $\xi=(x-a)/\Delta$. The argument of $g_n$ is $a+\Delta(U+\xi T)$ and the density on the triangle $U+W+T=1$ is proportional to $U^{j-1}W^{N-j-1}$.
+
+\newpage
+\heading{The exponential rate, including the endpoints}
+When $j/d\to s$, division of the logarithm of the expectation by $d$ gives the limit $F(s)$, uniformly in $\xi\in[0,1]$. Indeed, along any subsequence with $\xi\to\xi_*$, the unnormalized integral has logarithmic rate
+\[
+ \max_{U,W,T\ge0,\ U+W+T=1}
+   \left(s\log U+(1-s)\log W+ V(a+\Delta(U+\xi_*T))\right).
+\]
+For the upper bound take points approaching the supremum of the integrand and pass to a convergent subsequence. A log term with coefficient tending to zero contributes at most zero. For the lower bound integrate over a small neighborhood of any interior point and approximate boundary maxima from inside. This proof also covers $s=0,1$. Replacing $(U,W,T)$ by $(U+\xi_* T,W+(1-\xi_*)T,0)$ keeps the argument fixed and cannot decrease either logarithmic term. Subtracting the same rate for $V=0$ gives $F(s)$, as claimed.
+
+In \eqref{p:direct} the two values of $j$ are $\alpha$ and $\beta$. If $\lambda>0$, use $k/d\to\lambda$ to get $Y$ in Section 2. For $\lambda=0$ the two leading rates agree, so we require a finer comparison.
+
+\heading{Adjacent multiplicities handle even bounded $k$}
+Write $Z_j$ for the expectation just considered, and use a tilde for expectation under the law reweighted by $g_n$. Comparison of the two Dirichlet densities gives
+\[
+ \frac{Z_{j+1}}{Z_j}=\frac{N-j-1}{j}\,
+             \widetilde{\EE}_j\frac UW,\qquad \beta\le j<\alpha .
+\]
+As $k/d\to0$, $j/d\to1/2$ uniformly in this range. The maximizing point of the triangle is uniquely $(u_*,1-u_*,0)$, where $u_*=u_{1/2}$. Both coordinates are strictly positive, and transferring any positive $T$ as above strictly improves at least one log term. The contribution away from a fixed neighborhood of that point is exponentially small. Apply the same integral estimate separately to the numerator with factor $U/W$. Its two exponents change by $+1,-1$, preserving the rate and the strict gap on the closed complement. These arguments along arbitrary convergent subsequences of $\xi$ give uniformity in $j$ and $\xi$.
+
+It follows that each adjacent ratio tends to $u_* /(1-u_*)$. The average of the logarithms over the $k$ steps tends to $\log(u_* /(1-u_*))$ even if $k$ stays fixed. Differentiating the maximum in $s$ at $1/2$ yields exactly that logarithm. This follows also by bounding each difference quotient using the maximizers at its two ends, which tend to $u_*$ by uniqueness. Thus $M\to a+\Delta u_*$. \hfill$\square$
+
+\newpage
+\heading{6\quad Dependence on the power and the split}
+For finite $\theta$, take $g_n(t)=t^{p-N}$. The potential in Section 5 is $(\theta-1)\log t$. At $0<s<1$ the stationarity polynomial of Section 2 has opposite signs at zero and one and degree at most two. It has exactly one simple interior root, necessarily the maximizer. For $s=0$ the sign of the derivative is the sign of $(\theta-1)\Delta(1-u)-(a+\Delta u)$, and for $s=1$ it is the sign of $a+\theta\Delta u$. This gives the transitions and the central formula for $\lambda=1$. Continuity of $F$ at the endpoints follows by the same interior approximation and compactness as in Section 5.
+
+Put $z=2s-1$, $\zeta=(a+b)/\Delta>1$ and $c=2\theta-1$. For $0<s<1$ let
+\[
+ T=\exp F'(s)=\frac{(1-s)u_s}{s(1-u_s)}.
+\]
+The stationarity equation becomes $(T-1)(a(1-s)+bsT)=(\theta-1)\Delta T$. Solving for $\log T$ gives
+\[
+ F'(s)=-\tfrac12\log(b/a)-\atanh z+
+ \asinh\!\left(\frac{c+\zeta z}{\sqrt{\zeta^2-1}\sqrt{1-z^2}}\right).
+\]
+Hence the symmetric average
+\[
+ G(z)=\tfrac12\left(F'((1+z)/2)+F'((1-z)/2)\right)
+\]
+increases strictly with $\theta$. For $\lambda>0$, $Y=\lambda^{-1}\int_0^\lambda G(z)\,\dd z$, and $Y=G(0)$ for $\lambda=0$. At $\lambda=1$ use the improper integral, which exists by continuity of $F$ and the fixed sign of $F'$ for a fixed $\theta$.
+
+\lead{The sign of $G'$.} For $0<z<1$ the sign is that of
+\[
+ \frac{\zeta+cz}{\sqrt{\zeta^2-1+c^2+2c\zeta z+z^2}}
+ -
+ \frac{\zeta-cz}{\sqrt{\zeta^2-1+c^2-2c\zeta z+z^2}} .
+\]
+If both numerators are positive, square and clear denominators. The difference has numerator $4\zeta cz(c^2-1)(1-z^2)$. Otherwise $|c|>1$ and the sign follows directly. This proves the monotonicity claim for the averages. At $c=-1,0,1$ the averages are constant in $\lambda$, and evaluation at zero gives the three stated means.
+\newpage
+\heading{The joint limits at infinity}
+For fixed $\lambda$, as $\theta\to+\infty$, $G(z)$ tends uniformly to $+\infty$ on every compact subinterval of $[0,1)$. It is nonnegative for $\theta\ge1$. Thus $Y\to+\infty$, including at $\lambda=1$. The corresponding negative limit holds as $\theta\to-\infty$. By comparison in the power parameter, if $p_n/n\to+\infty$, compare at each degree with $p_n'=nT$ for any fixed real $T$. On each subsequence with convergent $k/n$, first take the lower limit in $n$ and then let $T\to+\infty$. This gives $b$, and comparison from above gives $a$ in the negative case.
+
+The same subsequence argument, using strict dependence on $\lambda$ at every finite $\theta$ outside $0,1/2,1$, proves the convergence criterion of Section 2. More generally the formula maps the set of subsequential limits of $(p/n,k/n)$ onto that of the means, with the first coordinate allowed to be infinite. \hfill$\square$
+
+\heading{7\quad A uniform truncation for certified evaluation}
+We now work at any finite degree. The algorithm uses only rational arithmetic for rational data. The variable
+\[
+ t=(1/x-B)/D,\qquad x=\frac1{B+Dt}
+\]
+runs from one to zero as $x$ runs from $a$ to $b$. Divide $R_P,R_Q$ by $r$ and call the resulting quantities $1+X_P,1+X_Q$. For $P$ the nodes for $X_P$ are $\alpha$ copies of $\tau$, $\beta$ copies of $-\tau$, and one copy of $\xi=\tau(2t-1)$. Reverse the multiplicities for $Q$. Put
+\[
+ Z_i^*=\EE(1+X_i)^q,\quad i=P,Q,\quad
+ C=\max(1,\lceil|q|\rceil),\quad m=(1-\tau)^C,\quad M_0=1/m .
+\]
+Pointwise $m\le(1+X_i)^q\le M_0$, since $1+\tau\le(1-\tau)^{-1}$.
+
+For $\rho=(1+\tau)/2$ the truncation at degree $J$ has absolute error at most
+\begin{equation}
+ \left|Z_i^*-\sum_{j=0}^J
+       \frac{\binom qj}{\binom{d+j-1}{j}}\,
+                     h_j(X_i)\right|
+ \le\frac{\rho^{J+1}}{(1-\tau/\rho)^C} . \label{p:tail}
+\end{equation}
+Here $h_j(X_i)$ is the complete homogeneous symmetric polynomial in the corresponding nodes. Use the simplex moment formula of Section 4 and $|\binom qj|\le\binom{C+j-1}j$. The tail follows on writing $\tau^j=\rho^j(\tau/\rho)^j$. For nonnegative integral $q$ one may instead stop at $q$ with zero error.
+
+\newpage
+\heading{One linear recurrence}
+First omit $\xi$. The generating function is $(1-\tau v)^{-\alpha}(1+\tau v)^{-\beta}$. Its logarithmic derivative gives $h^0_{-1}=0$, $h^0_0=1$ and
+\[
+ jh^0_j=k\tau h^0_{j-1}+(N+j-2)\tau^2 h^0_{j-2}.
+\]
+For $Q$ the values are $(-1)^j h^0_j$. Restore the last node by $h_j=h^0_j+\xi h_{j-1}$, starting at $h_0=1$. The coefficient multiplying $h_j$ in \eqref{p:tail} is obtained from the preceding one by multiplying by $(q-j+1)/(d+j-1)$. This uses $O(J+1)$ operations per evaluation, independently of the two multiplicities.
+
+\heading{8\quad A residual bound at every order}
+Equation \eqref{p:recip} is equivalent to
+\[
+ R(t)=\log\frac{1-t}{t}+\frac1k\log\frac{Z_P^*}{Z_Q^*}=0.
+\]
+We have
+\[
+ -R'(t)\ge\frac m{M_0}\left(\frac1t+\frac1{1-t}\right)\ge4m/M_0.
+\]
+Indeed in $Z_P^*$ condition on all weights except the last one and one associated to the node at $t=1$. The two weights split their remaining mass uniformly. Multiplication by $1-t$ turns the conditional expectation into an integral from $t$ to $1$, with integrand between $m$ and $M_0$. It follows that $Z_P^*-(1-t)(Z_P^*)'\ge m$. Pairing the last node in $Z_Q^*$ with a node at zero gives $Z_Q^*+t(Z_Q^*)'\ge m$. Substitute and use $k\ge1$. Reversing coordinates gives the same increasing-residual assertion for \eqref{p:direct} with any continuous positive density on the interval.
+
+\heading{Bisection without logarithms or large powers}
+Take
+\[
+ \eta=\min(1,\ep B^2/D),\qquad E=\eta m^2/(8M_0).
+\]
+Choose $J$ to make the error in \eqref{p:tail} at most $E/4$. Bisect from $[0,1]$ until its width is at most $\eta$. Test at each midpoint the sign of
+\[
+ S(t)=\frac{(1-t)^kZ_P^*-t^k Z_Q^*}{\max(1-t,t)^k}.
+\]
+One multiplier is one, the other is $u^k$ for $u=\min(t,1-t)/\max(t,1-t)$. Compute the latter by binary powering, rounding down to multiples of $2^{-b_*}$ at the input and after each product, with $2^{b_*}\ge8kM_0/E$.
+
+\newpage
+\heading{Resolving an uncertain comparison}
+The error of a product of two approximants lying in $[0,1]$ is bounded by the sum of the input errors plus the rounding unit. Induction on the exponent bounds the total error in $u^k$ by $(2k-1)2^{-b_*}\le E/(4M_0)$. Using the rounded multipliers on the truncated moments gives $|\widehat S-S|\le E$ by splitting the error into two truncation errors and a multiplier error on the exact moment.
+
+If $\widehat S>E$, keep the right half since $S$ and $R$ have the same sign and $R$ decreases. If $\widehat S<-E$, keep the left half. In all other cases $|S|\le2E$ and the two positive terms in its normalized difference are both at least $m-2E\ge m/2$, since the term with multiplier one is at least $m$. Thus
+\[
+ |R(t)|\le\frac{4E}{km},\qquad
+ |t-t_*|\le\frac{M_0 E}{k m^2}\le\frac{\eta}{8}
+\]
+for the true root $t_*$. Intersect the current interval with $[t-\eta/4,t+\eta/4]$ and stop. Transform the two endpoints back in reverse order. As $|\dd x/\dd t|\le D/B^2$, the returned interval has width at most $\ep$. In particular exact equality at a bisection point cannot prevent termination.
+
+\heading{9\quad Complexity and checks}
+With endpoints fixed and $p$ in a compact set, $J=O(L)$, $b_*=O(L+\log d)$ and there are $O(L)$ midpoints. The recurrence and binary powering prove the operation bound of Theorem 3.
+
+For the bit cost, with the same fixed endpoints and compact set, let $b_{\rm in}$ bound the bit lengths of all rational input numerators and denominators. Rational arithmetic in reduced form requires only
+\[
+ P=O\big(L(b_{\rm in}+L+\log d)\big)
+\]
+bits per integer. Indeed the denominators of $h_j$ divide the $j$th power of a common denominator of $\tau,\xi$, of bit length $O(b_{\rm in}+L)$ before powering. Those in the coefficient recurrence divide $\operatorname{den}(q)^J d(d+1)\cdots(d+J-1)$. Their product with the node denominator to power $J$ works for the whole partial sum. Numerators obey the same bit bound by the monomial count $\binom{d+j-1}j$ and the generalized binomial estimate. Intermediate products of a bounded number of such integers do not affect the order. With schoolbook multiplication and the classical Euclidean algorithm, $O(L(L+\log d)P^2)$ bit operations suffice.
+
+The companion scripts include 84 direct checks against confluent divided differences, 18 special means and examples with $m_1=10^{100}$ at opposite extremes of the order split. These finite checks supplement the error proof.
+
+\newpage
+\heading{A reproducible example}
+For $a=1$, $b=2$, $m_1=10^{100}$, $m_2=0$, $p=0$, the power convention uses $\log t$. With target width $10^{-10}$ the program returns
+\[
+ \frac43\ \le\ M\ \le\ \frac{68719476736}{51539607551}.
+\]
+It used $J=71$, $375$ bits for the dyadic power calculation and 35 bisections. Only the reduced power needs a dyadic approximation. The moments are evaluated as rational numbers.
+
+For the same $a,b,m_1$ take $m_2=m_1-1$ and $p=-2$. Now $q=1$ and the series ends at its linear term. The first midpoint already gives a small enough residual, yielding
+\[
+ \frac{160000000000}{120000000001}
+ \ \le\ M\ \le\
+ \frac{160000000000}{119999999999}.
+\]
+The second example uses a difference of orders equal to one. Bounds in Sections 7--9 require no large lower bound on that difference.
+
+\heading{Scope}
+The fixed-power expansion, the joint limit with its monotonicity, and the certified evaluator answer Tasks 2, 3 and 5 of [2]. The changing-density result in Section 5 is useful even when the prescribed functions are not powers. The distinct question of which limiting means are possible for a single fixed generator is treated in the companion paper \emph{Limits of Hermite means for a fixed function}.
+
+\heading{References}
+{\small
+\begin{enumerate}[label={[\arabic*]},itemsep=5pt]
+\item A. Horwitz, \href{https://files.ele-math.com/articles/jmi-02-08.pdf}{\emph{Means and Hermite interpolation}}, J. Math. Inequal. \textbf{2} (2008), 75--95. See the power convention before Remark 5, equation (4), Theorems 6--8 and Conjecture 22.
+\item Principia Math In Progress, \href{https://github.com/PrincipiaMathOrg/math-solutions/blob/a1b33719539381f690f2658716ce496d796bd7c9/site-backup/mathdb-316887/mathdb-316887-solution.tex}{\emph{A uniform harmonic limit for Hermite interpolation means}}, MathDB 316887. See the reciprocal-node identity and the four follow-up tasks.
+\item C. de Boor, \href{https://arxiv.org/abs/math/0502036}{\emph{Divided differences}}, Surv. Approx. Theory \textbf{1} (2005), 46--69.
+\end{enumerate}}
+\end{document}
