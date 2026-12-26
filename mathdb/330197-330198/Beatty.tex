@@ -1,0 +1,163 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=26mm,headheight=15pt,headsep=9mm,footskip=13mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=0.95]{sourcesanspro}
+\usepackage{microtype,enumitem,booktabs,fancyhdr,xcolor}
+\definecolor{navy}{HTML}{142E49}
+\definecolor{teal}{HTML}{006B68}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\small\color{teal}\project}
+\fancyhead[R]{\sffamily\small\color{navy}Research note\enspace / \enspace December 2026}
+\fancyfoot[L]{\sffamily\small\color{navy}\shortname}
+\fancyfoot[R]{\sffamily\bfseries\small\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlist{leftmargin=*,itemsep=4pt,topsep=3pt,parsep=0pt}
+\newcommand{\heading}[1]{\par\addvspace{8pt}{\color{navy}\sffamily\bfseries\Large #1\par}\nopagebreak}
+\newcommand{\topline}[1]{{\color{navy}\sffamily\bfseries\fontsize{23}{25}\selectfont #1\par}\vspace{3pt}}
+\newcommand{\lead}[1]{\textcolor{teal}{\sffamily\bfseries #1}\enspace}
+\newcommand{\source}[2]{\href{#1}{#2}}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\fr}[1]{\{#1\}}
+\newcommand{\cl}[1]{\lceil #1\rceil}
+\newcommand{\ds}{\displaystyle}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\project}{PRINCIPIA MATH\enspace / \enspace MATHDB 330197 \& 330198}
+\newcommand{\shortname}{The sharp Beatty logarithm bound}
+\hypersetup{pdftitle={The sharp Beatty logarithm bound},pdfsubject={MathDB 330197 and 330198}}
+\begin{document}
+\topline{The sharp Beatty logarithm bound}
+For $x>1$ put
+\[
+ F(x)=\log x-x\sum_{n=1}^\infty\frac{\fr{(n+1)/x}}{n(n+1)},
+ \qquad E(a,b)=F(a)-F(b).
+\]
+Polanco conjectured the bounds $\pi^2/6$ and $1$ for $|E(a,b)|$ at irrational arguments. The two Principia notes [2,3] prove the former and disprove the latter. We determine the best constant, including when the two Beatty sequences are complementary.
+
+\lead{Theorem 1.} For irrational $a,b>1$ one has
+\[
+     |E(a,b)|<2\log 2,\qquad
+     \sup_{a,b}|E(a,b)|=\sup_{1/a+1/b=1}|E(a,b)|=2\log 2 .
+\]
+Both suprema are over irrational arguments greater than one. Neither is attained. Theorem 2 on page 4 relates the exact pointwise regularity of $F$ to rational approximation.
+
+\heading{A one-variable identity}
+Write $L_m(x)=\cl{mx}-1$. This is the largest integer strictly below $mx$. Define
+\[
+ R_-(x)=\sum_{m\ge1}\left(\frac{x}{L_m(x)}-\frac1m\right).
+\]
+Since $m\le L_m(x)<mx\le L_m(x)+1$, every summand is positive and at most $1/m^2$. In particular the series converges uniformly on $x>1$, with tail less than $1/M$ after $M\ge1$ terms. We claim
+\begin{equation}
+       F(x)=R_-(x)-1\qquad(x>1). \label{identity}
+\end{equation}
+For irrational $x$ this is the identity from [2]. The strict integer convention covers rational $x$ as well. For $N\ge1$ put $M=\fl{(N+1)/x}$ and $H_N=\sum_{n=1}^N 1/n$, with $H_0=0$. For positive integers $m,n$,
+\[
+ m\le\fl{(n+1)/x}\quad\Longleftrightarrow\quad mx\le n+1
+ \quad\Longleftrightarrow\quad L_m(x)\le n.
+\]
+Expanding the fractional part and summing first over $n$ for each $m$ gives
+\begin{align*}
+ x\sum_{n=1}^N\frac{\fr{(n+1)/x}}{n(n+1)}
+ &= H_N-x\sum_{m=1}^M\left(\frac1{L_m(x)}-\frac1{N+1}\right)\\
+ &= H_N-H_M-R_{-,M}(x)+\frac{xM}{N+1},
+\end{align*}
+where $R_{-,M}$ denotes the first $M$ terms. Now $H_N-H_M\to\log x$ and $xM/(N+1)\to1$, proving \eqref{identity}. The choice of $L_m$ keeps the equality case $mx=n+1$ in the sum.
+\newpage
+\heading{The extremal point and the optimal constant}
+For $x\ge2$ the inequality $L_m(x)\ge mx-1$ gives
+\begin{equation}
+ R_-(x)\le \sum_{m\ge1}\frac1{m(mx-1)}
+ \le \sum_{m\ge1}\frac1{m(2m-1)}=2\log 2. \label{large}
+\end{equation}
+The last partial sum is $2(H_{2M}-H_M)$. The second inequality is strict for $x>2$. At $x=2$ both inequalities are equalities.
+
+For $1<x<2$ the first summand is exactly $x-1$. Keeping it separate removes the singularity at $x=1$ in the preceding majorant. Thus
+\[
+ R_-(x)\le G(x):=x-1+\sum_{m\ge2}\frac1{m(mx-1)} .
+\]
+Each summand in the tail is convex on $[1,2]$. The tail converges uniformly there by comparison with $\sum_{m\ge2}1/[m(m-1)]$. Hence $G$ is convex, with $G(1)=1$ and $G(2)=2\log2$. Its chord gives the effective bound
+\begin{equation}
+ R_-(x)\le (2-x)+(x-1)\,2\log 2<2\log 2 . \label{chord}
+\end{equation}
+For $x>2$, \eqref{large} also yields $R_-(x)\le (2/x)\,2\log 2$, since $mx-1\ge (x/2)(2m-1)$. These parameter bounds hold uniformly, including on compact intervals.
+
+\lead{Sharpness under complementarity.} Let $a$ approach $2$ from below through irrationals and set $b=a/(a-1)$. Then $b$ is irrational and approaches $2$ from above. For each fixed $m$, the two denominators stabilize at $2m-1$ and $2m$, respectively. The uniform tail bound gives the limits
+\[
+ R_-(a)\longrightarrow 2\log 2,\qquad R_-(b)\longrightarrow 0.
+\]
+Together with $R_->0$ and \eqref{identity}, this proves Theorem 1. The extremal gap comes from the two sides of a single discontinuity.
+
+\heading{An explicit complementary counterexample}
+Take $a=2-\sqrt2/100$ and $b=a/(a-1)$. Then $99/50<a<2<b<99/49$. For $1\le m\le5$ these inequalities force $L_m(a)=2m-1$ and $L_m(b)=2m$. Bounding only the subtracted tail gives
+\[
+ E(a,b)>\sum_{m=1}^5\left(\frac{99}{50(2m-1)}-\frac{99}{49(2m)}\right)
+              -\frac15
+     =\frac{50579}{49000}>1.
+\]
+Thus even imposing $1/a+1/b=1$ does not restore the proposed bound by one.
+\newpage
+\heading{Rational jumps and irrational continuity}
+Let $p/q>1$ be reduced, and write $R_+(x)=\sum_{m\ge1}(x/\fl{mx}-1/m)$. Uniform tail control gives
+\[
+ F((p/q)^-)=F(p/q)=R_-(p/q)-1,\qquad
+ F((p/q)^+)=R_+(p/q)-1 .
+\]
+Only indices $m=qj$ change denominators. Consequently the downward jump equals
+\[
+ F((p/q)^-)-F((p/q)^+)
+ =\frac pq\sum_{j\ge1}\left(\frac1{pj-1}-\frac1{pj}\right)
+ =\frac1q\sum_{j\ge1}\frac1{j(pj-1)} .
+\]
+At irrational $x$ let $\rho_M(x)=\min_{1\le m\le M}\|mx\|/m$, where $\|\cdot\|$ denotes distance to the nearest integer. For $y>1$ and $|y-x|<\rho_M(x)$, all denominators through $M$ agree. Both tails lie in $(0,1/M)$, so
+\[
+ |F(y)-F(x)|\le H_M |y-x|+1/M .
+\]
+This proves continuity at every irrational. If $|x-p/q|\ge c/q^\mu$ for all reduced rationals with $q\ge1$, where $c>0$ and $\mu\ge2$, one can take $M=\lfloor(c/(2|y-x|))^{1/\mu}\rfloor$ for small nonzero $|y-x|$, giving $O_{c,\mu}(|y-x|^{1/\mu})$.
+
+\heading{A shifted denominator}
+For integer $r\ge1$ replace $n(n+1)$ by $n(n+r)$, keeping the numerator unchanged. Write $A_r(u)=r^{-1}\sum_{h=0}^{r-1}(u+h)^{-1}$ and let $R_{r,M}=\sum_{m=1}^M(x A_r(L_m(x))-1/m)$. With $M$ as on page 1, the finite identity becomes
+\begin{align*}
+ x\sum_{n=1}^N\frac{\fr{(n+1)/x}}{n(n+r)}
+  &=\frac{H_N}{r}+\frac{r-1}{r}(H_{N+r}-H_r)-H_M\\
+  &\hspace{8mm}-R_{r,M}+xM A_r(N+1).
+\end{align*}
+Indeed $(n+1)/[n(n+r)]=1/(rn)+(r-1)/[r(n+r)]$ and the inner sum from $L_m$ to $N$ is $A_r(L_m)-A_r(N+1)$. Each summand of $R_{r,M}$ has absolute value at most $r/m^2$ by $L_m\ge m$ and $|mx-L_m-h|\le r$. Taking limits gives
+\[
+ x\sum_{n\ge1}\frac{\fr{(n+1)/x}}{n(n+r)}
+ =\log x+1-\frac{r-1}{r}H_r-R_{r,\infty}.
+\]
+{\small\lead{Sources.} [1] G. Polanco, \href{https://doi.org/10.4064/aa6695-1-2017}{The logarithm of irrational numbers and Beatty sequences}, Acta Arith. 179 (2017), 101--123, p.~104. [2,3] Principia Math in Progress, 29 September 2026, \href{https://github.com/PrincipiaMathOrg/math-solutions/blob/main/site-backup/mathdb-330197/mathdb-330197-solution.tex}{MathDB 330197} and \href{https://github.com/PrincipiaMathOrg/math-solutions/blob/main/site-backup/mathdb-330198/mathdb-330198-solution.tex}{MathDB 330198}. The results here address Tasks 2--5 in each note.}
+\newpage
+\heading{Exact pointwise regularity}
+The elementary modulus on page 3 can be sharpened by grouping denominators. Fix an irrational $x>1$. Let $Q(h)$ be the least denominator of a reduced rational in $[x-h,x+h]$, where $0<h<\min(1/2,x-1)$. Set $\omega_x(h)=\sup_{|y-x|\le h}|F(y)-F(x)|$.
+
+\lead{Theorem 2.} With absolute implicit constants,
+\begin{equation}
+ \omega_x(h)\ll h\log(2/h)+Q(h)^{-2}. \label{refined}
+\end{equation}
+Consequently, if $\mu(x)$ is the irrationality exponent, then
+\[
+ \sup\{\alpha\ge0:\ \omega_x(h)=O_x(h^\alpha)\}=\frac{2}{\mu(x)}
+ \qquad(2/\infty=0).
+\]
+Here $\mu(x)$ is the supremum of $\nu$ for which $|x-p/q|<q^{-\nu}$ holds for infinitely many reduced rationals. The pointwise exponent uses increments from $x$, without subtracting a polynomial.
+
+\lead{Proof.} Truncate $R_-$ at $M=\lceil1/h\rceil$. The tail changes by at most $1/M$. Between jumps the finite sum is affine with slope at most $H_M$, so its continuous variation along the segment from $x$ to $y$ is at most $hH_M$. All its jumps have reduced denominator $q\le M$. Each is a subsum of the positive jump sizes on page 3, bounded by
+\[
+ \frac1q\sum_{j\ge1}\frac1{j(pj-1)}
+ \le \frac{2}{pq}\sum_{j\ge1}\frac1{j^2}\le\frac4{q^2}
+ \qquad (p>q).
+\]
+Two distinct reduced fractions with denominators in $[D,2D)$ are at least $1/(4D^2)$ apart. At most $1+8hD^2$ of them lie in our interval. Summing their jump bounds for $D=Q(h),2Q(h),4Q(h),\ldots$ up to $M$ costs $O(Q(h)^{-2}+h\log(2/h))$. This proves \eqref{refined}.
+
+For finite $\mu(x)$ and $\nu>\mu(x)$ we have $|x-p/q|\ge c_{x,\nu} q^{-\nu}$ for every rational, so $Q(h)^{-2}\ll_{x,\nu}h^{2/\nu}$. Since $\mu(x)\ge2$ by Dirichlet approximation, \eqref{refined} gives every exponent below $2/\mu(x)$.
+
+Conversely, a bound $\omega_x(h)=O_x(h^\alpha)$ with $\alpha>0$ bounds the jump at any nearby $p/q$ by $O_x(|x-p/q|^\alpha)$, by taking one-sided limits within radius $2|x-p/q|$. The first term of the jump is $1/[q(p-1)]\gg_x q^{-2}$. Infinitely many approximations of exponent $0<\nu<\mu(x)$ therefore force $\nu\alpha\le2$. This also excludes every positive exponent for $\mu(x)=\infty$, while boundedness gives exponent zero. \hfill$\square$
+\end{document}
