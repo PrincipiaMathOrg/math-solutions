@@ -1,0 +1,523 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=26mm,headheight=15pt,headsep=9mm,footskip=13mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=0.95]{sourcesanspro}
+\usepackage{microtype,enumitem,booktabs,fancyhdr,xcolor}
+\definecolor{navy}{HTML}{142E49}
+\definecolor{teal}{HTML}{006B68}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\small\color{teal}\project}
+\fancyhead[R]{\sffamily\small\color{navy}Research note\enspace / \enspace December 2026}
+\fancyfoot[L]{\sffamily\small\color{navy}\shortname}
+\fancyfoot[R]{\sffamily\bfseries\small\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlist{leftmargin=*,itemsep=4pt,topsep=3pt,parsep=0pt}
+\newcommand{\heading}[1]{\par\addvspace{8pt}{\color{navy}\sffamily\bfseries\Large #1\par}\nopagebreak}
+\newcommand{\topline}[1]{{\color{navy}\sffamily\bfseries\fontsize{23}{25}\selectfont #1\par}\vspace{3pt}}
+\newcommand{\lead}[1]{\textcolor{teal}{\sffamily\bfseries #1}\enspace}
+\newcommand{\source}[2]{\href{#1}{#2}}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\fr}[1]{\{#1\}}
+\newcommand{\cl}[1]{\lceil #1\rceil}
+\newcommand{\ds}{\displaystyle}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\project}{MATHDB 348574\enspace / \enspace HARMONIC ANALYSIS}
+\newcommand{\shortname}{Variation of centered maximal averages}
+\hypersetup{pdftitle={Variation of centered maximal averages below exponent one},pdfsubject={Interpolation, optimal growth, limiting constants and the BV endpoint}}
+\newcommand{\vp}{V_p}
+\newcommand{\ta}{\tau_p}
+\newcommand{\si}{\sigma_p}
+\newcommand{\tr}{T_{p,R}}
+\newcommand{\su}{S_{p,L}}
+\newcommand{\ma}{\mathcal M}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\J}{J_p}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ep}{\mathcal E_p}
+\newcommand{\Z}{\ZZ}
+\begin{document}
+\topline{Variation of centered maximal averages\\below exponent one}
+An interval of ones has just two jumps. Its centered maximal function spreads part of each jump over a long tail. For $1/2<p<1$ this rules out every uniform variation bound, as shown in the solution [1] of the conjecture in [2]. We quantify that obstruction and study the extremal profiles.
+
+Write $\Delta f(n)=f(n+1)-f(n)$ and $\vp(f)=\|\Delta f\|_{\ell^p(\Z)}$. For an integer $R\ge0$ let
+\[
+ A_r f(n)=\frac1{2r+1}\sum_{i=-r}^{r} f(n+i),\qquad
+ M_R f=\max_{0\le r\le R}A_r |f|,\qquad Mf=\sup_{r\ge0} A_r|f|.
+\]
+All discrete radii are integers. Define the optimal constants \emph{at power $p$} by
+\[
+ \su=\sup_{\operatorname{supp} f\subset\{1,\ldots,L\}}
+ \frac{\vp(Mf)^p}{\vp(f)^p},\qquad
+ \tr=\sup_{f\in\ell^p(\Z)}\frac{\vp(M_Rf)^p}{\vp(f)^p}.
+\]
+Take nonzero inputs. All these suprema may be taken over nonnegative, finitely supported functions, by $|\Delta |f||\le|\Delta f|$, truncation and Fatou's lemma.
+
+\heading{Results}
+\lead{1. Interpolation.} For $1/2<p<1$ we prove
+\[
+ \boxed{\quad \vp(Mf)\ \le C_p\vp(f)^p\|f\|_p^{\,1-p}.\quad}
+\]
+The variation exponent is best possible. At $p=1/2$ the same estimate holds with weak $\ell^{1/2}$ on the output differences, and strong type fails even for one point.
+
+\lead{2. Optimal growth.} There are positive, finite constants with
+\[
+ \su\sim\si L^{1-p}\quad(1/2<p<1),\qquad
+ \tr\sim\ta R^{1-p}\quad(0<p<1).
+\]
+We identify both coefficients by continuous variational formulas. A maximizing profile exists for $\si$. For each finite $R$ we also give converging, two-sided finite bounds for the optimal constant. The formulas need no assumption about the shape of an extremizer.
+
+\lead{3. Extremizers and the endpoint.} A block is sharp on the exterior of its support. It loses to two rising steps for all large $R$ at each fixed $p$, and loses in the support problem for $p$ close to one. We prove $\lim_{p\uparrow1}\si$ equals the best constant in the open total-variation problem. Its value is not determined here.
+
+\newpage
+\heading{1\quad Comparing adjacent windows}
+Replacing $f$ by $|f|$, suppose $0\le f\in\ell^p$ and put
+\[
+ D=\sum_n|\Delta f(n)|^p,\qquad F=\sum_n f(n)^p.
+\]
+Each nonzero input has a maximizing finite radius at every point, since its averages tend to zero. We first bound the price of a single interval in a comparison between windows. This does not require the interval to be optimal for its own maximal function.
+
+Consider an edge from $n$ to $n+1$ and denote by $x$ its endpoint with larger maximal value, by $y$ the other. Choose a maximizing radius $r$ at $x$. The window $W$ centered at $x$ of length $m=2r+1$ lies in the window $W'$ centered at $y$ of length $m+2$. Therefore
+\begin{equation}
+ |\Delta Mf(n)|\le A_r f(x)-A_{r+1} f(y). \label{e:comp}
+\end{equation}
+For the indicator of $I=\{a,\ldots,b\}$, of length $l$, the positive part of this linear difference is at most
+\[
+ \frac{2\min(l,m)}{m(m+2)}.
+\]
+It vanishes unless $W$ meets $I$ and $W'$ meets its complement. In that case the larger window contains a boundary edge of $I$. Thus $d=\min(|n-a+1|,|n-b|)$ satisfies $1+d\le m+2\le3m$. The positive part is bounded by
+\begin{equation}
+ g_I(n)=18\min\{(1+d)^{-1},l(1+d)^{-2}\}. \label{e:atom}
+\end{equation}
+There are at most four edges for each $d$. Splitting the sum at $l$ gives
+\begin{equation}
+ \sum_n g_I(n)^p\le 4\cdot18^p\left(\frac1{1-p}+\frac1{2p-1}\right)l^{1-p}
+ \qquad(1/2<p<1). \label{e:atomnorm}
+\end{equation}
+At the lower endpoint, counting the edges with $1+d<(18l/\lambda)^{1/2}$ gives
+\[
+ \sup_{\lambda>0}\lambda^{1/2}\#\{g_I>\lambda\}\le4\sqrt{18l}.
+\]
+
+\heading{A positive decomposition}
+Let $I$ range over all dyadic intervals $[j2^k,(j+1)2^k)\cap\Z$, $k\ge0$. With $\widehat I$ the parent, put $a_I=\min_I f-\min_{\widehat I} f$. These numbers are nonnegative and
+\[
+ f=\sum_I a_I\one_I .
+\]
+Indeed, the sum telescopes from singletons to expanding intervals whose minima tend to zero. For each length $l$ we have
+\begin{equation}
+ \sum_{|I|=l} a_I^p\le \min\{D,F/l\}. \label{e:levels}
+\end{equation}
+Only one child per parent can contribute. Its cost is at most the $p$th power of the parent's oscillation, bounded by its internal sum of $|\Delta f|^p$. For the other bound use $l a_I^p\le\sum_{n\in I}f(n)^p$.
+\newpage
+\heading{2\quad A sharp interpolation scale}
+Apply \eqref{e:comp} to the positive decomposition, discarding the negative contributions. The two window averages are absolutely summable over the atoms, so
+\[
+ |\Delta Mf|\le\sum_I a_I g_I .
+\]
+Subadditivity of $t^p$, \eqref{e:atomnorm} and \eqref{e:levels} imply
+\begin{equation}
+ \vp(Mf)^p\ll_p\sum_{k\ge0}2^{k(1-p)}\min(D,2^{-k}F)
+ \ll_p D^p F^{1-p}. \label{e:inter}
+\end{equation}
+For $D>0$ split at $2^k=F/D$. The part below is a geometric sum of ratio $2^{1-p}$ and the part above has ratio $2^{-p}$. If $F/D<1$, use $F\le D^p F^{1-p}$. Taking the $p$th root proves the first assertion. Since $D\le2F$, this also recovers an $\ell^p$-to-variation estimate, without claiming the best constant of [2].
+
+\heading{Weak type at the endpoint}
+For nonnegative sequences $u_i$ let $W_p(u)=\sup_{\lambda>0}\lambda^p\#\{u>\lambda\}$. For $0<p<1$ we have
+\[
+ \#\{\textstyle\sum_i u_i>\lambda\}
+ \le\frac1\lambda\sum_i\sum_n\min(u_i(n),\lambda)
+ \le\frac{\lambda^{-p}}{1-p}\sum_i W_p(u_i).
+\]
+The last step integrates the distribution functions from zero to $\lambda$. Apply this with $p=1/2$ to the same atoms and use the weak bound in Section 1. The geometric sum is unchanged, giving
+\[
+ W_{1/2}(|\Delta Mf|)\ll D^{1/2} F^{1/2}.
+\]
+Equivalently, $\|\Delta Mf\|_{\ell^{1/2,\infty}}\ll\| \Delta f\|_{1/2}^{1/2}\|f\|_{1/2}^{1/2}$.
+
+For any nonzero finite input the far exterior average eventually uses the entire support. In fact the finitely many shorter prefixes visible from that side each lose a fixed positive mass and gain only a bounded amount in the denominator. Hence $|\Delta Mf(n)|\sim\|f\|_1/(2n^2)$ as $|n|\to\infty$. This excludes strong type at $1/2$ and even weak type below $1/2$.
+
+\heading{Optimal powers and sparse support}
+If $f$ is nonzero at at most $L$ sites, $F\le L\|f\|_\infty^p\le LD/2$ by telescoping toward a maximum from both sides. Thus \eqref{e:inter} gives a bound $O_p(L^{1-p}D)$ even with arbitrarily large gaps. The weak estimate gives the same power at $1/2$.
+
+For a unit block of length $L$, there are $\gg L$ exterior differences of size $\gg1/L$ on each side, while $D=2$ and $F=L$. Hence the support power cannot be decreased, and in a homogeneous bound $\vp(f)^\theta\|f\|_p^{1-\theta}$ the variation exponent cannot exceed $p$. The same test applies to the weak output.
+
+\newpage
+\heading{3\quad The sharp exterior inequality}
+Let $f$ be supported on $[1,L]\cap\Z$ and let $A=\|f\|_\infty>0$. The two exterior lists of differences include the edges joining the endpoints of this interval to the outside. Put
+\[
+ b_0=\frac{L+1}{2L+1},\qquad b_d=\frac{2L}{(2d+2L-1)(2d+2L+1)}\quad(d\ge1),
+ \qquad B_{p,L}=\sum_{d\ge0} b_d^p .
+\]
+These are the drops on either side of a unit block and their $p$-cost. Indeed, at distance $d\ge1$ the optimal average is $L/(2d+2L-1)$ since $j/(2d+2j-1)$ increases in $j$.
+
+\lead{Proposition 1.} On each exterior separately, the sum of $|\Delta Mf|^p$ is at most $A^p B_{p,L}$ for $1/2<p<1$. Equality on one side forces $|f|$ to be a full block of height $A$.
+
+To prove this, move inward from the exterior, decreasing the radius by one. The two discarded sites on the outward side have value zero, and the denominator decreases. The maximal values thus decrease outward. Write $a_d$ for their successive drops divided by $A$, starting with the junction. Monotonicity of $M$ in the input gives
+\[
+ \sum_{d\ge k}a_d\le\sum_{d\ge k} b_d\qquad(k\ge0).
+\]
+Since $b$ is decreasing, $w_d=p b_d^{p-1}$ increases. Expanding $w_d=w_0+\sum_{k=1}^d(w_k-w_{k-1})$ and applying the tail inequalities gives $\sum w_da_d\le\sum w_db_d<\infty$. The strict tangent inequality for $t^p$ now proves the result, including $a_d=b_d$ for all $d$ in case of equality. Far-tail asymptotics then force $\|f\|_1=AL$.
+
+\heading{Bounds before taking the limit}
+For every edge, using the same radius at the opposite endpoint gives $|\Delta Mf|\le M(|\Delta f|)$. A jump of size $s$ on edge $i$ contributes at most $|s|/(2|n-i|+1)$ on edge $n$ to this upper bound. Since $2A^p\le D$, counting the interior edges gives
+\begin{equation}
+ B_{p,L}\le\su\le B_{p,L}+1+2\sum_{j=1}^{L}(2j+1)^{-p}. \label{e:finiteS}
+\end{equation}
+The lower bound is attained as a test value by the block. A Riemann sum dominated by a constant times $(1+x)^{-2p}$ gives
+\begin{equation}
+ L^{p-1}B_{p,L}\longrightarrow \frac{2^{-p}}{2p-1}.
+ \label{e:block}
+\end{equation}
+In particular the exterior determines the leading singularity $\lim_{p\downarrow1/2}(2p-1)\si=1/\sqrt2$ once existence of the limit defining $\si$ is proved.
+\newpage
+\heading{4\quad Finite radii and exact approximation}
+For $0<p<1$ put
+\[
+ A_{p,R}=\frac{(R+1)^p+R}{(2R+1)^p},\qquad
+ U_{p,R}=1+2\sum_{j=1}^R(2j+1)^{-p}.
+\]
+The same-radius bound gives $\tr\le U_{p,R}$. Among indicators of individual intervals, the optimal value is $A_{p,R}$, attained at all lengths $L\ge R$. In fact the exterior values at distance $1\le d\le R$ are
+\[
+ \frac{m_d}{2d+2m_d-1},\qquad m_d=\min(L,R-d+1).
+\]
+The drops for $L\ge R$ are $(R+1,1,\ldots,1)/(2R+1)$ with $R$ ones. For smaller $L$, the tails of the drops are bounded by the tails of this vector. The tangent argument of Section 3 applies, with strict inequality if $L<R$. Consequently
+\begin{equation}
+ A_{p,R}\le\tr\le U_{p,R}. \label{e:finiteT}
+\end{equation}
+
+\heading{Passing to arbitrary slopes}
+For a real potential $v$ with finitely many nonzero slopes $s_i=\Delta v(i)$, set
+\[
+ P_Rv=\max_{0\le r\le R} A_r v,\qquad G_R(s)=\Delta P_Rv.
+\]
+There is no absolute value in $P_R$. Adding a constant to $v$ has no effect on $G_R$. The output edge $n$ depends only on $s_{n-R},\ldots,s_{n+R}$. We have
+\begin{equation}
+ \tr=\sup_{s\ne0}\frac{\sum_n |G_R(s)_n|^p}{\sum_n |s_n|^p} \label{e:slopes}
+\end{equation}
+over finite slope strings. For the nontrivial inequality, place a copy of $v$ followed by its spatial reflection and match their constant tails on a plateau. Leave more than $2R+2$ sites between the two strings of jumps. Repeat this pair $m$ times with equally wide gaps. The net height change per pair is zero. Shift the resulting bounded potential to be nonnegative, then cut its two constant tails to zero far from the strings. Each of the $2m$ strings has exactly the original input and output costs, by locality and reflection. The two end effects cost $O(1)$ independently of $m$. Let $m\to\infty$. The argument works at $p=1$ as well.
+
+\heading{The first radius}
+We have $T_{p,0}=1$ and $T_{p,1}=A_{p,1}$. Indeed
+\[
+ G_1(s)_n=s_n+\tfrac13\big((s_{n+1}-s_n)_+-(s_n-s_{n-1})_+\big)
+\]
+is nondecreasing in all three entries. For $s\ge0$, a mass $s_i$ sends $(s_i-s_{i-1})_+/3$ one step left and keeps the rest. Splitting off at most a third costs at most $A_{p,1}s_i^p$ by concavity. Use subadditivity at each receiving edge. Reflection handles $s\le0$, and $G_1(-s_-)\le G_1(s)\le G_1(s_+)$ combines the two bounds.
+
+This coordinate monotonicity already fails for $G_2$. On five successive slopes $(-2,-2,-2,-2,-1)$ the middle output is $-9/5$. Increasing the second slope to $-1$ changes the middle output to $-2$, by direct comparison of the three averages at each center.
+
+\newpage
+\heading{5\quad Bounds with a prescribed accuracy}
+For $N>2R$ define $B_{N,R}$ as the maximum in \eqref{e:slopes} over strings supported on the edges $1,\ldots,N$. Suppress $p$ in this notation. Normalize $\max_i|s_i|=1$ to obtain a compact problem with a positive denominator. Then
+\begin{equation}
+ B_{N,R}\le\tr\le\frac{N}{N-2R}B_{N,R}. \label{e:algorithm}
+\end{equation}
+Indeed, restrict an arbitrary string successively to every window of $N$ edges, replacing the other slopes by zero. On the $N-2R$ interior edges the output does not change. Sum the finite inequality over all windows, keeping only those interior outputs. Each input edge is counted $N$ times and each output edge $N-2R$ times.
+
+\lead{Explicit finite formula.} Restrict the normalized maximum further to the grid $s_i\in K^{-1}\Z$, $K\ge1$ integral, and denote it by $b_{N,R,K}$. Put
+\[
+ E_{N,R,K}=(N+2R)\big((2R+1)/K\big)^p+U_{p,R}N K^{-p}.
+\]
+Then
+\begin{equation}
+ b_{N,R,K}\le \tr\le\frac{N}{N-2R}\big(b_{N,R,K}+E_{N,R,K}\big). \label{e:grid}
+\end{equation}
+Round within $1/K$, keeping an entry of magnitude one fixed. On the union of the two windows available at an edge, the two potentials differ, up to translation in height, by a function of oscillation at most $(2R+1)/K$. The difference between the two maximizing averages at each center lies between the minimum and maximum perturbations there. Thus $G_R$ changes by at most that oscillation. There are at most $N+2R$ affected edges. Use $||x|^p-|y|^p|\le|x-y|^p$ on numerator and denominator, the latter bounded below by one. The rounded ratio is at most $U_{p,R}$.
+
+For example, first choose $N$ so that $2RU_{p,R}/(N-2R)$ is below half the desired absolute tolerance. Then choose $K$ to make $NE_{N,R,K}/(N-2R)$ smaller than the other half. The finite maximum uses rational averages and real powers, which can be enclosed to arbitrary accuracy for a computable $p$. This gives the optimal constant for each radius as a convergent finite prescription. The enumeration may grow exponentially in $N$.
+
+\heading{An analogous shortcut for fixed support}
+Normalizing $\max |f|=1$ on $[1,L]$ gives $D\ge2$. On each side the omitted exterior cost from distances $d>J$ is at most
+\[
+ \sum_{d>J}\left(\frac{2L}{(2d+1)(2d+3)}\right)^p
+ \le (L/2)^p\,\frac{J^{1-2p}}{2p-1},\qquad J\ge1.
+\]
+Indeed use \eqref{e:comp} with $r\ge d$ at the nearer center. The finitely many remaining averages use radii at most $L+J+1$. Rounding the input within $1/K$ changes each output difference by at most $2/K$ and the denominator by at most $(L+1)(2/K)^p$. Together with \eqref{e:finiteS} this also gives convergent finite bounds for $\su$.
+\newpage
+\heading{6\quad Continuous formulas for both limits}
+The price of a macroscopic input jump survives in the denominator. In the numerator it is the spatially spread variation that survives. We make this distinction precise.
+
+Use right-continuous potentials on $\RR$ of the form
+\begin{equation}
+ v(x)=c+\sum_i a_i\one_{[t_i,\infty)}(x),\qquad
+ \J(v)=\sum_i |a_i|^p<\infty . \label{e:potential}
+\end{equation}
+The nonzero jumps are at distinct sites in a compact interval. Infinitely many are allowed. The series converges absolutely and uniformly. For $\rho=1$ or $\infty$ put
+\[
+ A(v;x,r)=\frac1{2r}\int_{x-r}^{x+r}v(t)\,\dd t,\qquad
+ \ma_\rho v(x)=\sup_{0<r\le\rho} A(v;x,r),\qquad
+ \ep^\rho(v)=\int_\RR |(\ma_\rho v)'(x)|^p\,\dd x.
+\]
+Use only finite positive radii, without taking absolute values of $v$. The derivative is the ordinary almost-everywhere derivative. It ignores jumps of the output. In the full-radius case we restrict to nonnegative $v$ vanishing off $[0,1]$. In the capped case either sign and different constant tails are allowed.
+
+\lead{Theorem 2.} With $0<\J(v)<\infty$ and the respective restrictions above,
+\begin{align}
+ \lim_{L\to\infty} L^{p-1}\su &= \si
+    =\max_v \frac{\ep^\infty(v)}{\J(v)} && (1/2<p<1), \label{e:limS}\\
+ \lim_{R\to\infty} R^{p-1}\tr &= \ta
+    =\sup_v \frac{\ep^1(v)}{\J(v)} && (0<p<1). \label{e:limT}
+\end{align}
+Both suprema are unchanged if one restricts to finitely many jumps, though attainment in this smaller class is not asserted. In particular
+\[
+ \frac{2^{-p}}{2p-1}\le\si\le\frac{2^{-p}}{2p-1}+\frac{2^{1-p}}{1-p},
+ \qquad 2^{-p}<\ta\le\frac{2^{1-p}}{1-p}.
+\]
+All non-strict bounds follow from \eqref{e:finiteS}, \eqref{e:block} and \eqref{e:finiteT}. The strict bound will follow in Section 10.
+
+\heading{A regularity observation}
+Let $\mu=\sum_i|a_i|\delta_{t_i}$. Almost everywhere $v$ is continuous, $\mu([x-r,x+r])=o(r)$ and $v'(x)=0$, by differentiation of measures. At such a point with $\ma_\rho v(x)>v(x)$, all sufficiently small radii are uniformly suboptimal in a neighborhood. The supremum there is Lipschitz, since for $r\ge\eta>0$ the averages have a common Lipschitz bound $\osc(v)/(2\eta)$. In particular the derivative exists almost everywhere on this set of strict inequality.
+
+\newpage
+\heading{7\quad Contact points and compactness}
+At almost every contact point $x$ where $\ma_\rho v(x)=v(x)$, the derivative of the envelope is zero. Here are details because the radii are allowed to vanish. Choose $x$ with the preceding density properties and with differentiability of every Lipschitz envelope
+\[
+ H_\eta=\sup_{\eta\le r\le\rho} A(v;\,\cdot\,,r)
+\]
+for a fixed countable sequence $\eta\downarrow0$. Where $H_\eta(x)=v(x)$ we may also assume $H_\eta'(x)=0$. Indeed differentiable functions agreeing on a set have equal derivatives at its accumulation points where both derivatives exist. This discards only a null set for the countable family.
+
+For $t\to0$, averages centered at $x+t$ of radii $r<2|t|$ differ from $v(x)$ by at most $\mu([x-3|t|,x+3|t|])=o(|t|)$. If $2|t|\le r<\eta$, cancellation of the overlapping windows gives
+\[
+ |A(v;x+t,r)-A(v;x,r)|\le
+ \frac{|t|}{2r}\,\mu([x-2r,x+2r]).
+\]
+For $r\ge\eta$ the envelope at $x$ either has a strict gap or has zero derivative. First let $t\to0$, then $\eta\downarrow0$. The upper bound is $v(x)+o(|t|)$ and the short averages give the corresponding lower bound. This proves the assertion.
+
+\heading{Compactness of the input jumps}
+Let $h\downarrow0$ through any sequence. Extend lattice values $v_h(k)$ to the cells of width $h$ centered at $x_k=(k+1/2)h$, using the right-continuous convention. Allow the origins to translate. Suppose the jump sites stay in a common compact interval, the left constant is zero, and
+\[
+ \sum_k|\Delta v_h(k)|^p\le1,\qquad 0<p<1.
+\]
+Order the jumps of each profile by decreasing magnitude, padding by zeros at a fixed site. The $j$th magnitude is at most $j^{-1/p}$. Extract a subsequence along which each ranked jump and its site have limits. The total absolute tail after rank $K$ is $O_p(K^{1-1/p})$, uniformly in $h$.
+
+Let $S$ be the countable set of \emph{all} limiting sites, including sites of canceling jumps. At every $x\notin S$ and for every $y_h\to x$ we then have $v_h(y_h)\to v(x)$ for the limiting sum of steps. This follows first for the leading $K$ terms, then by the uniform tail bound. The profiles converge in $L^1_{\rm loc}$. Combining jumps at the same site gives
+\begin{equation}
+ \J(v)\le\liminf_{h\to0}\sum_k|\Delta v_h(k)|^p. \label{e:lsc}
+\end{equation}
+Use Fatou on the ranked list and subadditivity at each common site. The nonnegative, fixed-support condition when imposed passes to the limit. An arbitrary common bound in place of one follows by rescaling.
+\newpage
+\heading{8\quad Passing the maximal differences to the limit}
+Write $m_h(k)$ for the maximum of the lattice averages of $v_h$, with no absolute value. Use all radii in the full case. In the capped case take $0\le r\le R_h$ with $(R_h+1/2)h\to1$. A lattice average is exactly the integral average of the cell extension at physical radius $b=(r+1/2)h$. Set
+\[
+ D_h(x)=\frac{m_h(k+1)-m_h(k)}h\quad(x_k\le x<x_{k+1}).
+\]
+\lead{Mesh lemma.} Along the extracted subsequence, for the corresponding range of $p$ in Theorem 2,
+\begin{equation}
+ \int_\RR |D_h|^p=h^{1-p}\sum_k|\Delta m_h(k)|^p
+       \longrightarrow \ep^\rho(v). \label{e:mesh}
+\end{equation}
+
+At every $x\notin S$, maxima at centers tending to $x$ converge to $\ma_\rho v(x)$. For a lower bound approximate each fixed positive admissible radius. For the upper bound take a limit of maximizing physical radii in $[0,\infty]$. A positive finite limit gives the correct average by local $L^1$ convergence. A zero limit gives $v(x)$ by moving-point convergence. Infinite radii are possible only in the full case and then give zero by bounded support and height.
+
+Now take $x$ where $\ma_\rho v$ is differentiable, outside $S$, $(S+S)/2$ and, in the capped case, $S\pm1$. For an optimizer on either end of the edge containing $x$, pass to a subsequence with physical radius tending to $b>0$ finite. This limiting radius is active at $x$. We describe a comparison average on the other end, a displacement $t=\pm h$ from the optimizing center $z$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If neither $x-b$ nor $x+b$ belongs to $S$, keep the radius fixed. The quotient of the trial change by $t$ tends to
+\[
+ \frac{v(x+b)-v(x-b)}{2b}
+\]
+by convergence on the two moving end strips. This is the derivative of the fixed-radius continuous average at $x$.
+\item If the left endpoint belongs to $S$, keep it fixed by changing the physical radius by $t$. This is admissible for small $h$ since the limit is positive and is strictly below any cap. The right endpoint moves by $2t$ and is outside $S$ in the limit. Differentiating the integral and the length, or taking the difference quotient directly, gives the limit
+\[
+ \frac{v(x+b)-A(v;x,b)}{b}.
+\]
+It is the derivative of the continuous average with left endpoint fixed. If the right endpoint belongs to $S$, change the radius by $-t$ instead. The limit is $(A(v;x,b)-v(x-b))/b$.
+\end{enumerate}
+In every case the differentiable branch touches the continuous maximum from below. Its derivative is therefore $(\ma_\rho v)'(x)$. Two exceptional endpoints cannot occur together by the exclusion of midpoints.
+
+\newpage
+\heading{9\quad Finishing the mesh lemma and Theorem 2}
+At a point of strict inequality $\ma_\rho v(x)>v(x)$, both optimizers stay away from zero radius and, in the full case, from infinity. Comparing from the left and from the right as in Section 8 bounds the signed difference quotient from below and above by quantities with the same limit. Thus $D_h(x)\to(\ma_\rho v)'(x)$ almost everywhere on this set.
+
+For an arbitrary edge, choose an optimizer at its higher endpoint, breaking ties arbitrarily. If its physical radius is at least $\delta>0$, the same-radius comparison bounds $|D_h|$ by $1/(2\delta)$ under our normalization. Moreover,
+\[
+ \limsup_{h\to0}|D_h(x)|\,\one_{\{\text{chosen radius}\,\ge\delta\}}
+ \le |(\ma_\rho v)'(x)|\quad\text{a.e.}
+\]
+Indeed take a subsequence realizing a positive upper limit and fix the higher side. For finite limiting radius the preceding comparison bounds the drop by the absolute derivative. For infinite limiting radius the same-radius bound tends to zero.
+
+On the remaining edges apply the truncated same-radius estimate to $|\Delta v_h|$ with $R=\lceil\delta/h\rceil$. The entire contribution of those edges to the integral is bounded by
+\[
+ h^{1-p}U_{p,R}\sum_k|\Delta v_h(k)|^p\ll_p(\delta+h)^{1-p}.
+\]
+On compact sets use reverse Fatou for the large radii and let $\delta\downarrow0$. The lower bound follows by Fatou on the strict set, since the contact derivative vanishes. For capped radii the differences have uniformly bounded support. In the full case, at distance $d\ge1$ from the support in lattice units, \eqref{e:comp} bounds the drop by $2\sum_k v_h(k)/((2d+1)(2d+3))$. Thus $|D_h(x)|\ll |x|^{-2}$ uniformly at infinity, sufficient for $2p>1$. This proves \eqref{e:mesh}.
+
+\heading{Taking suprema}
+For the lower bounds sample any admissible $v$ at cell centers with $h=1/L$ or $1/R$. In the full case align the cell edges with $0$ and $1$. The sampled jump cost is at most $\J(v)$ by grouping jumps. The samples converge in $L^1_{\rm loc}$ to $v$, so every extracted sublimit has that profile. Apply \eqref{e:mesh} and, for a cap, \eqref{e:slopes}.
+
+For the upper bound in \eqref{e:limS}, take near maximizers normalized to unit jump cost and extract along a limsup. Equations \eqref{e:lsc} and \eqref{e:mesh} give a limit of cost at most one and energy equal to the limsup. The lower bound is positive, so the cost must be one and the limit attains the maximum.
+
+For \eqref{e:limT}, first apply \eqref{e:algorithm} with $N=\lfloor BR\rfloor$, $B>2$ fixed. After scaling by $h=1/R$ the maximizing strings in $B_{N,R}$ have jumps in a common compact interval. The same argument bounds the limsup by $B/(B-2)$ times the continuous supremum. Let $B\to\infty$.
+\newpage
+\heading{10\quad Why a single block can lose}
+\lead{Reduction to finite steps.} We first finish the assertion on test profiles in Theorem 2. Retain the first $j$ jumps of $v$ in decreasing magnitude. For full radii correct the resulting right tail to zero at $1$ and take the positive part. These finite steps $v_j$ converge uniformly to $v$, with $\limsup \J(v_j)\le\J(v)$ by the vanishing size of the correction. The capped case needs no correction.
+
+Fix almost any point of strict inequality for $v$, excluding $(S+S)/2$ and $S\pm1$ for the set $S$ of all its jump sites together with $1$. The envelopes converge uniformly. For all large $j$ the point is in the strict set for $v_j$, and the maximizing radii stay bounded away from zero and infinity. We may require differentiability of all these envelopes there. Pass to any subsequence on which the selected radii converge. The limiting radius is active for $v$.
+
+Use the same comparisons as in Section 8, now taking right and left derivatives of trial averages for each $v_j$. If one limiting endpoint is a jump of $v$, keep the corresponding endpoint of each approximating window fixed. Otherwise keep the radius fixed. The right derivative of a touching trial is at most the envelope derivative and the left derivative is at least that derivative. The formulas involve only the average and one-sided traces at the moving endpoints. Both traces there converge to the corresponding values of $v$, by uniform convergence and continuity at the limiting moving endpoints. Thus both bounds tend to the derivative of the limiting touching branch, namely $(\ma_\rho v)'(x)$. This gives convergence almost everywhere on the strict set. Fatou and the zero contact derivative prove $\ep^\rho(v)\le\liminf_j\ep^\rho(v_j)$, as required.
+
+\heading{Two rising steps under a cap}
+Take $0<a<1$, $t=1-a$, and $v=a\one_{[0,\infty)}+\one_{[t,\infty)}$. Put $c=t/(1+a)$. The ordinary derivative of $\ma_1 v$ vanishes off $[-1,t]$ and is
+\[
+ \frac a2\quad(-1<x<t-1),\qquad
+ \frac{1+a}{2}\quad(t-1<x<c),\qquad
+ \frac{t}{2x^2}\quad(c<x<t).
+\]
+For $x<0$ the largest radius is optimal. For $0<x<t$, before the second step is reached the average is at most $a$. Once it is reached the best choices are radius one or radius $x$ when $x\ge t/2$. For $r\ge\max(x,t-x)$ the average is $(1+a)/2+((1+a)x-t)/(2r)$, which gives the switch at $c$. The cap average is at least $a$ throughout this interval.
+
+Integration gives
+\[
+ 2^p\ep^1(v)=a^p t+(1+a)^{p-1}(1+a^2)
+      +t^{1-p}\frac{(1+a)^{2p-1}-1}{2p-1}
+\]
+with the logarithmic interpretation at $p=1/2$. Subtracting $\J(v)=1+a^p$ gives $pa+o(a)$ as $a\downarrow0$. This proves $\ta>2^{-p}$. By \eqref{e:limT}, for every fixed $0<p<1$ the optimal constant exceeds that of every single interval when $R$ is sufficiently large.
+
+\newpage
+\heading{11\quad Two explicit witnesses}
+\lead{A finite lattice test.} At $p=3/4$ and $R=60$ take
+\[
+ f(n)=
+ \begin{cases}
+ 1/4 & 1\le n\le45\ \text{or}\ 169\le n\le213,\\
+ 5/4 & 46\le n\le168,\\
+ 0 &\text{otherwise}.
+ \end{cases}
+\]
+The two rising steps and their reflection are separated by a plateau of $123$ sites. The output has $106$ positive jumps and $106$ negative jumps, with identical multisets of magnitudes on the two sides. On the rising side
+\[
+ \sum_{\Delta M_R f>0}|\Delta M_R f|^{3/4}>3.05102,\qquad
+ A_{3/4,60}(1+4^{-3/4})<3.03588 .
+\]
+Hence this input beats every indicator of an interval. The companion script compares all centered averages as fractions. For a jump $u/v$ with positive integral numerator and denominator, it bounds its $3/4$ power using
+\[
+ k^4 v^3\le 10^{48}u^3<(k+1)^4 v^3.
+\]
+The rational endpoints are $k/10^{12}$ and $(k+1)/10^{12}$. The check uses integer square roots twice and verifies both inequalities.
+
+\heading{A witness for the support problem}
+Without a cap take $v=1/3$ on $[0,1/2)$, $v=1$ on $[1/2,1)$ and $v=0$ elsewhere. Off the breakpoints the maximal function equals
+\[
+ \ma_\infty v(x)=
+ \begin{cases}
+ 1/(3(1-x))&x<1/3,\\
+ 1-1/(6x)&1/3<x<1/2,\\
+ 1&1/2<x<1,\\
+ 1/(4(x-1/2))&1<x<2,\\
+ 1/(3x)&2<x.
+ \end{cases}
+\]
+To verify this, between changes of endpoint values the average has the form $a+b/r$. On the left of $1/2$ compare the radius $1-x$ capturing the entire support with radius $x$ when $x\ge1/4$ and the center value. The other breakpoint radii either see only the low step or are dominated by enlarging the interval to include the high step. The candidates $1/(3(1-x))$ and $1-1/(6x)$ cross at $1/3$ and $1/2$. To the right of $1$ compare radii $x-1/2$ and $x$.
+
+The integral of the absolute derivative is $2/3+1/2=7/6$, and the input jump cost at $p=1$ is $2$. By dominated convergence its quotient tends to $7/12$ as $p\uparrow1$. The block coefficient in \eqref{e:block} tends to $1/2$. Thus the block fails to maximize for every $p$ sufficiently close to one and all sufficiently large $L$ depending on $p$.
+\newpage
+\heading{12\quad Recovering the total-variation constant}
+Let $K_\rho$ be the supremum of $\var(\ma_\rho u)/\var(u)$ over nonzero, nonnegative, continuous, compactly supported piecewise linear functions $u$ on $\RR$. Use ordinary total variation, defined by finite ordered partitions. The following relates the unknown endpoint to the two limits at exponents below one.
+\[
+ \boxed{\quad\lim_{p\uparrow1}\si=K_\infty,\qquad
+              \lim_{p\uparrow1}\ta=K_1.\quad} \tag{BV}\label{e:BV}
+\]
+The first constant equals the optimal constant for $M$ on $\ell^1(\Z)$ in Task 3 of [1]. The second is $\sup_{R\ge0}T_{1,R}$. We include the transfer arguments, in line with [4,5], to specify the exact classes involved.
+
+\heading{Transfer and finiteness}
+For a finite nonnegative lattice input take its piecewise constant cell extension. At a cell center the continuous average is constant up to radius $h/2$ and of the form $a+b/r$ between consecutive radii $(j+1/2)h$. Its supremum therefore equals the lattice maximum, choosing $h=1/(R+1/2)$ for a unit cap. Replace the jumps by short linear transitions without changing the total variation. At every fixed cell center the maximal values converge, since small radii see the unchanged constant and the remaining averages converge uniformly in radius. Partition by any finite list of cell centers. This proves the lattice constants are at most $K_\rho$.
+
+Conversely sample $u$ on successively finer meshes, using the same relation between $h$ and $R$ in the capped case. The cell extensions converge uniformly and the input variation does not increase. The maximal function of $u$ is Lipschitz with the same Lipschitz bound as $u$, by translation of every average. Approximate any finite partition by centers and use the preceding exact correspondence. This proves the claimed equalities, with truncation and Fatou passing to $\ell^1$.
+
+Kurka's bounded-variation theorem [3] gives $K_\infty<\infty$. Here is a local argument giving $K_1<\infty$ too. On an interval $I$ of length $1/2$ set
+\[
+ Q=I+[-1,1],\quad J=\bigcap_{x\in I}[x-1,x+1],\quad
+ m=\min_Q u,\quad w=(u-m)\one_J .
+\]
+On $I$ the capped envelope equals the maximum of $m+\ma_\infty w$ and the supremum of the original averages with $1/2\le r\le1$. Indeed $w$ is nonnegative, radii beyond one only dilute it, and all windows of radius at most $1/2$ lie in $J$. The latter supremum is Lipschitz on $I$ with constant at most $\osc_Q u$. The former has variation bounded by $3C\,\var_Q u$ by [3] since the two boundary jumps of $w$ each cost at most $\osc_Q u$. Sum over intervals of length $1/2$, using bounded overlap of $Q$ and subadditivity of variation under maximum.
+
+\newpage
+\heading{13\quad Upper bounds near one}
+For finite step profiles in Theorem 2 we will use
+\begin{equation}
+ \int_\RR |(\ma_\rho v)'|\le K_\rho\sum_i |a_i|. \label{e:TV}
+\end{equation}
+For compact nonnegative profiles use short linear transitions as above. The maximal values converge at each continuity point of $v$, including points arbitrarily close to a jump on either side. On compact subintervals of strict inequality avoiding the finitely many jumps the envelope is Lipschitz. Its variation there is bounded by limits of partition sums for the regularizations. Summing over finitely many disjoint such intervals and exhausting the open strict set proves \eqref{e:TV}, by the contact derivative property.
+
+For a unit cap and signed profiles with constant tails, shift to nonnegative values, concatenate copies and reflections separated by plateaus longer than two, and cut off the two ends as in Section 4. The costs on the copies are unchanged and the input closure cost is bounded independently of their number. This proves \eqref{e:TV} in both cases.
+
+\heading{Full radii}
+By Section 10 it suffices to take finite steps. Normalize $\J(v)=1$, so that $\sum|a_i|\le1$. On $[-B,1+B]$, $B>1$, H\"older's inequality and \eqref{e:TV} give a bound $(1+2B)^{1-p}K_\infty^p$ for the integral of the $p$th power. Outside this interval the derivative at distance $d$ from $[0,1]$ has magnitude at most $1/(2d^2)$. Indeed an active radius is at least $d$, the average is at most $1/(2d)$, and enlarging the radius by the displacement covers the former window. Compare from the higher endpoint and take a limit. Thus
+\[
+ \si\le (1+2B)^{1-p}K_\infty^p+
+          \frac{2^{1-p}}{2p-1}B^{1-2p}.
+\]
+Let $p\uparrow1$ and then $B\to\infty$.
+
+\heading{Unit cap}
+Tile the line by intervals of length $B-2$, $B>2$, and enlarge each by one on both sides to a window $W$ of length $B$. On the inner interval the envelope differs by a constant from that of the potential retaining just the jumps in $W$. The integral over the inner interval is at most
+\[
+ (B-2)^{1-p}K_1^p\Big(\sum_{t_i\in W}|a_i|\Big)^p
+ \le (B-2)^{1-p}K_1^p\sum_{t_i\in W}|a_i|^p .
+\]
+Sum over the tiling and average the offset over one period. Each jump counts $B/(B-2)$ times on average. Consequently
+\[
+ \ta\le (B-2)^{1-p}K_1^p\,\frac B{B-2}.
+\]
+Again let $p\uparrow1$ and then $B\to\infty$. This proves both upper bounds in \eqref{e:BV}.
+
+\newpage
+\heading{14\quad Approximating the endpoint from below}
+A direct staircase approximation to an affine input can leave some of its variation in the jumps of the output. The integrals defining $\si$ and $\ta$ would ignore those jumps. To avoid this loss we first perturb the input so that its maximal function strictly exceeds it wherever needed.
+
+Fix a test function $u$ for $K_\rho$. In the full case a translation and dilation put its support strictly inside $(0,1)$ without changing either total variation. On each nonzero affine piece $[a,b]$ of a finite partition, replace $u$ by
+\[
+ u_\eta(x)=u(x)-\eta(x-a)(b-x)
+\]
+with $\eta>0$ small. On identically zero pieces leave it unchanged. Take $\eta$ small enough to keep the function nonnegative, possible even at a zero endpoint since the original piece then rises linearly away from zero. This changes $u$ uniformly by $o(1)$ and its variation by $o(1)$ as $\eta\to0$.
+
+Each perturbed nonzero piece is strictly convex. At every interior point a short symmetric average is strictly larger than the center value. On zero pieces either the same strict inequality holds for some radius or the maximal function vanishes. Thus the Lipschitz function $\ma_\rho u_\eta$ has derivative zero almost everywhere off the open set
+\[
+ G=\{x:\ma_\rho u_\eta(x)>u_\eta(x)\}.
+\]
+Only finitely many partition vertices need be disregarded. By absolute continuity, for any $\eps>0$ we can capture all but $\eps$ of its variation in a finite collection of disjoint compact intervals in $G$.
+
+Sample $u_\eta$ to give finite step functions $v_j$ converging uniformly with $\var(v_j)\le\var(u_\eta)$. Their envelopes converge uniformly as well. On the selected compact intervals the gap has a positive minimum. By uniform continuity of $u_\eta$ and uniform approximation, all sufficiently small radii are suboptimal there, uniformly for large $j$. The envelopes of $v_j$ are therefore Lipschitz on those intervals. Lower semicontinuity of partition variation there gives
+\[
+ \liminf_j\int_\RR |(\ma_\rho v_j)'|
+ \ \ge\ \var(\ma_\rho u_\eta)-\eps .
+\]
+For fixed $v_j$ use Fatou as $p\uparrow1$ on the output, and $\J(v_j)\to\var(v_j)$ on the input. Take $j\to\infty$, then $\eps,\eta\to0$, using lower semicontinuity once more for $\ma_\rho u_\eta\to\ma_\rho u$. This proves that the liminf of the corresponding coefficient is at least $\var(\ma_\rho u)/\var(u)$. Taking the supremum proves \eqref{e:BV}.
+
+\heading{What the reduction leaves open}
+Even the full-radius coefficient satisfies $\lim_{p\uparrow1}\si\ge1$, by a single unimodal test at the endpoint. A bound $\si\le1+o(1)$ would settle the sharp total-variation conjecture. We do not prove that bound.
+
+\newpage
+\heading{References and reproducibility}
+\begin{enumerate}[label={[\arabic*]},itemsep=10pt]
+\item Principia Math in Progress,
+\href{https://github.com/PrincipiaMathOrg/math-solutions/blob/a1b33719539381f690f2658716ce496d796bd7c9/site-backup/mathdb-348574/mathdb-348574-solution.tex}{\emph{Failure of the discrete maximal-variation conjecture}}, MathDB 348574, September 12, 2026. This is the source of the long-block obstruction, the fixed three-point counterexample and the four follow-up questions.
+\item C. Gonz\'alez-Riquelme and J. Madrid,
+\href{https://arxiv.org/abs/2011.02630}{\emph{Sharp inequalities for maximal operators on finite graphs, II}},
+J. Math. Anal. Appl. \textbf{506} (2022), 125647. See Conjecture 1 and equation (5.4).
+\item O. Kurka,
+\href{https://arxiv.org/abs/1210.0496}{\emph{On the variation of the Hardy--Littlewood maximal function}},
+Ann. Acad. Sci. Fenn. Math. \textbf{40} (2015), 109--133. We use the finite-constant theorem in Section 12.
+\item C. Bilz and J. Weigt,
+\href{https://doi.org/10.1007/s12220-025-01965-x}{\emph{The one-dimensional centred maximal function diminishes the variation of indicator functions}}. This proves the sharp inequality for indicators and includes discrete and continuous results.
+\item P. Hagelstein, D. Kosz and K. Stempak,
+\href{https://arxiv.org/abs/2407.06734}{\emph{Variation of the one-dimensional centered maximal operator on simple functions with gaps between pieces}}. This gives a stronger inequality for a class of step functions, including a discrete counterpart and a transference result.
+\end{enumerate}
+
+\heading{Guide to the results}
+\begin{itemize}
+\item For Task 2, \eqref{e:finiteS} and \eqref{e:limS} give the sharp order and limiting coefficient. The best constant for $\vp$ itself is $\su^{1/p}\sim\si^{1/p}L^{1/p-1}$.
+\item For Task 3, Sections 12--14 relate the endpoint to the leading coefficient. The value of $K_\infty$ for general inputs remains undetermined here.
+\item For Task 4, \eqref{e:grid} determines $\tr$ to arbitrary precision. Equation \eqref{e:limT} gives $\tr^{1/p}\sim\ta^{1/p}R^{1/p-1}$. The variational expression is not a closed-form evaluation of $\ta$.
+\item For Task 5, Sections 1--2 give the interpolation bound at its optimal powers, a support-cardinality bound and the weak endpoint. The numerical interpolation constant is not claimed optimal.
+\end{itemize}
+
+The included Python programs check the finite example in Section 11 and several identities for small inputs. They are independent of the analytical proofs of the limiting formulas.
+\end{document}
