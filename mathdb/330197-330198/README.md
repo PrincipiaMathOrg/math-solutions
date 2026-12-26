@@ -16,8 +16,23 @@ The sharp universal constant is 2 log 2, with natural logarithms. It is the same
 | 330198 | Task 4, modulus and exact pointwise exponent | 3–4 |
 | 330198 | Task 5, complementary counterexample | 2 |
 
-## Checks
+## Lean verification
 
-Run python verify_beatty.py from this directory with Python 3.11 or later. It uses only the standard library. Exact arithmetic checks 4,840 finite identities, 440 truncated jumps, 100 extremal partial sums and the rational certificate 50579/49000 > 1. The finite identities include 320 endpoint equalities sensitive to the rounding convention.
+The [new module](../Principia/MathDB/Problem330197Sharp.lean) imports [Problem330197](../Principia/MathDB/Problem330197.lean) unchanged. The main declarations in the namespace `Principia.MathDB.P330197` are
 
-These are written proofs with bounded computational checks. This note does not change the Lean modules or claim a formalization. It was developed with AI assistance. To rebuild the PDF, run latexmk -pdf Beatty.tex from this directory with TeX Live.
+- `beatty_identity` and `polanco_conjecture1`, which discharge the existing series identity and first conjecture.
+- `beatty_strict_bound`, `beatty_approach` and `beatty_optimal`, which give the strict inequality, approximation by complementary pairs, both suprema and nonattainment.
+- `beatty_remainder`, which proves that truncating R after L positive terms leaves an error strictly between 0 and 1/L.
+- `beatty_explicit_counterexample`, which proves E(a,b) > 50579/49000 for a = 2 − √2/100 and b = a/(a−1). This also supplies an explicit counterexample to the proposed bound by 1.
+
+From the mathdb directory, using the project's Lean and Mathlib v4.31.0, run
+
+    lake build Principia.MathDB.Problem330197Sharp
+    python 330197-330198/check_beatty_axioms.py
+    python 330197-330198/verify_beatty.py
+
+The axiom audit checks all 63 named declarations in the new module, including private lemmas, against propext, Classical.choice and Quot.sound. It also checks seven independently stated type assignments. These are local checks. No Comparator verdict is claimed.
+
+The shifted identity, rational extension, general jump formula, additional parameter estimates and pointwise regularity results remain written proofs. The standard-library Python verifier checks 4,840 finite identities, 440 truncated jumps, 100 extremal partial sums and the rational certificate 50579/49000 > 1. The finite identities include 320 endpoint equalities sensitive to the rounding convention.
+
+The work was developed with AI assistance. To rebuild the PDF, run latexmk -pdf Beatty.tex in this directory with TeX Live.
