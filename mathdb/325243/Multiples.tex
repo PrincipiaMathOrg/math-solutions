@@ -1,0 +1,422 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=26mm,headheight=15pt,headsep=9mm,footskip=13mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=0.95]{sourcesanspro}
+\usepackage{microtype,enumitem,booktabs,fancyhdr,xcolor}
+\definecolor{navy}{HTML}{142E49}
+\definecolor{teal}{HTML}{006B68}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\small\color{teal}\project}
+\fancyhead[R]{\sffamily\small\color{navy}Research note\enspace / \enspace December 2026}
+\fancyfoot[L]{\sffamily\small\color{navy}\shortname}
+\fancyfoot[R]{\sffamily\bfseries\small\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlist{leftmargin=*,itemsep=4pt,topsep=3pt,parsep=0pt}
+\newcommand{\heading}[1]{\par\addvspace{8pt}{\color{navy}\sffamily\bfseries\Large #1\par}\nopagebreak}
+\newcommand{\topline}[1]{{\color{navy}\sffamily\bfseries\fontsize{23}{25}\selectfont #1\par}\vspace{3pt}}
+\newcommand{\lead}[1]{\textcolor{teal}{\sffamily\bfseries #1}\enspace}
+\newcommand{\source}[2]{\href{#1}{#2}}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\fr}[1]{\{#1\}}
+\newcommand{\cl}[1]{\lceil #1\rceil}
+\newcommand{\ds}{\displaystyle}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\project}{MATHDB 325243\enspace / \enspace POLYNOMIAL MULTIPLES}
+\newcommand{\shortname}{Finite positivity and powers of a quadratic}
+\hypersetup{pdftitle={Finite positivity and powers of a quadratic},pdfsubject={Testing rational series, a truncation conjecture and prescribed multiple roots}}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\dpos}{\deg_{+}}
+\newcommand{\dall}{\deg_{++}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ms}{\mathsf}
+\newcommand{\kk}{Kepka and Korbelá\v r}
+\newcommand{\R}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\D}{\mathcal D}
+\newcommand{\rig}{\mathcal R}
+\begin{document}
+\topline{Finite positivity and powers\\of a quadratic}
+When can a finite prefix of a rational series certify that the series is constant? The exact stopping index involves a multiple whose \emph{every} coefficient is positive. The distinction between strict and weak signs matters even for a binomial with two terms.
+
+\lead{Finite tests.} Normalize $D(0)=1$, put $s=\deg D\ge1$ and write $P/D=\sum g_jz^j$, $\deg P\le s$. For $P/D$ to be forced constant by $g_0,\ldots,g_N\ge0$, the least possible last index is
+\[
+ \boxed{\ N=1+\dall D\ } .
+\]
+Here $\dall$ is the minimum degree of a strictly coefficientwise positive multiple. It is finite exactly when $D$ has no positive real root. We give sharp error constants for arbitrary norms, the rate of loss of uniformity when coefficients vanish, and all extreme rays for higher numerator degrees. These are Tasks 2--4 of [1]. A companion note treats Task 5.
+
+\heading{The truncation question}
+Write $\dpos D$ for the least degree with nonnegative coefficients and a nonzero multiple. In [2, \S3], \kk{} ask whether one can always attain this degree for powers of a quadratic by factoring and truncating the reciprocals of the factors. The answer is negative. One quadratic works for every exponent $k\ge2$,
+\[
+ p=1-\tfrac{11}{10}z+z^2,\qquad \dpos p=4,\qquad \dpos(p^2)=7.
+\]
+The obstruction comes from differentiating a polynomial with a long initial gap. Section 6 determines the exact cost of the truncation method for \emph{all} the quadratics in the question.
+
+\heading{The asymptotic gap}
+Write $p=1-2\cos\theta\,z+z^2$, $0<\theta<\pi/2$. We show that
+\[
+ \lim_{k\to\infty}\frac{\dpos(p^k)}{k}
+ =\lim_{k\to\infty}\frac{\dall(p^k)}{k}=\frac{\pi}{\theta}.
+\]
+Unless $\pi/\theta$ is an integer, truncation loses a positive linear number of degrees. For integral $\pi/\theta$ it is exact for every $k$. The proof of the limit keeps the two prescribed zeros fixed while approximating a measure of Eremenko and Fryntov [5].
+
+\newpage
+\heading{1\quad The exact last index}
+All polynomials have real coefficients. A strict multiple of degree $n$ has positive coefficients at every index $0,\ldots,n$. Both minimum degrees are $+\infty$ if the corresponding sets are empty. Use $d_j=[z^j]D$, extended by zero. We take $P$ and $D$ divided by the original $D(0)$, so $d_0=1$.
+
+\lead{Theorem 1.} The last-index formula on page 1 holds. When $D$ has no positive real zero,
+\begin{equation}
+ \dpos D\le\dall D\le \dpos D+s-1.
+ \label{e:gap}
+\end{equation}
+Both bounds can be attained. If every $d_j\ge0$ and $b$ is the largest difference between consecutive exponents in its support, then $\dall D=s+b-1$.
+
+\lead{Proof.} For $N\le s$ one may prescribe $g_0,\ldots,g_s$ arbitrarily by taking $P$ to be the truncation of $D\sum_{j=0}^s g_jz^j$ through $s$. For $N>s$ the only further restrictions on the tail vector $g=(g_1,\ldots,g_N)$ are
+\begin{equation}
+ Mg=0,\qquad M_{ki}=d_{k-i}\quad(s+1\le k\le N,\ 1\le i\le N).
+ \label{e:M}
+\end{equation}
+The first $s$ entries determine the rest. Thus rigidity is equivalent to $\ker M\cap\R_{\ge0}^N=\{0\}$. By strict separation of $\ker M$ from the probability simplex, this holds exactly when the row space contains a vector with every entry positive.
+
+Identify a row $u$ with $\sum_{i=1}^N u_i z^{N-i}$. Row $k$ becomes $z^{N-k}D$, so the required vector is a strict multiple of degree $N-1$. Any smaller strict multiple can be extended to that degree by multiplying by a power of $1+z$. This proves the formula, including the direction which produces a nonconstant quotient whenever the test fails.
+
+A positive root rules out even a weak multiple. Conversely a denominator without such a root factors into negative-root linear factors and conjugate quadratics. Each admits a nonnegative multiple by the elementary angle construction on the next page. This is the classical positive-multiple criterion [2,3].
+
+Take a minimum weak multiple $F$ of degree $n$. Its constant term is positive since an initial factor $z$ could be removed. If $N=n+s$, any $g\ge0$ in \eqref{e:M} is orthogonal to the reversed coefficient lists of $F,zF,\ldots,z^{s-1}F$. The constant term forces its last $s$ entries to vanish. The recurrence runs backwards since $d_s\ne0$. This proves \eqref{e:gap}.
+
+For nonnegative $D$, multiplying by $1+\cdots+z^{b-1}$ fills its gaps. No multiplier of smaller degree can fill the largest one, even with signed coefficients. This proves the claim. Take $D=(1+z)^s$ and $D=1+z^s$ for the two endpoints. \hfill$\square$
+
+\newpage
+\heading{2\quad Angles and explicit cutoffs}
+For a nonreal pair of zeros write them as $r e^{\pm\ii\theta}$ with $r>0$ and $0<\theta<\pi$. Positive rescaling of the variable preserves both minimum degrees. After rescaling let
+\[
+ p(z)=1-2\cos\theta\,z+z^2,\qquad n=\cl{\pi/\theta}.
+\]
+Then
+\begin{equation}
+ \dpos p=n,\qquad \dall p=\fl{\pi/\theta}+1.
+ \label{e:quad}
+\end{equation}
+Indeed for degree $l$ with $l\theta<\pi$, the vectors $1,e^{\ii\theta},\ldots,e^{\ii l\theta}$ lie in an open half-plane through zero. When $l\theta=\pi$ the middle vectors are in the open upper half-plane, and $1+z^l$ works with weak signs only. If $(l-1)\theta\le\pi<l\theta$, the consecutive angular gaps on the circle, including the wrap-around gap, are all less than $\pi$. Hence zero lies inside the convex hull. A positive relation using every vector follows, for example by first assigning a sufficiently small positive weight to each one. This proves \eqref{e:quad} and the assertion in Section 1.
+
+For later use, a minimum weak multiple is explicitly
+\begin{equation}
+ p(z)\sum_{i=0}^{n-2}\frac{\sin((i+1)\theta)}{\sin\theta}z^i
+ =1-\frac{\sin(n\theta)}{\sin\theta}z^{n-1}
+       +\frac{\sin((n-1)\theta)}{\sin\theta}z^n .
+ \label{e:tr}
+\end{equation}
+This follows from the sine recurrence. The sum on the left is precisely the reciprocal truncated at degree $n-2$. These quadratic facts go back to the classical literature reviewed in [2,3].
+
+\heading{A finite search for signed denominators}
+For $L$ negative real zeros and upper-half-plane arguments $\theta_1,\ldots,\theta_m$, counted with multiplicities, the product of the individual weak multiples gives
+\[
+ \dpos D\le L+\sum_{i=1}^m\cl{\pi/\theta_i}.
+\]
+A sharper strict cutoff than adding $s-1$ is often available by taking the product of the individual strict multiples instead. For an exact test at a candidate $N$, solve for a multiplier of degree at most $N-1-s$ whose product coefficients through degree $N-1$ are all at least one. The normalization follows by scaling. Thus the answer can be obtained by linear feasibility without identifying any of the roots, after ruling out a positive root.
+
+\lead{Example.} For $D=1-z+z^2$, the weak multiple $1+z^3$ has degree three. The strict degree is four and the last index is five. The nonnegative prefix $(g_1,g_2,g_3,g_4)=(0,1,1,0)$ passes the preceding test. Here $P=g_0D+z^2$ and $g_5=-1$.
+\newpage
+\heading{3\quad The optimal error constant}
+Fix $N\ge s$ and nonnegative error allowances $e_1,\ldots,e_N$. For the constraints $g_i\ge-e_i$ we give exact bounds in any norm on polynomials of degree at most $s$. Let
+\[
+ x=(g_1,\ldots,g_s),\qquad g=Ax,\qquad
+ B_i=[z^iD]_{\le s},\qquad Bx=\sum_{i=1}^s x_i B_i .
+\]
+Brackets here truncate the polynomial. The first $s$ rows of $A$ form the identity. The remaining rows follow successively from \eqref{e:M}. In particular $P=g_0D+Bx$. Write $J_D(x)=\inf_{c\in\R}\|Bx-cD\|$. This is a norm in $x$ since $Bx$ has zero constant coefficient and $B$ is triangular with diagonal one. The same proof works for the residual norm $\|Bx\|$.
+
+\lead{Theorem 2.} If the exact test is rigid, form the finite list
+\[
+ \mathcal V=\left\{-A_I^{-1}e_I:\ |I|=s,\ \det A_I\ne0,\
+        -AA_I^{-1}e_I\ge-e\right\}.
+\]
+Then the sharp bound on $\operatorname{dist}(P,\R D)$ is
+\begin{equation}
+ \max_{v\in\mathcal V}J_D(v).
+ \label{e:vertices}
+\end{equation}
+If the target is $\R_{\ge0}D$ and $g_0\ge-e_0$, use
+$\operatorname{dist}(Bv-e_0D,\R_{\ge0}D)$ instead. With a nonrigid test each supremum is infinite.
+
+\lead{Proof.} The feasible set $\{Ax\ge-e\}$ contains zero and has recession cone $\{Ax\ge0\}$. In the rigid case it is bounded. Each vertex is determined by $s$ independent active rows, and conversely each listed point is a vertex. Convexity of the distance gives \eqref{e:vertices}, including attainment. Adding a nonnegative multiple of $D$ can only decrease distance to the ray. In the nonrigid case one can scale a nonzero recession direction, obtaining unbounded distance even to the line. \hfill$\square$
+
+\heading{One extra coefficient}
+If every $d_j>0$ and $N=s+1$, put $w_i=d_{s+1-i}$ and $E=\sum_{i=1}^{s+1} w_i e_i$. The entire feasible tail is a simplex given by $g+e\ge0$, $w\cdot(g+e)=E$. Its vertices are
+\[
+ g^{(i)}=-e+(E/w_i)\mathbf e_i,\qquad 1\le i\le s+1,
+\]
+where $\mathbf e_i$ is a unit coordinate vector. Take their first $s$ entries in \eqref{e:vertices}. The formula also handles $E=0$. In particular $\max g_i=E/w_i-e_i$ for each $i$. For $e_i=\ep$ and the maximum norm on $g$, the sharp bound is $\ep(\sum w_i/\min w_i-1)$.
+
+\newpage
+\heading{4\quad What happens when coefficients vanish?}
+Keep $s,N$ fixed with $N>s$. First let $D$ range over a compact set of normalized coefficient vectors. The degree bound on $P$ remains $s$ even if $d_s$ vanishes at a limit. For $e_i=1$, the constants \eqref{e:vertices} are uniformly bounded exactly when the test is rigid for every denominator in the compact set. The same criterion applies to a bounded family by testing its closure.
+
+Indeed, $A$ and $B$ are continuous in the coefficients. The quotient norm $J_D$ is jointly continuous, since the infimum over $c$ on bounded sets can be restricted to a common compact interval by $D(0)=1$. On the unit sphere in $x$ it is uniformly bounded above and away from zero. The continuous function
+\[
+ \rho(D)=\min_{\|x\|_\infty=1}\ \max_{1\le i\le N} \max(0,-(Ax)_i)
+\]
+is positive exactly in the rigid case, and the largest feasible $\|x\|_\infty$ is $1/\rho(D)$ with the infinite-value convention. A degree drop always loses rigidity, since $P=zD$ then fits the numerator budget.
+
+\heading{A sharp rate for nonnegative denominators}
+Let $0\le d_j\le M_0$ with $d_0=1$. Put
+\begin{equation}
+ c_i=\sum_{k=s+1}^N d_{k-i}\quad(1\le i\le s),\qquad
+ \gamma=\min_{1\le i\le s} c_i .
+ \label{e:window}
+\end{equation}
+For equal errors $\ep>0$, the optimal line-distance bound satisfies
+\[
+ \boxed{\quad C_1\,\ep/\gamma\ \le\ \sup J_D(x)\
+             \le C_2\,\ep/\gamma\quad}
+\]
+with constants depending only on $s,N,M_0$ and the chosen norm. For $\gamma=0$ the supremum is infinite.
+
+\lead{Proof.} Split $M=(C\ T)$ at column $s$, so $T$ is unit lower triangular and $c_i$ is the sum of column $i$ of $C$. The sum of the recurrence equations applied to $g+\ep\mathbf1$ bounds $c_i(x_i+\ep)$ above by $(N-s)D(1)\ep$. This proves the upper bound. For a minimizing index $i$ take $x=\tau\mathbf e_i$. The remaining entries are $-\tau T^{-1}C\mathbf e_i$ and have magnitudes at most $\tau\|T^{-1}\|_\infty\gamma$. The inverse is uniformly bounded by triangularity and compactness. Taking $\tau$ up to $\ep/(\|T^{-1}\|_\infty\gamma)$ gives the lower bound, and at $\gamma=0$ there is no restriction. \hfill$\square$
+
+In particular, at a nonnegative limit of degree $s$ with largest gap $b$, the first uniform last index is $s+b$. For example $D=1+\delta(z+\cdots+z^{s-1})+z^s$ with $s>1$ loses a factor of order $1/\delta$ at every fixed $s<N<2s$, whereas $N=2s$ stays uniform.
+
+\newpage
+\heading{5\quad All extreme rays at a finite test length}
+Allow $\deg P\le d=s+r$ with $r\ge0$. This linear degree budget includes the lower-degree boundary. Requiring equality of degrees would generally remove faces and need not give a convex cone. Test $g_0,\ldots,g_N\ge0$.
+
+If $N<d$, the lineality space is $z^{N+1}\R[z]_{\le d-N-1}$ in the numerator coordinates. There are no extreme rays of the full cone. The quotient is the orthant on the tested entries, because initial Taylor coordinates are triangular.
+
+For $N\ge d$, use indices $i=r+1,\ldots,N$ and rows $k=d+1,\ldots,N$ in the matrix $M'_{ki}=d_{k-i}$. The complete cone in Taylor coordinates is
+\begin{equation}
+ \R_{\ge0}^{r+1}\ \times\ \{y\ge0:M'y=0\}.
+ \label{e:cone}
+\end{equation}
+The inverse sends $g$ to $[D\sum_{i=0}^N g_i z^i]_{\le d}$. The coefficients above $d$ through $N$ vanish precisely by the displayed equations.
+
+\lead{Theorem 3.} The extreme rays comprise $z^iD$ for $0\le i\le r$, and the following finite list of numerators. For each nonempty support $S=\{i_1<\cdots<i_l\}$ in the second factor do the following.
+\begin{enumerate}
+ \item Require $l\le N-d+1$ and $\operatorname{rank}M'_S=l-1$. Choose $l-1$ independent rows on $S$ and denote the resulting matrix by $U$.
+ \item Set $v_j=(-1)^{j-1}\det U_{\widehat{\jmath}}$, deleting column $j$ and using empty determinant one. Retain the support if these numbers are either all positive or all negative.
+ \item Use the ray generated by $\big[D\sum_{j=1}^l |v_j| z^{i_j}\big]_{\le d}$.
+\end{enumerate}
+
+\lead{Proof.} An extreme ray of a product of pointed cones has precisely one nonzero component. Inside the second factor, a strictly positive vector on $S$ can be perturbed in both directions when the restricted nullity is at least two. When it is one, every nonnegative splitting is supported on $S$ and lies on the same line. Cofactor expansion gives that line and the signs needed to use all of $S$. This also covers an isolated zero column and the empty row set. \hfill$\square$
+
+\heading{When the tail disappears}
+The matrix $M'$ is precisely the matrix in \eqref{e:M} after shifting by $r$. Thus $N\ge r+1+\dall D$ leaves just the $r+1$ polynomial quotient rays. For nonnegative $D$ one can answer at every $N\ge d$ without determinants. The second factor is an orthant on the zero columns of $M'$, since every remaining column occurs positively in some equation. In particular this specializes to the exact gap rule of Section 1.
+\newpage
+\heading{6\quad A conjecture on reciprocal truncations}
+For $D$ admitting a weak multiple, put $\delta(D)=\dpos D-\deg D$. Call a nonconstant factor $f$ \emph{admissible} if
+\begin{equation}
+ f\,[1/f]_{\le\delta(f)}\ \text{has nonnegative coefficients}.
+ \label{e:admiss}
+\end{equation}
+Define $T(D)$ as the minimum of $\sum_i\delta(f_i)$ among factorizations into admissible real factors, allowing a nonzero constant outside the product. Multiplying the witnesses gives $T(D)\ge\delta(D)$. Equality is precisely property $(*)$ of [2, \S3]. The conjecture there asserts equality for every power of every quadratic in its domain. Real scalar multiples of factors do not affect \eqref{e:admiss}.
+
+\lead{Theorem 4.} Normalize the quadratic by a scalar and a positive change of variable to $p=1-cz+z^2$ with $c<2$. For $k\ge1$,
+\begin{equation}
+ T(p^k)=
+ \begin{cases}
+ 0,& c\le0,\\
+ \cl{k/L},\quad L=\fl{1/c},&0<c\le1,\\
+ k(\cl{\pi/\theta}-2),\quad\theta=\arccos(c/2),&1<c<2.
+ \end{cases}
+ \label{e:cost}
+\end{equation}
+In particular the conjecture fails for $c=11/10$ and every $k\ge2$.
+
+\lead{Proof.} For $c\le0$ the polynomial itself works. Otherwise $p$ is irreducible over $\R$, and up to constants every factor is $p^h$ for some $h\ge1$. Write $d(h)=\delta(p^h)$. Since $[z]p^h=-hc$, we have $d(h)\ge1$. The singleton $p$ is admissible by \eqref{e:tr}.
+
+Suppose $h\ge2$ is admissible. Then
+\[
+ F=p^h[1/p^h]_{\le d(h)}=1+O(z^{d(h)+1}).
+\]
+It has positive degree and nonnegative coefficients. Hence $F'/z^{d(h)}$ is a nonzero nonnegative multiple of $p^{h-1}$ of degree at most $2h-1$. Divisibility survives the removal of the power of $z$ since $p(0)=1$.
+
+Write this multiple as $p^r(a+bz)$, $r=h-1\ge1$. Its endpoint coefficients give $a,b\ge0$. The coefficients of $z$ and $z^{2r}$ give $b\ge rca$ and $a\ge rcb$. Both $a,b$ must be positive. We have proved the obstruction
+\begin{equation}
+ \boxed{\quad h\ge2,\ p^h\ \text{admissible}\quad\Longrightarrow\quad (h-1)c\le1 .\quad}
+ \label{e:obstruction}
+\end{equation}
+In particular, for $c>1$ only singletons can occur. This proves the last line of \eqref{e:cost}.
+
+\newpage
+\heading{7\quad Short blocks and a rational counterexample}
+For $0<c\le1$, the same endpoint argument with $r=h$ gives $d(h)=1\Rightarrow hc\le1$. Conversely if $hc\le1$, the degree-one truncation gives
+\[
+ (1+hc z)p^h\quad\text{with nonnegative coefficients}.
+\]
+To see this let $u_i=[z^i](1+cz+z^2)^h$, zero off the support. For odd $i$,
+\[
+ u_i\le hc\,u_{i-1},\qquad u_i\le hc\,u_{i+1}.
+\]
+Every selection of terms of odd total degree uses a linear term. Mark its first such term, and replace it by $1$ or by $z^2$, respectively. Each image has at most $h$ preimages of weight $c$ times the image weight. The first inequality deals with odd coefficients of the product, the second with even ones by $(hc)^2\le1$.
+
+Thus all blocks of sizes $1,\ldots,L$ cost one and are admissible. By \eqref{e:obstruction} the only possible larger size is $L+1$, with cost at least two. This gives $h\le Ld(h)$ for every admissible block, even if that last size is available. Summation proves the lower bound $\cl{k/L}$. Blocks of size $L$ and one possible remainder attain it. \hfill$\square$
+
+\heading{A counterexample with small integers}
+Take $c=11/10$. Since $\pi/4<\theta<\pi/3$, equation \eqref{e:quad} gives $\dpos p=4$. Direct multiplication gives
+\[
+ p^2\big(1+\tfrac{23}{10}z+\tfrac{23}{10}z^2+z^3\big)
+ =1+\tfrac1{10}z+\tfrac9{20}z^2+\tfrac{1123}{1000}z^3
+  +\tfrac{1123}{1000}z^4+\tfrac9{20}z^5+\tfrac1{10}z^6+z^7 .
+\]
+If a weak multiple of degree at most six existed, take a minimum one, with positive constant term. Add its reversal in degree six, then normalize. The multiplier would be $1+az+z^2$ by reciprocity of $p$. Its product with $p^2$ requires $a\ge2c$ and $2ca\le3+c^2$. Together these require $c^2\le1$, a contradiction. Thus
+\[
+ \dpos(p^2)=\dall(p^2)=7,\qquad \delta(p^2)=3<4=T(p^2).
+\]
+Grouping copies in pairs saves at least $\fl{k/2}$ degrees over \eqref{e:cost} for every $k\ge2$. The finite-prefix test of Theorem 1 for this square ends at index eight.
+
+\lead{Larger fixed gaps.} For fixed $m\ge3$ and $k\ge2$, Proposition 2.10 of [2] gives $\dpos(p^k)=km+1$ just below $\theta=\pi/m$, with $\dpos p=m+1$. The construction there uses a strict multiple. Equation \eqref{e:cost} now gives a loss of $k-1$ degrees. The neighborhood here can depend on $k$.
+
+\newpage
+\heading{8\quad Preserving a prescribed factor}
+We next find the loss for a \emph{fixed} quadratic as $k$ grows. A weak limit of zero distributions need not keep a single zero exactly at its prescribed location. The following result retains the prescribed atoms throughout the discrete approximation.
+
+Let $D(0)=1$ have degree $s\ge1$ and no positive real roots, and let $\nu_D$ count its complex zeros with multiplicity. Consider finite positive measures $\mu$ on $\CC^*=\CC\setminus\{0\}$ satisfying
+\begin{align}
+ &\mu\ge\nu_D,\qquad \mu\text{ invariant under conjugation},\qquad
+   |\arg\zeta|\ge\eta>0\ \text{on its support}, \notag\\
+ &\int (|\zeta|+|\zeta|^{-1})\,\dd\mu(\zeta)<\infty,\qquad
+ U_\mu(z)\le U_\mu(|z|),\qquad
+ U_\mu(z)=\int\log|1-z/\zeta|\,\dd\mu(\zeta).
+ \label{e:class}
+\end{align}
+Here $\eta$ may depend on the measure. The potential is allowed to be $-\infty$. On the positive ray it is finite. Let $\mathcal M(D)$ be the infimum of the total masses in this class.
+
+\lead{Theorem 5.} With these hypotheses,
+\begin{equation}
+ \lim_{k\to\infty}\frac{\dpos(D^k)}k
+ =\lim_{k\to\infty}\frac{\dall(D^k)}k=\mathcal M(D).
+ \label{e:limit}
+\end{equation}
+
+\lead{Proof.} Both degree sequences are subadditive by multiplication, so their limits after division by $k$ are the respective infima. For a least weak multiple $F$ of $D^k$, $F(0)>0$. The measure $\nu_F/k$ satisfies \eqref{e:class} by the triangle inequality. Hence $\mathcal M(D)$ is a lower bound for both limits.
+
+For the other direction we use the De Angelis criterion as stated in [4, Theorem A]. A real polynomial $f$ of degree $l$, with constant and leading coefficients positive, has a strictly positive power in the coefficient sense if
+\begin{equation}
+ |f(z)|< f(|z|)\quad (z\notin[0,\infty)),\qquad
+ [z]f>0,\qquad [z^{l-1}]f>0 .
+ \label{e:angelis}
+\end{equation}
+We show how to meet all three strict conditions with arbitrary small excess in mass. This is related to the approximation in [4]. The weighted kernel below lets us leave $\nu_D$ untouched, including when the auxiliary measure has unbounded support.
+
+\heading{A normalization on a compact set}
+Write $\zeta=s_0 e^{\ii\beta}$ with $s_0>0$ and $\eta\le|\beta|\le\pi$. For $r>0$, $0<t\le\pi$, put $w(r)=r/(1+r)^2$. Take the angular difference of the potential of the conjugate pair, with average mass one, and divide by $w(r)(1-\cos t)$. We detail the boundary behavior before using compactness.
+\newpage
+\heading{9\quad Uniform control of the angular difference}
+With $z=r e^{\ii t}$ define
+\begin{equation}
+ K(r,t;\zeta)=\frac{\log|1-z/\zeta|+\log|1-z/\bar\zeta|
+                 -2\log|1-r/\zeta|}{2w(r)(1-\cos t)}.
+ \label{e:kernel}
+\end{equation}
+Set $\rho=r/s_0$, $d=1+\rho^2-2\rho\cos\beta$, $v=\rho/d$, $h=1-\cos t$. Multiplying the two squared modulus ratios gives
+\[
+ K=\frac{\log(1+4vh(\cos\beta-2v\sin^2\beta)+4v^2 h^2)}{4w(r)h}.
+\]
+On the sector in \eqref{e:class}, $d\ge\sin^2(\eta/2)(1+\rho)^2$. In particular, with $m(\zeta)=s_0+s_0^{-1}$,
+\[
+ \frac v{w(r)}\le\frac{1}{\sin^2(\eta/2)}
+       \frac{s_0(1+r)^2}{(s_0+r)^2}\le\frac{m(\zeta)}{\sin^2(\eta/2)}.
+\]
+Applying $\log x\le x-1$ to each squared modulus ratio separately gives $K\le v\cos\beta/w(r)$. Thus $K/m$ is bounded above.
+
+For $t=0$ use $K=v(\cos\beta-2v\sin^2\beta)/w(r)$. At $r=0$ and $r=\infty$ its values for every $t$ are respectively $s_0^{-1}\cos\beta$ and $s_0\cos\beta$. The logarithm formula shows joint continuity at these boundaries, including the corners, since $v$ tends to zero there as $r\to0,\infty$ for fixed $s_0$. At a zero in the numerator of a logarithm in \eqref{e:kernel} use value $-\infty$. We get a jointly upper semicontinuous function on
+\[
+ X\times\{\zeta\in\CC^*:|\arg\zeta|\ge\eta\},\qquad
+ X=[0,\infty]\times[0,\pi].
+\]
+
+\lead{The boundary inequalities.} By symmetry and \eqref{e:class}, $\int K\,\dd\mu\le0$ when $0<r<\infty$ and $t>0$. This is true on all of $X$. Indeed for $t$ sufficiently small, uniformly in $r,s_0,\beta$, the argument of the last logarithm is within $1/2$ of one because $v$ is bounded by a constant depending on $\eta$. Hence $|K|\le C_\eta m$ there. Dominated convergence first gives the inequality at $t=0$ and then at $r=0,\infty$ along $t=0$. The endpoint formulas are independent of $t$.
+
+A correction at a single negative point improves all these inequalities at once. Indeed
+\[
+ K(r,t;-1)=\frac{\log(1-2w(r)h)}{2w(r)h}\le-1
+\]
+with the same limiting conventions.
+
+\newpage
+\heading{10\quad From measures to exact divisibility}
+Approximate $\mu-\nu_D$ by finite, conjugation-symmetric atomic measures $\sigma_j$ of rational masses in the same sector, so that
+\[
+ m\,\sigma_j\longrightarrow m\,(\mu-\nu_D)
+\]
+weakly as finite measures, testing against bounded continuous functions. For instance restrict to compact annuli exhausting $\CC^*$ with omitted weighted mass tending to zero. Partition each annulus into cells of diameter tending to zero and put the weighted masses at representatives. Divide by their $m$-values, approximate the resulting masses by nonnegative rationals with total weighted error tending to zero and symmetrize. Tightness of the weighted target gives the claimed convergence. Put $\mu_j=\nu_D+\sigma_j$. In particular $\mu_j(\CC^*)\to\mu(\CC^*)$, by testing with $1/m$.
+
+Then
+\begin{equation}
+ \limsup_{j\to\infty}\ \sup_{x\in X}\int K(x;\zeta)\,\dd\mu_j(\zeta)\le0 .
+ \label{e:port}
+\end{equation}
+To prove this, choose approximate maximizers $x_j$ and pass to a subsequence realizing the upper limit with $x_j\to x$. The product measures $\delta_{x_j}\otimes(m\mu_j)$ converge weakly to $\delta_x\otimes(m\mu)$. Apply the upper bound in the Portmanteau theorem to $K/m$, using first $\max(K/m,-A)$ and then $A\to\infty$. The resulting upper limit is at most $\int K(x;\zeta)\,\dd\mu(\zeta)\le0$. The upper bound on the kernel and the compactness of $X$ are essential here.
+
+Fix a positive rational $\ep$ and take $j$ large. The rational atomic measure
+$\tau=\mu_j+\ep\delta_{-1}$ now gives $\int K(x;\zeta)\,\dd\tau(\zeta)<0$ on all of $X$. Clear the masses by an integer $b\ge1$ and set
+\[
+ f(z)=\prod_{\zeta\in\operatorname{supp}\tau}
+ (1-z/\zeta)^{b\tau\{\zeta\}} .
+\]
+This is real and divisible by $D^b$. Negative real roots and conjugate pairs give a positive leading coefficient and $f(r)>0$ for $r\ge0$. The strict integral inequality in the interior and at $t=\pi$ gives the strict modulus inequality in \eqref{e:angelis}. At $r=0,\infty$ it gives
+\[
+ [z]f=-b\int\operatorname{Re}(1/\zeta)\,\dd\tau>0,\qquad
+ \frac{[z^{l-1}]f}{[z^l]f}=-b\int\operatorname{Re}\zeta\,\dd\tau>0 .
+\]
+By \eqref{e:angelis} some $f^a$ has all coefficients positive. It is divisible by $D^{ab}$ and has degree per copy of $D$ equal to $\tau(\CC^*)$. Letting the approximation error and $\ep$ tend to zero and then taking the infimum over $\mu$ proves Theorem 5. \hfill$\square$
+
+\newpage
+\heading{11\quad The sharp slope and the exceptional angles}
+For $0<\theta<\pi/2$ let $\alpha=\pi/\theta>2$ and $p=1-2\cos\theta\,z+z^2$. The sector inequality of Obrechkoff [5] bounds the number of zeros in $|\arg z|\le\theta$ of a nonnegative polynomial of degree $l$ with nonzero constant term by $2l\theta/\pi$, counting multiplicity. Thus $\dpos(p^k)\ge k\alpha$.
+
+\lead{Theorem 6.} For this quadratic the two limits in \eqref{e:limit} equal $\alpha$. More generally if $D$ is the product of $m$ such quadratic factors with the same $\theta$ and arbitrary positive radial scalings, the two limits are $m\alpha$.
+
+\lead{Proof.} Use the unnormalized construction in [5, \S3]. Its potential, taken to vanish at zero, is
+\[
+ U(z)=
+ \begin{cases}
+ \log|1+z^\alpha|,&|\arg z|<2\theta,\\
+ \log(1+|z|^\alpha),&|\arg z|\ge2\theta.
+ \end{cases}
+\]
+Use the principal argument inside the sector. The potential is at most its radial majorant $U(|z|)$. Its Riesz measure has atoms of mass one at $e^{\pm\ii\theta}$ and, in the complementary sector, area density
+\[
+ \frac{\alpha^2}{2\pi}\,\frac{r^{\alpha-2}}{(1+r^\alpha)^2}.
+\]
+The formulas and first derivatives match at the sector boundary. Integrating in polar coordinates gives mass $\alpha-2$ off the atoms. The two weighted moments in \eqref{e:class} are finite. To see the potential normalization directly, the logarithmic potential of this measure and $U$ have the same distributional Laplacian. Their difference is harmonic, constant by logarithmic growth, and zero at zero. For the growth assertion, the continuous density is bounded and integrable, so the negative part of $\log|z-\zeta|$ has uniformly bounded integral against it. Its positive part grows at most logarithmically by the moment bound. The atom terms cancel the isolated singularities.
+
+Theorem 5 gives the matching upper bound. Scaling and multiplying the individual multiples gives the upper bound for any $m$. Counting all $2km$ prescribed roots gives the lower bound. \hfill$\square$
+
+\heading{Consequences for property \texorpdfstring{$(*)$}{(*)}}
+For $c=2\cos\theta>1$, the limit of $(T(p^k)-\delta(p^k))/k$ is $\cl\alpha-\alpha$. For $0<c\le1$ it is $1/\fl{1/c}-(\alpha-2)$. For $0<c<1$ this is positive, since convexity gives $\arcsin(c/2)\le c\pi/6$, hence $\alpha\le6/(3-c)<2+c$. Thus every nonintegral $\alpha$ fails $(*)$ for every sufficiently large $k$. At integral $\alpha$, $(1+z^\alpha)^k$ meets the lower bound and \eqref{e:cost} is exact for every $k$.
+
+\newpage
+\heading{12\quad Scope and verification}
+Theorem 6 determines the asymptotic slope for a fixed pair of prescribed roots. The stronger additive question raised after Example 2.11 of [2] asks, in our notation, whether
+\[
+ \dpos(p^k)\le\cl{k\pi/\theta}+1.
+\]
+The limit alone leaves this question unresolved. The counterexample in Section 7 concerns the different truncation conjecture in Section 3 of [2].
+
+Combining the preceding results with Section 1 gives a test interpretation. For a denominator consisting of $k$ copies of a quadratic at angle $\theta$, the minimum last index for exact rigidity is $k\pi/\theta+o(k)$. At a resonant angle $\theta=\pi/m$ with $m\ge3$ it is exactly $km+2$. Indeed any weak multiple of degree $km$ must be supported on multiples of $m$. To see this, use the vanishing of
+\[
+ \sum_{j=0}^{km} a_j e^{\ii j\theta}Q(j),\qquad
+ Q(x)=\prod_{\ell=1}^{k-1}(\ell m-x),
+\]
+where $a_j$ are its coefficients. This follows by applying powers of $z\,\dd/\dd z$ through $k-1$ at the prescribed zero. The imaginary part has positive weights at all nonmultiples of $m$, forcing the claim. A strict multiple of degree $km+1$ is obtained by multiplying $(1+z^m)^{k-1}$ by a strict multiple of $p$ of degree $m+1$ from \eqref{e:quad}.
+
+\heading{Reproducibility}
+The companion file \texttt{check\_multiples.py} verifies the rational counterexample and tests the cutoff, error and ray formulas with exact arithmetic on small instances. The arbitrary-degree proofs and limiting argument above are mathematical arguments. These checks do not replace the analysis.
+
+\heading{References}
+{\small
+\begin{enumerate}[label={[\arabic*]},itemsep=5pt]
+\item Principia Math In Progress, \href{https://github.com/PrincipiaMathOrg/math-solutions/blob/a1b33719539381f690f2658716ce496d796bd7c9/site-backup/mathdb-325243/mathdb-325243-solution.tex}{\emph{Finite positivity forces binomial rigidity}}, MathDB 325243, 18 September 2026. Original problem in L. Lóczi and D. I. Ketcheson, \href{https://doi.org/10.1112/S1461157013000326}{\emph{Rational functions with maximal radius of absolute monotonicity}}, Conjecture 8.2.
+\item T. Kepka and M. Korbelá\v r, \href{https://arxiv.org/abs/1210.6868}{\emph{The lowest-degree polynomials with non-negative coefficients}}, 2012, in particular \S\S2--3.
+\item T. S. Motzkin and E. G. Straus, \href{https://msp.org/pjm/1969/29-3/pjm-v29-n3-p13-p.pdf}{\emph{Divisors of polynomials and power series with positive coefficients}}, Pacific J. Math. 29 (1969), 641--652.
+\item W. Bergweiler and A. Eremenko, \href{https://arxiv.org/abs/1409.4640}{\emph{Distribution of zeros of polynomials with positive coefficients}}, Theorem A (V. De Angelis) and the proof of Theorem 1.
+\item A. Eremenko and A. Fryntov, \href{https://www.math.purdue.edu/~eremenko/dvi/fryntov6.pdf}{\emph{Remarks on the Obrechkoff inequality}}, especially the extremal measure in \S3.
+\end{enumerate}}
+\end{document}
