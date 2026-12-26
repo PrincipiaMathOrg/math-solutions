@@ -1,0 +1,246 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=26mm,headheight=15pt,headsep=9mm,footskip=13mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=0.95]{sourcesanspro}
+\usepackage{microtype,enumitem,booktabs,fancyhdr,xcolor}
+\definecolor{navy}{HTML}{142E49}
+\definecolor{teal}{HTML}{006B68}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\small\color{teal}\project}
+\fancyhead[R]{\sffamily\small\color{navy}Research note\enspace / \enspace December 2026}
+\fancyfoot[L]{\sffamily\small\color{navy}\shortname}
+\fancyfoot[R]{\sffamily\bfseries\small\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlist{leftmargin=*,itemsep=4pt,topsep=3pt,parsep=0pt}
+\newcommand{\heading}[1]{\par\addvspace{8pt}{\color{navy}\sffamily\bfseries\Large #1\par}\nopagebreak}
+\newcommand{\topline}[1]{{\color{navy}\sffamily\bfseries\fontsize{23}{25}\selectfont #1\par}\vspace{3pt}}
+\newcommand{\lead}[1]{\textcolor{teal}{\sffamily\bfseries #1}\enspace}
+\newcommand{\source}[2]{\href{#1}{#2}}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\fr}[1]{\{#1\}}
+\newcommand{\cl}[1]{\lceil #1\rceil}
+\newcommand{\ds}{\displaystyle}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\project}{PRINCIPIA MATH\enspace / \enspace MATHDB 345259}
+\newcommand{\shortname}{Minimal obstructions in the colored partition array}
+\hypersetup{pdftitle={Minimal obstructions in the colored partition array},pdfsubject={MathDB 345259}}
+\newcommand{\abc}{\mathcal A}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\fall}[2]{(#1)_{\underline{#2}}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\myvariance}{\operatorname{Var}}
+\begin{document}
+\topline{Minimal obstructions in the\\colored partition array}
+
+Consider partitions of $w$ into at most $M$ positive parts of size at most $N$. Give each distinct part size one of $k$ colors. All copies of that size receive the same color. Record the numbers of distinct sizes in the first $k-1$ colors as exponents and set the last color variable to one. Keith [1] asked whether every lattice-line cut of this coefficient array is unimodal.
+
+Two known examples disprove the statement. Principia [2] gives a four-color example in a $15\times15$ box. Kang [3] gives a three-color example in a $25\times25$ box. We determine the thresholds, give infinite families of counterexamples, and prove positive results for several classes of cuts. Our results concern weak unimodality, allowing ties.
+
+\heading{1\quad The thresholds}
+\lead{Theorem 1.} For each fixed $k\ge3$, the minimum weight and the minimum box area of a nonunimodal line are as follows. Each minimum is taken independently over all choices of the other parameters.
+\begin{center}
+\begin{tabular}{@{}lrrcl@{}}
+\toprule
+Colors & Weight & Area & First box & Example direction\\
+\midrule
+$3$ & $325$ & $625$ & $25\times25$ & $(-1,2)$\\
+$4$ or more & $120$ & $225$ & $15\times15$ & $(-1,1,1,0,\ldots,0)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The specified square is the only minimizing box up to transposition, both at the least area and at the least weight. It is also the first box in lexicographic order of $(\max(M,N),\min(M,N))$. The lower bounds use the finite certificate of Section 4. The examples furnish the upper bounds.
+
+\lead{Theorem 2.} In every square of side $m$ at least the corresponding threshold side above, the staircase weight $m(m+1)/2$ admits a nonunimodal line in the indicated direction. More generally, let a fixed primitive mixed-sign integral direction have positive total $s$ after orientation, and let $b$ be the sum of the absolute values of its negative entries. If $b\ge s$, then for all sufficiently large $m$ one can make both neighbors of a middle term larger by factors of order $\sqrt m$.
+
+\lead{Theorem 3.} In any number of colors the following positive results hold.
+\begin{itemize}
+\item Every direction with zero coordinate sum gives log-concave cuts.
+\item Every direction with all nonzero coordinates of the same sign gives unimodal cuts if $w\le325$ or $MN\le625$. This includes coordinate lines.
+\item For $M\le N$, if $\min(w,MN-w)\ge3M^3$, then \emph{all} cuts are log-concave. This last assertion is an analytic bound independent of the finite search.
+\end{itemize}
+The general two-color conjecture of Dousse and Kim [4] remains outside these conclusions.
+
+\newpage
+\heading{2\quad Coefficients and the staircase}
+Let $f_r$ count uncolored partitions with exactly $r$ distinct sizes in the chosen box and weight. Put $F(t)=\sum_r f_rt^r$ and $h_j=[x^j]F(1+x)$. Write $R$ for the greatest $r$ with $f_r>0$. Since assigning colors independently gives $F(1+x_1+\cdots+x_{k-1})$, the coefficient at a vector $u$ of nonnegative integers is
+\[
+ C(u)=\frac{g_{|u|}}{\prod_i u_i!},\qquad
+ |u|=\sum_i u_i,\qquad g_j=j!h_j=\sum_{r\ge j} f_r\fall rj . \tag{1}
+\]
+Here $\fall rj=r!/(r-j)!$ for $j\le r$, and is zero otherwise. For a nonempty family the support is the entire lattice simplex $|u|\le R$. A line meets it in consecutive points along its primitive direction. External zeros do not affect unimodality.
+
+\lead{A line criterion.} Along any integral line the sequence $1/\prod_i u_i!$ is log-concave. Indeed, consecutive factorial ratios along an increasing arithmetic progression are products of increasing factors. Reversing a progression preserves log-concavity. Since total degrees are in arithmetic progression, a log-concave $g$ makes every cut log-concave. At fixed total degree the same conclusion holds with no assumption on $g$. These observations prove the first part of Theorem 3.
+
+\heading{Three coefficients at the top}
+Take $M=N=m$, $w=m(m+1)/2$. There is one partition with $m$ sizes. With $m-1$ sizes one would have to replace the sole omitted size by itself, so $f_{m-1}=0$. Consequently
+\[
+ g_m=g_{m-1}=m!,\qquad
+ H_m:=\frac{g_{m-2}}{m!}=\frac12+\frac{f_{m-2}}{m(m-1)}. \tag{2}
+\]
+For completeness we count $f_{m-2}$. Write $L_v$ for the number of pairs of missing sizes $a<b$ with $a+b=v$. Thus $L_v=\fl{(v-1)/2}-\max(1,v-m)+1$ for $3\le v\le2m-1$. The additional parts must sum to $v$. One extra part works when $v\le m$. With two extra parts we may choose any pair of that sum, allowing equal entries, except $(a,b)$. Any use of a missing size would force this very pair. Hence
+\[
+ f_{m-2}=\sum_{v=3}^m L_v+
+ \sum_{v=3}^{2m-1} L_v\bigl(L_v-1+{\bf1}_{2\mid v}\bigr)
+ =\begin{cases}
+ (4h^3-3h^2-h)/3 & (m=2h),\\
+ (4h^3+3h^2-h)/3 & (m=2h+1).
+ \end{cases} \tag{3}
+\]
+For the evaluation, $\sum_{v\le m}L_v=\fl{(m-1)^2/4}$ and the sum over even $v$ counts pairs of the same parity. Reflect $L_v=L_{2m+2-v}$ and sum squares on the half with $v\le m+1$ to get $\sum L_v^2=(4h^3\mp3h^2+2h)/3$, with the minus sign for even $m$. Substituting in (2) gives
+\[
+ H_m-\frac m6=
+ \begin{cases}
+ (5m-8)/(12(m-1))& (m\text{ even}),\\
+ (5m-3)/(12m)& (m\text{ odd}).
+ \end{cases} \tag{4}
+\]
+In particular $H_m>m/6$ for $m\ge2$.
+
+\newpage
+\heading{Explicit families from the threshold onward}
+Write $A,B,C$ for the coefficients at three consecutive points, in order. For three colors take the middle point $(m-4,3)$ and direction $(-1,2)$. By (1)--(2),
+\[
+ \frac AB=\frac{6H_m}{m-3},\qquad \frac CB=\frac{m-4}{20}.
+\]
+Both are greater than one for $m\ge25$. At $m=25$ we get $(63112,50600,53130)$, evaluating exactly the coefficient bounded below in [3].
+
+For four colors take the middle point $(m-1-j-k,j,k)$ and direction $(-1,1,1)$. Here $j,k$ are coordinate values. The ratios are
+\[
+ \frac AB=\frac{jkH_m}{m-j-k},\qquad
+ \frac CB=\frac{m-1-j-k}{(j+1)(k+1)} .
+\]
+Choose $(j,k)=(2,2)$ for $m=15,16$, $(1,4)$ for $m=17,18$ and $(2,3)$ for $m\ge19$. The last case follows from $6H_m>m$. In the four boundary cases substitute $H_m=29/10,46/15,55/17,347/102$, respectively. Both ratios exceed one throughout. At $m=15$ we recover $(95004,90090,100100)$ from [2]. Additional variables fixed at zero exponent preserve all three coefficients.
+
+\heading{3\quad A class of directions with arbitrarily deep valleys}
+Let $d$ be a primitive mixed-sign direction, oriented with $\sum_i d_i=s>0$. Put $b=\sum_{d_i<0}(-d_i)$ and suppose $b\ge s$. We use the same staircase weights throughout.
+
+\lead{Top layers.} For each fixed $j\ge2$, $f_{m-j}\asymp_j m^{2j-1}$ as $m\to\infty$. A partition with $m-j$ sizes omits $j$ sizes and adds at most $j$ parts of the same total weight. With $a$ additional parts the equality of sums leaves at most $j+a-1$ free entries. This gives the upper bound.
+
+For the lower bound take $j$ omissions and $j$ additions. In the open unit cube in $2j$ variables, the hyperplane equating the two sums has a point with pairwise distinct coordinates. Indeed it is not contained in any coordinate equality when $j\ge2$, and the all-halves point lies in the cube. Solve for the last variable. A small open box about the first $2j-1$ coordinates preserves distinctness and keeps all coordinates in $(0,1)$. After scaling by $m$, every lattice point in that box gives an integral last entry and a valid partition. At most $(j!)^2$ orderings give the same partition.
+
+It follows from (1), dividing by $m!$, that
+\[
+ G_j:=g_{m-j}/m!\asymp_j m^{j-1}\quad(j\ge1),\qquad G_0=1.
+\]
+Indeed $G_j=\sum_{i=0}^j f_{m-i}/(\fall mi\,(j-i)!)$, and $G_1=1$.
+
+\lead{Choice of coordinates.} Put $\beta=(b-s+1/2)/(b+s)\in(0,1)$. For $d_i>0$ set $u_i=\fl{m^\beta}$, and for $d_i=0$ set $u_i=0$. Split the remaining degree $m-s-\sum_{d_i>0}u_i$ as equally as possible among negative coordinates. These are of order $m$. All three points $u-d,u,u+d$ belong to the support for large $m$. Each forward step changes the reciprocal factorial factor by a ratio of order $m^{b-\beta(b+s)}=m^{s-1/2}$. The two degree factors have ratios $G_s/G_{2s}\asymp m^{-s}$ and $G_0/G_s\asymp m^{1-s}$. Therefore $B/A\asymp m^{-1/2}$ and $C/B\asymp m^{1/2}$. Both neighbors exceed the middle term by factors of order $\sqrt m$, proving Theorem 2.
+\newpage
+\heading{4\quad A finite certificate uniform in the number of colors}
+We give the lower bounds in Theorem 1 and the same-sign assertion in Theorem 3. Only this section uses computer-assisted exhaustion. The accompanying \texttt{verify\_minima.py} uses integer arithmetic.
+
+\lead{Reduction to finitely many boxes.} Consider the region
+\[
+                 w\le325\quad\text{or}\quad MN\le625. \tag{5}
+\]
+Zero weight, an empty box or a weight above capacity is immediate. Transposition of the Ferrers diagram preserves the number of distinct sizes, since different column heights are precisely the successive cumulative row multiplicities. We may take $1\le M\le N$. At weight $w>0$ truncate both sides at $w$. In the area range, if $N>325$ then $M=1$ and the coefficient polynomial has degree at most one. Thus it suffices to compute $M\le N\le325$. We only need degrees through 25. In the weight range 26 distinct parts require weight at least 351, and in the area range $M\le25$.
+
+\lead{The recurrence.} Restore the weight variable $q$ and write $F_{M,N}(q,t)$ for the enumerator by size and number of distinct sizes. Separating partitions according to whether the largest allowed size $N$ occurs, and whether it occurs once or more than once, gives
+\[
+ F_{M,N}=F_{M,N-1}+q^NF_{M-1,N}
+              +(t-1)q^NF_{M-1,N-1}.
+\]
+Indeed, after one part of size $N$ is removed, insert an extra factor $t$ exactly when no such part remains. The boundary value for a zero side is 1. On substituting $t=1+x$, coefficients $h_j$ evolve by additions only.
+
+For each $M\le N$ the upper weight is $MN$ when $MN\le625$, and 325 otherwise. The recurrence never requests a discarded entry. For $w<N$ one simply reuses the preceding box. At $M=N$ the box $(M,N-1)$ is the transpose of $(M-1,N)$. The verifier computes $5\,751\,860$ profiles with $w\ge N$, omitting these repetitions.
+
+\lead{Output of the first test.} A failure of log-concavity of $g$ is precisely
+\[
+          jh_j^2<(j+1)h_{j-1}h_{j+1}\qquad(1\le j<R).
+\]
+There are exactly 21 exceptional profiles in (5). They occur at $M=N=m$, $w=m(m+1)/2$ for $5\le m\le25$. In each, the only failure is at $j=m-1$, and $g_{m-1}=g_m=m!$. The verifier checks this full list. Reusing a profile when $w<N$ creates no extra exceptions since $m(m+1)/2>m$ for $m\ge2$.
+
+\lead{Why same-sign directions are safe.} Orient a nonzero such direction to be nonnegative, with degree increment $s>0$. Only the last step of a line ending in degree $m$ could violate log-concavity. Write $\rho_i=g_{i+1}/g_i$. Then $\rho_0,\ldots,\rho_{m-2}$ are nonincreasing, and $\rho_{m-1}=1$. If all $s$ ratios in the penultimate step are at least one, the product in the last step is at most the preceding product. The factorial ratio cannot increase either. Otherwise all ratios of the last step are at most one, and its factorial ratio is at most one by nonnegativity of the direction. In either case a prior decrease cannot be followed by a final increase. Lines with fewer than three points are automatic.
+
+\newpage
+\heading{Enumerating the only possible valleys}
+In an exceptional profile any nonunimodal line must end at degree $m$ after orientation. Before its last point its positive sequence is log-concave. A decrease anywhere in that prefix forces every later ratio in the prefix to be strictly below one. Thus a strict valley must occur in the \emph{last three consecutive terms}. This argument also excludes valleys separated by a plateau.
+
+The degrees must be $m-2s,m-s,m$ for $1\le s\le\fl{m/2}$. Write the points as $u-d,u,u+d$. Since each $|d_i|\le u_i$, a zero central coordinate can be deleted from all three vectors. The remaining coordinates of $u$ may be sorted to form an ordinary partition of $m-s$. Thus there are at most $m-s$ active coordinates even if the number of colors has no bound.
+
+For each such partition the verifier takes all $-u_i\le d_i\le u_i$ with $\sum_i d_i=s$. It sorts the $d_i$ within equal-coordinate blocks, and discards a prefix only when the absolute residual sum exceeds the combined remaining capacity. This includes nonprimitive steps, which is harmless. For each triple it tests (1) exactly.
+\begin{center}
+\begin{tabular}{@{}lcl@{}}
+\toprule
+Staircase sides & Central coordinates & Triples after symmetries\\
+\midrule
+$5$ through $14$ & unrestricted & $40\,379$\\
+$15$ through $24$ & at most two & $5\,197$\\
+\bottomrule
+\end{tabular}
+\end{center}
+No triple in either row has its middle coefficient strictly smaller than both neighbors. Together with the explicit examples this proves the global minimum weights and areas, including uniqueness of the box at each minimum. The side ordering follows as well, since every box preceding the indicated square has smaller area. This completes Theorem 1.
+
+\heading{5\quad Positive results for long rectangles}
+We now prove the last assertion of Theorem 3. The argument is independent of the search. Let $m=M\le N$ and $L=\min(w,mN-w)\ge3m^3$. Suppose $m\ge2$, since the other cases are immediate. We first estimate how often a uniformly chosen uncolored partition fails to have $m$ distinct positive parts.
+
+For $1\le j\le m$ let $a_j(v)$ count ordered $j$-tuples from $\{0,\ldots,N\}$ of sum $v$, and define
+\[
+ U_j=\max_{0\le v\le L} a_j(v)
+      =a_j(\min(L,\fl{jN/2})).
+\]
+Any antichain of such tuples, ordered coordinatewise, whose sums are at most $L$ has size at most $U_j$. Here is a direct justification. The product of chains admits a decomposition into saturated chains symmetric about half of its total rank. To induct, multiply each existing chain by a further chain. In the resulting rectangle take a chain along the bottom edge and then the right edge. The remainder is a smaller rectangle with the same central rank, so repeat. Every chain meeting a rank at most $L$ passes through rank $\min(L,\fl{jN/2})$. An antichain meets each chain at most once. This proves both the bound and the displayed maximum.
+
+\newpage
+\heading{A missing-size estimate}
+\lead{Comparing adjacent dimensions.} We claim $U_{j+1}\ge (L/(2m))U_j$ for $1\le j<m$. Write $v=\min(L,\fl{jN/2})$ and $b_j(v)=\binom{v+j-1}{j-1}$ for the unrestricted ordered count. The ratio $a_j(v)/b_j(v)$ is nonincreasing in $v$. Indeed, starting at the all-zero tuple, increment coordinate $i$ with probability $(x_i+1)/(\sum x_i+j)$. At each total this gives the uniform law on weak compositions. For a target of total $v+1$ the incoming numerators sum to $v+1$, proving the induction. Staying within the cap $N$ is a decreasing event along these paths.
+
+Consequently
+\[
+ \frac{U_{j+1}}{U_j}\ge
+ \sum_{t=0}^{\min(v,N)}\frac{a_j(v-t)}{a_j(v)}
+ \ge \sum_{t=0}^{\min(v,N)}\frac{b_j(v-t)}{b_j(v)}
+ \ge \frac12\frac{v+j}{j}\ge \frac L{2m}.
+\]
+For the penultimate inequality, the full sum is $b_{j+1}(v)/b_j(v)=(v+j)/j$. The omitted proportion is the probability that the last part of a uniform weak composition exceeds $N$. Its mean $v/(j+1)$ is at most $N/2$, so Markov's inequality bounds that proportion by $1/2$. The last step uses $L\le mN/2$ and $v\ge jL/m-1$.
+
+\lead{The defect distribution.} Let $D$ be the number of distinct positive sizes and put $X=m-D$. The number of partitions is at least $U_m/m!$, by ordering and padding with zeros, and using the reflection of each coordinate if $w>mN/2$. With $r=m-i\ge1$ distinct positive sizes, label them in $r!$ ways. The positive multiplicities $n_1,\ldots,n_r$ sum to at most $m$ and hence have $\binom mr$ possibilities. For each fixed vector, the labeled sizes solve $\sum n_j x_j=w$. They form an antichain with all ranks at most $L$ when $w\le mN/2$. Otherwise replace each $x_j$ by $N-x_j$, whose weighted sum is $L-(m-\sum n_j)N\le L$. Thus
+\[
+ \PP(X=i)\le \frac{m!}{(m-i)!}\binom mi\frac{U_{m-i}}{U_m}
+ \le\frac{\delta^i}{i!},\qquad \delta=\frac{2m^3}{L}\le\frac23 .
+\]
+Since $w>0$, $i=m$ is impossible. In particular $\EE[X(X-1)]\le\delta^2e^\delta<1$, using $e^{2/3}<2$.
+
+\lead{From defects to log-concavity.} For $1\le j<R$ tilt the uniform law by $\fall D{j-1}$ and denote expectation by $\EE_*$. This weight is nonincreasing in $X$, so $\EE_*[X(X-1)]\le\EE[X(X-1)]$ by the covariance inequality for oppositely ordered functions. Put $Y=D-j+1$. By (1),
+\[
+ \frac{g_j}{g_{j-1}}=\EE_*Y,\qquad
+ \frac{g_{j+1}}{g_{j-1}}=\EE_*[Y(Y-1)] .
+\]
+As $2z-z^2\le1$, we obtain
+\[
+ \myvariance_*X+\EE_*X\le\EE_*[X(X-1)]+1<2\le m-j+1.
+\]
+Hence $\myvariance_*Y=\myvariance_*X<\EE_*Y$, exactly the strict log-concavity of $g$ in its interior. The line criterion of Section 2 finishes the proof.
+\newpage
+\heading{Scope and reproducibility}
+\lead{What the examples establish.} The witnesses in [2] and [3] already settle the negative part of Keith's multicolor question. Theorem 1 identifies when such a witness can first occur. Theorem 2 shows that the drop in the middle of a three-term segment can have arbitrarily large relative size, even with its direction fixed.
+
+\lead{What remains open here.} A coordinate line in two colors is the original overpartition question. Theorems 1--3 leave its general case undecided. The mixed-sign condition $b\ge s$ is sufficient for the deep-valley construction. It is not asserted to be necessary for nonunimodality. The finite list of exceptional $g$ profiles in Section 4 has only been proved within the stated range.
+
+\heading{Checking the finite proof}
+In the directory containing the note, run
+\begin{verbatim}
+python verify_minima.py
+python check_partitions.py
+\end{verbatim}
+Both programs use only the Python standard library and exact integers. The first carries out Section 4. Its two-layer recurrence discards a previous level of the longer side once the next level has been computed. The cap in (5) bounds every array index. In particular, if a box has area above 625 then every request to a predecessor has weight at most 325. If it has area at most 625, out-of-range predecessor weights have coefficient zero.
+
+The second program compares the exceptional profiles to a separate product over distinct part sizes. It also checks a direct enumeration of small boxes, the closed formulas for missing sizes, and the explicit three- and four-color inequalities. These independent checks are supplementary to the finite proof. The mixed-sign construction and the long-rectangle result use analytic arguments.
+
+\heading{References}
+\begin{enumerate}[label={\color{teal}\bfseries[\arabic*]},leftmargin=23pt,itemsep=9pt]
+\item W.\ J.\ Keith, \href{https://doi.org/10.1142/S1793042120400151}{\emph{Restricted $k$-color partitions, II}}, International Journal of Number Theory \textbf{17} (2021), 591--601. See \href{https://arxiv.org/abs/2001.08351}{Conjecture 1} for the linear-cut assertion.
+\item Principia Math, \href{https://github.com/PrincipiaMathOrg/math-solutions/blob/a1b33719539381f690f2658716ce496d796bd7c9/site-backup/mathdb-345259/mathdb-345259-solution.tex}{\emph{A nonunimodal line in a colored-partition coefficient array}}, MathDB 345259, 12 September 2026. The four-color example and the proposed follow-up questions.
+\item M.\ Kang, \href{https://mathdb.com/abs/2610.00772}{\emph{A strict valley in Keith's multicolor partition array}}, October 2026. Three-color example and \href{https://doi.org/10.5281/zenodo.23718211}{supporting package}.
+\item J.\ Dousse and B.\ Kim, \href{https://arxiv.org/abs/1701.07915}{\emph{An overpartition analogue of $q$-binomial coefficients, II: combinatorial proofs and $(q,t)$-log concavity}}, Section 7.
+\end{enumerate}
+\end{document}

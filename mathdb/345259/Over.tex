@@ -1,0 +1,227 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=26mm,headheight=15pt,headsep=9mm,footskip=13mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=0.95]{sourcesanspro}
+\usepackage{microtype,enumitem,booktabs,fancyhdr,xcolor}
+\definecolor{navy}{HTML}{142E49}
+\definecolor{teal}{HTML}{006B68}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\small\color{teal}\project}
+\fancyhead[R]{\sffamily\small\color{navy}Research note\enspace / \enspace December 2026}
+\fancyfoot[L]{\sffamily\small\color{navy}\shortname}
+\fancyfoot[R]{\sffamily\bfseries\small\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlist{leftmargin=*,itemsep=4pt,topsep=3pt,parsep=0pt}
+\newcommand{\heading}[1]{\par\addvspace{8pt}{\color{navy}\sffamily\bfseries\Large #1\par}\nopagebreak}
+\newcommand{\topline}[1]{{\color{navy}\sffamily\bfseries\fontsize{23}{25}\selectfont #1\par}\vspace{3pt}}
+\newcommand{\lead}[1]{\textcolor{teal}{\sffamily\bfseries #1}\enspace}
+\newcommand{\source}[2]{\href{#1}{#2}}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\fr}[1]{\{#1\}}
+\newcommand{\cl}[1]{\lceil #1\rceil}
+\newcommand{\ds}{\displaystyle}
+\allowdisplaybreaks[1]
+\linespread{1.035}\raggedbottom
+\newcommand{\project}{OVERPARTITIONS\enspace / \enspace DOUSSE--KIM 7.2}
+\newcommand{\shortname}{Unimodality of overpartitions in a rectangle}
+\hypersetup{pdftitle={Unimodality of overpartitions in a rectangle},pdfsubject={Dousse--Kim Conjecture 7.2}}
+\newcommand{\gb}[2]{\genfrac{[}{]}{0pt}{}{#1}{#2}_{\!q}}
+\newcommand{\coef}[1]{[q^{#1}]}
+\newcommand{\del}{\Delta}
+\newcommand{\Real}{\operatorname{Re}}
+\newcommand{\Var}{\operatorname{Var}}
+\begin{document}
+\topline{Unimodality of overpartitions\\in a rectangle}
+
+An overpartition is a partition in which the first occurrence of each distinct part size may be marked. Write $a_w$ for the number of overpartitions of $w$ into at most $M$ parts, each at most $N$. We prove \href{https://arxiv.org/pdf/1701.07915\#page=18}{Conjecture 7.2 of Dousse and Kim} and bound the length of a plateau at the maximum.
+
+\lead{Theorem.} For all positive $M,N$, the sequence $a_0,\ldots,a_{MN}$ is unimodal. If $\min(M,N)\ge2$, it increases strictly to its maximum and decreases strictly afterwards. The maximum occurs at one index or two consecutive indices.
+
+When $M\le N$ and $M\ge3$, we prove the stronger local inequality
+\[
+ D_w:=2a_w-a_{w-1}-a_{w+1}>0
+ \qquad\text{if}\qquad 0\le 2w-MN\le M. \tag{1}
+\]
+This range covers the centers of all the summands below. Outside it a single summand will give strictness. A double maximum really occurs, for example at weights 5 and 6 in a $3\times3$ rectangle.
+
+\heading{1\quad A short interval containing every center}
+Write $(q)_b=\prod_{i=1}^b(1-q^i)$ and $\gb ab=(q)_a/((q)_b(q)_{a-b})$. With $j$ marked sizes, the formula of Dousse and Kim [1, Theorem 2.2] gives
+\[
+ G(q)=\sum_w a_w q^w=\sum_{j=0}^{\min(M,N)} H_j(q),\qquad
+ H_j(q)=q^{j(j+1)/2}\gb Mj\gb{M+N-j}M . \tag{2}
+\]
+Each summand is invariant under interchanging $M,N$, as seen by cancelling factorials. Henceforth $M\le N$. Each Gaussian polynomial counts ordinary partitions in a rectangle. Its coefficients are symmetric and unimodal, as recalled in Section 2. Products preserve these properties by decomposing each symmetric unimodal sequence into centered intervals. Thus the center of $H_j$ is $(MN+j)/2$.
+
+Put $\delta_w=a_w-a_{w-1}$ and $s=2w-MN$. Each summand gives a nonnegative difference if $s\le1$ and a nonpositive difference if $s\ge M+1$. The intervening differences are the issue because the centers vary with $j$. Inequality (1) says that $\delta_w>\delta_{w+1}$ throughout the central interval. We prove (1) by a Fourier estimate for $M\ge50$ and a finite difference certificate for $3\le M\le49$, with no upper bound on $N$ in either proof.
+
+\lead{Scope.} Here the coefficients vary with the weight $w$ after summing over all choices of marked sizes. The separate assertion about the distribution of $j$ at fixed $w$ is Conjecture 7.1(ii) of [1].
+\newpage
+\heading{2\quad Strict inequalities away from the center}
+We first give an elementary fact about Gaussian polynomials. Write $b_i$ for the coefficients of $\gb{a+b}a$, continuing them by zero outside $[0,ab]$. They are symmetric by complementation and nondecreasing up to the middle. Moreover,
+\[
+ b_i>b_{i-1}\qquad
+ \text{for every even }i\in[0,\,2\fl{a/2}\fl{b/2}]. \tag{3}
+\]
+
+\lead{Proof.} In $\RR[x_0,\ldots,x_b]$ use monomials $x^\nu$ of degree $a$ and rank $i=\sum_k k\nu_k$. Their number is $b_i$ by listing the parts with zeros appended. Define derivations $Lx_k=kx_{k-1}$ and $Ux_k=(b-k)x_{k+1}$, with zero at the respective ends. These are adjoints if the monomials are orthogonal with squared norms $\prod_k\nu_k!\binom bk^{-\nu_k}$. On the space of rank $i$ we have $LU-UL=(ab-2i)I$, by checking the generators. Thus
+\[
+ \|Uf\|^2=\|Lf\|^2+(ab-2i)\|f\|^2.
+\]
+Below the middle $U$ is injective. For $i\le ab/2$, $L$ maps rank $i$ onto rank $i-1$, so $b_i-b_{i-1}$ is the dimension of its kernel there.
+
+For degree two the coefficients through the middle are $\fl{i/2}+1$. Thus nonzero elements killed by $L$ exist at all even ranks up to $2\fl{b/2}$. Products of $\fl{a/2}$ such elements, with one more factor $x_0$ if $a$ is odd, give nonzero kernel elements at every rank claimed in (3). Products suffice because $L$ is a derivation and the polynomial ring is a domain. \hfill$\square$
+
+\lead{Apply (3) to one mark.} Choose $(P,Q)=(N,M)$, except that for $M$ even and $N$ odd choose $(M,N)$. Then $H_1=q(1+\cdots+q^{P-1})B$, where $B=\gb{P+Q-1}P$ has degree $d=P(Q-1)$. By parity,
+\[
+ K=2\fl{P/2}\fl{(Q-1)/2}\ \ge\ \fl{MN/2}-P.
+\]
+Indeed for even $P$ this is immediate. For odd $P$ both sides of the box are odd and $P\ge Q$, giving $K=(P-1)(Q-1)/2$.
+
+For $1\le w\le\fl{MN/2}$ put $r=w-1$. The first difference from $H_1$ is $b_r-b_{r-P}$ with $b_i=\coef i B$. If $r<P$ this is positive for $M\ge2$. Otherwise the interval
+\[
+ [r-P+1,\ \min(r,d-r,K)]
+\]
+contains an even integer. In fact $r$ and $d-r$ both exceed the lower endpoint, and $K$ is even and at least that endpoint. Positivity follows from (3), symmetry and monotonicity.
+
+For $M\ge3$, $s\ge M+1$ and $w\le MN$, reflection in $H_1$ gives the negative of the strict difference at $MN+2-w\in[2,\fl{MN/2}]$. These strict inequalities on both sides, together with (1), show that the sequence of first differences goes from positive to negative with at most one intervening zero. Such a zero gives exactly two consecutive maxima.
+
+\lead{The two smallest widths.} For $w>0$ and $M=1$ we have $a_w=2$. For $M=2$ and $w>0$, count two if $w\le N$ for the single part, then count twice the number of ordered pairs in $[1,N]^2$ summing to $w$. This gives four for two distinct sizes and two for a repeated size, hence $a_w=2\min(w,2N+1-w)$.
+\newpage
+\heading{3\quad A positive central integral for large rectangles}
+Assume $N\ge M\ge50$ and $0\le s=2w-MN\le M$. Put
+\[
+ \Phi(\theta)=\frac{G(e^{i\theta})}{G(1)},\qquad
+ F(\theta)=\Real\big(e^{-iw\theta}\Phi(\theta)\big),\qquad
+ \theta_0=\frac{2\pi}{M+N}.
+\]
+Fourier inversion and conjugation give
+\[
+ \frac{\pi D_w}{2G(1)}
+   =\int_0^\pi (1-\cos\theta)F(\theta)\,d\theta . \tag{4}
+\]
+
+\lead{Positivity on the first arc.} In (2) each factor $1-e^{ik\theta}$ has the form $-2i e^{ik\theta/2}\sin(k\theta/2)$, where $k\le M+N$. All these sines are positive for $0<\theta<\theta_0$. Removing the phase $e^{i(MN+j)\theta/2}$ from $H_j(e^{i\theta})$ therefore leaves a positive real quantity. Its contribution to $F$ has the sign of $\cos((j-s)\theta/2)$. Since $|j-s|\le M$ and $M\theta_0/2\le\pi/2$, continuity gives $F\ge0$ on $[0,\theta_0]$.
+
+\lead{Mass near the origin.} Let $X$ have the coefficient distribution of $G$, so that $\Pr(X=k)=a_k/G(1)$. Given $j$ marks it has mean $(MN+j)/2$ and variance
+\[
+ \frac{j(M-j)(M+1)+M(N-j)(M+N-j+1)}{12}
+ \ \le\ \frac{MN(M+N+1)}{12}. \tag{5}
+\]
+Indeed the variance of the coefficient distribution of $\gb{a+b}a$ is $ab(a+b+1)/12$. This follows by taking the second derivative at zero of the log of the product at $q=e^z$, using $\log((e^z-1)/z)=z/2+z^2/24+O(z^3)$. Variances add under multiplication of generating polynomials. The bound in (5) follows by replacing $M-j$ by $M$ and both last factors by $M+N+1$.
+
+Since $|j-s|\le M$, averaging (5) yields
+\[
+ \mathbb E(X-w)^2\le \frac{MN(M+N+1)}{12}+\frac{M^2}{4}
+ \le \frac{MN^2}{5}.
+\]
+For $0\le\theta\le 2/(N\sqrt M)<\theta_0$ the inequality $\cos y\ge1-y^2/2$ gives $F(\theta)\ge3/5$. Also $1-\cos\theta\ge0.48\theta^2$ there, by Taylor's inequality. Consequently
+\[
+ \int_0^{\theta_0}(1-\cos\theta)F(\theta)\,d\theta
+ \ge\frac{0.768}{M^{3/2}N^3}. \tag{6}
+\]
+We next bound the rest of (4) on the same scale, including when $N/M$ is unbounded.
+\newpage
+\heading{4\quad A uniform tail bound}
+Each positive part size contributes one choice at multiplicity zero and two at every positive multiplicity. Padding with zeros therefore gives, for $q=e^{i\theta}$,
+\[
+ G(q)=[x^M]\frac1{1-x}\prod_{a=1}^N\frac{1+xq^a}{1-xq^a}
+ =[x^M]\frac1{1-x}\exp\left(2\sum_{\ell\ge1\ \mathrm{odd}}
+ \frac{x^\ell}{\ell}\sum_{a=1}^N q^{a\ell}\right). \tag{7}
+\]
+Keeping the linear term in the exponent at $q=1$ gives $G(1)\ge(2N)^M/M!$. Write $u=N\sin(\theta/2)$ on $[\theta_0,\pi]$. Then $u\ge N\sin(\pi/(2N))>1.56$.
+
+\lead{Cauchy's inequality.} Take $1\le T\le(N/M)^{2/3}$ and $|x|=r=MT/(2N)\le1/2$. The first geometric sum in (7) has modulus at most $N/u$. The others have modulus at most $N$, and
+\[
+ 2N\sum_{\ell\ge3\ \mathrm{odd}}\frac{r^\ell}{\ell}
+ \le 2Nr^3\left(\frac13+\frac{r^2}{5(1-r^2)}\right)
+ \le 0.8Nr^3\le0.1M.
+\]
+The trapezoidal sum for $\log x$ on $[1,M]$ is at most its integral, so $M!\le e\sqrt M(M/e)^M$. Using $|1-x|^{-1}\le2$ gives
+\[
+ |\Phi(\theta)|\le6\sqrt M\,e^{M(T/u-0.9)}T^{-M}. \tag{8}
+\]
+
+\lead{Small $u$.} For $u\le4$ take $T=1$. Here $\theta=2\arcsin(u/N)\le2.01u/N$ since $u/N\le0.08$. On the ranges $u\le2$ and $2\le u\le4$, use $1-\cos\theta\le\theta^2/2$ and integrate up to the respective upper bounds for $\theta$. The total contribution in absolute value is at most
+\[
+ \frac{6\sqrt M}{N^3}\left(11e^{-0.258 M}+87e^{-0.4M}\right).
+\]
+
+\lead{Large $u$.} For $u\ge4$ choose $T=\min(\sqrt{u/4},(N/M)^{2/3})$. Then $T/u\le1/4$ and $T^{-M}\le(4/u)^{M/2}+(M/N)^{2M/3}$. The first term times $1-\cos\theta$ integrates to at most
+\[
+ \int_0^\infty\frac{\theta^2}{2}
+ \min\left(1,\left(\frac{4\pi}{N\theta}\right)^5\right)d\theta
+ =\frac{5(4\pi)^3}{12N^3}<\frac{840}{N^3},
+\]
+since $u\ge N\theta/\pi$. The second gives at most $\pi M^3/N^3$. Thus the full tail times $M^{3/2}N^3$ is bounded above by
+\[
+ 6M^2\left(11e^{-0.258M}+87e^{-0.4M}+(840+\pi M^3)e^{-0.65M}\right)<0.54 .
+\]
+Each term decreases for $M\ge50$. At 50 use $e^3>20$, $e^{0.9}>2$ by the exponential series and $\pi<22/7$. Comparing with (6) proves (1) in this range.
+\newpage
+\heading{5\quad Isolating the long side}
+We now prove (1) for $3\le M\le49$ and every $N\ge M$. The pivotal fact is that a short product of difference operators annihilates each sequence obtained by varying $N$ by twos. We first express these sequences using rational functions independent of $N$.
+
+Set
+\[
+ B_v(q)=\prod_{i=1}^v\frac{1+q^i}{1-q^i},\qquad
+ A_0(q)=1,\qquad A_u(q)=\frac{2B_{u-1}(q)}{1-q^u}\quad (u\ge1).
+\]
+We claim the following identity in $\mathbb Q(q)$.
+\[
+ G(q)=\sum_{u=0}^M(-1)^u q^{u(N+1)}A_u(q)B_{M-u}(q). \tag{9}
+\]
+
+\lead{Derivation.} In (2) replace the second Gaussian polynomial by
+$\prod_{i=1}^M(1-q^{N-j+i})/(q)_M$. Expand its numerator using
+\[
+ \prod_{i=1}^M(1+yq^i)=\sum_{u=0}^M y^u q^{u(u+1)/2}\gb Mu ,
+\]
+which follows by grouping subsets of $\{1,\ldots,M\}$ by size and subtracting the staircase. Summing next over $j$ by the same identity gives
+\[
+ G(q)=\sum_{u=0}^M
+ \frac{(-1)^u q^{uN+u(u+1)/2}}{(q)_u(q)_{M-u}}
+ \prod_{i=1}^M(1+q^{i-u}).
+\]
+For $u>0$ the factor $i=u$ is two. The negative exponents contribute the monomial $q^{-u(u-1)/2}$ after reversal. This yields (9), including its $u=0$ term.
+
+\heading{Central second differences}
+Fix $e\in\{0,1\}$ and $0\le s\le M$ of parity $M(M+e)$. Put
+\[
+ N=M+e+2n,\quad w=(MN+s)/2,\quad d_n=D_w \qquad(n\ge0).
+\]
+Since $D_w=-\coef{w+1}(1-q)^2G(q)$, formula (9) yields
+\[
+ d_n=\sum_{u=0}^M(-1)^{u+1}\coef{z_u} R_u(q),\qquad
+ R_u=(1-q)^2 A_u B_{M-u},\qquad
+ z_u=\frac{(M-2u)N+s}{2}+1-u. \tag{10}
+\]
+Here negative indices give zero. For $2u>M$ one has $z_u<0$. For $2u=M$ the contribution is constant in $n$. Otherwise $z_u$ increases by $M-2u$ at each step. In this last case $(M-2u)N+s$ is even and at least three, hence $z_u\ge3-u$. The numerator degree of $R_u$ minus its denominator degree is $2-u$. Thus its polynomial part has no influence at \emph{any} sampled index, even at $n=0$.
+\newpage
+\heading{6\quad An exact finite certificate}
+For $h\ge1$ let $(\del_h d)_n=d_{n+h}-d_n$. Let $o(k)$ be the odd part of $k$, obtained by dividing out all powers of two. For every choice of $M,e,s$ of Section 5,
+\[
+ \left(\prod_{k=3}^M\del_{o(k)}\right)d=0. \tag{11}
+\]
+
+\lead{Proof.} All poles of $R_u$ are roots of unity. At $1$ the order is $M-2$. No root of unity of even order is a pole. Indeed, at a primitive $h$-th root with $h$ even, the denominator factors have indices divisible by $h$ and the numerator factors with a plus sign vanish at indices congruent to $h/2$ modulo $h$. In $B_v$ there are at least $\fl{v/h}$ such zeros. In $A_u$ for $u>0$, the range $1,\ldots,u-1$ contains at least $\fl{u/h}$ as well. At a primitive root of odd order $h\ge3$, the pole order is at most $\fl{u/h}+\fl{(M-u)/h}\le\fl{M/h}$.
+
+A pole of order $p$ at $\zeta$ gives coefficients of the form $\zeta^{-z}P(z)$ with $\deg P<p$ by partial fractions. For the increasing indices in (10) this becomes $\lambda^n Q(n)$ with $\lambda=\zeta^{-(M-2u)}$ and $\deg Q<p$. Each $\del_b$ with $\lambda^b=1$ lowers the polynomial degree by at least one. At $\zeta=1$ all $M-2$ steps qualify. For odd $h\ge3$, all $\fl{M/h}$ multiples of $h$ in $3,\ldots,M$ retain that divisor in their odd part. The operators commute and kill constants as well. This proves (11). \hfill$\square$
+
+\lead{Checking the signs.} Sort the $M-2$ shifts in decreasing order, with repetitions. Start with $d$. For each shift $b$, check that the first $b$ entries of the current sequence are strictly positive, then replace the sequence by its difference $\del_b$. The final sequence is identically zero by (11). Going backwards, a nonnegative difference $\del_b$ and $b$ positive initial entries give positivity everywhere by induction in each residue class modulo $b$.
+
+For example, if $(M,e,s)=(4,0,2)$ then the shifts are $3,1$. Formula (10) begins $4,6,10,12$. The first three entries are positive and $\del_3 d$ starts at $12-4=8$. Since $\del_1\del_3 d=0$, this last difference stays equal to eight.
+
+Each sequence needs $\sum_{k=3}^M o(k)$ initial entries. The program \texttt{over/center.py} computes (10) with integer power series. To divide $\sum a_iq^i$ by $1-q^h$, use $b_i=a_i+b_{i-h}$, with a further $a_{i-h}$ on the right if multiplying by $1+q^h$ as well. Across all 1,292 sequences the program verifies \textbf{532,344 strictly positive initial entries}. This completes (1) and the proof of the theorem.
+
+\lead{Reproduction.} Run \texttt{python over/center.py} with assertions enabled. As extra checks it tests 12 terminal zeros per sequence and matches 7,752 second differences using the independent recurrence $G_{M,N}=G_{M,N-1}+q^N(G_{M-1,N}+G_{M-1,N-1})$ from separating the largest part.
+
+\heading{Reference}
+{\color{teal}\bfseries[1]}\enspace J.~Dousse and B.~Kim, \href{https://arxiv.org/abs/1701.07915}{\emph{An overpartition analogue of $q$-binomial coefficients, II}}.\\arXiv:1701.07915v2 (2017), Theorem 2.2, Conjecture 7.2 and Remark 3 in Section 7.
+\end{document}

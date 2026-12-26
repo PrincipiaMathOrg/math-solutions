@@ -1,0 +1,510 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=26mm,headheight=15pt,headsep=9mm,footskip=13mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=0.95]{sourcesanspro}
+\usepackage{microtype,enumitem,booktabs,fancyhdr,xcolor}
+\definecolor{navy}{HTML}{142E49}
+\definecolor{teal}{HTML}{006B68}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\small\color{teal}\project}
+\fancyhead[R]{\sffamily\small\color{navy}Research note\enspace / \enspace December 2026}
+\fancyfoot[L]{\sffamily\small\color{navy}\shortname}
+\fancyfoot[R]{\sffamily\bfseries\small\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlist{leftmargin=*,itemsep=4pt,topsep=3pt,parsep=0pt}
+\newcommand{\heading}[1]{\par\addvspace{8pt}{\color{navy}\sffamily\bfseries\Large #1\par}\nopagebreak}
+\newcommand{\topline}[1]{{\color{navy}\sffamily\bfseries\fontsize{23}{25}\selectfont #1\par}\vspace{3pt}}
+\newcommand{\lead}[1]{\textcolor{teal}{\sffamily\bfseries #1}\enspace}
+\newcommand{\source}[2]{\href{#1}{#2}}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\fr}[1]{\{#1\}}
+\newcommand{\cl}[1]{\lceil #1\rceil}
+\newcommand{\ds}{\displaystyle}
+\allowdisplaybreaks[1]
+\linespread{1.035}\raggedbottom
+\newcommand{\project}{COLORED PARTITIONS\enspace / \enspace MATHDB 345259}
+\newcommand{\shortname}{Marked sizes in a rectangle and cuts of the colored array}
+\hypersetup{pdftitle={Marked sizes in a rectangle and cuts of the colored array},pdfsubject={Dousse--Kim 7.1 and Keith's multicolor question}}
+\newcommand{\gb}[2]{\genfrac{[}{]}{0pt}{}{#1}{#2}_{\!q}}
+\newcommand{\coef}[1]{[q^{#1}]}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Real}{\operatorname{Re}}
+\newcommand{\Imag}{\operatorname{Im}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\fall}[2]{(#1)_{\underline{#2}}}
+\newcommand{\sF}{\mathcal F}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\begin{document}
+\topline{Marked sizes in a rectangle\\and cuts of the colored array}
+
+Fix a weight $w$ in an $M\times N$ rectangle. Among partitions of $w$ with at most $M$ parts of size at most $N$, let $f_r$ count those with exactly $r$ distinct positive sizes. Define
+\[
+ R=\max\fr{r:f_r>0},\qquad
+ h_j=\sum_r f_r\binom rj,\qquad g_j=j!\,h_j . \tag{1}
+\]
+Selecting $j$ sizes to mark is the same as overlining the first copy of each. Dousse and Kim [1, Conjecture 7.1] asked, in particular, whether $h_0,\ldots,h_R$ is always unimodal. We prove this for all sufficiently large $R$, uniformly in the dimensions and weight. We also determine which fixed directions in Keith's colored array [2] admit counterexamples with arbitrarily large $R$.
+
+\heading{1\quad One possible defect}
+Take $1\le M\le N$, $0\le w\le MN$. We call $M=N=m$, $w=m(m+1)/2$ the \emph{square staircase} of side $m$. This refers to the box and the weight, and includes every partition of that weight in the box.
+
+\lead{Theorem 1.} There is an absolute $R_0$ such that for $R\ge R_0$,
+\[
+ g_j^2>g_{j-1}g_{j+1}\qquad(1\le j<R)
+\]
+except at $j=m-1$ in the square staircase. At that index the reverse strict inequality holds for all sufficiently large $m$.
+
+\lead{Consequences.} For $R\ge R_0$, the positive sequence $(h_j)$ is unimodal. In any number of colors, every line whose nonzero increments have the same sign is unimodal. For $R\ge R_0$ outside the square staircase all lines are log-concave. For each fixed $R$ there are only finitely many distinct profiles $(h_0,\ldots,h_R)$ still to consider after the long-rectangle criterion in [3]. Our proof does not give an explicit value of $R_0$.
+
+The parameter $R$ matters. For example, weight one gives $R=1$ even in arbitrarily large rectangles. The theorem leaves small supports open beyond previously verified cases. The distinct question of unimodality in the \emph{weight}, summed over all numbers of marks, is treated in [4].
+
+\lead{Method.} Gaussian multinomial coefficients count inversions of words. For background on their local distributions and on exponential tilts for rectangular partitions see [5,6]. Here the comparison changes three multiplicities at once. We need a common tilt for adjacent coefficients and a local error that stays uniform when the longer side grows arbitrarily fast. At the opposite extreme the limiting comparison is a strict inequality between densities of sums of uniforms.
+\newpage
+\heading{2\quad A classification of fixed directions}
+Give each distinct size one of $k$ colors. Set the last color variable to one and record the remaining counts in $u\in\NN_0^{k-1}$. Expanding $\sum_r f_r(1+\sum_i x_i)^r$ shows that the coefficient is
+\[
+ C(u)=\frac{g_{|u|}}{\prod_i u_i!},\qquad |u|=\sum_i u_i,\qquad |u|\le R. \tag{2}
+\]
+The positive support is the entire integer simplex. A lattice-line cut lists its coefficients at consecutive points of a line in primitive integral direction $d$. External zeros play no role.
+
+\lead{Theorem 2.} A zero-sum direction always gives log-concave cuts. Orient any other direction so $s=\sum_i d_i>0$. If all $d_i\ge0$, every cut is unimodal for sufficiently large $R$. For a mixed direction define
+\[
+ b=\sum_{d_i<0}(-d_i),\qquad
+ L=\prod_{d_i>0}\frac{d_i!}{(2d_i)!}
+       \prod_{d_i<0}\left(\frac{-d_i}{b}\right)^{-d_i},\qquad
+ \kappa_j=\frac{S_{2j}(j)}{(j!)^2}\quad(j\ge1),
+\]
+where $S_m$ is the density of the sum of $m$ independent uniforms on $[0,1]$.
+Every cut in this fixed direction is unimodal for sufficiently large $R$ if and only if
+\[
+ \boxed{\ b\le s-2\quad\text{or}\quad b=s-1\ \text{ and }\ L\le\kappa_s.\ } \tag{3}
+\]
+The threshold may depend on $d$. In every other mixed direction the square staircase supplies counterexamples for every sufficiently large side.
+
+More precisely, let $V_m(d)$ be the maximum of
+$\min(C(u-d),C(u+d))/C(u)$ over triples in the square staircase with $|u|=m-s$ and $u_i\ge|d_i|$. For fixed $d$, this set is nonempty for large $m$. In the two cases that admit counterexamples,
+\[
+ \begin{array}{rcll}
+ V_m(d)&\longrightarrow& L/\kappa_s & (b=s-1,\ L>\kappa_s),\\[3pt]
+ V_m(d)&\sim& \sqrt{\kappa_{2s}}\,\sqrt m/\kappa_s & (b\ge s).
+ \end{array} \tag{4}
+\]
+This measures the two \emph{adjacent} neighbors of the final valley.
+
+For instance $(-1,2)$ and $(-1,1,1)$ have $s=b=1$ and give $V_m\sim\sqrt{m/6}$. The examples in these directions in [3] start at sides 25 and 15, respectively. The borderline case also occurs. For $(-2,1,1,1,1,1)$ one has $s=3$, $b=2$, $L=1/32$ and $\kappa_3=11/720$, giving the finite limit $45/22$.
+\newpage
+\heading{3\quad Support, lines and the two limiting regimes}
+Write $(q)_k=\prod_{\ell=1}^k(1-q^\ell)$ and $\gb xy=(q)_x/((q)_y(q)_{x-y})$. Put $T_i^\pm=i(i\pm1)/2$. Dousse and Kim's formula [1, Theorem 2.2] and its reversal give
+\[
+ Z_i^\pm(q)=q^{T_i^\pm}\frac{(q)_{M+N-i}}{(q)_i(q)_{M-i}(q)_{N-i}},
+ \qquad h_i=\coef w Z_i^+=\coef{MN-w} Z_i^- . \tag{5}
+\]
+The quotient is a product of Gaussian polynomials of total degree $MN-i^2$. It is symmetric and has no internal zeros, since every feasible weight occurs in a rectangle. Thus
+\[
+ R=\max\{i\le M:T_i^+\le w,\ T_i^-\le MN-w\}. \tag{6}
+\]
+For fixed $R<M$, (6) bounds $\min(w,MN-w)$ in terms of $R$. For $R=M$, the long-rectangle theorem [3, Theorem 3 and its proof in Section 5] gives strict log-concavity of $g$ when $\min(w,MN-w)\ge3M^3$. In the remaining cases the nearer endpoint distance is bounded. Use (5) from that endpoint. At bounded degree each product $(q)_k$ stabilizes on truncation once $k$ exceeds the degree. This proves the finiteness assertion of Section 1.
+
+\lead{How Theorem 1 controls lines.} The factor $1/\prod_i u_i!$ is log-concave on every cut by monotonicity of consecutive factorial ratios. The degrees form an arithmetic progression, hence log-concavity of $g$ implies log-concavity of every cut. On a constant-degree cut the factorial factor suffices. For an exceptional square, the only step that can disrupt log-concavity must end at degree $m$. The positive prefix before that step is log-concave. A decrease followed later by an increase therefore forces a strict valley at the last three points. In particular a flat interval cannot hide a different obstruction. At this square $g_m=g_{m-1}=m!$ as shown in Section 12. If the direction is nonnegative, the last step has ratio at most one whenever a preceding step decreased. We give the short product argument there. This includes the one-coordinate sequence $h_j$.
+
+\lead{Reduction for Theorem 1.} Suppose $R\to\infty$ and $1\le j<R$. Write
+\[
+ a=j,\quad b=M-j,\quad c=N-j,\quad D=a+b+c,\qquad
+ E=\min(w-T_j^+,MN-w-T_j^-).
+\]
+Choose the sign attaining the minimum in $E$ and put $W=w$ or $MN-w$ accordingly. Use this \emph{same sign} in $Z_i$ for $i=j-1,j,j+1$. By (6),
+\[
+ (R-j)(R+j-1)/2\le E\le(MN-j^2)/2.
+\]
+In particular $E\to\infty$. Sort $a,b,c$ as $A\le B\le C$. If $B\to\infty$ we use a lattice estimate in Sections 4--8. Otherwise pass to a subsequence with $B$ bounded. Since $M\ge R$, this forces $j\to\infty$ and $b,c$ bounded. We can fix both on a further subsequence and use the density estimate in Sections 9--11.
+\newpage
+\heading{4\quad A common tilt for three coefficients}
+Assume $B,E\to\infty$. All constants in Sections 4--8 are absolute unless a dependence is indicated. At a real $t\ge0$ put $r=e^{-t}$, $\mathcal D=-\partial_t$, and give the integer-valued random variable $X_i$ the law
+\[
+ \PP_i(X_i=k)=\frac{r^k\coef k Z_i(q)}{Z_i(r)},\qquad i=j-1,j,j+1 .
+\]
+Use $\mu_i,V_i,K_{\ell,i}$ for its mean, variance and cumulants, hence $K_{\ell,i}=\mathcal D^\ell\log Z_i(r)$. Choose $t$ so that $\mu_j=W$. The mean in excess of the shift decreases continuously from half the degree of the Gaussian multinomial to zero. Its derivative is minus the strictly positive variance, giving existence and uniqueness for $E>0$.
+
+With $m=A+B$, the polynomial after removing the shift is
+\[
+ \gb{C+m}m\gb mA . \tag{7}
+\]
+At $t>0$ its mean is at most $2\sum_{n\ge1}n/(e^{tn}-1)$, by discarding the numerator contributions from the two Gaussian products. Hence $E\to\infty$ forces $t\to0$. Define
+\[
+ H=\min(B,1/t),\qquad Y=\min(C,1/t),\qquad 1/0=\infty .
+\]
+Then $Y\ge H\to\infty$. The sorted parameters at either neighbor change by at most one. In particular the corresponding two scales are asymptotic to $H,Y$ even if a smallest parameter becomes zero.
+
+\lead{A strict loss at the tilt.} Set $[n]_r=1+\cdots+r^{n-1}$. Cancelling factors in (5) gives
+\[
+ \eta:=\frac{j+1}{j}\frac{Z_{j-1}(r)Z_{j+1}(r)}{Z_j(r)^2}
+ =\frac{j+1}{j}r\,\frac{[j]_r}{[j+1]_r}
+ \frac{[b]_r}{[b+1]_r}\frac{[c]_r}{[c+1]_r}\frac{[D+1]_r}{[D]_r}.
+ \tag{8}
+\]
+The first three factors through the ratio involving $j$ are at most $e^{-t/2}$, by monotonicity of $\sinh(x)/x$. The last two ratios have product at most one since $[n+1]_r/[n]_r$ decreases with $n$ and $c\le D$. If $H=1/t$, this already gives a loss of order $1/H$. If $H=B$, then $b\le B$ and
+\[
+ 1-\frac{[b]_r}{[b+1]_r}=\frac{r^b}{[b+1]_r}\ge\frac{e^{-1}}{B+1}.
+\]
+Thus $\eta\le1-c_0/H$ with $c_0>0$ absolute for large $H$. By (1) and (5), $g_{j-1}g_{j+1}/g_j^2$ is $\eta$ times the ratio of point probabilities at $W$. We will bound that ratio above by $1+o(1/H)$.
+\newpage
+\heading{5\quad Uniform estimates for the cumulants}
+For $i=j,j\pm1$ we will use the bounds
+\[
+ \begin{aligned}
+ V_i&\asymp HY^2,& |K_{\ell,i}|&\ll_\ell HY^\ell &&(2\le\ell\le5),\\
+ |K_{\ell,i}-K_{\ell,j}|&\ll_\ell Y^\ell &&&&(2\le\ell\le4),\\
+ |\mu_{j-1}+\mu_{j+1}-2W|&\ll1,&
+ |V_{j-1}+V_{j+1}-2V_j|&\ll Y . &&
+ \end{aligned} \tag{9}
+\]
+The first line's upper bounds also hold for the derivatives at $t+\ii\theta$ when $|\theta|\le\delta/Y$, for an absolute $\delta>0$ small enough. We may shrink $\delta$ below without further comment.
+
+\lead{Upper bounds.} It is enough to use the sorted parameters of the polynomial in question. For $tC\le1$, cancel the logarithmic singularities at zero in the products (7). Derivatives of $\log((1-e^{-z})/z)$ are bounded on a fixed complex neighborhood of $[0,3]$. There are $O(B)$ numerator and denominator terms, of indices at most $3C$, and $H=B$, $Y=C$. This gives the desired bounds. For $tC\ge1$, each derivative of order $\ell$ of $\log(1-e^{-nz})$ at $\Real z=t$ has modulus at most
+\[
+ n^\ell\sum_{v\ge1}v^{\ell-1}e^{-ntv}\ll_\ell t^{-\ell} e^{-nt/2}.
+\]
+Each index occurs a bounded number of times, and the total number of terms is $O(B)$. The sum of the exponential weights is $O(\min(B,1/t))$.
+
+\lead{Lower bound.} For $t>0$ the first factor in (7) contributes variance
+\[
+ t^{-2}\sum_{n=1}^m\big(v(tn)-v(t(C+n))\big),\qquad
+ v(x)=\left(\frac{x}{2\sinh(x/2)}\right)^2 .
+\]
+The function decreases strictly, and $-v'(x)\gg x$ on $[0,3]$, by continuity of the ratio at zero. For $tC\le1$ each summand after scaling is $\gg C^2$, also at $t=0$ by continuity. For $tC\ge1$ the first $\fl{H/2}$ differences are at least $v(1/2)-v(1)>0$.
+
+\lead{Comparing neighbors.} A single adjacent ratio in (5) uses a shift and a bounded number of $q$-integers with indices $O(C)$. The upper-bound argument gives a cost $O_\ell(Y^\ell)$ in orders $\ell\ge2$. For the last line of (9) differentiate the log of (8). Adjacent indices $n,n+1$ cost $O(1)$ in the first derivative and $O(Y)$ in the second. Indeed, for $\ell=1,2$ the individual derivatives of $\log(1-e^{-nt})$ are $t^{-\ell}U_\ell(nt)$ with $U_1(x)=-x/(e^x-1)$ and $U_2(x)=-v(x)$. Use $U_1'=O(1)$ and $U_2'=O(\min(x,1))$. The extra power of $r$ costs one in the first derivative. This proves (9), with $t=0$ read by continuity.
+\newpage
+\heading{6\quad A uniform Fourier tail}
+For any of the three polynomials let $\psi(\theta)=\EE_i e^{\ii\theta X_i}$. For each fixed $\delta>0$ there is $\alpha>0$ such that
+\[
+ \int_{\delta/Y\le|\theta|\le\pi}|\psi(\theta)|\,d\theta
+ \ll_\delta e^{-\alpha H}/Y . \tag{10}
+\]
+In proving this estimate we use the sorted parameters at the given index. Changing the two scales by factors tending to one is harmless after reducing $\delta$. We can discard the shift and the second factor in (7) for an upper bound in modulus. Up to translation the first factor gives the distribution of the sum of an $m$-subset of $\{1,\ldots,C+m\}$, with probability proportional to the product of the weights $r^v$ of its sites $v$.
+
+We use the following elementary observation. In any block $I$ of consecutive integers of length $\asymp Y$, uniformly in the phase $u$ and $\delta/Y\le|\theta|\le\pi$,
+\[
+ \sum_{v\in I}\sin^2((u+v\theta)/2)\gg_\delta Y. \tag{11}
+\]
+Indeed the minimum over $u$ is half the block length minus half the modulus of a geometric sum. If $Y|\theta|\to\infty$ this modulus is $o(Y)$ by $|\sin(\theta/2)|\ge|\theta|/\pi$. If $Y|\theta|$ stays bounded, extract a limit of $|I||\theta|/2$ bounded away from zero. The ratio of the modulus to $|I|$ tends to $|\sin z/z|<1$ at this limit $z$. This proves uniformity by contradiction.
+
+\lead{The case $Y\le H^4$.} Take independent Bernoulli variables with probabilities
+$p_v=\lambda r^v/(1+\lambda r^v)$, choosing $\lambda>0$ so their sum $K$ has mean $m$. Conditioning on $K=m$ gives the required subset law. We claim $\Var K\asymp H$ and that on a block of length $\asymp Y$ one has $p_v(1-p_v)\gg H/Y$.
+
+The upper bound follows from $\sum p_v=m\le2B$ and, if $t>0$, summing $p_v(1-p_v)\le e^{-|tv-\log\lambda|}$ gives $O(1/t)$. For the block, if $tC\le1$ then all odds are comparable. Since $m\le2C$, the probabilities are comparable with $m/(C+m)$ and the complementary probabilities are bounded below. This proves the claim here.
+
+If $tC>1$ and $p_1\le1/2$, the probabilities are comparable with $p_1 e^{-t(v-1)}$. Their sum is $\asymp p_1/t$, so $p_1\asymp H/Y$. Use the first $\fl{1/t}$ sites. If $p_1>1/2$, then $p_{C+m}\le m/(C+m)\le2/3$. As successive log odds differ by $t\to0$, some site has probability in $[1/3,2/3]$. A one-sided block of length $\asymp1/t$ there works. In all cases the block supplies the lower bound for $\Var K$.
+\newpage
+\heading{Conditioning and long rectangles}
+The count probability is $\PP(K=m)\sim(2\pi\Var K)^{-1/2}$. To see this, the modulus of the characteristic function of the count is bounded by $\exp(-2\Var K\sin^2(u/2))$. After centering and scaling by its standard deviation, its log tends pointwise to $-u^2/2$, by Taylor expansion and the bound $\sum_v\EE|X_v-p_v|^3\le\Var K$ for the Bernoulli variables $X_v$. Fourier inversion at the integer mean and dominated convergence give the assertion.
+
+For the joint characteristic function of the count and sum of occupied sites, the bound is
+\[
+ \prod_v |1-p_v+p_ve^{\ii(u+v\theta)}|
+ \le \exp\left(-2\sum_v p_v(1-p_v)\sin^2((u+v\theta)/2)\right).
+\]
+On the tail this is at most $e^{-cH}$ by (11) and the block estimate. Integrating in $u$ to condition on $K=m$ costs at most $O(\sqrt H)$. As $Y\le H^4$, we can absorb $Y\sqrt H$ in the exponential by decreasing the exponent constant, giving (10).
+
+\lead{The case $Y>H^4$.} Here $H=B$ and $H\le m\le2H$. Draw $m$ independent sites with probabilities $p_v=r^v/\sum_{i=1}^{C+m} r^i$. The largest is $O(1/Y)$ and the first $\fl Y$ probabilities are $\gg1/Y$ by the geometric sum formula, including its constant limit. Conditioning on all sites being distinct gives the desired law. That event has probability at least $1-O(m^2/Y)$.
+
+Let $\phi(\theta)=\sum p_v e^{\ii v\theta}$. By (11) applied after rotating its phase, $|\phi(\theta)|\le1-c_\delta$ on the tail. Parseval gives $\int_{-\pi}^{\pi}|\phi|^2\ll1/Y$. For independent draws $v_i$, the determinant of the matrix $({\bf1}_{v_i=v_j})$ is the indicator of distinctness. Expanding it, the unnormalized characteristic function on this event becomes
+\[
+ \sum_{\pi'\in\mathfrak S_m}\operatorname{sgn}(\pi')
+ \prod_{\mathcal C\text{ cycle of }\pi'}
+ \left(\sum_v p_v^{|\mathcal C|} e^{\ii\theta v|\mathcal C|}\right).
+\]
+Permutations with $m-u$ cycles number at most $m^{2u}$ by factoring into $u$ transpositions. There are at least $m-2u$ fixed points, and nontrivial cycles cost at most $(C_0/Y)^u$ in product for an absolute $C_0$.
+
+For $u\le m/4$ reserve two fixed points for Parseval. The rest give exponential decay on the tail. Summing the geometric bound in $C_0m^2/Y$ gives $O(e^{-cm}/Y)$. For $u>m/4$ the same geometric bound alone suffices. Extract one factor $C_0m^2/Y$ and use $C_0m^2/Y=O(H^{-2})$ on the remaining powers. This proves (10) after conditioning, without any upper bound on the aspect ratio.
+\newpage
+\heading{7\quad A local expansion with absolute error}
+For each $i=j,j\pm1$ put
+\[
+ x_i=\frac{W-\mu_i}{\sqrt{V_i}},\quad
+ \lambda_{\ell,i}=\frac{K_{\ell,i}}{V_i^{\ell/2}},\quad
+ P_i=\sqrt{2\pi V_i}\,\PP_i(X_i=W).
+\]
+Let $\mathcal H_\ell(x)=(-1)^\ell e^{x^2/2}(d/dx)^\ell e^{-x^2/2}$ be the probabilists' Hermite polynomial. Uniformly in the displacement $x=x_i$ we have, dropping the index $i$ from the $\lambda$'s,
+\[
+ P_i=e^{-x^2/2}\left(1+\frac{\lambda_3}{6}\mathcal H_3(x)
+     +\frac{\lambda_4}{24}\mathcal H_4(x)
+     +\frac{\lambda_3^2}{72}\mathcal H_6(x)\right)
+     +O(H^{-3/2}). \tag{12}
+\]
+The error is absolute. This distinction matters when a neighboring mean is far from $W$.
+
+\lead{Proof.} Center the characteristic function and put $u=\sqrt{V_i}\theta$. On $|\theta|\le\delta/Y$ the logarithm can be taken continuously from zero by the factorization used in (9). Its real part is
+$-u^2/2+O(u^4/H)$ by the fourth derivative bound, since the odd Taylor terms are imaginary. For $\delta$ small this gives a modulus bound $e^{-u^2/4}$ on the whole interval.
+
+For $|u|\le H^{1/20}$ the fifth derivative bound gives the centered log
+\[
+ -u^2/2+\lambda_3(\ii u)^3/6+\lambda_4(\ii u)^4/24
+      +O(H^{-3/2}|u|^5).
+\]
+Here $|\lambda_3|\ll H^{-1/2}$ and $|\lambda_4|\ll H^{-1}$. Exponentiating retains the linear terms and the square of the cubic term divided by two. The omitted terms are bounded by $O(H^{-3/2})(1+|u|^{12})e^{-u^2/2}$, by Taylor's theorem since the perturbation of the quadratic exponent is uniformly small there.
+
+Integrate with $e^{-\ii ux}/\sqrt{2\pi}$ by Fourier inversion. Its modulus is independent of $x$. Extending the Gaussian integrals to the real line changes them by less than any inverse power of $H$. The intermediate range up to $\delta/Y$ is controlled by $e^{-u^2/4}$. Beyond it (10) costs at most $O(\sqrt{V_i}\,e^{-\alpha H}/Y)=O(\sqrt H e^{-\alpha H})$. Differentiating the Gaussian Fourier identity now gives (12). \hfill$\square$
+
+At the central index $x_j=0$ exactly, so $P_j=1+O(1/H)$. To compare the three values one must retain the common term of order $1/H$ in (12). The leading Gaussian term alone does not give the required precision.
+\newpage
+\heading{8\quad Cancellation at the middle coefficient}
+Use $-,+$ as subscripts for $j-1,j+1$. By (9),
+\[
+ \frac{V_j}{\sqrt{V_-V_+}}=1+O(H^{-2}),\qquad
+ \lambda_{3,\pm}-\lambda_{3,j}=O(H^{-3/2}),\qquad
+ \lambda_{4,\pm}-\lambda_{4,j}=O(H^{-2}). \tag{13}
+\]
+Indeed each relative change in variance is $O(H^{-1})$, and their sum is $O(1/(HY))=O(H^{-2})$. The cumulant bounds give the other assertions by division.
+
+Suppose on a sequence with $B,E\to\infty$ the claimed strict log-concavity fails. Pass to a subsequence on which $\sqrt H\max(|x_-|,|x_+|)$ either tends to infinity or remains bounded.
+
+\lead{Larger displacements.} In the first case, further select a neighbor with $\sqrt H|x|\to\infty$. If $|x|$ is bounded away from zero its $P$ is at most $1-c$ for some $c>0$, by (12) and boundedness of Gaussian times polynomial. If $x\to0$, the leading Gaussian loss is of order $x^2$, while the other terms are $O(|x|/\sqrt H+1/H)=o(x^2)$. These two alternatives suffice by another extraction. The other neighbor always satisfies $P\le1+O(1/H)$. Indeed near zero maximize $1-c'x^2+O(|x|/\sqrt H+1/H)$, and away from zero use (12). Thus $P_-P_+<P_j^2$ with a loss larger than order $H^{-1}$ in either case.
+
+\lead{Smaller displacements.} Now $x_\pm=O(H^{-1/2})$. Using (9) to replace both standard deviations by $\sqrt{V_j}$ costs $O(H^{-3/2})$ in the sum. The remaining sum is $O(1/(\sqrt H Y))$, so
+\[
+ x_-+x_+=O(H^{-3/2}).
+\]
+Since $\mathcal H_3(x)=x^3-3x$ and $\mathcal H_4,\mathcal H_6$ are even, (12)--(13) give
+\[
+ P_i=1+L_j-\frac{x_i^2}{2}-\frac{\lambda_{3,j}x_i}{2}
+          +O(H^{-3/2}),\qquad
+ L_j=\frac{\lambda_{4,j}}8-\frac{5\lambda_{3,j}^2}{24}.
+\]
+Consequently $P_-P_+/P_j^2=1-(x_-^2+x_+^2)/2+O(H^{-3/2})$.
+
+In both cases
+\[
+ \frac{g_{j-1}g_{j+1}}{g_j^2}
+ =\eta\,\frac{V_j}{\sqrt{V_-V_+}}\frac{P_-P_+}{P_j^2}
+ \le(1-c_0/H)(1+o(1/H))<1 .
+\]
+This contradiction proves the required strict inequality whenever $B,E\to\infty$.
+\newpage
+\heading{9\quad The limit with two bounded parameters}
+Let $b=M-j$ and $c=N-j$ be fixed positive integers as $j\to\infty$. Write $m=b+c$. Pass to a subsequence with $E/j\to x$. Since $j+1$ is in the support and the multinomial degree is $jm+bc$, one has $1\le x\le m/2$. The two neighboring excesses divided by $j$ tend to $x+1,x-1$, respectively. Keep the same reversal in all three coefficients.
+
+The quotient in (5) factors as $\gb mb\gb{m+j}m$. For $m\ge2$ this gives
+\[
+ h_j=\frac{j^{m-1}}{b!c!}S_m(x)+o(j^{m-1}),\qquad
+ S_m(x)=\frac1{(m-1)!}\sum_{\ell=0}^m(-1)^\ell\binom m\ell (x-\ell)_+^{m-1}. \tag{14}
+\]
+Indeed the second factor counts sorted integer $m$-tuples in $[0,j]$ of prescribed sum. For ordered tuples, inclusion-exclusion on coordinates exceeding $j$ gives the displayed density in the leading term. Tuples with any coincidence have count $O_m(j^{m-2})$ by fixing two independent linear constraints. Division by $m!$ and summation over the bounded shifts from the first factor give the stated constant. This additive estimate also applies at endpoints. For $m=1$ use $S_1=1$ on $[0,1]$, including endpoints. The only such neighbor has coefficient one by positive support.
+
+If $m=2$, $b=c=1$ and the presence of degree $j+1$ forces precisely the square staircase. For $m\ge3$, $S_m(x)>0$ and (14) yields
+\[
+ \lim\frac{g_{j-1}g_{j+1}}{g_j^2}
+ =\frac{bc}{(b+1)(c+1)}
+ \frac{S_{m+2}(x+1)S_{m-2}(x-1)}{S_m(x)^2} . \tag{15}
+\]
+As $(1+1/b)(1+1/c)\ge(1+2/m)^2$, the next lemma will exclude a failure in (15).
+
+\lead{Lemma.} For every $m\ge3$ and $1\le x\le m-1$,
+\[
+ S_{m+2}(x+1)S_{m-2}(x-1)<(1+2/m)^2 S_m(x)^2 . \tag{16}
+\]
+
+\lead{Finite range.} On $x=v+z/(1+z)$, $z\ge0$, put $P_{m,v}=(m-1)!(1+z)^{m-1}S_m(x)$. The cardinal spline recurrence, also obtained by expanding (14), gives
+\[
+ P_{m,v}=(v+(v+1)z)P_{m-1,v}+(m-v+(m-v-1)z)P_{m-1,v-1}.
+\]
+Use $P_{1,0}=1$ and zero outside the cell range $0\le v<m$. By symmetry take $1\le v\le\fl{m/2}$. For $3\le m<80$ the script \texttt{dk/splines.py} verifies that all 164,317 coefficients of
+\[
+ (m+2)^2 m(m+1)P_{m,v}^2-m^2(m-1)(m-2)P_{m-2,v-1}P_{m+2,v+1}
+\]
+are strictly positive. The leading coefficient checks the right endpoint by passage to the limit.
+\newpage
+\heading{10\quad Bounds for a tilted uniform variable}
+For the rest of the lemma let $m\ge80$. By reflection assume $1\le x\le m/2$. Give $U\in[0,1]$ the density proportional to $e^{-tU}$, with $t\ge0$ chosen so $\mu=\EE U=x/m$. The mean decreases continuously from $1/2$ to zero, with derivative $-\Var U$. Put $\sigma^2=\Var U$, $X=(U-\mu)/\sigma$, $\gamma=\EE X^3$, $\phi(s)=\EE e^{\ii sX}$. We need
+\[
+ 0\le\gamma\le2,\quad \EE X^6\le1024,\quad
+ |\Imag\phi(s)|\le\gamma |s|^3/6,\quad
+ |\phi(s)|^2\le(1+s^2)^{-1}. \tag{17}
+\]
+
+\lead{Skewness.} For $t>0$ the difference $D(v)=f_X(v)-f_X(-v)$ at $v>0$ is negative up to $v_0=\mu/\sigma$ and positive thereafter until the upper endpoint. Since $\int_0^\infty vD(v)\,dv=0$, we have
+\[
+ \gamma=\int_0^\infty v(v^2-v_0^2)D(v)\,dv\ge0.
+\]
+In particular $\sigma^2$ is nonincreasing in $t$ because its derivative is $-\sigma^3\gamma$. Subtract $\sinc(sv_0)$ in the integral $s\int vD(v)\sinc(sv)\,dv$ for the imaginary part, where $\sinc z=\sin z/z$ at $z\ne0$ and $\sinc 0=1$. Integrating cosines gives $|\sinc a-\sinc b|\le|a^2-b^2|/6$. This proves the third bound.
+
+For the upper skewness compare $f_X$ to the density of a mean-one exponential minus one. On the common interval their ratio is increasing since
+\[
+ \sigma^2=\frac1{t^2}-\frac{e^t}{(e^t-1)^2},\qquad t\sigma<1.
+\]
+Their difference has at most three sign changes. Since its first three moments of orders $0,1,2$ vanish, it has at least three. Otherwise multiplying by the polynomial with roots at the sign changes gives a nonzero integral of fixed sign. With three changes the signs must be $+,-,+,-$. The monic cubic with these roots gives a negative integral, hence $\gamma<2$. At $t=0$ symmetry gives the claims directly.
+
+\lead{Sixth moment.} For $0\le t\le4$, $\sigma^2\ge\sigma(4)^2>1/25$, so $|X|\le5$ and $\EE X^6\le625$. For $t\ge4$, $tU$ is exponential truncated at $t$, with mean $1-d$ where $d=t/(e^t-1)\le0.08$. Its variance is $1-(t/(2\sinh(t/2)))^2\ge0.69$. Integrating the sixth power about $1-d$ over the whole exponential law and dividing by the truncation probability and variance cubed gives
+\[
+ \EE X^6\le
+ \frac{265+6d\cdot44+15d^2\cdot9+20d^3\cdot2+15d^4+d^6}
+ {(1-e^{-4})\,0.69^3}<1024 .
+\]
+\newpage
+\heading{The characteristic function and its integrals}
+For $t>0$ direct integration gives
+\[
+ |\phi(\sigma y)|^2=
+ \frac{1+\sin^2(y/2)/\sinh^2(t/2)}{1+y^2/t^2}.
+\]
+Substitute $t^{-2}-\sigma^2=1/(4\sinh^2(t/2))$ and use $\sigma^2\le1/12$. The last inequality in (17) reduces to $\sinc^2(z)(1+z^2/3)\le1$ at $z=y/2$. For $z^2\ge3/2$ use $|\sin z|\le1$. Otherwise use the nonnegative upper bound $1-z^2/6+z^4/120$ for $\sinc z$ and expand. The script \texttt{dk/scalar.py} checks the polynomial after $z^2=(3/2)v/(1+v)$, as well as the rational moment bounds. Continuity handles $t=0$.
+
+\heading{11\quad The centered density inequality}
+Write
+\[
+ J_n=\int_{\RR}(1+s^2)^{-n/2}\,ds,\qquad
+ A_n=\int_{-\sqrt2}^{\sqrt2}(1-s^2/2)^n\,ds,\qquad
+ L_m=\int_{\RR}\Real(\phi(s)^m)\,ds .
+\]
+Tilting every summand by the \emph{same} $t$ multiplies the density of an $n$-fold sum at $y$ by $e^{-ty}/(\int_0^1 e^{-tv}dv)^n$. These factors cancel in (16). At the central argument $x=m\mu$ the tilted density is $L_m/(2\pi\sigma)$ by Fourier inversion. At the two neighboring arguments the tilted densities are at most $J_{m\pm2}/(2\pi\sigma)$ by (17). It is enough to prove
+\[
+ \frac{L_m}{J_m}>\frac m{m+2}\sqrt{\frac{(m-1)(m-2)}{m(m-3)}} ,
+ \qquad \frac{J_{m+2}J_{m-2}}{J_m^2}=\frac{(m-1)(m-2)}{m(m-3)}. \tag{18}
+\]
+
+\lead{A lower bound.} Put $g=\gamma^2$ and $B=1-s^2/2$. On $|s|\le\sqrt2$ let $a=\Real\phi(s)\ge B\ge0$. Taylor's formula along the line from $a$ to $\phi(s)$ gives
+\[
+ \Real(\phi(s)^m)\ge a^m-\tfrac12m(m-1)(\Imag\phi(s))^2|\phi(s)|^{m-2}.
+\]
+Convexity, the degree-six lower Taylor bound for cosine, and $\EE X^4\ge1+\gamma^2$ give
+\[
+ a^m\ge B^m+m B^{m-1}\left(\frac{(1+g)s^4}{24}-\frac{1024s^6}{720}\right).
+\]
+The fourth moment inequality follows by squaring $X^2-1-\gamma X$ and taking expectations. Outside this interval use the lower bound $-(s^6/8)(1+s^2)^{-m/2}$ for the real part.
+\newpage
+\heading{Exact constants and completion of the lemma}
+In the negative term involving $\Imag\phi$, use (17) and extend the integral of its majorant to the whole line. The substitutions $v=s^2/2$ and $v=s^2/(1+s^2)$ in the respective integrals give the beta integrals
+\[
+ A_m=\frac{\sqrt{2\pi}\,\Gamma(m+1)}{\Gamma(m+3/2)},\qquad
+ J_m=\frac{\sqrt\pi\,\Gamma((m-1)/2)}{\Gamma(m/2)} .
+\]
+With an extra factor $s^{2k}$ the corresponding values are
+$2^{k+1/2}\mathrm B(k+1/2,m+1)$ and $\mathrm B(k+1/2,(m-1)/2-k)$, respectively. In particular the identity in (18) follows. The previous bounds now give
+\[
+\begin{aligned}
+ \frac{L_m}{J_m}\ \ge\ &
+ \frac{A_m}{J_m}\left(1+\frac{1+g}{8(m+3/2)}
+      -\frac{1024}{48(m+3/2)(m+5/2)}\right)\\
+ &-\frac{5g}{24}\frac{m(m-1)(m-2)}{(m-3)(m-5)(m-7)(m-9)}
+       -\frac{15}{8(m-3)(m-5)(m-7)} . 
+\end{aligned}\tag{19}
+\]
+
+For clarity, put $Q_m=A_m/J_m$ and $q_m=1-9/(8(m-1))$. We have
+\[
+ \frac{Q_{m+2}}{Q_m}
+   =\frac{4m(m+1)(m+2)}{(m-1)(2m+3)(2m+5)}
+   \le\frac{q_{m+2}}{q_m}\quad (m\ge80).
+\]
+The comparison is obtained by multiplication of positive denominators. Since $Q_m/q_m\to1$ by the gamma ratio asymptotic, separately along both parities the ratio decreases to one. Thus $Q_m\ge q_m$.
+
+The parenthesis in (19) is positive for $m\ge80$. Replace $Q_m$ by $q_m$ and call the resulting right side $T_m(g)$. The program \texttt{dk/scalar.py} checks the last rational comparison of ratios and, for both $g=0,4$, the inequalities
+\[
+ T_m(g)>0,\qquad
+ (m+2)^2m(m-3)\,T_m(g)^2>m^2(m-1)(m-2).
+\]
+In each case it clears positive denominators, expands in powers of $m-80$, and checks a strictly positive constant and nonnegative remaining coefficients. The two endpoint bounds each give $T_m(g)$ greater than the right side of (18). Since $T_m$ is affine in $g$, the same conclusion holds for every $0\le g\le4$.
+
+This proves (18), hence (16) for all $m\ge80$. Together with the polynomial checks of Section 9 this completes the lemma. In (15) the limiting ratio is therefore strictly below one for all $m\ge3$.
+\newpage
+\heading{12\quad The square staircase}
+Sections 3--11 exclude any sequence of failures of the strict inequality in Theorem 1 with $R\to\infty$, other than $b=c=1$. In that case $M=N=m=j+1$, and degree $m$ occurs only at $w=m(m+1)/2$. We now use $m$ for the side of this square and set
+\[
+ G_p=\frac{g_{m-p}}{m!},\qquad 0\le p\le m.
+\]
+There is exactly one partition with $m$ sizes. To have $m-1$ sizes at this weight, one would need to replace the unique missing size by a single part of the same size. Hence $f_m=1$, $f_{m-1}=0$ and $G_0=G_1=1$.
+
+\lead{A two-term expansion.} For fixed $p\ge2$ we claim
+\[
+ G_p=\kappa_p m^{p-1}
+ \left(1+\frac{p^2+p-1}{2m}+O_p(m^{-2})\right). \tag{20}
+\]
+In particular $G_2\sim m/6$, so the reverse strict inequality at $m-1$ holds for large $m$. This completes Theorem 1. The correction term will also decide the equality case in (3).
+
+By (5),
+\[
+ h_{m-p}=\coef{pm-p(p-1)/2}
+ \frac{\prod_{r=-p+1}^{p}(1-q^{m+r})}{(q)_p^2}.
+\]
+For $v\to\infty$, partial fractions at $1$ and the other roots of unity give
+\[
+ \coef v\frac1{(q)_p^2}=\frac{1}{(p!)^2}
+ \left(\frac{v^{2p-1}}{(2p-1)!}
+   +\frac{p(p+1)}2\frac{v^{2p-2}}{(2p-2)!}\right)+O_p(v^{2p-3}).
+\]
+Indeed $(1-q)^{2p}/(q)_p^2$ starts at $(p!)^{-2}(1+p(p-1)(1-q)/2+\cdots)$ near one. All other pole orders are at most $2\fl{p/2}\le2p-2$.
+
+Select $\ell$ numerator terms of positive degree. For $\ell>p$ there is no contribution eventually, and $\ell=p$ contributes $O_p(1)$. For each $\ell<p$ the remaining index is $(p-\ell)m-p(p-1)/2$ minus the sum of the selected offsets $r$. That sum has average $\ell/2$. The coefficient of $m^{2p-1}$ after summation is $\kappa_p$ by (14). For $m^{2p-2}$ the sum is
+\[
+ \frac1{(p!)^2(2p-2)!}
+ \sum_{\ell<p}(-1)^\ell\binom{2p}{\ell}(p-\ell)^{2p-2}(p-\ell/2).
+\]
+Split the last factor as $p/2+(p-\ell)/2$. The first term vanishes by $S'_{2p}(p)=0$ and the second gives $(2p-1)\kappa_p/2$. Dividing by $\fall mp=m!/(m-p)!$ now proves (20).
+\newpage
+\heading{13\quad When the last step can rise}
+By Section 3 it remains to analyze the last three points of a line ending at degree $m$ in the square staircase. Suppose first that all entries of $d$ are nonnegative. The ratios $\rho_i=g_{i+1}/g_i$ decrease for $0\le i\le m-2$ and $\rho_{m-1}=1$. For a step of length $s$ in degree the $g$-ratio is the product of $s$ consecutive $\rho_i$. If all those in the penultimate step are at least one, the last product is at most the preceding one. The reciprocal factorial ratio cannot increase either. If any in the penultimate step is smaller than one, all in the last step are at most one, as is the reciprocal factorial ratio by $d\ge0$. In neither case can a strict final valley occur. This proves the same-sign assertions, including unimodality of $h_j$.
+
+\lead{Mixed directions.} Retain the notation $s,b,L$ of Theorem 2. For a middle point $u$ of degree $m-s$ with $u_i\ge|d_i|$ put
+\[
+ F_+(u)=\prod_i\frac{u_i!}{(u_i+d_i)!},\qquad
+ F_-(u)=\prod_i\frac{(u_i-d_i)!}{u_i!}.
+\]
+One has $F_+\le F_-$ by log-convexity of factorials. For $A=C(u-d)$, $B=C(u)$ and $C'=C(u+d)$, (2) gives
+\[
+ \frac{C'}B=\frac{F_+}{G_s},\qquad
+ \frac AB=\frac{G_{2s}}{G_s F_-},\qquad
+ \min\left(\frac AB,\frac{C'}B\right)\le\frac{\sqrt{G_{2s}}}{G_s}. \tag{21}
+\]
+For $d_i>0$ the corresponding factor of $F_+$ is at most $d_i!/(2d_i)!$. For $d_i=-t_i<0$ it is at most $u_i^{t_i}$. By weighted arithmetic--geometric mean and $\sum_{d_i<0} u_i\le m$,
+\[
+ F_+\le Lm^b . \tag{22}
+\]
+
+If $b\le s-2$ then $C'/B\to0$ uniformly by (20)--(22). For $b=s-1$ one has $s\ge2$. If $L\le\kappa_s$, the strictly positive first correction in (20) gives $C'/B<1$ eventually, also at equality.
+
+If $b=s-1$ and $L>\kappa_s$, make each positive-direction coordinate equal to $d_i$, put the zero-direction coordinates at zero and distribute the remaining sum in proportion to $t_i$ on the negative-direction coordinates. Rounding with bounded error to maintain the prescribed sum is possible. Then $F_+\sim Lm^b$ and $F_-\asymp m^b$. Thus $C'/B\to L/\kappa_s$ while $A/B\asymp m$. This attains the limiting upper bound from (22).
+\newpage
+\heading{The sharp growth rate when $b\ge s$}
+Now put
+\[
+ \beta=\frac{b-s+1/2}{b+s}\in(0,1),\qquad
+ c^{b+s}=\frac{\prod_{d_i<0}(t_i/b)^{t_i}}{\sqrt{\kappa_{2s}}},\qquad c>0 .
+\]
+Choose each positive-direction coordinate to be $\fl{c m^\beta}$ and each zero-direction coordinate to be zero. Distribute the remaining sum in the negative-direction coordinates as in Section 13. The latter have $u_i\sim(t_i/b)m$ because the positive-direction coordinates use $o(m)$ of the total. All active coordinates tend to infinity. Since the sum of the positive increments is $b+s$,
+\[
+ F_-\sim F_+\sim
+ \left(\prod_{d_i<0}(t_i/b)^{t_i}\right)c^{-(b+s)}m^{b-\beta(b+s)}
+ =\sqrt{\kappa_{2s}}\,m^{s-1/2}\sim\sqrt{G_{2s}} .
+\]
+The two ratios in (21) are therefore both asymptotic to the upper bound $\sqrt{G_{2s}}/G_s$. This is $\sqrt{\kappa_{2s}}\sqrt m/\kappa_s$ by (20) and $G_1=\kappa_1=1$. It proves the remaining assertion of (4), and completes Theorem 2.
+
+\heading{Scope and reproduction}
+Theorem 1 uses an asymptotic argument by contradiction. The exact finite certificates are for the uniform-sum inequality (16). They do not supply a cutoff for $R$. To reproduce them from the directory containing this note, use Python 3.10 or later with assertions enabled.
+\begin{verbatim}
+python dk/splines.py
+python dk/scalar.py
+\end{verbatim}
+The programs use integers and rational numbers from the standard library. Neither program needs a numerical Fourier transform or an optimization routine.
+
+\heading{References}\small
+\begin{enumerate}[label={\color{teal}\bfseries[\arabic*]},leftmargin=23pt,itemsep=4pt]
+\item J.~Dousse and B.~Kim, \href{https://arxiv.org/abs/1701.07915}{\emph{An overpartition analogue of $q$-binomial coefficients, II}}.\\arXiv:1701.07915v2 (2017), Theorem 2.2 and Conjecture 7.1.
+\item W.~J.~Keith, \href{https://doi.org/10.1142/S1793042120400151}{\emph{Restricted $k$-color partitions, II}}, International Journal of Number Theory \textbf{17} (2021), 591--601. See \href{https://arxiv.org/pdf/2001.08351\#page=2}{Conjecture 1}.
+\item \href{https://github.com/osvo/math-solutions/blob/73e321cfe17f7e6654d5c4959405e7dd04ba014b/mathdb/345259/Partitions.pdf}{\emph{Minimal obstructions in the colored partition array}}, companion note, Sections 2--5. It includes the thresholds for the examples of Principia and \href{https://mathdb.com/abs/2610.00772}{M.~Kang}.
+\item \href{https://github.com/osvo/math-solutions/blob/eaeb38e6adf2c32fc1f554d271f703e4895ab5cb/mathdb/345259/Over.pdf}{\emph{Unimodality of overpartitions in a rectangle}}, companion note on Conjecture 7.2 of [1].
+\item E.~R.~Canfield, S.~Janson and D.~Zeilberger, \href{https://arxiv.org/abs/0908.2089}{\emph{The Mahonian probability distribution on words is asymptotically normal}}, Adv. Appl. Math. \textbf{46} (2011), 109--124.
+\item S.~Melczer, G.~Panova and R.~Pemantle, \href{https://arxiv.org/abs/1805.08375}{\emph{Counting partitions inside a rectangle}}, arXiv:1805.08375.
+\end{enumerate}
+\end{document}
