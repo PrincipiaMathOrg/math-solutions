@@ -1,0 +1,160 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=26mm,headheight=15pt,headsep=9mm,footskip=13mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=0.95]{sourcesanspro}
+\usepackage{microtype,enumitem,booktabs,fancyhdr,xcolor}
+\definecolor{navy}{HTML}{142E49}
+\definecolor{teal}{HTML}{006B68}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\small\color{teal}\project}
+\fancyhead[R]{\sffamily\small\color{navy}Research note\enspace / \enspace December 2026}
+\fancyfoot[L]{\sffamily\small\color{navy}\shortname}
+\fancyfoot[R]{\sffamily\bfseries\small\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlist{leftmargin=*,itemsep=4pt,topsep=3pt,parsep=0pt}
+\newcommand{\heading}[1]{\par\addvspace{8pt}{\color{navy}\sffamily\bfseries\Large #1\par}\nopagebreak}
+\newcommand{\topline}[1]{{\color{navy}\sffamily\bfseries\fontsize{23}{25}\selectfont #1\par}\vspace{3pt}}
+\newcommand{\lead}[1]{\textcolor{teal}{\sffamily\bfseries #1}\enspace}
+\newcommand{\source}[2]{\href{#1}{#2}}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\fr}[1]{\{#1\}}
+\newcommand{\cl}[1]{\lceil #1\rceil}
+\newcommand{\ds}{\displaystyle}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\project}{PRINCIPIA MATH\enspace / \enspace MATHDB 358005}
+\newcommand{\shortname}{Gaussian products with independent shifts}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rc}{\operatorname{rc}}
+\newcommand{\ind}{\mathbf{1}}
+\hypersetup{pdftitle={Gaussian products with independent shifts},pdfsubject={MathDB 358005}}
+\begin{document}
+\topline{Gaussian products with independent shifts}
+Let $B(n,r)$ denote the Gaussian binomial $\genfrac{[}{]}{0pt}{}{n}{r}_q$, taken to be zero outside $0\le r\le n$. For integers $0\le k,t\le a<b$ consider the polynomial
+\[
+ F_{k,t}=B(a,k)B(a+b,b-t)-B(b,k)B(a+b,a-t).
+\]
+The diagonal $t=k$ is Conjecture 15 of Amdeberhan and Callan [1]. The Principia manuscript [2] proves that case by a positive expansion. We determine the precise threshold as the second shift varies, construct an injection on pairs of partitions and find every degree in which the difference is positive.
+
+\heading{The classification}
+\lead{Theorem 1.} Every coefficient of $F_{k,t}$ is nonnegative if and only if $k\le t$. When $t<k$ one has $[q^{a-k+1}]F_{k,t}=-1$.
+
+\lead{Theorem 2.} If $k=t=0$ then $F_{k,t}=0$. In the remaining cases with $k\le t$, the support is the integer interval $[d,K]$ with
+\[
+ d=\begin{cases}a+1& t=k>0,\\ a-t+1 & t>k,\end{cases}
+ \qquad K=k(a-k)+(b-t)(a+t).
+\]
+Both extreme coefficients are one. Page 4 gives a lower bound for every coefficient. In particular, for the original difference with $k\ge1$, the positive degrees are exactly
+\[
+               a+1,\ a+2,\ \ldots,\ ab+bk-2k^2 .
+\]
+
+\heading{Why a smaller shift fails}
+The polynomial $B(n,r)$ counts partitions in an $r$ by $(n-r)$ rectangle by size. Thus $B(b,k)-B(a,k)$ first differs from zero at degree $a-k+1$ when $k>0$. Only the one-part partition of that size is new. Put $P=B(a+b,b-t)$ and $Q=B(a+b,a-t)$. Both rectangles have each side at least $a-t$, so $P-Q$ vanishes through degree $a-t$. In
+\[
+ F_{k,t}=B(a,k)(P-Q)-\big(B(b,k)-B(a,k)\big)Q
+\]
+the first term therefore contributes nothing at degree $a-k+1$ if $t<k$, while $Q(0)=1$. This proves the negative assertion of Theorem 1.
+
+{\small\lead{Scope.} The family in Task 5 of [2] considered here has $N=a+b$, $u=b-t$, $v=a-t$. Tasks 2 and 4 concern the injection and support on the diagonal. The general triple $(N,u,v)$ and the unimodality question in Task 3 are outside these results.}
+\newpage
+\heading{A size-preserving injection}
+Encode a partition in an $r$ by $(n-r)$ rectangle by a word of length $n$ with $r$ ones. Read the parts in increasing order, including initial zeros. They specify the numbers of zeros preceding successive ones. This is reversible, and size becomes the number of pairs $01$ in order, denoted by $\wt$. Reverse-complementation $\rc$ preserves this weight.
+
+\lead{Encoding a product.} Use $(n,m)=(a,b)$ on the positive side and $(b,a)$ on the negative side. The input words $u,v$ have lengths $n,n+m$ with $k,m-t$ ones. The same reversible operations apply on either side.
+\begin{enumerate}[label=\textcolor{teal}{\bfseries\arabic*.}]
+\item Split $\rc(v)$ after $n$ letters. If the first block has $n-j$ ones, the second block $z$ has $s=t+j$. Reverse-complement the first block to obtain a word $w$ with $j$ ones.
+\item Split $w=xy$ with $|x|=k$, and let $i$ count the ones in $x$. Put $r=k+j-i$. The two splits contribute the cross weights $js$ and $(k-i)(j-i)$.
+\item At the zeros of $u$, insert the successive bits of $y$ in place of those zeros. The resulting word $U$ has $r$ ones. Record a tag word $T$ of length $r$ in their order, with a one for each original one of $u$ and a zero for each promoted position.
+\end{enumerate}
+The identity $\wt(u)+\wt(y)=\wt(U)+\wt(T)$ follows by separating the zeros of $u$ into remaining and promoted zeros. Remaining zeros before original ones or promoted positions contribute to $U$. Promoted positions before original ones contribute to $T$. Thus
+\[
+ \wt(u)+\wt(v)=E+\wt(x)+\wt(T)+\wt(U)+\wt(z),
+ \qquad E=js+(k-i)(j-i).
+\]
+To invert, the tags mark the original ones in $U$. Restore $u$ by keeping just those ones, and read the bits of $U$ at the other positions to recover $y$. Then $v=\rc(\rc(xy)z)$. The counts in $x,z$ recover $i,j$.
+
+\lead{Exchanging prefixes.} Suppose $k\le t$, so $r\le s$. On the negative side, order the two long blocks as $(z,U)$ of lengths $(a,b)$ with $(s,r)$ ones. If $s=r$ retain the pair. Otherwise find the first $h\le a$ where the first prefix has $s-r$ more ones than the second. Such an $h$ exists because the difference begins at zero, changes by at most one, and is at least $s-r$ at $a$.
+
+Swap the prefixes of length $h$. The suffixes have equal one-counts, so the total cross weight is unchanged. The resulting pair has counts $(r,s)$ and can be decoded on the positive side as $(U,z)$ with unchanged $x,T$. The inverse uses the first hit of $s-r$ by the second prefix count minus the first. Hence the unused positive pairs are exactly those with $r<s$ and no such hit for $0\le h\le a$. This proves Theorem 1.
+\newpage
+\heading{Full intervals for Gaussian Pascal minors}
+For $r\le s$ write $\Delta_{a,b}(r,s)=B(a,r)B(b,s)-B(a,s)B(b,r)$. The prefix exchange proves coefficientwise nonnegativity independently of the product encoding. It also applies to $a=b$.
+
+\lead{Lemma.} If $a<b$, $0\le r<s\le b$ and $r\le a$, the support of $\Delta_{a,b}(r,s)$ is exactly
+\[
+ [\delta,H],\qquad \delta=\max(0,a-s+1),\qquad H=r(a-r)+s(b-s).
+\]
+Both end coefficients equal one.
+
+\lead{Proof.} Every valid rectangle polynomial has full support from zero to its area, since one may fill complete rows followed by one partial row. Both extremes have coefficient one. This proves the claim if $s>a$. Otherwise the top degrees differ by $(b-a)(s-r)>0$. To see the lower endpoint use
+\[
+ \Delta_{a,b}(r,s)=B(a,r)\big(B(b,s)-B(a,s)\big)
+        -B(a,s)\big(B(b,r)-B(a,r)\big).
+\]
+The first difference starts at $\delta$ with coefficient one. The second starts later or is zero. When $r=0$ the surviving partitions in the larger rectangle have first part at least $\delta$. Starting with a row of length $\delta$, extend that row to width $b-s$, then fill each subsequent row in turn. Every size through $s(b-s)$ occurs.
+
+For $1\le r<s\le a$ use induction on $a$. Put $\Delta'=\Delta_{a-1,b-1}$. Applying $B(n+1,j+1)=B(n,j)+q^{j+1}B(n,j+1)$ in both rows gives
+\begin{align*}
+ \Delta_{a,b}(r,s)
+   &=\Delta'(r-1,s-1)+q^s\Delta'(r-1,s)\\
+   &\quad+q^r\Delta'(r,s-1)+q^{r+s}\Delta'(r,s).
+\end{align*}
+All terms are nonnegative. The third vanishes if $r=s-1$. By induction the first, second and fourth terms alone cover the intervals below.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Term & First degree & Last degree\\ \midrule
+First & $a-s+1$ & $(r-1)(a-r)+(s-1)(b-s)$\\
+Second & $a$ & $(r-1)(a-r)+s(b-s)$\\
+Fourth & $a+r$ & $H$\\ \bottomrule
+\end{tabular}
+\end{center}
+Indeed $(s-1)(b-s)\ge(s-1)(a-s+1)\ge a-1$, as the excess in the last inequality is $(s-2)(a-s)$. Also $s(b-s)\ge s(a-s+1)\ge a$ and $a-r\ge1$. The first interval reaches at least $a-1$ and the second at least $a+r-1$. This leaves no gap. \hfill$\square$
+
+The Lean proof uses this same row recursion. For $r=0$ its two terms are $\Delta'(0,s-1)+q^s\Delta'(0,s)$. For equal columns the minor is zero, so the recursion never needs a negative minor.
+
+\lead{Example.} Take $a=3,b=5,k=t=2$. The two products have degrees $17$ and $13$, respectively. The difference has support $[4,17]$. The first retained pair in the expansion on page 4 is $(j,i)=(1,1)$. It contributes $q^3 B(2,1)\Delta_{3,5}(2,3)$, whose first term is $q^4$.
+\newpage
+\heading{The coefficient bound and proof of Theorem 2}
+Put $r=k+j-i$, $s=t+j$ and $E=js+(k-i)(j-i)$. The encoding on page 2 gives
+\begin{equation}
+ F_{k,t}=\sum_{j=0}^{b}\ \sum_{i=0}^{\min(k,j)}
+       q^E B(r,k)B(k,i)\Delta_{a,b}(r,s).
+ \label{expansion}
+\end{equation}
+Assume $k\le t$. Keep precisely the indices with $r<s$, $r\le a$ and $s\le b$. All discarded terms vanish. For each retained pair set
+\[
+ L_{ji}=E+\delta,\qquad
+ U_{ji}=E+k(r-k)+i(k-i)+H .
+\]
+The lemma and multiplication of polynomials with full nonnegative intervals give
+\[
+ [q^v]F_{k,t}\ \ge\ \sum_{(j,i)\ {\rm retained}}\ind_{\{L_{ji}\le v\le U_{ji}\}} .
+\]
+For $k=t=0$ symmetry gives zero. Otherwise put $e=\ind_{\{k=t\}}$, $A=a-k$, $M=\min(a,b-t)$. The first retained pair is $(e,e)$ and gives $L_{ee}=d$. For $j\ge1$ we have $L_{ji}\ge js+\delta\ge a+1+(j-1)s$, so the first degree occurs only in that pair. Its coefficient is one. At the top the two products differ in degree by $(b-a)(2t-k)>0$, giving coefficient one at $K$.
+
+\lead{Covering the interval.} For $e\le j\le M$ use $i=\max(e,j-A)$. These pairs satisfy $i\le\min(k,j)$, $r=\min(k+j-e,a)<s$ and $s\le b$, so they are retained. Direct expansion gives
+\[
+ K-U_{ji}=(a-j)(b-t-j)+i(a-r).
+\]
+At $j=M$ the first product vanishes. The second does too, since $i=0$ or $r=a$ there. In particular when $e=1$ we have $M\ge A+1$. Write $L,U$ for the current endpoints and $L'$ for the next lower endpoint. For $j<M$ there are two cases.
+\begin{itemize}
+\item If $j<A+e$, the index $i=e$ stays fixed and $r<a$. Thus $L'-L=s+r+1-\ind_{\{s\le a\}}$. Since $b-s\ge\max(1,\delta)$,
+\[
+ U-L\ge r(a-r)+s(b-s)-\delta\ge r+s-\ind_{\{s\le a\}}.
+\]
+\item Otherwise $r=a$, $s>a$ and $i=j-A<k$. Now $i$ increases by one. Hence $L'-L=s+i+1$ and $U-L\ge i(k-i)+s(b-s)\ge i+s$.
+\end{itemize}
+In both cases $L'\le U+1$, proving full coverage. \hfill$\square$
+
+{\small\lead{Sources and verification.} [1] T. Amdeberhan and D. Callan, \href{https://doi.org/10.1216/rmj.2024.54.1527}{Gaussian inequality}, Rocky Mountain J. Math. 54 (2024), 1527--1534. [2] Principia Math in Progress, \href{https://github.com/PrincipiaMathOrg/math-solutions/blob/main/site-backup/mathdb-358005/mathdb-358005-solution.tex}{MathDB 358005}, 29 September 2026. The companion Lean file proves Theorem 1, the minor inequality and the expansion. The injection and Theorem 2 have written proofs here.}
+\end{document}
