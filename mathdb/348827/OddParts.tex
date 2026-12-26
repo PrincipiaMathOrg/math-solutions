@@ -1,0 +1,585 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=26mm,headheight=15pt,headsep=9mm,footskip=13mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=0.95]{sourcesanspro}
+\usepackage{microtype,enumitem,booktabs,fancyhdr,xcolor}
+\definecolor{navy}{HTML}{142E49}
+\definecolor{teal}{HTML}{006B68}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\small\color{teal}\project}
+\fancyhead[R]{\sffamily\small\color{navy}Research note\enspace / \enspace December 2026}
+\fancyfoot[L]{\sffamily\small\color{navy}\shortname}
+\fancyfoot[R]{\sffamily\bfseries\small\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlist{leftmargin=*,itemsep=4pt,topsep=3pt,parsep=0pt}
+\newcommand{\heading}[1]{\par\addvspace{8pt}{\color{navy}\sffamily\bfseries\Large #1\par}\nopagebreak}
+\newcommand{\topline}[1]{{\color{navy}\sffamily\bfseries\fontsize{23}{25}\selectfont #1\par}\vspace{3pt}}
+\newcommand{\lead}[1]{\textcolor{teal}{\sffamily\bfseries #1}\enspace}
+\newcommand{\source}[2]{\href{#1}{#2}}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\fr}[1]{\{#1\}}
+\newcommand{\cl}[1]{\lceil #1\rceil}
+\newcommand{\ds}{\displaystyle}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\project}{PRINCIPIA MATH\enspace / \enspace MATHDB 348827}
+\newcommand{\shortname}{Distinct polynomial parts and the odd subset-sum rows}
+\hypersetup{pdftitle={Positivity for distinct polynomial parts and sharp boundaries for odd subset sums},pdfsubject={Log-concavity, Jensen polynomials, Toeplitz minors and restricted fractional partitions}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ZZp}{\mathbb Z_{>0}}
+\newcommand{\HH}{\operatorname{He}}
+\newcommand{\scn}{\operatorname{sc}}
+\newcommand{\J}{\mathcal J}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\vphi}{\varphi}
+\newcommand{\e}{\mathrm e}
+\newcommand{\dsq}{\Delta}
+\begin{document}
+\topline{Positivity for distinct polynomial parts\\and sharp boundaries for odd subset sums}
+For $j\ge3$, put
+\[
+ A_j(z)=\prod_{i=1}^j(1+z^{2i-1})=\sum_{n=0}^{j^2} a_j(n)z^n,\qquad
+ f_j(k)=a_j(kj),\quad 1\le k\le j-1.
+\]
+A subset of the first $j$ positive odd integers contributes according to its sum. Hoelscher and Palsson [1] asked about the modes of the sampled sequence $f_j$. The solution in [2] follows from Pak and Panova [3] and a finite check. We study the four follow-up questions in [2]. The main finite conclusion is stronger than unimodality.
+
+\lead{Theorem 1 (sharp boundaries).} If $j\ge39$ and $279\le n\le j^2-279$, then
+\begin{equation}
+ a_j(n)^2>a_j(n-1)a_j(n+1). \label{e:sharp}
+\end{equation}
+Neither $279$ nor $39$ can be lowered with the other fixed. For arbitrary $j$ the sharp uniform boundary is $391$. In particular, the unrestricted number $\scn(n)$ of partitions into distinct odd parts is strictly log-concave at every $n\ge279$, and fails at $278$.
+
+\lead{Theorem 2 (sampled rows).} Among the rows $f_j$ only $j=6$ fails log-concavity. The only equality at an interior index occurs for $(j,k)=(10,5)$. Before the midpoint, let
+\[
+ m=\fl{j/2},\quad d_j(k)=f_j(k+1)-f_j(k)\quad (1\le k<m).
+\]
+All these differences are positive except $d_6(2)=-1$ and $d_{10}(4)=0$. For $j\ge4$ the smallest \emph{positive} difference is
+\[
+ \min_{d_j(k)>0} d_j(k)=
+ \begin{cases}
+ 1&j=8,\\
+ \scn(2j)-\scn(j)&j\ne8 .
+ \end{cases}
+\]
+Section 10 gives all ties and an explicit lower bound. Section 11 gives a local expansion for both coefficients and differences, including the final step to the center. Section 12 constructs an injection by pairing subsets within Boolean chains, then matching the remaining endpoints by rank. The comparison of endpoint counts uses our independent analytic proof.
+
+\newpage
+\heading{1\quad A uniform theorem for polynomial parts}
+Suppose $P\in\mathbb Q[x]$ has degree $D\ge1$, $w_i=P(i)\in\ZZp$ for every $i\ge1$, and $\gcd_{i\ge1}w_i=1$. Label the factors even if two initial weights coincide. Write
+\[
+ \prod_{i=1}^j(1+z^{w_i})=\sum_{n=0}^{T_j} c_j(n)z^n,\qquad T_j=\sum_{i=1}^j w_i.
+\]
+For an integer step $h\ge1$ define
+\[
+ (\LL_h c)(n)=c(n)^2-c(n-h)c(n+h),\qquad
+ \J_{r,h,n}(X)=\sum_{k=0}^r\binom rk c_j(n+kh)X^k.
+\]
+
+\lead{Theorem 3.} For every fixed $r\ge1$ there is a constant $M=M(P,r)$ with the following properties in \emph{every} row. Require that all the coefficient indices used in the statement under consideration belong to $[M,T_j-M]$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For $1\le s\le r$ and strictly increasing integer lists $(u_i)_{i=1}^s,(v_i)_{i=1}^s$,
+\[
+ \det[c_j(u_i-v_k)]_{i,k=1}^s>0.
+\]
+\item For every $h\ge1$ and $1\le s\le r$, the Jensen polynomial $\J_{s,h,n}$ has $s$ distinct negative real zeros.
+\item For every $h\ge1$ and $1\le s\le r$, the iterate $\LL_h^s c_j(n)$ is positive. This uses the original coefficients from $n-sh$ to $n+sh$ on that progression.
+\end{enumerate}
+The boundary is independent of the step, including steps that grow with the row. In particular, for fixed positive integers $a,b$, take the parts $a,a+b,\dots,a+(j-1)b$ and sample at multiples of $j$. The nonzero sampled row is eventually strictly log-concave, even if both available endpoints are retained. Section 5 locates its modes.
+
+\heading{Relation to earlier work}
+Odlyzko and Richmond [4] obtained unimodality outside a fixed boundary for a broad class including the integer-coefficient polynomial case above. Thus the basic eventual mode question has a classical route. Our argument uses the Fourier transform after exponential tilting, as in the general tradition of saddle-point estimates for partitions. The higher-order conclusions use a finite-difference limit for the tilted distribution. Hermite limits for Jensen polynomials appear in [5], and Ono [6] studies the related, different family of Gaussian multinomials. Here both the distance to a moving edge and the sampling step may vary.
+\newpage
+\heading{2\quad The tilted distribution and its Fourier tails}
+For $0<n<T_j$, choose the unique real $t$ solving
+\[
+ p_i=\frac1{1+\e^{tw_i}},\qquad \sum_{i\le j} w_i p_i=n.
+\]
+The sum decreases continuously from $T_j$ to zero. Let $S=\sum_{i\le j}w_i B_i$ for independent Bernoulli variables with probabilities $p_i$. Define $v_i=p_i(1-p_i)$, $\sigma^2=\sum v_i w_i^2$, and $\vphi(\theta)=\EE \e^{\ii\theta(S-n)}$. Exactly,
+\begin{equation}
+ \PP(S=n+k)=\frac{c_j(n+k)\e^{-t(n+k)}}{Z(t)},\qquad
+ Z(t)=\prod_{i\le j}(1+\e^{-t w_i}).
+ \label{e:tilt}
+\end{equation}
+Write $m_0=\min(n,T_j-n)$ and $L=\min(j,|t|^{-1/D})$, with $L=j$ at $t=0$. As $m_0\to\infty$, necessarily $L\to\infty$. Indeed bounded $j$ bounds $T_j$, and for $|t|$ bounded away from zero the mean on the nearer side is bounded by a convergent series. Since $w_i\asymp i^D$, we have
+\begin{equation}
+ m_0\asymp L^{D+1},\qquad \sigma^2\asymp L^{2D+1}\asymp m_0^\alpha,
+ \quad \alpha=2-\frac1{D+1},\qquad
+ \sum_i v_i w_i^3\ll L^{3D+1}. \label{e:size}
+\end{equation}
+On the first $\fl L$ positions the probabilities are bounded away from zero and one. Past $L$ the smaller probability is at most $\exp(-c(i/L)^D)$. These facts prove all estimates, by reflection if $t<0$. The Lyapunov ratio is $O(L^{-1/2})$, so $\vphi(u/\sigma)\to\e^{-u^2/2}$ for fixed $u$.
+
+\lead{Minor arcs.} For some fixed $c_0,c_1,c_2>0$ depending only on $P$,
+\begin{equation}
+ |\vphi(\theta)|\le
+ \begin{cases}
+  \exp(-c_1\sigma^2\theta^2)& |\theta|\le c_0 L^{-D},\\
+  \exp(-c_2 L)& c_0 L^{-D}\le|\theta|\le\pi
+ \end{cases} \label{e:tails}
+\end{equation}
+for large $L$. Indeed $|\vphi|\le\exp(-2\sum_i v_i\sin^2(w_i\theta/2))$. The first case follows by restricting to $i\le L$ and making $c_0$ small. To justify the second it suffices, with $N=\fl L$, to exclude sequences with
+\[
+ \|x\|\gg N^{-D},\qquad
+ N^{-1}\sum_{i\le N}\sin^2(\pi xP(i))\to0,
+\]
+where $\|x\|$ denotes distance to the nearest integer.
+
+\newpage
+\heading{3\quad Finite differences and Toeplitz minors}
+Suppose such a sequence exists. For some $\eta_N\to0$, all but $o(N)$ indices satisfy $\|xP(i)\|\le\eta_N$, by Markov's inequality. For each integer $1\le h\le N/(2D)$ one can choose $i\le N/2$ so that all $D+1$ positions $i,i+h,\ldots,i+Dh$ are good. At most $(D+1)o(N)$ starting points fail, uniformly in $h$. Taking the $D$th difference and writing $b=D!$ times the leading coefficient of $P$ (an integer by finite differences) gives
+\[
+ \|b h^D x\|\le 2^D\eta_N\qquad (1\le h\le N/(2D)).
+\]
+Thus $N^D\|bx\|\to0$. In fact if $h^D\|bx\|$ first exceeded $2^D\eta_N$, its value there would be at most $2^{2D}\eta_N<1/2$ for large $N$, a contradiction. Modulo one and along a subsequence, $x=a/b+o(N^{-D})$ for a fixed integer $a$. If $Q$ clears the coefficients of $P$, its values modulo $b$ have period $bQ$. Each residue class of the index modulo $bQ$ has positive frequency. Hence $b\mid aP(i)$ for all $i$, and the gcd condition forces $b\mid a$. This contradicts the lower bound on $\|x\|$ and proves \eqref{e:tails}.
+
+\lead{A local limit with arbitrary fixed differences.} Put $G(x)=\e^{-x^2/2}$ and $\Delta Q_k=Q_{k+1}-Q_k$. Fourier inversion and \eqref{e:tails} give $\sigma\PP(S=n)\to1/\sqrt{2\pi}$. In particular all coefficients sufficiently far from the ends are positive. For $h\ge1$, set $\lambda=h/\sigma$ and
+\[
+ Q_k=\frac{\PP(S=n+kh)}{\PP(S=n)}
+     =\frac{c_j(n+kh)}{c_j(n)}\e^{-t kh}.
+\]
+If $\lambda\to\ell<\infty$ then $Q_k\to G(k\ell)$ for every fixed integer $k$. More precisely, for fixed $r\ge0$,
+\begin{equation}
+ \lambda^{-r}\Delta^r Q_k\longrightarrow G^{(r)}(0)
+          \quad\text{if }\lambda\to0. \label{e:diff}
+\end{equation}
+The Fourier numerator after the substitution $u=\sigma\theta$ gains the factor
+$\e^{-\ii k\lambda u}((\e^{-\ii\lambda u}-1)/\lambda)^r$, bounded by $|u|^r$ and tending to $(-\ii u)^r$. The outer arc is negligible even with this polynomial weight, by \eqref{e:size} and \eqref{e:tails}. Gaussian domination proves \eqref{e:diff}.
+
+\lead{Consecutive minors.} Take $h=1$. Factor out $c_j(n)$ from each row and cancel the tilt between rows and columns. Applying successive forward differences from row and column zero to $[Q_{i-k}]_{0\le i,k<s}$ gives entries $(-1)^k\Delta^{i+k} Q_{-k}$ by determinant-preserving triangular operations. It follows that
+\begin{equation}
+ \det[c_j(n+i-k)]_{0\le i,k<s}
+ \ \sim\ c_j(n)^s\sigma^{-s(s-1)}\prod_{\ell=0}^{s-1}\ell!. \label{e:toeplitz}
+\end{equation}
+The limit determinant is that of the Gaussian moment matrix, since the row and column phases $(-\ii)^i$ and $\ii^k$ cancel. Its value is the product of the squared norms $\ell!$ of the monic probabilists' Hermite polynomials, by Gram orthogonalization.
+
+\newpage
+\heading{4\quad Higher positivity at every sampling step}
+\lead{From consecutive minors to arbitrary minors.} In any rectangle whose coefficient indices lie in the trimmed interval, \eqref{e:toeplitz} makes all solid minors through order $r$ positive after increasing $M$. We recall the elimination argument. Induct on order $s$, fixing consecutive columns $C$ and their first $s-1$ columns $C'$. To fill a gap in a row list with extreme rows $x<z$, pick a missing row $x<y<z$ and denote its $s-2$ existing interior rows by $T$. Write $[U,V]$ for a minor in increasing order. The determinant identity
+\[
+ [Txz,C][Ty,C']=[Txy,C][Tz,C']+[Tyz,C][Tx,C']
+\]
+follows by Laplace expansion, or by eliminating the common rows first. Here concatenation denotes sorted union. Both order-$s$ spans on the right are smaller. This proves positivity by induction on span. Transposing and repeating with arbitrary rows fixed fills the column gaps. Every rectangle between the extreme requested rows and columns stays in the allowed band. This proves Theorem 3(a).
+
+\lead{Steps smaller than the standard deviation.} Let $\lambda=h/\sigma\to0$ and fix $s$. Equations \eqref{e:tilt} and \eqref{e:diff} give the coefficientwise limit
+\begin{equation}
+ \frac{\J_{s,h,n}\big(\e^{-t h}(-1+\lambda X)\big)}
+      {c_j(n)\lambda^s}
+ \ \longrightarrow\ \HH_s(X). \label{e:jensen}
+\end{equation}
+Indeed the coefficient of $X^i$ on the left is
+$\binom si(-1)^{s-i}\lambda^{-(s-i)}\Delta^{s-i}Q_i$, with limit the corresponding coefficient in $\EE(X+\ii Z)^s$ for $Z$ standard normal. The Hermite zeros are simple and real. Coefficient convergence preserves a real zero in disjoint small intervals around them, and the original coefficients are positive.
+
+For the iterates use the same difference limits. Say that a family $F_k$ represents a smooth function $f$ at zero if $\lambda^{-a}\Delta^a F_k\to f^{(a)}(0)$ for every fixed $a,k$. Shifts preserve this property, and products obey it by the finite-difference product rule. The sequence $\Delta F/\lambda$ represents $f'$. Thus
+\[
+ \frac{F_k^2-F_{k-1}F_{k+1}}{\lambda^2}
+ =\frac{\Delta F_{k-1}}{\lambda}\frac{\Delta F_k}{\lambda}
+       -F_k\frac{\Delta^2 F_{k-1}}{\lambda^2}
+\]
+represents $(f')^2-ff''$. Starting with $G$, this operation sends $C\e^{-a x^2/2}$ to $a C^2\e^{-a x^2}$, positive at zero. Normalization and tilt only multiply each iterate by a positive geometric sequence. This proves (c) in the small-step regime.
+
+\newpage
+\heading{4.1\quad Comparable and large steps}
+Suppose $\lambda\to\ell\in(0,\infty)$. After the tilt and a further positive rescaling of the variable, the limiting Jensen polynomial is
+\[
+ F_s(z)=\sum_{k=0}^s\binom sk q^{k(k-1)/2}z^k,\quad q=\e^{-\ell^2}\in(0,1).
+\]
+Indeed $G(k\ell)=q^{k(k-1)/2}\e^{-k\ell^2/2}$. Put $R_s(x)=F_s(-x)$. Its zeros are positive and satisfy $r_i/q<r_{i+1}$. Starting with $R_1=1-x$, use
+\[
+ R_{s+1}(x)=R_s(x)-x R_s(qx).
+\]
+At $r_i$ and $r_i/q$ the new polynomial has sign $(-1)^i$. There is a zero in $(0,r_1)$, one in each $(r_i/q,r_{i+1})$, and one above $r_s/q$. These account for the degree, preserve the separation and prove simplicity. The limiting iterates are positive as well, since on $C\e^{-a k^2/2}$ the unit-step operation gives $C^2(1-\e^{-a})\e^{-a k^2}$.
+
+\lead{Steps larger than the standard deviation.} Suppose $h/\sigma\to\infty$ with $m_0\to\infty$. Throughout the relevant progression and intermediate integer positions the distance to the nearer endpoint is at most $m_0+rh$. By \eqref{e:toeplitz} with $s=2$ and \eqref{e:size}, the unit-step second difference of $-\log c_j$ is at least $c(m_0+rh)^{-\alpha}$ on every sufficiently trimmed interval. Sum with triangular weights of total mass $h^2$ to get
+\begin{equation}
+ \log\frac{c_j(u)^2}{c_j(u-h)c_j(u+h)}
+ \ \ge\ \frac{c h^2}{(m_0+rh)^\alpha}\ \longrightarrow\ \infty \label{e:large}
+\end{equation}
+at each required interior point. If $h\le m_0$ use $\sigma^2\asymp m_0^\alpha$. Otherwise use $\alpha<2$. The ratio divergence persists on taking $\LL_h$, since the new values are asymptotic to the old squares. Multiplying by fixed binomial coefficients also preserves divergence.
+
+For clarity, if $b_0,\ldots,b_s$ are the Jensen coefficients, the successive ratios $x_i=b_{i-1}/b_i$ have $x_{i+1}/x_i\to\infty$. At $-\sqrt{x_i x_{i+1}}$ the term of degree $i$ dominates the sum of the others for each $1\le i<s$. Including zero and the negative end of the real axis gives $s$ sign changes. The case $s=1$ is immediate. This proves (b) and (c) by subsequences, since any failure arbitrarily far from both ends would give a sequence in one of the three regimes just treated.
+\newpage
+\heading{5\quad Which progressions have separated peaks?}
+Take $a,b\in\ZZp$, $g=\gcd(a,b)$ and use normalized parts $P(i)=(a+(i-1)b)/g$. Sampling the original subset sums at multiples of $j$ leaves, after removal of forced zeros, the normalized step
+\[
+ h=\frac{j}{\gcd(j,g)},\qquad
+ \frac{T_j}{h}=\gcd(j,g)\left(\frac ag+\frac bg\,\frac{j-1}{2}\right).
+\]
+The distance of any non-endpoint sample to the nearer edge is at least $h/2$, as the right side is an integer or half-integer. It tends to infinity with $j$. Theorem 3 gives positivity and strict log-concavity on the interior samples. Below we justify retaining the endpoints too.
+
+\lead{More generally.} The same conclusion holds for any fixed positive integer-valued polynomial weights $P_0(i)$ of degree $D\ge1$, with $g$ the gcd of their values and $P=P_0/g$. The normalized polynomial has a binomial expansion
+$P(i)=\sum_{a=0}^D b_a\binom{i-1}{a}$ with $b_a\in\ZZ$ by finite differences. Therefore $T_j/j=\sum b_a\binom{j-1}{a}/(a+1)$. The distance to the endpoint of a non-endpoint sample is at least $h/(D+1)!$. All samples allowed by the gcd eventually occur.
+
+For $u=h$ or $2h$ we have $u\asymp j$ and $u<T_j/2$ for large $j$. By \eqref{e:size}, $t\downarrow0$ and $jt^{1/D}\to\infty$. With $c$ the leading coefficient of $P$ and $C=\int_0^\infty\log(1+\e^{-c x^D})\,\dd x$,
+\[
+ \log Z(t)\sim C t^{-1/D},\qquad
+ u\sim (C/D)t^{-1-1/D}.
+\]
+These are Riemann sums with mesh $t^{1/D}$ and integrable exponential tails. Integration by parts gives the factor $1/D$ in the second. Equations \eqref{e:tilt} and \eqref{e:diff}, including the estimate at the mean, now give
+\[
+ \log c_j(u)\sim (D+1)(C/D)^{D/(D+1)} u^{1/(D+1)} .
+\]
+Since $2>2^{1/(D+1)}$, $c_j(h)^2>c_j(2h)c_j(0)$ eventually. The other endpoint, if present, follows by complementation.
+
+Symmetry and strict interior log-concavity put the modes at the available multiples of $h$ closest to $T_j/2$. There are one or two, the latter adjacent in the nonzero row. The same rule applies on restricting to $1\le k\le j-1$ in the original scale, taking the closest available samples in that range. Thus no fixed positive $a,b$ retain separated peaks after deleting zeros. If forced zeros are kept, they can of course separate positive terms.
+\newpage
+\heading{6\quad Effective log-concavity for the odd weights}
+We now prove Theorem 1, beginning with the infinite range
+\[
+ 200\,000\le n\le j^2/2,\qquad w_i=2i-1.
+\]
+By symmetry this suffices away from both boundaries. We keep the notation of Section 2. Here $t\ge0$. Write
+\[
+ V_r=\sum_i v_i w_i^r,\quad \sigma^2=V_2,\quad
+ K_3=\sum_i v_i(1-2p_i)w_i^3,\quad
+ \rho=\frac{\max_i v_iw_i^2}{\sigma^2},\
+ \tau=\frac{K_3}{\sigma^3},\
+ \eps=\frac{V_4}{\sigma^4}.
+\]
+A convenient sufficient condition comes directly from Fourier inversion. With $P_k=\PP(S=n+k)$ we have
+\begin{equation}
+ 2P_0-P_{-1}-P_1=\frac2\pi\int_0^\pi\Re\vphi(\theta)(1-\cos\theta)\,\dd\theta.
+ \label{e:criterion}
+\end{equation}
+If this is positive then $P_0^2>P_{-1}P_1$ by the arithmetic--geometric mean inequality. The exponential tilt cancels, giving \eqref{e:sharp}. The following moment bounds are proved in Section 7:
+\begin{equation}
+ \sigma\ge4,\qquad \rho\le1/60,\qquad \tau\le0.29,\qquad \eps\le0.08 .
+ \label{e:conds}
+\end{equation}
+
+\lead{The phase at the mean.} Write $x=\sigma\theta$. For $0\le x\le3$ the squared modulus of each factor is $1-u_i$ with $u_i=2v_i(1-\cos(w_i\theta))\le\rho x^2<1$. Taking the continuous argument starting at zero gives
+\begin{equation}
+ |\vphi(\theta)|\ge\exp\!\left(-\frac{x^2}{2(1-\rho x^2)}\right),
+ \qquad
+ |\arg\vphi(\theta)|\le\frac{\tau x^3}{6(1-\rho x^2)} .
+ \label{e:phase}
+\end{equation}
+For the first inequality use $\log(1-u_i)\ge-u_i/(1-\rho x^2)$ and $\sum u_i\le x^2$. For the second, differentiation of the argument of the centered $i$th factor gives exactly
+\[
+ \frac{\dd}{\dd\theta}\arg\!\left(\e^{-\ii p_i w_i\theta}(1-p_i+p_i\e^{\ii w_i\theta})\right)
+ =-\frac{w_i v_i(1-2p_i)(1-\cos(w_i\theta))}
+          {1-2v_i(1-\cos(w_i\theta))}.
+\]
+Integrate using $1-\cos u\le u^2/2$ and $p_i\le1/2$. At $x=3$ the phase bound is below $1.54<\pi/2$, so the real part is nonnegative on this arc.
+
+For $0\le x\le3/2$, the modulus is at least $\e^{-90/77}$ and the phase is at most $u_*=(0.29)(27/8)/(6\cdot77/80)$. Since $\theta\le3/8$, $1-\cos\theta\ge0.49\theta^2$. Thus
+\begin{equation}
+ \sigma^3\int_0^{3/\sigma}\Re\vphi(\theta)(1-\cos\theta)\,\dd\theta
+ \ \ge\ 0.49\e^{-90/77}(1-u_*^2/2)\frac98>0.168 .
+ \label{e:core}
+\end{equation}
+
+\newpage
+\heading{6.1\quad The three outer arcs}
+Put $b=(15\sigma^2/(2V_4))^{1/2}$. For the moment let $b<d<0.01$, with $d$ chosen in Section 8. On the arc after $3/\sigma$ first use
+\[
+ |\vphi(\theta)|\le
+ \exp\!\left(-\frac{\sigma^2\theta^2}{2}+\frac{V_4\theta^4}{24}\right).
+\]
+This follows from $1-\cos u\ge u^2/2-u^4/24$. Since $b\sigma=\sqrt{7.5/\eps}>6$, the exponent is at most $-0.38x^2$ for $3\le x\le6$ and at most $-3x^2/16$ for $6\le x\le b\sigma$. Use $1-\cos\theta\le\theta^2/2$ and
+\[
+ \int_A^\infty x^2\e^{-c x^2}\,\dd x
+ \le \e^{-c A^2}\left(\frac A{2c}+\frac1{4c^2 A}\right)
+\]
+by integration by parts. Half the sum of the two bounds at $(c,A)=(0.38,3),(3/16,6)$ gives
+\begin{equation}
+ \sigma^3\int_{3/\sigma}^b |\vphi(\theta)|(1-\cos\theta)\,\dd\theta <0.085 .
+ \label{e:loc}
+\end{equation}
+
+\lead{Abel summation.} For $0<\theta<\pi$, monotonicity of the $v_i$ and the sum $\sum_{i\le l}\cos((2i-1)\theta)=\sin(2l\theta)/(2\sin\theta)$ give
+\[
+ |\vphi(\theta)|\le\exp\!\left(-V_0+\frac{v_1}{2\sin\theta}\right).
+\]
+Writing $I(U)=\sigma^3\int_U|\vphi(\theta)|(1-\cos\theta)\,\dd\theta$, we get
+\begin{align}
+ I([b,d])&\le \frac{\sigma^3 d^3}{6}\exp\!\left(-V_0+\frac{v_1}{2\sin b}\right),\label{e:first}\\
+ I([d,\pi-d])&\le 2\pi\sigma^3\exp\!\left(-V_0+\frac{v_1}{2\sin d}\right).\label{e:middle}
+\end{align}
+
+\lead{Odd weights at the opposite endpoint.} For $0\le u\le d$,
+\[
+ |1-p_i+p_i\e^{\ii w_i(\pi-u)}|^2
+ =\tanh^2(tw_i/2)+4v_i\sin^2(w_i u/2)
+ \le w_i^2(t^2+d^2)/4.
+\]
+Take any integer $1\le R\le j$ with $R\sqrt{t^2+d^2}\le1$. The first $R$ positive odds have average $R$, so the product of these factor moduli is at most $2^{-R}$ by arithmetic--geometric mean. Therefore
+\begin{equation}
+ I([\pi-d,\pi])\le 2d\sigma^3 2^{-R}. \label{e:endpt}
+\end{equation}
+
+\newpage
+\heading{7\quad Moment estimates and the cutoff}
+For a nonnegative unimodal function $F$ of maximum $M_F$, midpoint quadrature gives, for $t>0$,
+\begin{equation}
+ \left|t\sum_{i\le j}F((2i-1)t)-\tfrac12\int_0^{2jt}F(x)\,\dd x\right|\le tM_F .
+ \label{e:mid}
+\end{equation}
+The error for the integral on each cell of length $2t$ is at most $t$ times the variation there. Total variation is at most $2M_F$. Put $v(x)=\e^x/(1+\e^x)^2$. For $r>0$, $x^rv(x)$ is unimodal by its logarithmic derivative $r/x-\tanh(x/2)$. We use $v(x)\le\e^{-x}$ and
+\[
+ \max\frac{x}{1+\e^x}<0.3,\qquad \max x^r\e^{-x}<
+ \begin{cases}
+ 0.55&r=2,\\1.5&r=3,\\5&r=4.
+ \end{cases}
+\]
+The first maximum occurs where $(x-1)\e^x=1$ and has value $x-1<0.3$. The others occur at $x=r$.
+
+Since $n\le\sum_{i\ge1}(2i-1)\e^{-t(2i-1)}=\cosh t/(2\sinh^2t)$, we must have $t<1$ and then $t\le1/\sqrt n$. Applying \eqref{e:mid} to $x/(1+\e^x)$ and integrating its alternating exponential series gives
+\[
+ nt^2\le\pi^2/24+0.3 t<0.414,\qquad t<\bar t:=9/6250.
+\]
+For clarity the numerical lower integrals used below are
+\[
+\begin{array}{c|rrrr}
+ (r,a)&(2,2)&(2,3)&(2,4)&(4,2)\\ \hline
+ \tfrac12\int_0^a x^r v(x)\,\dd x\text{ exceeds}&0.1969&0.408&0.5824&0.415\\
+ \text{equal cells used}&200&200&400&100
+\end{array}
+\]
+Use the left endpoint for $x^r$ and the right for $v(x)$. The program \texttt{constants.py} verifies these lower sums by rational bounds for the exponential function.
+
+If $jt\ge1$, \eqref{e:mid} and the integrals yield the following bounds. Upper bounds also use $\int_0^\infty x^r\e^{-x}\,\dd x=r!$.
+\[
+\begin{array}{c|ccc}
+jt&[1,1.5)&[1.5,2)&[2,\infty)\\ \hline
+ t^3\sigma^2\text{ exceeds}&0.19&0.40&0.58\\
+ \eps\text{ at most}&9t/0.19&16t/0.40&13t/0.58^2\\
+ \tau^2\text{ at most}&9t/0.19&16t/0.40&3.01^2t/0.58^3
+\end{array}
+\]
+Indeed $\sigma^2\le1.001t^{-3}$, $0.4t^{-5}\le V_4\le13t^{-5}$, $K_3\le3.01t^{-4}$, and $\max v_i w_i^2\le0.55t^{-2}$. The first two columns use $V_4\le(2j)^2\sigma^2$ and $K_3\le 2j\sigma^2$. Substitution proves \eqref{e:conds} for $jt\ge1$.
+\newpage
+\heading{8\quad Closing the Fourier estimates}
+If $jt\le1$, use $v(2)>0.104$ and $j\ge\sqrt{400\,000}>632$. The exact sums of the second, third and fourth powers of the first $j$ odds are respectively $j(4j^2-1)/3$, $j^2(2j^2-1)$ and $j(48j^4-40j^2+7)/15$. Hence
+\begin{equation}
+ \begin{split}
+ 0.138 j^3\le\sigma^2\le j^3/3,\quad &0.312 j^5\le V_4\le0.8 j^5,\\
+ K_3\le0.194 j^4,\quad &\max_i v_iw_i^2\le j^2.
+ \end{split} \label{e:flat}
+\end{equation}
+Here $p(1-p)(1-2p)\le\sqrt3/18<0.097$. These bounds prove \eqref{e:conds} also at $t=0$ and throughout this range.
+
+It remains to bound \eqref{e:first}--\eqref{e:endpt}. We use $v_1\le1/4$, $\sin u\ge0.999u$ for $0\le u\le0.01$, and
+\[
+ V_0\ge\frac{\tanh(jt)}{4t}-\frac14
+\]
+by \eqref{e:mid}, with the continuous value at zero.
+
+\lead{If $jt\le1$}, take $d=5/j$ and $R=\fl{j/\sqrt{26}}$. By \eqref{e:flat} and $V_4\le4j^2\sigma^2$, we have $\sqrt{15/8}/j\le b<3/j$. Concavity of $\tanh$ on the positive axis gives $V_0\ge0.19j-0.25$. The three bounds together are at most
+\[
+ \frac{125}{18\sqrt3}j^{3/2}\e^{0.25-0.098j}
+ +\frac{2\pi}{3\sqrt3}j^{9/2}\e^{0.25-0.164j}
+ +\frac{10}{3\sqrt3}j^{7/2}2^{1-j/\sqrt{26}}<10^{-19}.
+\]
+Every term decreases from $j=632$ onward.
+
+\lead{If $jt\ge1$}, take $d=5t$, $R=\fl{1/(\sqrt{26}\,t)}$. The bounds in Section 7 give $b<5t$. In the three columns there, the respective lower bounds for $b/t$ are $\sqrt{5/6},\sqrt{15/32},\sqrt{87/260}$. For $t(V_0+1/4)$ they are $0.19,0.225,0.24$. Thus $V_0-v_1/(2\sin b)>0.0235/t-0.25$ and $V_0-v_1/(2\sin d)>0.1649/t-0.25$. The three contributions are bounded by the sum
+\[
+ \frac{125(1.002)}6 t^{-3/2}\e^{0.25-0.0235/t}
+ +2\pi(1.002)t^{-9/2}\e^{0.25-0.1649/t}
+ +10.02 t^{-7/2}2^{1-1/(\sqrt{26}t)} <0.042.
+\]
+All terms increase up to $\bar t$. The first is below $0.041$ there, and the other two are each below $10^{-25}$, by the rational certificate.
+
+Consequently the integral in \eqref{e:criterion}, before the factor $2/\pi$, exceeds $(0.168-0.085-0.042)/\sigma^3>1/(25\sigma^3)$. This proves strict log-concavity for the entire infinite range.
+
+\newpage
+\heading{9\quad A finite certificate for every remaining length}
+Let $N=200\,000$, $K=12\,000$. By symmetry we only need $279\le n\le\min(N,\fl{j^2/2})$ for $j\ge39$. Compute through $N+1$ by
+\begin{equation}
+ a_0(n)=\mathbf 1_{n=0},\qquad a_j(n)=a_{j-1}(n)+a_{j-1}(n-2j+1),
+ \label{e:rec}
+\end{equation}
+reading all negative indices as zero. For $39\le j\le K$, \texttt{verify\_boundary.c} checks \eqref{e:sharp} in this range, a total of $2\,312\,437\,476$ strict comparisons.
+
+\lead{Arbitrarily long products.} For $0\le n\le N+1$ define
+\[
+ U(n)=a_K(n)+(N+1)\max_{0\le u\le n-(2K+1)}U(u),
+\]
+taking an empty maximum as zero. For every $j>K$ one has $a_K(n)\le a_j(n)\le U(n)$. Condition on the largest selected part above $2K-1$. There are at most $N+1$ possible parts. After removing it the remaining degree is at most $n-(2K+1)$, so induction on $n$ proves the bound. The same program verifies all $199\,722$ sufficient comparisons
+\[
+ a_K(n)^2>U(n-1)U(n+1)\qquad (279\le n\le N).
+\]
+This reduces an unbounded range of lengths to a single pair of arrays.
+
+\lead{Arithmetic.} Counts use fourteen unsigned 64-bit words. Every addition and multiplication by a small integer checks the final carry. To certify $y^2>xz$, take a common power of two $B$ so the three quotients rounded down fit in 62 bits. Test
+\[
+ \fl{y/B}^2>\big(\fl{x/B}+\mathbf1_{B>1}\big)
+                  \big(\fl{z/B}+\mathbf1_{B>1}\big).
+\]
+The outer rounding makes every successful test rigorous. Both products fit in 128 bits. The computation stops at any overflow or inconclusive test.
+
+\lead{Sharpness and smaller rows.} The following triples are $(a_j(n-1),a_j(n),a_j(n+1))$, computed by \eqref{e:rec}:
+\[
+\begin{array}{rr|rrr}
+ j&n&a_j(n-1)&a_j(n)&a_j(n+1)\\ \hline
+ 28&390&1231111&1231409&1231745\\
+ 38&282&3098541&3185895&3275713\\
+ 140&278&6081309&6302880&6532529
+\end{array}
+\]
+Each middle square is strictly smaller than the product of the neighbors. The last triple is stable since the next odd part is $281$. The script \texttt{check\_rows.py} also checks all smaller rows $j<39$ for the uniform boundary $391$. Passing to $j>n$ in \eqref{e:sharp} gives the unrestricted assertion.
+\newpage
+\heading{10\quad Classification and the smallest positive gap}
+For $j\ge279$, all the sampled indices are in the interval of Theorem 1. Strict log-concavity passes to the equally spaced samples by multiplying consecutive coefficient ratios. For $3\le j<279$ the exact recurrence \eqref{e:rec} gives one negative determinant at $(j,k)=(6,3)$ and one zero at $(10,5)$. The two rows are
+\[
+ (1,3,2,3,1),\qquad (2,7,12,20,20,20,12,7,2).
+\]
+Symmetry now gives the signs of the forward differences before the center. To locate their minimum we need a quantitative lower bound at the center and a coarse comparison near the edge.
+
+\lead{A central gap.} For $j\ge391$ set $m=\fl{j/2}$ and $\Phi(\theta)=\prod_{i=1}^j\cos((2i-1)\theta/2)$. Fourier inversion gives
+\[
+ 2^{-j}d_j(m-1)=\frac1\pi\int_0^\pi \Phi(\theta)K(j\theta)\,\dd\theta,\qquad
+ K(x)=\begin{cases}
+ 1-\cos x& j\text{ even},\\
+ \cos(x/2)-\cos(3x/2)& j\text{ odd}.
+ \end{cases}
+\]
+On $[0,1/j]$ the integrand is nonnegative and $K(j\theta)\ge (j\theta)^2/3$. On $[0,j^{-3/2}]$, $\Phi(\theta)\ge1-\theta^2\sum_i(2i-1)^2/8\ge5/6$. For $\theta\ge1/j$ use
+\[
+ |\Phi(\theta)|\le
+ \exp\!\left(-\frac j4+\frac{\sin(2j\theta)}{8\sin\theta}\right)\le\e^{-j/9}.
+\]
+The last numerator is nonpositive on $[\pi-1/j,\pi]$, and elsewhere on this arc $\sin\theta\ge0.99/j$. The endpoint value follows by continuity. Therefore
+\begin{equation}
+ 2^{-j}d_j(m-1)\ge\frac5{54\pi}j^{-5/2}-2\e^{-j/9}
+ >\frac1{50j^{5/2}}. \label{e:centralgap}
+\end{equation}
+
+\lead{An edge comparison.} The unrestricted bound $\scn(u)\le\e^{\sqrt{2u}}$ follows at once from
+\[
+ \log\prod_{i\ge1}(1+\e^{-(2i-1)t})\le\frac1{2\sinh t}\le\frac1{2t}
+\]
+by taking $t=1/\sqrt{2u}$ for $u>0$. Put $l=\fl{\sqrt{32j}}$. At least $2^{l-1}$ subsets of the first $l$ odds have sum at most $l^2/2\le16j$. Of these, at most $391\e^{\sqrt{780}}<2^{l-2}$ have sum below $391$. On $[391,16j]$ the coefficients of $A_j$ increase by Theorem 1 and symmetry. Thus
+\begin{equation}
+ f_j(16)\ge\frac{2^{l-2}}{16j+1},\qquad
+ f_j(2)\le\e^{2\sqrt j},\qquad f_j(16)\le\e^{\sqrt{32j}}. \label{e:edge}
+\end{equation}
+
+\newpage
+\heading{10.1\quad Comparing all gaps with the first}
+For $j\ge391$, \eqref{e:centralgap} and \eqref{e:edge} imply
+\begin{equation}
+ f_j(m)>2^{m-16} f_j(16),\qquad
+ f_j(16)>50j^{5/2} f_j(2). \label{e:two}
+\end{equation}
+Here are elementary margins. Writing $x=\sqrt j$, it suffices to check
+\begin{align*}
+ (x^2/2+16)\log2&>\sqrt{32}\,x+\log50+5\log x,\\
+ (\sqrt{32}\,x-3)\log2&>2x+\log(16x^2+1)+\log50+5\log x.
+\end{align*}
+The differences are positive at $x=19$ and increase for $x\ge19$, by differentiation. At $19$ one may use $\log 2>0.69$, $5.65<\sqrt{32}<5.66$, $\log19<3$, $\log50<4$ and $\log5777<9$.
+
+Let $R_k=f_j(k+1)/f_j(k)$. These ratios decrease. The first inequality of \eqref{e:two} forces $R_{16}>2$ by taking the geometric mean of $R_{16},\ldots,R_{m-1}$. Thus $d_j(k)>f_j(2)$ for $2\le k\le16$. For $16\le k<m$,
+\[
+ d_j(k)=f_j(k)(R_k-1)\ge
+ f_j(16)\frac{d_j(m-1)}{f_j(m-1)}
+ >\frac{f_j(16)}{50j^{5/2}}>f_j(2).
+\]
+This proves uniqueness of the first minimum for $j\ge391$. It also gives $d_j(k)>f_j(k)/(50j^{5/2})$ throughout $1\le k<m$. Since the first omitted part is $2j+1$, $d_j(1)=\scn(2j)-\scn(j)$.
+
+\lead{All ties and exceptions.} The program \texttt{check\_rows.py} checks $4\le j\le390$. The complete list of cases in which the minimizing positive gap is not unique at $k=1$ is
+\[
+ \begin{array}{r|rrrrr}
+  j&7&8&10&12&14\\ \hline
+  \text{positive minimum}&2&1&5&8&13\\
+  \text{indices }k&1,2&3&1,2&1,5&1,6
+ \end{array}
+\]
+For $j=6$ the only positive difference before the center is $d_6(1)=2$.
+
+\lead{Asymptotic size.} For the unrestricted odd product, midpoint summation gives $\log Z(t)=A/t+O(t)$ and $\EE S=A/t^2+O(1)$ with $A=\pi^2/24$. Also $\sigma^2\sim2A/t^3$. The midpoint errors follow by bounding each cell error by its squared length times the integral of the absolute second derivative, applied to $\log(1+\e^{-x})$ and $x/(1+\e^x)$. The variance integral follows by parts. For $u=j,2j$ take the product through $j$ factors instead, with the same estimates at $t=\sqrt{A/u}$ since the tails are exponentially small in $\sqrt j$. The local limit at distance $O(1)$ from the mean therefore gives
+\[
+ \scn(u)\sim\frac{\e^{\pi\sqrt{u/6}}}{2^{7/4}3^{1/4}u^{3/4}},\qquad
+ d_j(1)\sim\frac{\e^{\pi\sqrt{j/3}}}{2^{5/2}3^{1/4}j^{3/4}}.
+\]
+\newpage
+\heading{11\quad Central coefficients and differences}
+For the symmetric product put
+\[
+ \sigma^2=\frac{j(4j^2-1)}{12},\qquad y=\frac{j(k-j/2)}{\sigma},
+ \qquad \lambda=\frac{j}{\sigma},\qquad W_a=\sum_{i=1}^j(2i-1)^a.
+\]
+Write $\gamma=W_4/(192\sigma^4)$ and $\eta=W_6/(2880\sigma^6)$. Thus $\gamma\sim3/(20j)$ and $\eta\sim3/(35j^2)$. With the probabilists' Hermite polynomials, let
+\[
+ B_j(y)=\e^{-y^2/2}\left(1-\gamma\HH_4(y)+\eta\HH_6(y)
+                      +\tfrac12\gamma^2\HH_8(y)\right).
+\]
+For all sample points, uniformly in absolute error,
+\begin{equation}
+ \frac{\sqrt{2\pi}\,\sigma}{2^j} f_j(k)=B_j(y)+O(j^{-3}). \label{e:edgeworth}
+\end{equation}
+For $k<m$ put $v=(j/2-k-1/2)\lambda>0$. For each fixed $K>0$, uniformly when $v\le K$,
+\begin{equation}
+ \frac{\sqrt{2\pi}\,\sigma}{2^j}d_j(k)=
+ v\lambda \e^{-v^2/2}\left(1+\frac{\lambda^2}{24}(v^2-3)
+             -\gamma(v^4-10v^2+15)+O_K(j^{-2})\right).
+ \label{e:difasym}
+\end{equation}
+The factor $v$ in the error control matters on the last step, when $v$ is of order $j^{-1/2}$. In particular $d_j(m-1)$ is asymptotic to
+\[
+ \frac{3\sqrt3}{\sqrt{2\pi}}\frac{2^j}{j^{5/2}}
+ \begin{cases}1/2&j\text{ even},\\1&j\text{ odd}.\end{cases}
+\]
+
+\lead{Proof.} Fourier inversion at tilt zero gives the integral of $\Phi(u/\sigma)\e^{-\ii uy}/\sqrt{2\pi}$ over $[-\pi\sigma,\pi\sigma]$. On $|u|\le j^{1/20}$, Taylor's theorem for $\log\cos$ yields
+\[
+ \log\Phi(u/\sigma)=-u^2/2-\gamma u^4-\eta u^6+O(j^{-3}u^8).
+\]
+After exponentiation the discarded error is bounded by $C j^{-3}(1+|u|^{12})\e^{-u^2/2}$ there. Outside this range the contribution is smaller than any inverse power of $j$ by \eqref{e:tails}, also after multiplication by $u$ or $u^2$. Inverting the three correction terms proves \eqref{e:edgeworth}. The error is the restriction of an even smooth function with its first two derivatives also $O(j^{-3})$.
+
+Subtract the two values at $v-\lambda/2$ and $v+\lambda/2$. For an even error with second derivative bounded by $E$, this difference has magnitude at most $E v\lambda$, by integrating its derivative or reflecting about zero. Use $(G\HH_s)'=-G\HH_{s+1}$ and expand the symmetric difference of $G$ through the cubic term. On $[0,K]$ the differentiated Taylor remainder is $O_K(\lambda^5)$ and the difference vanishes at zero, giving \eqref{e:difasym}.
+
+\newpage
+\heading{12\quad An explicit injection and the unmatched subsets}
+For $1\le k<m$ the following algorithm maps subsets of sum $kj$ to distinct subsets of sum $(k+1)j$ when $j\ne6,10$. In fact it works whenever $d_j(k)\ge0$. It first matches locally, with no counting, and then uses a canonical order on unmatched subsets.
+
+\lead{Boolean chains.} In a word of zeros and ones, scan from the left and match each zero with the most recent still available one, if any. The free positions read $0\cdots01\cdots1$. Raising changes the last free zero into a one, lowering changes the first free one into a zero. A required position may be absent. The matched pairs are unchanged by either operation. Indeed matched intervals contain only matched symbols, and deleting them leaves the free word, on which the assertion is immediate. The two operations are inverse along each chain. This is the standard parenthesis construction [7].
+
+\lead{Even $j$.} Write $j=2p$. Pair positions $i,i+p$ for $1\le i\le p$ in their natural order. Freeze empty and fully occupied pairs. Read the remaining pairs as zeros for the smaller choice and ones for the larger. Raising adds $j$ to the sum. The inverse is lowering in the same active pairs.
+
+\lead{Odd $j$.} Write $j=2p+1$. Set aside the middle part $j$, and pair positions $i,j+1-i$, whose weights sum to $2j$. Freeze the singleton pairs, retaining their choices. An empty pair is a zero and a full pair a one. If the middle part is absent, insert it. Otherwise remove it and raise the word. The net change is $j$ in both cases. A target containing the middle part has the unique local inverse obtained by deleting it. A target without it requires lowering and then reinserting it.
+
+\lead{Completing the map.} Let $U$ be the unmatched sources and $V$ the targets with no local inverse. For even $j$, these are the tops and bottoms of chains at the two prescribed sums. For odd $j$ the tops must contain the middle part and the bottoms must omit it. Thus
+\begin{equation}
+ d_j(k)=|V|-|U|. \label{e:unmatched}
+\end{equation}
+Within each list, sort the pairs lexicographically by the alphabet empty, lower, upper, full. Send the $i$th element of $U$ to the $i$th element of $V$. The sign established in Section 10 guarantees availability. The missing images are precisely the final $d_j(k)$ bottom elements. At $(6,2)$ the reversed inequality makes an injection impossible.
+
+Ranks and inverse ranks can be evaluated without listing all subsets. Count completions recursively by the next pair, remaining sum, number of free ones and whether a free zero has appeared. At the end accept the required sum and endpoint condition. There are polynomially many states. The implementation in \texttt{injection.py} includes this procedure.
+
+This identifies the residual comparison left by the local map. Its proof of nonnegativity uses Section 10, independently of [3]. A local matching of the remaining endpoints proving their inequality by combinatorics alone would strengthen the result.
+\newpage
+\heading{Sources and verification guide}
+\begin{enumerate}[label={[\arabic*]},itemsep=6pt]
+\item Z. Hoelscher and E. A. Palsson,
+\href{https://arxiv.org/abs/2011.14502}{\emph{Counting restricted partitions of integers into fractions}}, PUMP Journal of Undergraduate Research \textbf{3} (2020), 277--307, Conjecture 1.0.4. See also Z. Hoelscher, \href{https://arxiv.org/abs/2102.07083}{\emph{Semicomplete arithmetic sequences, division of hypercubes, and the Pell constant}}, Conjecture 1.5.
+\item Principia Math in Progress, \href{https://github.com/PrincipiaMathOrg/math-solutions/blob/a1b33719539381f690f2658716ce496d796bd7c9/site-backup/mathdb-348827/mathdb-348827-solution.tex}{\emph{The unique bimodal restricted fractional-partition sequence}}, MathDB 348827. The original note already settles unimodality with the unique exception $j=6$. The present work addresses Tasks 2--5.
+\item I. Pak and G. Panova, \href{https://arxiv.org/abs/1304.5044}{\emph{Unimodality via Kronecker products}}, Journal of Algebraic Combinatorics \textbf{40} (2014), 1103--1120, Theorem 5.2. This supplies the strict unimodality result used by [2].
+\item A. M. Odlyzko and L. B. Richmond,
+\href{https://doi.org/10.1016/S0195-6698(82)80010-3}{\emph{On the unimodality of some partition polynomials}}, European Journal of Combinatorics \textbf{3} (1982), 69--84. Their almost-unimodality theorem covers many sequences beyond arithmetic progressions.
+\item M. Griffin, K. Ono, L. Rolen and D. Zagier,
+\href{https://arxiv.org/abs/1902.07321}{\emph{Jensen polynomials for the Riemann zeta function and other sequences}}, Proceedings of the National Academy of Sciences \textbf{116} (2019), 11103--11110. We use the probabilists' scaling of the Hermite limit.
+\item K. Ono, \href{https://arxiv.org/abs/2511.02628}{\emph{Hermite--Jensen limits and $d$ log-concavity of $q$-multinomials}}, arXiv:2511.02628. The product in Theorem 3 counts labelled subsets of polynomially growing weights.
+\item C. Greene and D. J. Kleitman, \href{https://doi.org/10.1016/0097-3165(76)90077-7}{\emph{The structure of Sperner $k$-families}}, Journal of Combinatorial Theory, Series A \textbf{20} (1976), 41--68. We use the symmetric-chain rule on active pairs.
+\end{enumerate}
+
+\heading{What must be checked computationally}
+The proof of Theorem 3 is analytic. The explicit boundaries in Theorem 1 and the small cases of Theorem 2 use the following reproducible computations.
+
+\begin{itemize}
+\item \texttt{constants.py} bounds the numerical estimates in Sections 6--8 using rational Taylor bounds with a geometric majorant for the exponential tail.
+\item \texttt{verify\_boundary.c} certifies the two finite arrays of comparisons in Section 9. It has no external inputs.
+\item \texttt{check\_rows.py} checks smaller lengths, witnesses and ties with independent arbitrary-precision integers. \texttt{injection.py} exercises the maps and their inverse on finite rows as a separate implementation check.
+\end{itemize}
+The accompanying README gives the build commands. This is an AI-assisted written proof with executable integer checks. It has not been formally verified in a proof assistant or peer reviewed by a journal.
+\end{document}
