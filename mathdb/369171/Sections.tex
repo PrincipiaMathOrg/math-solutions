@@ -1,0 +1,583 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=26mm,headheight=15pt,headsep=9mm,footskip=13mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=0.95]{sourcesanspro}
+\usepackage{microtype,enumitem,booktabs,fancyhdr,xcolor}
+\definecolor{navy}{HTML}{142E49}
+\definecolor{teal}{HTML}{006B68}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\small\color{teal}\project}
+\fancyhead[R]{\sffamily\small\color{navy}Research note\enspace / \enspace December 2026}
+\fancyfoot[L]{\sffamily\small\color{navy}\shortname}
+\fancyfoot[R]{\sffamily\bfseries\small\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlist{leftmargin=*,itemsep=4pt,topsep=3pt,parsep=0pt}
+\newcommand{\heading}[1]{\par\addvspace{8pt}{\color{navy}\sffamily\bfseries\Large #1\par}\nopagebreak}
+\newcommand{\topline}[1]{{\color{navy}\sffamily\bfseries\fontsize{23}{25}\selectfont #1\par}\vspace{3pt}}
+\newcommand{\lead}[1]{\textcolor{teal}{\sffamily\bfseries #1}\enspace}
+\newcommand{\source}[2]{\href{#1}{#2}}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\fr}[1]{\{#1\}}
+\newcommand{\cl}[1]{\lceil #1\rceil}
+\newcommand{\ds}{\displaystyle}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\project}{PRINCIPIA MATH\enspace / \enspace MATHDB 369171}
+\newcommand{\shortname}{The critical power for sections of geometric sums}
+\hypersetup{pdftitle={The critical power for sections of geometric sums},pdfsubject={MathDB 369171. Fractional powers and asymptotic zeros}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\la}{\lambda}
+\newcommand{\tv}{\operatorname{TV}}
+\newcommand{\disk}{\overline{\mathbb D}}
+\newcommand{\ar}{a_\ast}
+\newcommand{\up}{a_+}
+\newcommand{\rrho}{\mathcal R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cc}{\mathbb C}
+\newcommand{\gm}{\Gamma}
+\begin{document}
+\topline{The critical power for Taylor\\sections of geometric sums}
+For $q\ge1$, $n\ge0$ and $a>0$, let $S_{n,q,a}$ be the Taylor polynomial through degree $n$ of
+\[
+ f_{q,a}(z)=(1+z+\cdots+z^{q-1})^a,
+ \qquad f_{q,a}(0)=1.
+\]
+Use the analytic branch at zero. Write $\ar=0.6411857445\ldots$ for the unique positive solution of $\ar 2^{\ar}=1$. Our main result is the following sharp threshold.
+
+\lead{Theorem 1.} All the polynomials $S_{n,q,a}$ are zero-free on the closed unit disk, simultaneously for every $q,n$, if and only if $0<a\le\ar$. Throughout this range,
+\begin{equation}
+ \Re\big((1-z)^a S_{n,q,a}(z)\big)>0\quad (|z|\le1,\ z\ne1),
+ \qquad S_{n,q,a}(1)>0. \label{eq:positive}
+\end{equation}
+The endpoint is included. For example, exponent $16/25$ works for every section, whereas $13/20$ fails already in the family $n=q$ with $q$ even and large.
+
+\heading{1\quad Context and further results}
+Kovalev [1] proposed the square-root conjecture. Principia [2] proved it by an ordered signed beta density. Davis [3] established the range $0<a\le1/2$, derived the sharp coefficient-segment norm and recorded the obstruction for $a>\ar$. The missing sufficiency interval in [3] is $1/2<a\le\ar$. We close it by estimating variation distances between beta laws for $\lfloor n/q\rfloor\ge2$ and treating the first block by a separate complex ratio inequality.
+
+The remainder of this note treats the other questions in [2] for $a=1/2$. Let $R_{n,q}$ denote the least modulus of any zero, with value $+\infty$ for a constant polynomial.
+\begin{itemize}
+\item Section 5 gives explicit lower bounds on the unit circle and $R_{n,q}>1+1/(5\,000\,000(n+1))$. The scale $1/n$ is sharp.
+\item Sections 6--8 give a two-term description of nearby zeros, uniform as $n/q\to\infty$. In particular $n\log R_{n,q}\to0.85403\ldots$ for $q\ge2$ in this regime. We also describe the transition when $\lfloor n/q\rfloor$ stays bounded.
+\item Section 9 identifies all extremizers for the sharp segment inequality and computes the leading deficit from its limiting norm, uniformly as $n/q\to\infty$.
+\end{itemize}
+The statements are about complex zero-freeness. Positivity of the unweighted real part of $S_{n,q,1/2}$ on the circle is a different question, with counterexamples [4].
+
+\newpage
+\heading{2\quad Two integral formulas for the remainder}
+Throughout Sections 2--4 let $0<a<1$, $\beta=1-a$, $M=\lfloor n/q\rfloor$, $r=n-qM$ and $S_n=S_{n,q,a}$. Normalize the two binomial series by
+\[
+ c_k=\frac{(a)_k}{k!},\quad C_l(z)=\sum_{k=0}^l c_kz^k,\quad
+ A_l=C_l(1)=\frac{(1+a)_l}{l!},\quad
+ (1-z)^a=1-\sum_{j\ge1}b_jz^j .
+\]
+Here $(v)_k$ is the rising factorial. Direct binomial identities give
+\begin{equation}
+ B_M=1-\sum_{j=1}^M b_j=\frac{(\beta)_M}{M!},\qquad
+ b_j=\frac{a B_{j-1}}j,\qquad
+ \sum_{j=1}^M j b_j=\frac{a}{1-a}M B_M. \label{eq:masses}
+\end{equation}
+In particular each $b_j$ is positive. Convolution gives
+\begin{equation}
+ S_n=C_n-\sum_{j=1}^M b_j z^{qj}C_{n-qj},\qquad
+ S_n(1)\ge A_n B_M>0. \label{eq:convol}
+\end{equation}
+
+Write $V_l(z)=(1-z)^a C_l(z)=1-z^{l+1}U_l(z)$. We will use two forms of $U_l$,
+\begin{align}
+ U_l(z)&=\int_0^1p_l(t)u_z(t)\,\dd t,
+ &p_l(t)&=aA_l t^l(1-t)^{a-1},\qquad
+ u_z(t)=\left(\frac{1-t}{1-tz}\right)^\beta ,\label{eq:prob}\\
+ U_l(z)&=(1-z)^a\int_0^1\frac{t^{l+1}}{1-tz}\,\dd\mu_a(t),
+ &\mu_a&=\operatorname{Beta}(a,1-a).\label{eq:moment}
+\end{align}
+The first follows by integrating $-V_l'=aA_l z^l(1-z)^{a-1}$ along a radius. Each $p_l$ integrates to one. The second follows from the moments $\int t^k\,\dd\mu_a=c_k$ by summing the series tail. Both formulas extend to the unit circle away from $1$, and by analytic continuation to the slit plane $\cc\setminus[1,\infty)$. We use principal powers there. In \eqref{eq:prob}, $U_l(1)=1$ by continuity from the disk.
+
+\lead{The ordered-kernel inequality.} For $|z|\le1$ and $0\le s\le t<1$,
+\begin{equation}
+ |2u_z(t)-u_z(s)|\le |u_z(s)|\le1. \label{eq:disk}
+\end{equation}
+The last bound is strict when $s>0$ and $z\ne1$. To check the first, set $v=1-z$, $x=s/(1-s)$, $y=t/(1-t)$ and $d=(1+xv)/(1+yv)$. Then
+\[
+ \Re d-|d|^2=\frac{(y-x)(\Re v+x|v|^2)}{|1+yv|^2}\ge0.
+\]
+Hence $|\arg d|<\pi/2$ and $|d|\le\cos(\arg d)$. Concavity of $\log\cos$ gives $|d|^\beta\le\cos(\beta\arg d)$. The quotient $u_z(t)/u_z(s)=d^\beta$ therefore lies in the disk with diameter $[0,1]$. This proves \eqref{eq:disk} and also $|U_l(z)|<1$ on the closed disk away from $1$.
+\newpage
+\heading{3\quad A variation bound beyond the first block}
+Let $G_M(w)=1-\sum_{j=1}^M b_j w^j$. By \eqref{eq:convol} and \eqref{eq:prob},
+\begin{equation}
+ (1-z)^a S_n(z)=G_M(z^q)-z^{n+1}D(z),\qquad
+ D=\int_0^1 h(t)u_z(t)\,\dd t,\quad
+ h=p_n-\sum_{j=1}^M b_j p_{n-qj}. \label{eq:main}
+\end{equation}
+On the closed disk $\Re G_M(z^q)\ge B_M$. Thus $|D|<B_M$ away from $1$ suffices. For $M=0$ this follows from $|U_n|<1$.
+
+\lead{The signed-density test.} For $M\ge1$, the ratio
+$h(t)/p_n(t)=1-\sum_j b_j(A_{n-qj}/A_n)t^{-qj}$
+increases strictly from $-\infty$ to a positive value. Its negative mass $N=\int(-h)_+$ lies below its positive mass in support order. Normalize the two parts to probability laws $P_-,P_+$ respectively. Write $\gamma=N/B_M$. With independent $s\sim P_-$ and $t\sim P_+$,
+\[
+ D/B_M=(1-\gamma)\mathbb E u_z(t)
+             +\gamma\mathbb E(2u_z(t)-u_z(s)).
+\]
+Consequently $N<B_M$ implies the required bound by \eqref{eq:disk}. This is the ordered-density argument of [2] with a general exponent. For $a\le1/2$ it works at every $M$. Indeed $p_l\ge(A_l/A_n)p_n$ for $l<n$ and $A_l/A_n>l/n$ by taking products of $k/(k+a)>(k-1)/k$. Thus
+\[
+ N\le\sum_{j=1}^M b_j(1-A_{n-qj}/A_n)
+   <\frac1M\sum_{j=1}^M j b_j=\frac a{1-a}B_M.
+\]
+
+\lead{A stronger estimate.} Set $\up=34/53$. The inequality $34^{53}2^{34}>53^{53}$ gives $\ar<\up$. For every $0<a\le\up$ and $M\ge2$ we claim $N<B_M$. Write $\tv$ for half the $L^1$ distance between densities. Since $h=B_M p_n+\sum b_j(p_n-p_{n-qj})$,
+\[
+ N\le\sum_{j=1}^M b_j\,\tv(p_n,p_{n-qj}).
+\]
+For $k\ge1$, $p_{k-1}-p_k$ is the derivative of $(a A_{k-1}/k)t^k(1-t)^a$, which first increases and then decreases. Consequently
+\begin{equation}
+ \tv(p_k,p_{k-1})=
+ \frac{a A_{k-1}}k\frac{k^k a^a}{(k+a)^{k+a}}
+ <\frac{d(a)}k,\qquad d(a)=\frac{a^ae^{-a}}{\Gamma(a)}<\frac27 .\label{eq:tv}
+\end{equation}
+Here $\Gamma(k+a)/\Gamma(k)\le k^a$ by Jensen applied to a unit-rate gamma variable of shape $k$, and $(1+a/k)^{k+a}>e^a$. The constant is checked on the next page.
+
+\newpage
+\heading{3.1\quad Summing the variation distances}
+The derivative of $\log d(a)$ is $\log a-\Gamma'(a)/\Gamma(a)>0$, again by Jensen, now for the logarithm of a gamma variable of shape $a$. This also shows that $\Gamma$ decreases on $(0,1)$. To check the endpoint without a numerical gamma table, put $L=160$. Jensen gives
+\begin{equation}
+ \Gamma(a)\ge\Gamma(\up)\ge
+ \frac{L!}{(L+\up)^{1-\up}\prod_{k=0}^{L-1}(k+\up)}
+ >\frac75 \qquad(0<a\le\up).\label{eq:gamma}
+\end{equation}
+Indeed $\Gamma(L+1)/\Gamma(L+\up)\le(L+\up)^{1-\up}$. The last comparison is rational after taking 53rd powers. Using $e>27/10$ gives $d(a)\le d(\up)<(5/7)(10\up/27)^{\up}<2/7$.
+
+For $1\le j<M$, the sum of $1/k$ from $n-qj+1$ through $n$ is at most $\log(M/(M-j))$. Using $\tv\le1$ at $j=M$ gives
+\[
+ N\le b_M+\tfrac27 T_M,\qquad
+ T_M=\sum_{j=1}^{M-1}b_j\log\frac M{M-j}.
+\]
+It is enough to show
+\begin{equation}
+ \frac27\,\frac{T_M}{B_{M-1}}<1-\frac{2a}M, \label{eq:budget}
+\end{equation}
+since $B_M=B_{M-1}(1-a/M)$ and $b_M=aB_{M-1}/M$.
+For $M=2$ use $(2/7)\up(7/10)<(1-\up)^2$ and $\log2<7/10$. For $M=3$ the left side of \eqref{eq:budget} is bounded above by
+\[
+ \frac27\left(\frac{2\up(41/100)}{(1-\up)(2-\up)}
+             +\frac{\up(11/10)}{2-\up}\right)<1-2\up/3,
+\]
+using $\log(3/2)<41/100$ and $\log3<11/10$.
+
+For $M\ge4$ put $J=M-1$ and $H_k=\sum_{i=1}^k 1/i$. Termwise integration gives $\log(M/(M-j))\le H_J-H_{J-j}$. Hence
+\[
+ T_M\le\sum_{j=1}^J b_j(H_J-H_{J-j})
+    =B_J\sum_{k=1}^J\frac{a}{k(k-a)}.
+\]
+For the equality use $\sum H_k x^k=-\log(1-x)/(1-x)$ and differentiate $[x^J](1-x)^{a-1}=B_J$ in $a$. The last sum is at most
+$\sum_{k=1}^{4}\up/[k(k-\up)]+\up/4$
+using $1/(k(k-1))$ for the tail. Multiplying this bound by $2/7$ gives less than $1-\up/2$, proving \eqref{eq:budget}.
+
+\lead{Why a separate case is needed.} When $M=1$, $n=q\to\infty$, $p_n$ concentrates at $1$ while $p_0$ is fixed. Hence the negative mass of $p_n-a p_0$ tends to $a$, exceeding $B_1=1-a$ if $a>1/2$. Thus $1/2$ is sharp for the uniform test $N<B_M$ itself.
+\newpage
+\heading{4\quad The first block and the critical exponent}
+We now prove \eqref{eq:positive} when $1/2\le a\le\ar$, $n=q+r$ and $0\le r<q$. It suffices to prove the real-part assertion on $z=e^{\ii\theta}$ with $0<\theta\le\pi$. Conjugation covers the other arc, and the harmonic minimum principle then gives the strict interior assertion. At $z=1$ use \eqref{eq:convol}.
+
+Set $m=r+1$ and
+\[
+ w=\frac{U_n}{U_r},\qquad V=z^m U_r=Y e^{\ii\phi},\qquad
+ W=a+V(w-a).
+\]
+By \eqref{eq:convol}, $(1-z)^a S_n=1-z^q W$. We will prove $|W|<1$.
+From \eqref{eq:prob}, $U_r$ is nonzero, $Y<1$, and we may take
+\begin{equation}
+ 0\le\arg U_r\le\beta(\pi-\theta)/2,\qquad \phi=m\theta+\arg U_r .
+ \label{eq:angle}
+\end{equation}
+Indeed the arguments of $1-tz$ run between $0$ and $(\theta-\pi)/2$.
+
+\lead{The ratio disk.} We have
+\begin{equation}
+ |w|^2\le\Re w,\qquad \Im w\ge0. \label{eq:half}
+\end{equation}
+To see this, cancel the common factor in \eqref{eq:moment} and put $K(t)=(1-tz)^{-1}$. Write $X_l=\int_0^1 t^{l+1}K(t)\,\dd\mu_a(t)$ so $w=X_n/X_r$. For the first inequality use $\Re(X_n\overline{(X_r-X_n)})\ge0$, since the double integral has integrand
+$t^{n+1}(s^{r+1}-s^{n+1})\Re(K(t)\overline{K(s)})\ge0$.
+For the second, symmetrize the imaginary part of the product of the numerator and conjugate denominator. Apart from a positive factor the integrand is
+\[
+ (ts)^{r+1}(t-s)(t^{n-r}-s^{n-r})\sin\theta\ge0.
+\]
+Writing $x=\Re w$, we have $0<x\le1$ and $|w-a|^2\le a^2+(1-2a)x$. Two consequences are useful.
+\begin{enumerate}[label=\textbf{\arabic*.}]
+\item If $Y<\beta/a$, then $|W|\le a(1+Y)<1$ since $a\ge1/2$.
+\item If $0\le\phi\le\pi$, dropping the nonpositive term $-2aY\sin\phi\,\Im w$ in $|W|^2$ gives
+\begin{equation}
+ |W|^2\le (1-x)a^2|1-V|^2+x|a+(1-a)V|^2. \label{eq:mix}
+\end{equation}
+Thus $a|1-V|\le1$ suffices, since $Y<1$ and $x>0$.
+\end{enumerate}
+
+For $m=1$ the angle condition follows from \eqref{eq:angle} and $1-V=(1-z)^a$. Hence $a|1-V|\le a2^a\le1$. Strictness in \eqref{eq:mix} after comparison with one is essential at $a=\ar$, $z=-1$.
+
+\newpage
+\heading{4.1\quad The remaining angles}
+Assume $m\ge2$. Write $p=m-\beta/2$ and $\tau=p|1-z|$. From $|1-tz|\ge\sqrt t\,|1-z|$ on the circle and \eqref{eq:moment},
+\begin{equation}
+ Y\le |1-z|^{-\beta}
+     \frac{\Gamma(m+1/2-\beta)}{\Gamma(a)\Gamma(m+1/2)}
+ \le \frac{\tau^{-\beta}}{\Gamma(a)}. \label{eq:Y}
+\end{equation}
+For the last inequality put $l=x-(1-\beta)/2>0$. The quantity
+$\Gamma(x+\beta)/(\Gamma(x)l^\beta)$ decreases under $x\mapsto x+1$ and tends to one by Stirling's formula. Indeed the average of the convex function $1/t$ over $[x,x+\beta]$ is at most its average over the concentric interval $[l,l+1]$. This says exactly $\log(1+\beta/x)\le\beta\log(1+1/l)$. Apply this with $x=m+1/2-\beta$, so $l=p$.
+
+For $\tau\ge2$, \eqref{eq:Y} and \eqref{eq:gamma} give $Y<(5/7)2^{-19/53}<19/34\le\beta/a$. For $\tau\le2$, set $v=|1-z|/2\le4/7$. Since $\arcsin(v)/v$ increases and $\sin(11\pi/56)>4/7$, we have $\theta\le (11\pi/32)|1-z|$. The sine comparison follows from $\sin t\ge t-t^3/6$ and $\pi>3.14$. Therefore
+\[
+ \phi\le\pi(\beta/2+11\tau/32)<\pi .
+\]
+If $\tau\le7/5$, then $m|1-z|\le(8/7)\tau\le8/5$. Jensen applied to $\Gamma(m+a)/\Gamma(m)$ gives
+\[
+ a|1-V|=a |1-z|^a |C_r(z)|\le\frac{(m|1-z|)^a}{\Gamma(a)}
+       \le\frac57(8/5)^{34/53}<1.
+\]
+For $7/5\le\tau\le2$, set $y=(5/7)\tau^{-19/53}$. We have $Y<y<2/3$, so $a\le3/5$ is settled by the first consequence of \eqref{eq:half}. Otherwise let $d=4/5-11\tau/32$. Then $0<d<1/2$ and $\phi\le\pi(1-d)$. Concavity of sine on $[0,\pi/4]$ gives $\cos\phi\ge-1+4d^2$. Thus
+\[
+ |1-V|^2\le F(\tau)=(1+y)^2-8yd^2,\qquad
+ \frac{\tau F'(\tau)}y\ge16\,\frac{11}{32}\tau d-2\,\frac{19}{53}(1+y)>0,
+\]
+since $\tau d\ge9/40$. At $\tau=2$, $y<19/34$, so $F(2)<(53/34)^2$. This proves $a|1-V|<1$ and completes sufficiency.
+
+\lead{Necessity [3].} For $\ar<a<1$ take even $q=n\to\infty$. The alternating series gives $S_q(-1)=C_q(-1)-a\to2^{-a}-a<0$, whereas $S_q(0)=1$. For $a\ge1$, $S_{1,2,a}=1+az$ has a zero of modulus at most one. This completes Theorem 1.
+\newpage
+\heading{5\quad Quantitative separation for square roots}
+From now on $a=1/2$, so $c_l=B_l=4^{-l}\binom{2l}{l}$, $b_j=c_j/(2j-1)$ and $A_l=(2l+1)c_l$. Write $d=n+1$, $Q=\min(q,d)$ and $s_k=[z^k]f_{q,1/2}$. The following constants are conservative.
+
+\lead{Theorem 2.} For $|\zeta|=1$,
+\[
+ |S_n(\zeta)|\ \ge\
+ \begin{cases}
+ \sqrt Q/4,& d|1-\zeta|<1/64,\\[2pt]
+ c_M/(3600\sqrt{|1-\zeta|}),& d|1-\zeta|\ge1/64.
+ \end{cases}
+ \qquad R_{n,q}>1+\frac{1}{5\,000\,000d}.
+\]
+
+\lead{Near one.} First $A_n\ge\sqrt{n+1}$ by the successive ratios, and $c_M\ge1/(2\sqrt M)$ for $M\ge1$ by induction. Thus $S_n(1)\ge\sqrt Q/2$. Also
+\begin{equation}
+ \sum_{k=0}^n |s_k|\le7\sqrt Q.\label{eq:lone}
+\end{equation}
+For $n<q$ this follows from $A_n=2(n+1)c_{n+1}$ and $c_j\le1/\sqrt{\pi j}$ for $j\ge1$. For $n\ge q$ split the coefficients of $(1-z)^{-1/2}$ by residue class. Put
+\[
+ e_{l,v}=c_{ql+v}-q^{-1/2}c_l,\qquad 0\le v<q .
+\]
+For $l\ge1$, both terms lie between $1/\sqrt{\pi q(l+1)}$ and $1/\sqrt{\pi ql}$ by the Wallis bounds $1/\sqrt{\pi(j+1)}\le c_j\le1/\sqrt{\pi j}$. Thus
+$\sum_{l,v}|e_{l,v}|\le(1+3/\sqrt\pi)\sqrt q$ by telescoping and the bound on $A_{q-1}$. Convolving each residue sequence with the coefficients of $(1-z)^{1/2}$ has $\ell^1$ operator norm at most two. The subtracted term gives only $q^{-1/2}$ at $l=0$ in each residue class after convolution. This proves \eqref{eq:lone}. For $d|1-z|\le1/32$ we now have
+\[
+ |S_n(z)-S_n(1)|\le7\sqrt Q\,(e^{1/32}-1)<\sqrt Q/4.
+\]
+
+\lead{Away from one.} For a unit $\zeta$ put $s=|1-\zeta|$. If $(l+1)s\ge\delta$ with $0<\delta\le1$, then
+\begin{equation}
+ \int_0^1 p_l(t)|u_\zeta(t)|\,\dd t\le1-\sqrt{\delta}/15. \label{eq:decay}
+\end{equation}
+Indeed on $1-t\le\delta/(2(l+1))$ one has $t\ge1/2$ and $|u_\zeta(t)|=(1+ts^2/(1-t)^2)^{-1/4}\le3^{-1/4}<4/5$. This interval has $p_l$-mass at least $\sqrt{\delta}/(2\sqrt2)$ since $t^l\ge1/2$ there and $A_l\ge\sqrt{l+1}$.
+
+\newpage
+\heading{5.1\quad From the circle to an annulus}
+Assume $ds\ge1/64$. For $M\ge2$, Section 3 gives
+\[
+ \gamma=\frac{N}{c_M}
+ \le\frac{1/(2M)+(2/7)\sum_{k\ge1}(1/2)/[k(k-1/2)]}{1-1/(2M)}
+ \le\frac{1/4+3/7}{3/4}<\frac{11}{12}.
+\]
+For the last sum use the first term and then $\sum_{k\ge2}1/(2k(k-1))=1/2$. The law $P_+$ in Section 3 has increasing density ratio to $p_n$, so the expectation of the decreasing function $|u_\zeta|$ is no larger under $P_+$ than under $p_n$. This follows by integrating the product of the two opposite-signed differences against two independent draws from $p_n$. By \eqref{eq:decay} the gap from one under $P_+$ is at least $1/120$. The signed-density test gives $|D|\le(1-1/1440)c_M$. For $M=0$ the same bound follows directly.
+
+For $M=1$ use $m,Y,w,W$ of Section 4. If $ms\ge1/240^2$, then $Y\le1-1/3600$ by \eqref{eq:decay}. Since $|w-1/2|\le1/2$, we get $|W|\le(1+Y)/2\le1-1/7200$. Otherwise
+\[
+ |W|\le |U_n|+\tfrac12|V_r|\le1-1/120+\sqrt{ms}<1-1/240.
+\]
+In either case $1-|W|\ge c_M/3600$, as $c_1=1/2$. We have proved the asserted boundary bounds.
+
+\lead{Radial continuation.} Let $z=R\zeta$, $1\le R\le1+\eps/d$, $0<\eps\le1/128$. If $ds<1/64$, the near-one estimate applies along this whole radius. Otherwise $|1-t\zeta|\ge ts$ and hence
+\[
+ |1-tR\zeta|\ge\tfrac12|1-t\zeta|,\qquad
+ |u_{R\zeta}(t)|\le\sqrt2,\qquad
+ |\partial_R u_{R\zeta}(t)|\le64\sqrt2\,d .
+\]
+For every $M$ the signed-density bound at $a=1/2$ gives $\int|h|\le3c_M$. Since $R^d\le2$ and $\sum_{j=1}^M qj b_j=qM c_M$, differentiation in \eqref{eq:main} yields
+\[
+ \left|\partial_R\big[(1-R\zeta)^{1/2} S_n(R\zeta)\big]\right|
+ \le (2+6\sqrt2+384\sqrt2)d\,c_M <600d\,c_M.
+\]
+Taking $\eps=1/5\,000\,000$ makes the change smaller than the established gap $c_M/3600$. Together with Theorem 1 this proves Theorem 2.
+
+\lead{The order of magnitude.} At a nontrivial $q$th root of unity, the estimate below gives $|S_n(\zeta)|\sim c_M/\sqrt{|1-\zeta|}$ uniformly as $M\to\infty$. Thus the circle estimate has the right scale there. The next two sections locate the closest zeros in the same regime.
+\newpage
+\heading{6\quad Zeros when the number of blocks grows}
+Suppose $q\ge2$ and $M=\lfloor n/q\rfloor\to\infty$. In particular $q$ may grow arbitrarily subject to $q=o(n)$. Put $\la=r/q$ and define the entire function
+\begin{equation}
+ F(w)=1-\int_0^1\frac{e^{w t^2}-1}{t^2}\,\dd t
+     =e^w-2w\int_0^1e^{w t^2}\,\dd t . \label{eq:F}
+\end{equation}
+It has a unique positive real zero $w_0=0.85403265\ldots$ by strict decrease on the real axis. All its zeros are simple since $F=e^w+2wF'$. Every other zero has strictly larger real part by taking real parts in the first integral, with strict inequality for a nonreal argument.
+
+For every nontrivial $q$th root $\zeta$ define, with principal square roots,
+\begin{align}
+ E_{q,r}(\zeta)&=\frac1q\left[
+ \sum_{\substack{\omega^q=1\\\omega\ne1}}
+ \frac{\omega^{-r}}{\sqrt{1-\omega}(\sqrt{1-\omega}+\sqrt{1-\zeta})}
+ -\frac1{1-\zeta}\right],\label{eq:E}\\
+ L_{q,r}(\zeta)&=\la-\tfrac14+\zeta^{r+1} E_{q,r}(\zeta).\label{eq:L}
+\end{align}
+
+\lead{Theorem 3.} For each fixed zero $v$ of $F$ and each such $\zeta$, the coordinate $z=\zeta e^{w/n}$ gives exactly one zero of $S_n$ in a sufficiently small fixed $w$-disk about $v$ for all sufficiently large $M$. Its expansion is
+\begin{equation}
+ w=v+\frac{v}{M}L_{q,r}(\zeta)+O_v(M^{-2}),\label{eq:root}
+\end{equation}
+uniformly in $q,r,\zeta$. The numbers $L_{q,r}(\zeta)$ are uniformly bounded. The closest zero satisfies
+\begin{equation}
+ n\log R_{n,q}=w_0+\frac{w_0}M\min_{\zeta^q=1,\ \zeta\ne1}
+   \Re L_{q,r}(\zeta)+O(M^{-2}).\label{eq:nearest}
+\end{equation}
+
+\lead{A convolution estimate.} Put $d_0=1$ and $d_j=-b_j$ for $j\ge1$. Thus $\sum d_j x^j=(1-x)^{1/2}$. If a sequence obeys
+\[
+ e_0=O(C),\qquad e_k=B k^{-3/2}+O(C k^{-5/2})\quad(k\ge1),\qquad |B|\le C,
+\]
+then, with $E=\sum_{k\ge0}e_k$,
+\begin{equation}
+ \sum_{j=0}^M d_j e_{M-j}=d_M E+O(C M^{-5/2}).\label{eq:convest}
+\end{equation}
+Indeed $d_k=-(2\sqrt\pi)^{-1} k^{-3/2}+O(k^{-5/2})$. Subtract a multiple of $d$ from $e$ to remove its leading term. This preserves $E$, and $d*d$ vanishes beyond index one. For the new sequence use $|d_{M-k}-d_M|=O(kM^{-5/2})$ for $k\le M/2$ by the binomial ratios. For $k>M/2$ use $|e_k|=O(C k^{-5/2})$ and $\sum|d_j|=2$, also bounding the omitted tail of $E$. This proves \eqref{eq:convest}.
+
+\newpage
+\heading{6.1\quad Uniform control of the remainder}
+We record two applications of \eqref{eq:convest}. Fix $0\le v<q$ integer. In the first application take $e_k=e_{k,v}$ from Section 5. Stirling's expansion gives
+\[
+ c_{qk+v}-q^{-1/2}c_k
+ =\frac{1/8-(v/2+1/8)/q}{\sqrt{\pi q}}\, k^{-3/2}
+      +O(q^{-1/2}k^{-5/2})\qquad(k\ge1).
+\]
+Since $|e_0|\le 2/\sqrt{v+1}$, putting $A_{q,v}=\sum_k e_{k,v}$ yields
+\begin{equation}
+ s_{qk+v}=d_k A_{q,v}+O\big((v+1)^{-1/2}k^{-5/2}\big)\quad(k\ge1),
+ \qquad
+ \sum_{v<q}|s_{qk+v}|\ll\sqrt q\,(k+1)^{-3/2}.\label{eq:block}
+\end{equation}
+The second estimate also holds for $k=0$ by direct summation. Here and below absolute implied constants do not depend on $q$.
+
+For the second application, take $z$ with $|z|$ bounded, $q|1-z|\ge\delta>0$ and
+\begin{equation}
+ |1-tz|\ge c\sqrt t\,|1-z|\quad(0\le t\le1),\qquad c>0.\label{eq:cone}
+\end{equation}
+Constants may now depend on $\delta,c$ and the bound on $|z|$. These conditions hold on small disks $|z-\zeta|\le c_0/q$ around each $\zeta$ in Theorem 3, with uniform constants, since $q|1-\zeta|\ge4$. They also hold when $|z|-1=o(|1-z|)$ with $|z|\ge1$, by radial comparison to the circle.
+
+Define $H=(q(1-z))^{-1/2}$ and $e_k(z)=U_{qk+r}(z)-Hc_k$. We claim $e_0(z)=O(1)$ and
+\[
+ e_k(z)=B(z)k^{-3/2}+O(k^{-5/2}),\qquad B(z)=O(1).
+\]
+Indeed \eqref{eq:cone} also gives $|1-tz|\gg1-t$ by the triangle inequality, so \eqref{eq:prob} bounds $U_r$. For $l=qk+r$, expand the integrand of \eqref{eq:moment} twice about $t=1$ to obtain
+\[
+ U_l(z)=\frac{c_{l+1}}{\sqrt{1-z}}
+       -\frac{z(c_{l+1}-c_{l+2})}{(1-z)^{3/2}}
+       +O\big((l|1-z|)^{-5/2}\big).
+\]
+The remainder uses
+$\int t^{l+1/2}(1-t)^2\,\dd\mu_{1/2}(t)=O(l^{-5/2})$.
+Now insert $c_l=(\pi l)^{-1/2}(1-1/(8l)+O(l^{-2}))$ and expand in $1/k$, using $0\le r/q<1$ and $q|1-z|\ge\delta$. The $k^{-1/2}$ term cancels precisely with that of $Hc_k$, proving the claim.
+
+\newpage
+\heading{6.2\quad The two terms in the local expansion}
+Write $E(z)=\sum_{k\ge0}e_k(z)$. The previous bounds give uniform convergence and boundedness, also on the indicated disks about $\zeta$. The contribution from $H c_k$ to $D$ in \eqref{eq:main} vanishes for $M\ge1$. Hence \eqref{eq:convest} gives
+\begin{equation}
+ D(z)=d_M E(z)+O(M^{-5/2}),\qquad E(z)=E(\zeta)+O(q|z-\zeta|)
+ \label{eq:dexp}
+\end{equation}
+where the second estimate holds on half the disk by Cauchy's estimate.
+
+\lead{Evaluating the constant.} For $|y|<1$ direct summation gives
+\[
+ \sum_{l\ge0}U_l(\zeta)y^l
+ =\frac{1-\sqrt{1-\zeta}/\sqrt{1-y}}{\zeta-y}
+ =\frac{1}{\sqrt{1-y}\,(\sqrt{1-y}+\sqrt{1-\zeta})}.
+\]
+To extract the residue class $r$, replace $y$ by $\omega y$, multiply by $\omega^{-r}$, average over $\omega^q=1$ and divide by $y^r$. Subtract $H(1-y^q)^{-1/2}$ at $z=\zeta$ and let $y\uparrow1$. The singular term at $\omega=1$ cancels and its constant term contributes $-1/(q(1-\zeta))$. This proves $E(\zeta)=E_{q,r}(\zeta)$ as in \eqref{eq:E}.
+
+\lead{Expanding the binomial section.} For integer $1\le l\le M$, the binomial convolution at one gives
+$\sum_{j=l}^M\binom jl b_j=\binom Ml c_M/(2l-1)$.
+Indeed $\binom jl b_j=b_l(l-1/2)_{j-l}/(j-l)!$ and the sum telescopes. Thus
+\[
+ \frac{G_M(1+x)}{c_M}=1-\int_0^1\frac{(1+xt^2)^M-1}{t^2}\,\dd t.
+\]
+Put $z=\zeta e^{w/n}$ and $x=e^{w/(M+\la)}-1$. Uniformly on compact $w$-sets,
+\[
+ M\log(1+xt^2)
+ =w t^2+\frac{t^2}{M}\left[-\la w+\tfrac12 w^2(1-t^2)\right]+O(t^2/M^2).
+\]
+Since $d_M/c_M=-1/(2M-1)$, \eqref{eq:main} and \eqref{eq:dexp} now give
+\begin{equation}
+ \frac{\sqrt{1-z}\,S_n(z)}{c_M}
+ =F(w)+\frac1M\left[J_\la(w)+\tfrac12\zeta^{r+1}e^w E_{q,r}(\zeta)\right]
+       +O(M^{-2}),\label{eq:scaled}
+\end{equation}
+where $J_\la(w)=\int_0^1e^{wt^2}(\la w-w^2(1-t^2)/2)\,\dd t$.
+At a zero $v$ of $F$, integration by parts gives $J_\la(v)=e^v(\la/2-1/8)$ and $F'(v)=-e^v/(2v)$. Rouché's theorem on a small fixed circle and Taylor expansion at the simple zero prove \eqref{eq:root}, uniformly with all the parameters indicated.
+\newpage
+\heading{7\quad Excluding closer zeros elsewhere}
+We finish the proof of Theorem 3. Fix $K>w_0$ and consider a zero with $1\le|z|\le e^{K/n}$. The local result already supplies at least one such zero for large $M$. We first exclude a whole neighborhood of $1$, uniformly on the scale $1/q$.
+
+By \eqref{eq:block} the sum of the absolute coefficients beyond $n$ is $O(\sqrt q/\sqrt M)$. Since $f_{q,1/2}(1)=\sqrt q$, this gives $S_n(1)=\sqrt q(1+O(M^{-1/2}))$. For $k\le n$,
+$|z^k-1|\le 2e^K\min(1,k|z-1|)$. Thus, with $u=q|z-1|$,
+\[
+ \frac{|S_n(z)-S_n(1)|}{\sqrt q}
+ \ll_K \sum_{l\ge0}(l+1)^{-3/2}\min(1,(l+1)u)
+ \ll_K \sqrt u .
+\]
+Splitting at $l+1=1/u$ gives the last bound. Hence a zero in this annulus has $q|1-z|\ge\delta_K$ for some fixed $\delta_K>0$ and all sufficiently large $M$.
+
+Now $|z|-1=O_K(1/n)=o(|1-z|)$, so \eqref{eq:cone} and the first part of \eqref{eq:dexp} apply. At a zero we get $|G_M(z^q)|\ll_K M^{-3/2}$. Write $z=|z|e^{\ii\theta}$. Radial comparison in the polynomial gives
+\[
+ |G_M(z^q)-G_M(e^{\ii q\theta})|
+ \le \frac{K e^K}M\sum_{j=1}^M j b_j=O_K(c_M).
+\]
+The tail $\sum_{j>M}b_j$ equals $c_M$, so
+$|1-e^{\ii q\theta}|^{1/2}=O_K(c_M)$. Consequently $z=\zeta e^{w/n}$ with $|w|=O_K(1)$ for a $q$th root $\zeta$. This root cannot equal $1$ by the neighborhood just excluded.
+
+On this compact $w$-set, \eqref{eq:scaled} forces every limit point to be a zero of $F$. Only finitely many such zeros occur on a compact set. The real-part gap between $w_0$ and the other zeros there is positive when any others occur. Hence all zeros competing for the minimum come from the $w_0$ disks in \eqref{eq:root}. Minimizing their real parts proves \eqref{eq:nearest}.
+
+\lead{Example.} For $q=2$ the only nontrivial root of unity is $-1$. Formula \eqref{eq:E} gives $E_{2,0}=-1/8$ and $E_{2,1}=-3/8$. In both cases $L_{2,r}=-1/8$. Thus
+\[
+ n\log R_{n,2}=w_0-\frac{w_0}{4n}+O(n^{-2}).
+\]
+The first correction is the same for even and odd sections. Evaluating \eqref{eq:scaled} at $w=0$ also proves the boundary asymptotic stated after Theorem 2.
+
+\medskip
+\lead{Numerical illustration.} At each nontrivial $q$th root of unity, start Newton iteration at $w_0$ in the coordinate $z=\zeta e^{w/n}$. The table reports the smallest real part obtained and the largest absolute discrepancy from the two-term formula \eqref{eq:root}, multiplied by $M^2$. These rounded values illustrate the uniform expansion and are not used for exclusion of other zeros.
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$q$ & $r$ & $M$ & Smallest $\Re w$ found & $M^2$ times largest discrepancy\\
+\midrule
+2 & 0 & 32 & 0.8507141 & 0.0180 \\
+2 & 0 & 128 & 0.8531997 & 0.0180 \\
+7 & 3 & 32 & 0.8582288 & 0.0398 \\
+7 & 3 & 128 & 0.8550862 & 0.0400 \\
+30 & 29 & 32 & 0.8671706 & 0.2274 \\
+30 & 29 & 128 & 0.8573586 & 0.2295 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+\heading{8\quad The transition when $q$ grows with $n$}
+The large-$M$ profile need not be used outside its regime. Suppose $q\to\infty$, $M=m\ge1$ is fixed and $r/q\to\la\in[0,1]$. When $\la=0$, pass to a subsequence on which either $r=R$ is fixed or $r\to\infty$. The following gives the possible limiting equations, including a dependence on the last incomplete block.
+
+\lead{Theorem 4.} In the above regime the limit of $q\log R_{n,q}$ is the infimum of the real parts of the roots of all the following equations.
+\begin{align}
+ \mathcal H_{m,\la}(w)&=\frac1{\sqrt\pi}\sum_{j=0}^{m}d_j e^{jw}
+       \int_0^{m+\la-j}x^{-1/2}e^{w x}\,\dd x=0,\label{eq:inner}\\
+ G_{m-1}(e^w)&-b_m e^{mw} B=0,\qquad B\in\mathcal B. \label{eq:outer}
+\end{align}
+The possible values of $B$ are
+\[
+ \mathcal B=
+ \begin{cases}
+ \{1\}, &\la>0,\\
+ \{V_R(\eta):|\eta|=1\}, &\la=0,\ r=R,\\[2pt]
+ \{1\}\ \cup\
+ \left\{\dfrac{\sqrt{-\ii v}}{\sqrt\pi}
+       \int_0^1 x^{-1/2}e^{\ii v x}\,\dd x:v\in\RR\right\},
+       &\la=0,\ r\to\infty .
+ \end{cases}
+\]
+Here $V_R(1)=0$. For $\la>0$ the second equation is simply $G_m(e^w)=0$. Its minimum real part is $\log\rho_m$, where $\rho_m>1$ is the unique positive zero of $G_m$, by positivity of the $b_j$ and the triangle inequality.
+
+\lead{The neighborhood of one.} For bounded $w$, the expansion of $c_k$ and Riemann summation in \eqref{eq:convol} give
+\begin{equation}
+ q^{-1/2}S_n(e^{w/q})=\mathcal H_{m,r/q}(w)+O_{m,K}(q^{-1/2})
+ \qquad (|w|\le K).\label{eq:inner-rate}
+\end{equation}
+Indeed replace $c_k$ for $k\ge1$ by $(\pi k)^{-1/2}$ at a bounded total cost. Comparing the resulting sum to the integral costs $O(1)$ before normalization, since the error for $x^{-1/2}$ telescopes away from the first cell and $e^{wx/q}$ has derivative $O_{m,K}(1/q)$ on the unscaled interval. This remains valid when its length is zero. Thus the limit is locally uniform. Every zero in \eqref{eq:inner} is approached with its multiplicity by Rouché's theorem.
+
+This entire function of exponential type has zeros. Along $w=-x\to-\infty$ its first integral gives $\mathcal H_{m,\la}(-x)\sim x^{-1/2}$ and the other terms are exponentially small. A zero-free entire function of order at most one would have the form $\exp(Aw+B)$ by Hadamard factorization, incompatible with that decay.
+
+\newpage
+\heading{8.1\quad Other roots of unity}
+Consider a sequence of $q$th roots $\zeta_q$ with $q|1-\zeta_q|\to\infty$. For $z=\zeta_q e^{w/q}$ on bounded $w$-sets, the cone estimate \eqref{eq:cone} holds eventually. The moment integral implies $|U_l(z)|\ll ((l+1)|1-z|)^{-1/2}$ there. Substituting into \eqref{eq:convol} except in the last block gives the uniform expansion
+\begin{equation}
+ \sqrt{1-z}\,S_n(z)
+  =G_{m-1}(e^w)-b_m e^{mw} V_r(z)
+    + O_{m,K}\big((q|1-\zeta_q|)^{-1/2}\big).
+ \label{eq:outer-rate}
+\end{equation}
+We determine all locally uniform subsequential limits of $V_r(z)$.
+\begin{itemize}
+\item If $\la>0$, then $(r+1)|1-z|\to\infty$. Since $|z|^{r+1}$ is bounded, $V_r\to1$.
+\item If $r=R$ is fixed, pass to $\zeta_q\to\eta$. Continuity gives $V_R(\eta)$, including zero at $\eta=1$. Every $\eta\ne1$ is obtained by choosing a nearest $q$th root. For $\eta=1$ use roots with indices tending to infinity and $o(q)$.
+\item If $r\to\infty$ and $r/q\to0$, take the principal argument $\theta_q$ of $\zeta_q$. When $r|\theta_q|\to\infty$ the limit is $1$. This occurs, for instance, near $-1$. Otherwise pass to $r\theta_q\to v\in\RR$. As in \eqref{eq:inner-rate}, $r^{-1/2} C_r(z)$ tends locally uniformly to $\pi^{-1/2}\int_0^1 x^{-1/2}e^{\ii v x}\,\dd x$, while $\sqrt{r(1-z)}\to\sqrt{-\ii v}$. Each nonzero $v$ occurs by rounding $qv/(2\pi r)$ to the nearest index. For $v=0$ use indices tending to infinity but $o(q/r)$.
+\end{itemize}
+Thus each limiting outer equation in \eqref{eq:outer} is realized locally uniformly. It has constant term one as a polynomial in $e^w$, so again its zeros lift with multiplicity.
+
+\lead{Exhaustion.} Conversely consider zeros with $q\log|z|$ bounded. Either $q|1-z|$ is bounded along a subsequence, giving \eqref{eq:inner}, or it tends to infinity along a subsequence. In the latter case choose the nearest $q$th root in angle to have $z=\zeta_q e^{w/q}$ with $|\Im w|\le\pi$, and use \eqref{eq:outer-rate}. These alternatives cover the minimum since an inner zero exists. They give the lower limit bound, and lifting each limiting root gives the upper bound. This proves Theorem 4. The limit is finite and strictly positive by Theorem 2.
+
+\lead{No complete block.} If $q>n\to\infty$, then $S_n=C_n$. In this case $n\log R_{n,q}$ tends to the infimum of the real parts of the zeros of $\int_0^1 x^{-1/2}e^{wx}\,\dd x$. The same Riemann sum and factorization argument applies with scale $n$. The outer alternative is impossible since $V_n(z)\to1$ when $n\log|z|$ is bounded and $n|1-z|\to\infty$.
+\newpage
+\heading{9\quad Segment norms and their extremizers}
+For $1\le q\le n+1$ and $g(z)=\sum a_k z^k$ analytic in the unit disk with $\|g\|_\infty\le1$, consider the norm of $\sum_{k=n-q+1}^n a_k z^k$. The exact supremum [1,3] is $K_{n,q}=\sum_{k=0}^n s_k^2$. We include the equality argument to classify the full set of extremizers.
+
+\lead{Theorem 5.} With $S_n^*(z)=z^n\overline{S_n(1/\bar z)}$, all extremizers are
+\[
+ g(z)=\xi\frac{S_n^*(\eta z)}{S_n(\eta z)},\qquad |\xi|=|\eta|=1 .
+\]
+Also, uniformly for $q\ge2$ and $M\to\infty$,
+\begin{align}
+ K_{\infty,q}&=\frac1{2\pi}\int_0^{2\pi}
+       |1+e^{\ii t}+\cdots+e^{\ii(q-1)t}|\,\dd t,\notag\\[-2pt]
+ K_{\infty,q}-K_{n,q}
+ &=\frac{1}{8\pi q M^2}
+        \sum_{\substack{\omega^q=1\\\omega\ne1}}\frac{1}{|1-\omega|}
+        \left(1+O(M^{-1})\right).\label{eq:norm}
+\end{align}
+
+\lead{Equality.} Rotate the argument so that the polynomial segment attains its norm at $1$. Since $S_n^2$ agrees with $1+\cdots+z^{q-1}$ through degree $n$, the sum is
+\[
+ [z^n]g(z)S_n(z)^2
+   =\int_{|\zeta|=1}g(\zeta)S_n(\zeta)^2\bar\zeta^n\,\dd m(\zeta),
+\]
+with normalized arc measure and radial boundary values. Its modulus is at most $\int|S_n|^2\,\dd m=K_{n,q}$. Equality forces the integrand to have fixed phase and magnitude $|S_n|^2$ almost everywhere. Thus $g$ equals the indicated unimodular multiple of $S_n^*/S_n$ almost everywhere on the boundary. Equality inside follows by Fourier coefficients. Conversely the quotient is analytic on a neighborhood of the disk by Theorem 1 and unimodular on the circle. It gives equality, and undoing the rotation proves the classification. Reversal at degree $n$ includes any necessary zeros at the origin.
+
+\lead{The deficit.} Parseval gives the stated limit. The same residue filter as in Section 6.2 applied to $(1-y)^{-1/2}$ gives
+\[
+ A_{q,v}=\frac1q\sum_{\substack{\omega^q=1\\\omega\ne1}}
+                   \omega^{-v}(1-\omega)^{-1/2},\qquad
+ \sum_{v<q}|A_{q,v}|^2=\frac1q\sum_{\substack{\omega^q=1\\\omega\ne1}}|1-\omega|^{-1}
+                  \asymp\log(q+1).
+\]
+Here the subtracted term in $e_{k,v}$ cancels the singular part at one, with zero constant left. The comparison follows by bounding $\sin(\pi j/q)$ above and below by multiples of $\min(j,q-j)/q$.
+
+\newpage
+\heading{9.1\quad Completing the estimate}
+Taking the squared Euclidean norm of each block in \eqref{eq:block} gives, by Cauchy--Schwarz and $\sum_{v<q}(v+1)^{-1}\ll\log(q+1)$,
+\[
+ \sum_{v<q}|s_{qk+v}|^2
+  =\left(\frac{1}{4\pi k^3}+O(k^{-4})\right)\sum_{v<q}|A_{q,v}|^2 .
+\]
+Sum the complete blocks $k>M$. The omitted part of block $M$ is bounded by the whole block, which costs only $O(M^{-3}\log(q+1))$. Since $\sum_{k>M} k^{-3}=1/(2M^2)+O(M^{-3})$, this proves \eqref{eq:norm}. When $q=1$ the original function is constant and the segment norm is one.
+
+\heading{Verification and scope}
+The proofs are analytic. The accompanying scripts check the scalar inequalities using rational arithmetic, reproduce the constants, compare coefficient recurrences, and test the zero and norm expansions on small examples. Numerical root estimates are illustrations. They do not enter the proof of a zero-free region.
+
+The coefficient comparisons use the logarithmic derivative of the geometric sum. For $a=1/2$ they also square each section through its last degree. An exact Schur test covers 1,230 small instances for five rational exponents, including $641/1000$. Conversely $S_{48,48,3/4}(-1)<0$ gives an explicit failure above the threshold. The constant enclosures use the convergent series for $\log$ and for $F$ in \eqref{eq:F}.
+
+The threshold in Theorem 1 is universal over both indices. Above it, some individual sections can still be zero-free. Section 3 also identifies the sharp range of the original negative-mass test, which is narrower than the universal zero-free range. Theorems 2--5 concern the square-root exponent. The explicit annular constant in Theorem 2 is not claimed to be optimal. In Theorem 4 the limiting equations describe the zeros at bounded scaled distance in modulus, with separate coordinates for neighborhoods of one and the other points of the circle.
+
+\heading{References}
+{\small
+\begin{enumerate}[label={\color{teal}\bfseries[\arabic*]},leftmargin=22pt,itemsep=9pt]
+\item L.\ V.\ Kovalev, \href{https://arxiv.org/abs/2507.04544v1}{\emph{Sharp bounds for some segments of bounded power series}} (2025). Conjecture 1.2, the Landau--Sz\'asz inequality in Theorem 1.4 and the length-three argument in Proposition 3.2.
+\item Principia Math, \href{https://github.com/PrincipiaMathOrg/math-solutions/blob/a1b33719539381f690f2658716ce496d796bd7c9/site-backup/mathdb-369171/mathdb-369171-solution.tex}{\emph{Zero-free sections of square roots of geometric sums}}, MathDB 369171, 11 September 2026. The square-root case, the ordered signed-density proof and Tasks 2--5.
+\item C.\ Davis, \href{https://github.com/1337isnot1337/solved-conjectures/blob/15fe0aa48b6510e85a12a9996fab6dea26208d6a/docs/kovalev-fractional-taylor-sections/PROOF.md}{\emph{Kovalev's zero-free Taylor polynomial conjecture}}, with the accompanying \href{https://github.com/1337isnot1337/solved-conjectures/blob/15fe0aa48b6510e85a12a9996fab6dea26208d6a/docs/kovalev-fractional-taylor-sections/EXPONENT-SCOPE.md}{\emph{Scope of the power-exponent extension}}. The positive range through one-half, the upper obstruction, the sharp norm and its limiting value.
+\item M.\ Kang, \href{https://mathdb.com/abs/2610.00766}{counterexample for Kovalev's real-part conjecture}, MathDB 369172 (October 2026).
+\end{enumerate}}
+\end{document}
