@@ -1,0 +1,853 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=26mm,headheight=15pt,headsep=9mm,footskip=13mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=0.95]{sourcesanspro}
+\usepackage{microtype,enumitem,booktabs,fancyhdr,xcolor}
+\definecolor{navy}{HTML}{142E49}
+\definecolor{teal}{HTML}{006B68}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\small\color{teal}\project}
+\fancyhead[R]{\sffamily\small\color{navy}Research note\enspace / \enspace December 2026}
+\fancyfoot[L]{\sffamily\small\color{navy}\shortname}
+\fancyfoot[R]{\sffamily\bfseries\small\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlist{leftmargin=*,itemsep=4pt,topsep=3pt,parsep=0pt}
+\newcommand{\heading}[1]{\par\addvspace{8pt}{\color{navy}\sffamily\bfseries\Large #1\par}\nopagebreak}
+\newcommand{\topline}[1]{{\color{navy}\sffamily\bfseries\fontsize{23}{25}\selectfont #1\par}\vspace{3pt}}
+\newcommand{\lead}[1]{\textcolor{teal}{\sffamily\bfseries #1}\enspace}
+\newcommand{\source}[2]{\href{#1}{#2}}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\fr}[1]{\{#1\}}
+\newcommand{\cl}[1]{\lceil #1\rceil}
+\newcommand{\ds}{\displaystyle}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\project}{MATHDB 405093\enspace / \enspace ENUMERATIVE COMBINATORICS}
+\newcommand{\shortname}{Length counts for paths on the second hypersimplex}
+\hypersetup{pdftitle={Log-concavity for coherent paths and diagonal-avoiding walks},pdfsubject={A finite positivity certificate, a classification of Laguerre mixtures and the distribution of path lengths}}
+\newcommand{\sch}{\mathcal S}
+\newcommand{\con}{\mathcal C}
+\newcommand{\Id}{\mathrm I}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\la}{\lambda}
+\newcommand{\ev}{\mathbb E}
+\newcommand{\va}{\operatorname{Var}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\C}{\mathbb C}
+\begin{document}
+\topline{Log-concavity for coherent paths\\and diagonal-avoiding walks}
+A recurrence of Poullot counts coherent monotone paths according to length. The first question here is whether these numbers form a log-concave sequence in every dimension. This is Conjecture 6.2 of [1] and Conjecture 5 in Juhnke's problem [2]. The answer is yes.
+
+\lead{Theorem 1.} For every $d\ge4$ and every generic direction in [1], the numbers of coherent monotone paths on $\Delta(d,2)$ of length $\ell$ are strictly log-concave on the positive support
+\[
+ 3\le\ell\le\fl{3(d-1)/2}.
+\]
+In fact, every nonzero nonnegative linear combination of the three polynomials $T_d,Q_d,C_d$ of [1] has log-concave coefficients. For each fixed index the corresponding log-concavity difference is a polynomial in $d-4$ with nonnegative coefficients in the binomial basis.
+
+The proof lifts pairs of counts to symmetric polynomials in two variables. A cone with five generators gives a finite certificate, checked in Lean. Direct real-rootedness fails in dimension seven.
+
+\heading{Two further models of path length}
+The lattice paths without the coherence or diagonal restrictions are a different model. They start at $(2,1)$, take any positive integral steps east or north, and finish at $(d-1,d)$ or $(d,d-1)$. Their log-concavity was already proved in [3,4].
+
+\lead{Theorem 2.} For the wider endpoint mixtures of [3], an arithmetic condition on the nonzero weights determines whether real-rootedness holds for all sufficiently large dimensions. In the affirmative case we give a finite test for all dimensions. In the negative case a pair of nonreal roots occurs in infinitely many dimensions.
+
+\lead{Theorem 3.} For an unrestricted path chosen uniformly, write $m=d-2\ge2$. The unique mode of its length is $\fl{4m/3}+1$. Its mean and variance are
+\[
+ \frac{4m}3+\frac7{12}+O(m^{-1}),\qquad
+ \frac{4m}9-\frac{25}{72}+O(m^{-1}).
+\]
+The standardized length is asymptotically Gaussian. The exact mode comes from counting step subdivisions.
+
+\lead{Theorem 4.} If a step may cross the diagonal but no vertex may lie on it, the length counts are strictly log-concave for every $d\ge4$. A positive integral, three bounds in Fourier inversion and two finite certificates cover all lengths.
+
+\newpage
+\heading{1\quad The recurrence and the claim}
+For the second hypersimplex $\Delta(d,2)$, the convex hull of the zero-one vectors with two ones, we use the enumeration of [1, Proposition 5.4]. With $z$ marking the length, the three classes of coherent paths have polynomials
+\[
+ \begin{pmatrix}T_{d+1}\\Q_{d+1}\\C_{d+1}\end{pmatrix}
+ =
+ \begin{pmatrix}z&1+z&1+z\\0&1+z&z\\z+z^2&0&1+z\end{pmatrix}
+ \begin{pmatrix}T_d\\Q_d\\C_d\end{pmatrix},
+ \qquad
+ \begin{pmatrix}T_4\\Q_4\\C_4\end{pmatrix}=
+ \begin{pmatrix}z^4+2z^3\\z^4\\2z^4+2z^3\end{pmatrix}.
+\]
+The total polynomial is $V_d=T_d+Q_d+C_d$. The recurrence already incorporates compatibility. We take the enumeration as input and prove the coefficient inequalities.
+
+The identity $C_d=(1+z)(T_d-Q_d)$ holds initially and is preserved since $T_{d+1}-Q_{d+1}=zT_d+C_d$. With $m=d-4$ in Sections 1--4, put $b_m=(T_d-Q_d)/z^3$ and $q_m=Q_d/z^3$. Then
+\begin{equation}
+ \binom{b_{m+1}}{q_{m+1}}=
+ \begin{pmatrix}1+2z&z\\z+z^2&1+z\end{pmatrix}
+ \binom{b_m}{q_m},\qquad
+ \binom{b_0}{q_0}=\binom{2}{z}.
+ \label{e:rec}
+\end{equation}
+In particular $F_m=V_{m+4}/z^3=(2+z)b_m+2q_m$. The coefficients of $b_m$ and $q_m$ are positive on initial intervals starting at $0$ and $1$ respectively, by induction. The degrees of $F_m$ and its first rows are
+\[
+ D_m=\fl{(3m+3)/2},\quad
+ F_0=4+4z,\qquad F_1=4+16z+12z^2+z^3.
+\]
+The degree follows from [1, Theorem 5.6], or by applying \eqref{e:rec} twice. In particular $F_m$ has no internal zeros.
+
+\heading{Reading a determinant in two variables}
+Write $s=x+y$, $t=xy$ and $h_a=x^a+x^{a-1}y+\cdots+y^a$ for $a\ge0$. The symmetric polynomials $h_a t^b$ with $a,b\ge0$ form an integral basis of $\ZZ[x,y]^{\mathfrak S_2}$. Their nonnegative real span $\sch$ is closed under products by
+\begin{equation}
+ (h_a t^b)(h_c t^d)=
+ \sum_{j=0}^{\min(a,c)}h_{a+c-2j}t^{b+d+j}.                  \label{e:prod}
+\end{equation}
+These are the Schur polynomials in two variables. For $f(z)=\sum f_i z^i$, the coefficient of $h_a t^b$ in $f(x)f(y)$ is
+\begin{equation}
+ f_{a+b}f_b-f_{a+b+1}f_{b-1},                                \label{e:read}
+\end{equation}
+with out-of-range terms zero. Subtract the monomial coefficient at $(a+b+1,b-1)$ from that at $(a+b,b)$. At $a=0$ this is exactly the log-concavity difference.
+\newpage
+\heading{2\quad A five-generator certificate}
+Suppress the index $m$ and define $B=b(x)b(y)$, $Q=q(x)q(y)$, and symmetric polynomials $W,U$ by
+\[
+ q(x)b(y)=W+xU,\qquad b(x)q(y)=W+yU.
+\]
+The difference is divisible by $x-y$. On the column $X=(B,W,U,Q)^{\mathsf T}$ the recurrence \eqref{e:rec} acts by $X_{m+1}=(\Id+N)X_m$. With $w=1+s+t$ the explicit matrix and initial column are
+\begin{equation}
+ N=\begin{pmatrix}
+ 2s+4t&s+4t&s^2-2t+2st&t\\
+ t&2s+3t&tw&s+t\\
+ 1+s+2t&t-1&s+t&-1\\
+ tw&sw&2tw&s+t
+ \end{pmatrix},
+ \qquad S=X_0=\begin{pmatrix}4\\0\\2\\t\end{pmatrix}.
+ \label{e:N}
+\end{equation}
+For example, in $b'(x)b'(y)$ the two mixed terms give $(s+4t)W+(x^2+y^2+2st)U$. Here the prime denotes the next row. The other three entries follow by the same substitution.
+
+There are negative entries in $N$. To handle them let $\con$ be the sums with coefficients in $\sch$ of the four coordinate columns $e_1,\ldots,e_4$ and
+\[
+ Z=(0,s+t,-1,0)^{\mathsf T}.
+\]
+The finite certificate is
+\begin{equation}
+ N^r S\in\sch^4\quad(0\le r<5),\qquad
+ N^5 g-p_g Z\in\sch^4\quad(g=e_1,e_2,e_3,e_4,Z).             \label{e:cert}
+\end{equation}
+Here $p_{e_1}=0$. The other four multipliers are
+\begin{align*}
+ p_{e_2}&=10t^2+40h_2t+55h_4+25h_5+h_6,\\
+ p_{e_3}&=55h_1t^2+64h_3t+25h_2t^2,\\
+ p_{e_4}&=p_{e_2}+70h_3t,\\
+ p_Z&=31h_3t+89h_5+145h_4t+65h_6+8h_7 .
+\end{align*}
+For clarity we give the complete arithmetic rule for checking \eqref{e:cert}. Store a polynomial as the table of its coefficients indexed by $(a,b)$ in $h_at^b$. Add tables entrywise. In a product of two entries $(a,b,A)$ and $(c,d,D)$ add $AD$ to all positions $(a+c-2j,b+d+j)$ for $0\le j\le\min(a,c)$. Start $s$ at $(1,0)$ and $t$ at $(0,1)$ with coefficient one. Iterate $v\gets Nv$ by this rule.
+
+The following table gives the number of nonzero entries in each coordinate after subtracting $p_gZ$. All entries counted are positive integers. The two companion verifiers check each coefficient, one using \eqref{e:prod} and the other using ordinary monomials.
+\[
+ \begin{array}{c|rrrrr}
+ g & e_1&e_2&e_3&e_4&Z\\\hline
+ B&27&27&32&24&30\\
+ W&24&27&30&24&30\\
+ U&30&24&24&16&30\\
+ Q&32&35&30&27&42
+ \end{array}
+\]
+
+\newpage
+\heading{3\quad From the certificate to all dimensions}
+Since $\sch$ is closed under addition and multiplication, \eqref{e:cert} gives $N^5\con\subseteq\con$. Writing $j=5a+r$, $0\le r<5$, gives
+\[
+ N^jS\in\con\qquad(j\ge0).
+\]
+Let $f=(\alpha+\gamma z)b+\beta q$ with $\alpha,\beta,\gamma\ge0$ and $\gamma\le2\alpha$. Expansion gives $f(x)f(y)=LX$ with
+\[
+ L=(\alpha^2+\alpha\gamma s+\gamma^2t,\ 
+       \beta(2\alpha+\gamma s),\
+       \beta(\alpha s+2\gamma t),\ \beta^2).
+\]
+This row takes every coordinate column into $\sch$. For the last generator we have
+\[
+ LZ=\beta\big(\alpha s+(2\alpha-\gamma)t+\gamma h_2+\gamma st\big)\in\sch .
+\]
+It follows that
+\begin{equation}
+ f_m(x)f_m(y)=\sum_{j=0}^m\binom mj LN^j S,\qquad LN^j S\in\sch.
+ \label{e:positive}
+\end{equation}
+For each fixed bidegree only finitely many $j$ can contribute. Indeed the constant matrix $N(0,0)$ has square zero, so $N^2$ has positive minimum total degree. This proves the binomial-basis statement for every difference in \eqref{e:read}.
+
+The requested nonnegative combinations $aT_d+b_*Q_d+cC_d$, divided by $z^3$, correspond to $\alpha=a+c$, $\gamma=c$, $\beta=a+b_*$. Their supports are intervals. Apply \eqref{e:read} at $a=0$ in its basis index to get log-concavity. For the total, the row is
+\[
+ L_*=(4+2s+t,\ 8+2s,\ 4s+4t,\ 4).
+\]
+In particular $L_* Z=(4+2s)(s+t)$.
+
+\heading{Why the lift helps}
+A direct induction on interlacing coefficient ratios can fail on unrelated initial rows. For example, $b=1+z$, $q=\lambda z(1+z)$ have log-concave coefficients and $b\preceq q\preceq zb$, where $p\preceq r$ means $p_i r_j\ge r_i p_j$ for $i<j$. After one step the coefficient minor at indices $1,2$ of $b',q'$ equals $(4-\lambda)(1+\lambda)$, negative when $\lambda>4$. The fifth column $Z$ allows a controlled negative third coordinate. The argument needs neither a ratio inequality for arbitrary initial data nor preservation at every single step.
+
+The same method applies whenever a recurrence has a symmetric lift $\Id+N$ and a finitely generated cone over $\sch$ containing the initial residues, stable under a fixed power of $N$ and nonnegative under the output row. Equations \eqref{e:cert}--\eqref{e:positive} prove this criterion directly.
+
+\newpage
+\heading{4\quad A monomial that survives in every dimension}
+Write $v\succeq w$ when $v-w\in\con$. Two particular entries of the same certificate \eqref{e:cert} suffice for strictness. With $e_B=e_1$ and $e_Q=e_4$ they read
+\[
+ N^5e_B\succeq t^8e_Q,\qquad N^5e_Q\succeq t^7e_B .
+\]
+In each case the indicated Schur coefficient of the residual column is exactly one. The starting columns $N^jS$, $0\le j<5$, dominate, in order,
+\[
+ te_Q,\quad t^2e_B,\quad t^4e_Q,\quad t^5e_B,\quad t^7e_Q .
+\]
+Since $N^5$ preserves the cone, induction in increments of five gives
+\begin{equation}
+ N^jS\succeq t^{p_j}
+ \begin{cases}
+  e_Q,& j\text{ even},\\
+  e_B,& j\text{ odd},
+ \end{cases}
+ \qquad p_j=\fl{(3j+2)/2}.                               \label{e:mark}
+\end{equation}
+Indeed $p_{j+5}-p_j$ is seven at even $j$ and eight at odd $j$.
+
+Now $L_*e_Q=4$ and $L_*e_B=4+2s+t$. An even $j$ therefore supplies a strictly positive coefficient at $t^{p_j}$ in the Schur expansion of $L_*N^jS$. An odd $j$ supplies both $t^{p_j}$ and $t^{p_j+1}$. Take any $1\le k\le D_m$ and put
+\[
+ j=\fl{(2k-1)/3}.
+\]
+Then $0\le j\le m$. For $k=3r+1$ we have $j=2r$ and $p_j=k$. For $k=3r+2,3r+3$ we have $j=2r+1$ and $p_j=3r+2$. In every case the term indexed by $j$ in \eqref{e:positive} supplies $t^k$, and no other term can cancel it. The constant term already occurs in $L_*S$. Thus \eqref{e:read} gives
+\[
+ ([z^k]F_m)^2-[z^{k-1}]F_m\,[z^{k+1}]F_m>0
+ \qquad(0\le k\le D_m).
+\]
+Multiplication by $z^3$ only shifts the indices. This proves Theorem 1.
+
+\heading{Scope of the result}
+The polynomial $F_3=4+40z+132z^2+195z^3+129z^4+32z^5+z^6$ has just four real zeros by Sturm's rule. The two missing real zeros do not obstruct the certificate. The stronger question of ultra-log-concavity in [5] involves a binomial normalization. That question is separate.
+
+The Lean proof checks the original three-class recurrence, the entire cone certificate and the strict inequality in all dimensions. It starts from the enumeration in [1]. The statement on mixtures uses the written argument in Section 3.
+\newpage
+\heading{5\quad Mixtures of endpoints}
+For paths from $(0,0)$ to $(a,b)$ with positive east and north steps, the number of paths of length $k$ is
+\[
+ \sum_{h+v=k}\binom kh\binom{a-1}{h-1}\binom{b-1}{v-1}.
+\]
+We always take $a,b\ge1$ here. Binomial coefficients with invalid lower index are zero. The exponential generating polynomial in the length is $z^2 A_a(z)A_b(z)$ with
+\[
+ A_n(z)=\sum_{i=0}^{n-1}\binom{n-1}{i}\frac{z^i}{(i+1)!},\qquad
+ P_n(z)=n A_n(z)=L_{n-1}^{(1)}(-z).
+\]
+The two endpoints in the unrestricted problem have displacements $(n-1,n+1)$ and $(n,n)$ with $n=d-2$. The question in [3, Task 4] allows more endpoints.
+
+\lead{Theorem 2, precise form.} Fix $r\ge1$ and nonnegative real weights $\la_0,\ldots,\la_r$ summing to one. Set
+\[
+ H_n(z)=\sum_{j=0}^r\la_j A_{n-j}(z)A_{n+j}(z),\qquad
+ J=\{j:\la_j>0\},\qquad n\ge r+1 .
+\]
+If $|J|=1$ all the polynomials are real-rooted. Otherwise let $g=\gcd(J\setminus\{0\})$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If $g>1$, or if every member of $J$ is odd, then infinitely many $H_n$ have a nonreal conjugate pair.
+\item In every other case all sufficiently late $H_n$ have only simple negative zeros. Define
+\[
+ \delta=\min_{-1\le a\le1}\min\bigg\{
+ \sum_{j=1}^r\la_j U_{j-1}(a)^2,\ 
+ \sum_{j=0}^r\la_j T_j(a)^2\bigg\},
+ \qquad N=\left\lceil\frac{16r^4}{\sqrt\delta}\right\rceil ,
+\]
+where $T_j,U_j$ are the two kinds of Chebyshev polynomials. Then $\delta>0$, and \emph{all} $H_n$ are real-rooted if and only if they are real-rooted for $r+1\le n<N$.
+\end{enumerate}
+This is a finite criterion for each weight vector. For rational or real algebraic weights, $\delta$ can be bounded below by exact univariate polynomial arithmetic. For each test use the degree of the squarefree part and its number of distinct real roots. A smaller positive lower bound on $\delta$ only increases the test range. All nonzero weight vectors are covered by rescaling. We exclude the zero polynomial from the real-rootedness convention.
+
+For example, two positive weights at displacements $1,3$ fail infinitely often despite their gcd being one. Two at $0,2$ fail for a different reason. For $r=1$ the direct interlacing argument of [3] already treats all weights.
+
+\newpage
+\heading{6\quad Two alternating systems of signs}
+We use the elementary identities
+\begin{equation}
+ P_0=0,\quad P_1=1,\qquad
+ P_{k+1}=(2+z/k)P_k-P_{k-1}\qquad(k\ge1).                  \label{e:lag}
+\end{equation}
+Here $P_0$ is a convenient convention. These identities follow by comparing coefficients. As recalled in [3], the $n-1$ zeros of $P_n$ are simple, negative and interlace those of $P_{n-1}$. They lie in $[-4n,0]$. Indeed $(n-1)!P_n$ is the characteristic polynomial of the symmetric tridiagonal matrix with diagonal $-2k$ for $1\le k<n$ and successive off-diagonal entries $\sqrt{k(k+1)}$, by expansion of the determinant. Its absolute row sums are bounded by $4n$.
+
+At the roots $\xi$ of $P_n$, the values of $P_{n+1}$ are nonzero and alternate in sign. Thus between successive roots choose one zero $\xi$ of $(P_{n+1}-P_{n-1})/2$, which equals $P_{n+1}$ wherever $P_n=0$. Work at either kind of point and put $a=1+\xi/(2n)$. For the two cases define
+\[
+\begin{array}{c|c|c|c}
+ \text{point}&f_j^+ & f_j^- & u_j\\\hline
+ P_n=0 & P_{n+j}/P_{n+1} & -P_{n-j}/P_{n+1} & U_{j-1}(a)\\
+ P_{n+1}=P_{n-1} & P_{n+j}/P_n & P_{n-j}/P_n & T_j(a)
+\end{array}
+\]
+with values evaluated at $\xi$ and $U_{-1}=0$. In either row $f^\pm$ and $u$ have the same initial values at $j=0,1$.
+
+\heading{A uniform second-order error}
+For $n\ge8r^3$ use \eqref{e:lag} in both directions to obtain $f^\pm=u+K_\pm f^\pm$ on $0\le j\le r$, where
+\[
+ (K_\pm f)_j=\sum_{l=1}^{j-1}U_{j-l-1}(a)e_l^\pm f_l,\qquad
+ e_l^\pm=\frac{\xi}{n\pm l}-\frac{\xi}{n}.
+\]
+These formulas follow by substituting in the recurrence. Since $|U_{k-1}|\le k$, $|T_k|\le1$ on $[-1,1]$ and $|\xi|\le4n$, we have
+\[
+ |e_l^\pm|\le8r/n,\quad |e_l^++e_l^-|\le12r^2/n^2,\quad
+ \|K_\pm\|_\infty\le4r^3/n\le1/2,\quad
+ \|K_++K_-\|_\infty\le6r^4/n^2.
+\]
+In particular $\|f^\pm\|_\infty\le2r$ and $\|f^\pm-u\|_\infty\le8r^4/n$. Expanding the sum of the two errors as $(K_++K_-)u+\sum_\pm K_\pm(f^\pm-u)$ gives
+\[
+ \|f^++f^--2u\|_\infty\le70r^7/n^2 .
+\]
+The first-order perturbations cancel. Hence $|f_j^+ f_j^--u_j^2|\le134r^8/n^2$ by expanding the product about $u_j$.
+
+\newpage
+\heading{7\quad The finite test and its two obstructions}
+Accounting for the normalization $P_k=k A_k$ increases the last error by at most $8r^4/n^2$, since $|n^2/(n^2-j^2)-1|\le2r^2/n^2$. Thus
+\begin{equation}
+ \left|\sum_j\la_j\frac{n^2}{n^2-j^2} f_j^+ f_j^-
+       -\sum_j\la_j u_j^2\right|\le142r^8/n^2.                \label{e:transfer}
+\end{equation}
+If $g=1$, the $U_{j-1}$ with $j>0$ in the support have no common zero. At $a=\cos\theta$, $0<\theta<\pi$, this would require $j\theta\in\pi\ZZ$ for all those $j$. Neither endpoint is a zero. Simultaneous zeros of the $T_j$ would require $2j\theta/\pi$ to be an odd integer for every $j\in J$. This excludes $0\in J$ and, by B\'ezout with $g=1$, forces $2\theta/\pi$ to be integral and every $j$ odd. The converse holds at $\theta=\pi/2$. This proves $0<\delta\le1$ in case (ii).
+
+For $n\ge N$ the bound in \eqref{e:transfer} is strictly below $\delta$. At zeros of $P_n$ the first sum in \eqref{e:transfer} equals $-n^2 H_n/P_{n+1}^2$. At the chosen intermediate points it equals $n^2 H_n/P_n^2$. Hence the signs of $H_n$ are negative and positive, respectively. Together with the positive leading coefficient of its even degree $2n-2$ and $H_n(0)=1$, these give $2n-2$ disjoint sign-changing intervals on the negative axis. All its zeros are simple and negative.
+
+\heading{Finding a root near a prescribed phase}
+To prove (i), we need zeros along a subsequence, with accuracy $o(1)$ in the original variable. Fix $\theta=\pi/g$ with integer $g\ge2$, set $u=2-2\cos\theta$, and fix any real $c_0$. Infinitely far out in the sequence one can choose roots of $P_n$ with
+\begin{equation}
+ \xi_n=-un-c_0+o(1).                                         \label{e:res}
+\end{equation}
+Here and below this notation refers to a subsequence of indices.
+
+For a direct proof, let $L_n^{(-1)}(X)$ denote the coefficient of $w^n$ in $\exp(-Xw/(1-w))$. Expansion gives $L_n^{(-1)}(X)=-(X/n)P_n(-X)$ for $n\ge1$. On the open unit disk the modulus of the generating function is bounded by $e^{X/2}$ for $X>0$. Taking radial limits in Cauchy's formula gives
+\[
+ e^{-X/2}L_n^{(-1)}(X)=\frac{1}{2\pi}\int_0^{2\pi}
+ \exp\left(-\ii\left(nt+\frac X2\cot(t/2)\right)\right)\,\dd t.
+\]
+\newpage
+\heading{8\quad The phase and the local recurrence}
+Take $X=un+c$ for fixed bounded $c$. The phase $\phi(t)=t+(u/2)\cot(t/2)$ has just two stationary points, $\theta$ and $2\pi-\theta$. At the first,
+\[
+ \phi(\theta)=\theta+\sin\theta,\qquad \phi''(\theta)=\cot(\theta/2)=:\kappa>0 .
+\]
+The two local contributions are conjugate. The one-dimensional stationary phase formula gives
+\begin{equation}
+ e^{-X/2}L_n^{(-1)}(X)=
+ \sqrt{\frac{2}{\pi n\kappa}}\,
+ \cos\big(n(\theta+\sin\theta)+c\kappa/2+\pi/4\big)+o(n^{-1/2}).
+ \label{e:phase}
+\end{equation}
+For the endpoint issue, on the complement of small neighborhoods of the two stationary points integrate by parts with the full phase $nt+(un+c)\cot(t/2)/2$. The reciprocal derivative vanishes at $0,2\pi$, is $O(n^{-1})$ away from the neighborhoods and is monotone on each of a bounded number of pieces. This part costs $O(n^{-1})$. Locally one may use the smooth coordinate $\operatorname{sgn}(t-\theta)\sqrt{2(\phi(t)-\phi(\theta))}$ and its reflected counterpart. The amplitude at zero is $e^{-\ii c\kappa/2}/\sqrt\kappa$ at the first point, yielding \eqref{e:phase} by the Fresnel integral.
+
+The number $(\theta+\sin\theta)/\pi$ is irrational, since $\theta/\pi$ is rational, $\sin\theta$ is nonzero algebraic and $\pi$ is transcendental. Thus for any fixed sufficiently small $\eps>0$ there are arbitrarily large $n$ for which the cosines at $c=c_0\pm\eps$ have opposite signs and are bounded away from zero. Take these $n$ large enough for \eqref{e:phase} and use the intermediate value theorem. A diagonal choice as $\eps\downarrow0$ gives \eqref{e:res}.
+
+\heading{Perturbation at scale $1/n$}
+Suppose $\xi_n=-un+o(1)$ and put $\zeta=\xi_n+z/n$ for $z$ in any fixed compact subset of $\C$. Normalize each $P_{n+k}(\zeta)$ by the same nonzero constant, chosen below, and denote the result by $v_k$. For fixed $k$ the recurrence coefficient satisfies
+\[
+ 2+\frac{\zeta}{n+k}=2\cos\theta+\frac{uk+o(1)}{n}.
+\]
+All limits below are locally uniform in $z$. To control the starting pair one uses
+\begin{align}
+ \zeta P_n' &= nP_{n+1}-(n+1+\zeta)P_n,\notag\\
+ \zeta P_{n+1}' &= nP_{n+1}-(n+1)P_n .                       \label{e:der}
+\end{align}
+These follow by coefficient comparison and \eqref{e:lag}. After substitution and normalization the differential system in $z$ has matrix $O(1/n)$ on each compact disk. For bounded starting values at $z=0$, integration along segments gives a change $O(1/n)$ by the elementary exponential bound for linear systems. A second substitution gives the first-order limits used next.
+
+\newpage
+\heading{9\quad Nonreal roots at the two resonances}
+\lead{All offsets divisible by $g>1$.} Use \eqref{e:res} with $c_0=0$ and divide by $P_{n+1}(\xi_n)$. At $z=0$ the starting pair $(v_0,v_1)$ is $(0,1)$. By \eqref{e:der},
+\[
+ n v_0\to-z/u,\qquad v_k\to h(k):=\sin(k\theta)/\sin\theta
+\]
+for each fixed integer $k$, the second assertion using \eqref{e:lag}. For $j>0$, iteration in either direction gives, for $\eta\in\{1,-1\}$,
+\begin{equation}
+ v_{\eta j}=h(j)v_\eta-h(j-1)v_0+
+ \sum_{l=1}^{j-1} h(j-l)
+ \left(2+\frac{\zeta}{n+\eta l}-2\cos\theta\right)v_{\eta l}.
+ \label{e:forced}
+\end{equation}
+For $g\mid j$ we have $h(j)=0$ and $h(j-l)=-\cos(j\theta)h(l)$. Since $\sum_{l=1}^{j-1}l\sin^2(l\theta)=j^2/4$ by pairing $l$ with $j-l$ and summing roots of unity, \eqref{e:forced} gives
+\[
+ n v_{\pm j}\longrightarrow
+ \cos(j\theta)\left(-\frac z u-\frac{u j^2}{4\sin^2\theta}\right).
+\]
+This also holds at $j=0$. Consequently
+\[
+ \frac{n^4 H_n(\xi_n+z/n)}{P_{n+1}(\xi_n)^2}
+ \longrightarrow \sum_j \la_j
+ \left(\frac z u+\frac{u j^2}{4\sin^2\theta}\right)^2 .
+\]
+
+\lead{All offsets odd.} Take $\theta=\pi/2$, $u=2$, and use \eqref{e:res} at index $n+1$ with $c_0=-2$ to find roots $\xi_n$ of $P_{n+1}$ with $\xi_n+2n\to0$. Now divide by $P_n(\xi_n)$, so the initial pair at $z=0$ is $(1,0)$. Equations \eqref{e:der} and \eqref{e:lag} give $nv_{\pm1}\to\pm z/2$ and $v_k\to\cos(k\pi/2)$. For odd $j$ only even $l$ contribute in the limiting sum of \eqref{e:forced}. We get
+\[
+ n v_{\pm j}\to\pm\sin(j\pi/2)(z+j^2-1)/2,\qquad
+ \frac{n^4 H_n(\xi_n+z/n)}{P_n(\xi_n)^2}
+ \longrightarrow -\frac14\sum_j\la_j(z+j^2-1)^2 .
+\]
+
+Up to sign, each limiting quadratic is a positive weighted sum of squares of real linear functions with at least two distinct roots. It has no real zero, hence a simple nonreal conjugate pair. Apply Rouch\'e's theorem on small disjoint disks around them, off the real axis. This proves the negative direction and completes the classification.
+
+\newpage
+\heading{10\quad The exact mode for unrestricted paths}
+Return to $m=d-2\ge2$. Let $N_k$ be the unrestricted count to the two endpoints together. For $3\le k\le2m$ let $h$ count horizontal steps of a uniform path of length $k$. In a path of length $k-1$ there are $2m-k+1$ internal lattice points at which one step can be split. The inverse operation merges adjacent steps in the same direction.
+
+Conditional on $h$, all direction words occur equally often, by the composition formula. The expected number of equal adjacent pairs in such a word is
+\[
+ \frac{h(h-1)+(k-h)(k-h-1)}{k}=
+ \frac{k-2}{2}+\frac{(2h-k)^2}{2k}.
+\]
+Counting marked paths in two ways gives
+\begin{equation}
+ (2m-k+1)N_{k-1}=\left(\frac{k-2}2+\frac{\ev(2h-k)^2}{2k}\right)N_k .
+ \label{e:split}
+\end{equation}
+
+\heading{A variance comparison}
+We claim $0<\ev(2h-k)^2<k$ throughout this range. The lower bound follows because at least one admissible split has $h\ne k/2$. For odd $k$ this is automatic. For even $4\le k\le2m-2$ take $h=k/2-1$ at the balanced endpoint, and at $k=2m$ use the other endpoint.
+
+For the upper bound, the weight of $h$ is $\binom kh$ times the coefficient of $x^{h-1}y^{k-h-1}$ in
+\[
+ (1+x)^{m-2}(1+y)^{m-2}(1+y)(2+x+y).
+\]
+Symmetrizing in $x,y$ preserves the total and the second moment about $k/2$. The resulting polynomial is
+\[
+ \tfrac12(1+x)^{m-2}(1+y)^{m-2}(2+x+y)^2
+ =\tfrac12(1+s+t)^{m-2}(2+s)^2\in\sch .
+\]
+Its degree-$(k-2)$ layer therefore gives weights $w_h$ symmetric and nonincreasing with $|2h-k|$, setting $w_0=w_k=0$. Under $\operatorname{Bin}(k,1/2)$ the covariance of $w_h$ with $(2h-k)^2$ is strictly negative. Indeed use half the expected product of differences on two independent copies. All terms are nonpositive and comparing an endpoint to a positive weight is strict. The binomial second moment is $k$, proving the claim.
+
+The multiplier of $N_k$ in \eqref{e:split} lies strictly between $(k-2)/2$ and $(k-1)/2$. Therefore $N_k>N_{k-1}$ if $3k\le4m+3$ and $N_k<N_{k-1}$ if $3k\ge4m+4$. This proves the unique mode $\fl{4m/3}+1$ in every dimension.
+\newpage
+\heading{11\quad Walks with and without diagonal vertices}
+We now distinguish a third model. A path may cross the diagonal in a step but cannot have a vertex on it. Coherence is not imposed. Let $B_m(z)$ and $A_m^*(z)$ be the ordinary length polynomials in this model and the unrestricted model respectively, where $m=d-2$. We include $m=0$ with the empty path.
+
+Use $w$ for total displacement and $z$ for number of steps. Write $G_j$ for the generating function of all walks with net change $j$ in the difference of the two coordinates. Then
+\[
+ G_j=[v^j]\left(1-z\sum_{l\ge1}w^l(v^l+v^{-l})\right)^{-1}.
+\]
+The difference starts at $1$ and ends at $1$ or $-1$. A first visit to zero has generating function $G_1/G_0$, by splitting an unrestricted walk to zero at that visit. Its suffix to either target has generating function $G_1$. Thus, with $x=w^2$,
+\begin{equation}
+ \sum_{m\ge0} A_m^*(z)x^m=G_0+G_2,\qquad
+ \sum_{m\ge0} B_m(z)x^m=G_0+G_2-2G_1^2/G_0.               \label{e:walk}
+\end{equation}
+This removes visits to height zero and leaves jumps over zero intact.
+
+\heading{An explicit square root}
+Put $a=1+2z$ and
+\[
+ T=\sqrt{\frac{1-x}{1-a^2x}},\qquad
+ r=\frac{1+ax-\sqrt{(1-x)(1-a^2 x)}}{2(1+z)w}.
+\]
+Use the branches with square roots equal to one at zero. Summing the geometric series and decomposing the rational function in $v$ gives
+\begin{align}
+ G_j&=\frac{\mathbf{1}_{\{j=0\}}+zT r^{|j|}}{1+z},&
+ r^2&=\frac{(T-1)(aT+1)}{(T+1)(aT-1)}.                    \label{e:green}
+\end{align}
+Indeed, the function whose Laurent coefficients are taken is
+\[
+ \frac1{1+z}\left(1+\frac{z(1-x)}{1+ax-(1+z)w(v+v^{-1})}\right).
+\]
+The denominator in the fraction has roots $r,1/r$ in $v$, with $r=O(w)$. Expanding the two factors geometrically gives \eqref{e:green}. The identity for $r^2$ follows by substitution. Removable evaluations in the formulas are taken by continuity.
+
+\heading{At the two highest lengths}
+For $m\ge1$ the last two coefficients of $B_m$ are
+\[
+ [z^{2m}]B_m=\operatorname{Cat}_m,\qquad
+ [z^{2m-1}]B_m=m\operatorname{Cat}_m,\qquad
+ \operatorname{Cat}_m=\frac1{m+1}\binom{2m}m .
+\]
+
+\newpage
+\heading{12\quad Counting the penultimate length}
+At maximum length every step has one unit and cannot cross zero. Subtracting one from the height gives a Dyck path of semilength $m$. At length $2m-1$ there is just one double step.
+\begin{itemize}
+\item If the final height is negative, the double step crosses from $1$ to $-1$. The two sides, after reflection of the latter and shifting, are Dyck paths of total semilength $m-1$. Their convolution is $\operatorname{Cat}_m$.
+\item If the final height is positive, splitting the double step gives a Dyck path with a marked pair of consecutive equal directions, and conversely. A path with $j$ peaks has $2m-2j$ such pairs. The peak numbers $\binom mj\binom m{j-1}/m$ are symmetric about $(m+1)/2$, so the total is $(m-1)\operatorname{Cat}_m$.
+\end{itemize}
+For the peak formula, if $D$ counts nonempty Dyck paths with variables $x$ for semilength and $u$ for peaks, first return gives $D=x(1+D)(u+D)$. Apply Lagrange inversion. This proves both identities.
+
+\heading{Uniform estimates for the rows}
+For $z$ in a complex neighborhood of any compact positive real interval, as $m\to\infty$,
+\begin{align}
+ A_m^*(z)&=\frac{4z^{3/2}}{a\sqrt{1+z}}\,
+               \frac{a^{2m}}{\sqrt{\pi m}}\big(1+O(m^{-1})\big),\label{e:all}\\
+ B_m(z)&=\frac{(a^2+1)^2}{8a[z(1+z)]^{3/2}}\,
+               \frac{a^{2m}}{\sqrt{\pi}\,m^{3/2}}\big(1+O(m^{-1})\big).
+                                                              \label{e:avoid}
+\end{align}
+Both expansions extend to all orders with analytic coefficients. In particular $B_m(1)/A_m^*(1)\sim25/(16m)$.
+
+To see the cancellation that changes the power, set $c=zT$. By \eqref{e:walk} and \eqref{e:green}, the two generating functions multiplied by $1+z$ are
+\[
+ 1+c(1+r^2),\qquad 1+c(1-r^2)+2r^2 c/(1+c).
+\]
+At $x=a^{-2}$ we have $1-r^2=\alpha/T-\alpha^2/(2T^2)+O(T^{-3})$ with $\alpha=4z/a$. The leading singular term of the first expression is $2zT$. In the second the first nonanalytic term is $-(z\alpha+2)^2/(2zT)$. Now $z\alpha+2=(a^2+1)/a$ and $T\sim(2\sqrt{z(1+z)}/a)(1-a^2x)^{-1/2}$. Transfer of the powers $-1/2$ and $1/2$ in [6] gives the constants in \eqref{e:all}--\eqref{e:avoid}. The next section verifies the analytic domains and absence of further dominant singularities.
+\newpage
+\heading{13\quad Analytic control and central limit laws}
+For real $z_0>0$ and complex $|z|=z_0$, $|w|\le(1+2z_0)^{-1}$, let $W$ denote the step series in $G_j$, including $z$. On $|v|=1$ we have $|W|\le1$. The equation $W=1$ requires every summand to be positive real. Considering lengths one and two forces $wv$ and $w/v$ both positive real, $z=z_0$ and $w=\pm(1+2z_0)^{-1}$. Away from these exceptions the integrand is analytic, and since $\Re(1-W)^{-1}\ge1/2$ for $|W|\le1$, $W\ne1$, its constant term $G_0$ cannot vanish.
+
+It follows by compactness that on $z=z_0e^{\ii\phi}$, $\eps\le|\phi|\le\pi$, both series in \eqref{e:walk} are analytic and bounded up to a uniformly larger circle in $x$. Their row coefficients are exponentially small relative to $(1+2z_0)^{2m}$, uniformly on compact positive intervals of $z_0$. For $z$ close to a positive real, normalize $x$ by $X=a^2x$. The same compactness argument covers $|X|\le1+\eta$ outside a small disk about one, with $\eta>0$ sufficiently small. Within that disk the convergent local expansions in $\sqrt{1-X}$ above hold off the cut. These domains give uniform singularity transfer and analytic error bounds.
+
+\heading{The coherent generating polynomial}
+For comparison put $M=d-4$ for coherent paths. Solving \eqref{e:rec} gives
+\begin{align*}
+ \lambda_\pm(z)&=1+\tfrac32 z\ \pm\ \tfrac z2\sqrt{5+4z},\\
+ C_\pm(z)&=z^3\left(2(1+z)\ \pm\ \frac{6+6z+z^2}{\sqrt{5+4z}}\right),\\
+ V_d(z)&=C_+(z)\lambda_+(z)^M+C_-(z)\lambda_-(z)^M .
+\end{align*}
+Check the two initial values and use the trace and determinant of \eqref{e:rec}. Near $z=1$ the second term is exponentially smaller. On an angular arc away from the positive axis the matrix in \eqref{e:rec} has entrywise modulus bounded by its positive-real counterpart at $|z|$, strictly in the diagonal entries. Its spectral radius is strictly smaller by the positive matrix comparison theorem. Compactness gives the corresponding exponential bound for the powers, including at repeated eigenvalues.
+
+\heading{Moments and normal limits}
+In every case write the row as $P(z)=n^{-\gamma}C(z)\lambda(z)^n(1+O(1/n))$ near one. Use $n=m$ for \eqref{e:all}--\eqref{e:avoid} and $n=M$ for the coherent case. Let $\D=z\,\dd/\dd z$. The first two cumulants are $\D^j\log P(1)$, meaning evaluation at $z=1$ after differentiation for $j=1,2$. The analytic error remains $O(1/n)$ by Cauchy's formula. For the standardized length, setting $z=\exp(\ii t/\sqrt{\va})$ with the appropriate centering in the characteristic function and expanding the logarithm gives the limit $e^{-t^2/2}$.
+
+\newpage
+\heading{14\quad Three length distributions}
+The following table records the results of differentiation. Each entry has an additional $O(1/n)$ error. Recall $m=d-2$ and $M=d-4$.
+\[
+ \begin{array}{lcc}
+ \toprule
+ \text{Model}&\text{Mean}&\text{Variance}\\
+ \midrule
+ \text{Unrestricted}&4m/3+7/12&4m/9-25/72\\[2pt]
+ \text{No diagonal vertices}&4m/3-31/60&4m/9+941/1800\\[2pt]
+ \text{Coherent}&5M/6+31/9&31M/108+106/405\\
+ \bottomrule
+ \end{array}
+\]
+Thus each normalized length converges in law to a standard Gaussian. The first line and Section 10 give Theorem 3. The power of $m$ lost on forbidding diagonal vertices affects the count dramatically while the mean and variance change by only bounded amounts.
+
+\heading{Strict log-concavity in the bulk}
+For either of the first two rows let $p_{n,k}=[z^k]P(z)$ and suppose $k/n$ belongs to a fixed compact subinterval of $(0,2)$. Put
+\[
+ a(r)=\D\log\lambda(r),\qquad b(r)=\D^2\log\lambda(r),\qquad a(r)=k/n .
+\]
+Here $\lambda(r)=(1+2r)^2$, $a(r)=4r/(1+2r)$ and $b(r)=4r/(1+2r)^2>0$. The same notation applies near $a(1)$ for coherent paths using $\lambda_+$, since $b(1)>0$. Uniformly in these ranges,
+\begin{equation}
+ p_{n,k}=\frac{C(r)\lambda(r)^n r^{-k}}{n^\gamma\sqrt{2\pi n b(r)}}
+ \left(1+\frac{c_1(r)}n+O(n^{-2})\right)                     \label{e:saddle}
+\end{equation}
+with a smooth $c_1$. Here are details ensuring the error suffices for second differences.
+
+In Cauchy's integral on $z=re^{\ii\phi}$ the outer arc has the exponential bound of Section 13. On a fixed small arc the real part of $\log(\lambda(z)/\lambda(r))$ is at most $-c\phi^2$ for uniform $c>0$. Set $v=\sqrt n\,\phi$ and restrict to $|v|\le n^{1/20}$, the rest being exponentially small in $n^{1/10}$. The linear phase cancels. Taylor-expand $n\log(\lambda(z)/\lambda(r))$ through degree five in $\phi$, and the analytic amplitude through degree three, retaining the $1/n$ amplitude correction through its linear term. After extracting $e^{-b(r)v^2/2}$ the expansion through $n^{-3/2}$ has polynomial coefficients in $v$ with odd terms at the two half-integral orders. The error is bounded by $O(n^{-2})(1+|v|^{12})$ on this range, by Taylor's theorem and $n^{-1/2}|v|^3=o(1)$. Symmetric integration kills both odd polynomials. The remaining Gaussian moments give \eqref{e:saddle}.
+
+\newpage
+\heading{15\quad The mode and the scale of curvature}
+With $x=k/n$ regard $r$ as a function of $x$. For
+\[
+ I(x)=\log\lambda(r)-x\log r,\qquad
+ J(x)=\log C(r)-\tfrac12\log b(r)
+\]
+we have $I'(x)=-\log r$ and $I''(x)=-1/b(r)$. Taking logarithms and centered second differences of \eqref{e:saddle} gives
+\begin{equation}
+ \log\frac{p_{n,k}^2}{p_{n,k-1}p_{n,k+1}}
+  =\frac{1}{n b(r)}+O(n^{-2}).
+ \label{e:curv}
+\end{equation}
+In particular, for paths avoiding diagonal vertices the entire range $\eps m\le k\le(2-\eps)m$ is strictly log-concave once $m$ is sufficiently large for each fixed $\eps>0$.
+
+For $k-na(1)=O(1)$, first differences yield
+\[
+ \log\frac{p_{n,k}}{p_{n,k-1}}
+ =\frac{na(1)+\D\log C(1)-\D^3\log\lambda(1)/(2b(1))+1/2-k}
+        {n b(1)}+O(n^{-2}).
+\]
+Indeed $J'(a(1))=(\D\log C(1)-\D\log b(1)/2)/b(1)$. Derivatives here and in the display are evaluated at one. All modes are in a fixed small neighborhood of $a(1)$ after division by $n$. The two complementary tails have exponentially small probability by applying Markov's inequality to $e^{\pm t k}$ with sufficiently small fixed $t>0$, whereas a central coefficient has probability of order $n^{-1/2}$ by \eqref{e:saddle}. Equation \eqref{e:curv} gives strict log-concavity in that neighborhood.
+
+The third derivatives $\D^3\log\lambda(1)$ are $-4/27$ for the first two models and $-5/81$ for the coherent model. The centers to be rounded to the nearest integer are therefore
+\[
+ \frac{4m}{3}+\frac34,\qquad \frac{4m}{3}-\frac7{20},\qquad
+ \frac{5d}{6}+\frac{61}{279}.
+\]
+None approaches a half-integer, since their fractional parts range over fixed finite sets. Thus for all sufficiently large dimensions the modes, in the same order, are uniquely
+\[
+ \boxed{\quad\fl{4m/3}+1,\qquad \fl{4m/3},\qquad \fl{(5d+4)/6}.\quad}
+\]
+The first formula holds already for every $d\ge4$.
+
+\heading{Moving toward the endpoints}
+The estimate above for paths with no diagonal vertices loses uniformity as $k/m\to0$ or $2$. The next sections resolve this problem by obtaining a lower bound on a tilted second difference, and then treating the two ends by polynomials in $m$.
+\newpage
+\heading{16\quad The diagonal restriction in every dimension}
+We return to Task 2 of [3]. A step may pass through the diagonal in its interior. Only visits at vertices are forbidden. The estimate in \eqref{e:curv} leaves a problem when the slope tends to either endpoint. We give an effective proof covering the whole range.
+
+\lead{Theorem 4.} Write $b_{m,k}=[z^k]B_m(z)$ with $m=d-2\ge2$. Then $b_{m,k}$ is positive precisely on $2\le k\le2m$ and
+\[
+ b_{m,k}^2>b_{m,k-1}b_{m,k+1}\qquad(3\le k\le2m-1).
+\]
+For positivity take a horizontal step of length $m$ followed by a vertical step of length $m$ and subdivide. The two displacements to either endpoint are positive.
+
+\heading{A positive integral}
+For $z>0$, $0<v<1$, set $u=1-v$, $a=1+2z$, $\lambda=u+a^2v$. We claim
+\begin{equation}
+ B_m(z)=\frac{8z^2}{\pi}\int_0^1
+ \lambda^{m-2}\left(\frac{1+\lambda}{2}\right)^2
+ \frac{\sqrt{uv}}{u+z^2 v}\,\dd v.                       \label{e:integral}
+\end{equation}
+Here is a derivation from the first-visit identity. Put $U=1/T$ and $A=(1+a^2)/2$. In terms of the variable $x$ in \eqref{e:walk}, the generating function becomes
+\[
+ F(x,z)=\frac1{1+z}\left(1+
+ \frac{2z(A-U^2)}{(U+z)(1+U)(a-U)}\right),\qquad
+ U=\sqrt{\frac{1-a^2x}{1-x}} .
+\]
+Indeed the denominator in the fraction is $z(a+U^2)+U(A-U^2)$. Off the cut $[a^{-2},1]$ use the branch with positive real part. The only possible pole there requires $U=a$, which occurs only at infinity. The function grows at most linearly there, and is bounded at the finite endpoints.
+
+On the upper lip put $\lambda=1/x$, $U=-\ii t$, $t^2=(a^2-\lambda)/(\lambda-1)$. Then
+\[
+ \Im F(x+\ii0,z)=\frac{2z}{1+z}\frac{t}{z^2+t^2}
+ \frac{(A+t^2)^2}{(1+t^2)(a^2+t^2)}
+ =\frac{2z}{1+z}\frac{t}{z^2+t^2}\frac{(1+\lambda)^2}{4\lambda}.
+\]
+Cauchy's formula around the cut integrates this against $x^{-m-1}\dd x/\pi$ from $a^{-2}$ to $1$, since $m\ge2$. Substitute $\lambda=1+4z(1+z)v$ to get \eqref{e:integral}. The integral continues analytically to $\Re z>0$, where $u+z^2v$ has no zero for $0\le v\le1$.
+
+\newpage
+\heading{17\quad A uniform Fourier criterion}
+Fix an interior $k$. Take $r>0$ with $p=k/(2m)=2r/(1+2r)$ and write
+\[
+ j=2m-k,\qquad V=2mp(1-p)=\frac{kj}{k+j},\qquad
+ \Phi(\theta)=e^{-\ii k\theta}\frac{B_m(re^{\ii\theta})}{B_m(r)} .
+\]
+First suppose $V\ge160$, so $m\ge2V\ge320$. It suffices to show
+\begin{equation}
+ I=V^{3/2}\int_0^\pi 2(1-\cos\theta)\Re\Phi(\theta)\,\dd\theta>0.
+                                                               \label{e:mainI}
+\end{equation}
+By Fourier inversion this says $r^kb_{m,k}$ exceeds the arithmetic mean of its two similarly tilted neighbors. The geometric mean is at most the arithmetic mean, and the factors of $r$ then cancel.
+
+\heading{A mixture of binomial factors}
+For $0\le\theta<\pi/2$ put
+\[
+ A=1-p+pe^{\ii\theta},\quad w=|A|^2=1-2p(1-p)(1-\cos\theta),\quad
+ b_0=(1+2r)^2,\quad b=b_0w=1+4r\cos\theta+4r^2.
+\]
+For each $b$ let $\ev_b$ refer to the following probability law. First take $u\in(0,1)$ with density proportional to
+\[
+ \lambda_b^{m-2}(1+\lambda_b)^2\frac{\sqrt{uv}}{u+r^2v},
+ \qquad v=1-u,\quad\lambda_b=u+bv .
+\]
+Given $u$, take independent variables
+\[
+ P\sim\operatorname{Bin}\left(m-2,\frac u{\lambda_b}\right),\quad
+ Q\sim\operatorname{Bin}\left(2,\frac{1+u}{1+\lambda_b}\right),\qquad L=P+Q .
+\]
+Write $q=r^2v/(u+r^2v)$, $f=e^{2\ii\theta}/(1-q+qe^{2\ii\theta})$. Then $1\le|f|\le\sec\theta$, and $\psi=\arg f$ lies between $0$ and $2\theta$. Expanding the two powers in \eqref{e:integral} gives
+\begin{align*}
+ \Phi(\theta)&=e^{-\ii k\theta}\ev_{b_0}[A^{2(m-L)}f]
+ =w^m M\,\ev_b[|f|e^{\ii\delta}],\\
+ M&=\ev_{b_0} w^{-L},\qquad
+ \delta=2m(\phi-p\theta)-2L\phi+\psi,\quad \phi=\arg A.
+\end{align*}
+Indeed the factor $w^{-L}$ replaces $b_0$ by $b$ in the joint law after normalization. In particular $M\ge1$ and $\dd\log M/\dd(-\log w)=\ev_b L$.
+
+\newpage
+\heading{18\quad Moment and phase bounds}
+Put $\alpha=1-1/b$ and $Y=\alpha u$. Relative to a beta law with parameters $3/2,m-1$, the density of $Y$ has a multiplier proportional to
+\[
+ \mathbf1_{Y\le\alpha}\,g(Y/\alpha),\qquad
+ g(u)=\frac{(1+\lambda_b)^2\sqrt{1-u}}{u+r^2(1-u)} .
+\]
+This multiplier is nonincreasing. Indeed $(b-1)/2=2r(r+\cos\theta)>r^2-1$, so $(1+\lambda_b)/(u+r^2v)$ increases with $v$. The other factors also increase with $v$.
+
+Tilting by a decreasing function reduces the expectation of every increasing function by the covariance argument of Section 10. Since $u/\lambda_b=(Y/(1-Y))/(b-1)$, integration of the first two powers of $Y/(1-Y)$ under the beta law gives
+\[
+ \ev_b P\le\frac{3/2}{b-1},\qquad
+ \ev_b[P(P-1)]\le\frac{15/4}{(b-1)^2}.
+\]
+For example the second beta integral gives $(15/4)/((m-2)(m-3))$, cancelling the two factors from the binomial factorial moment.
+
+\heading{The central arc}
+Suppose $0\le\theta\le1/2$. We have $\cos\theta\ge7/8$, $w\ge15/16$ and
+\[
+ \frac p{b-1}=\frac{1-p}{2(r+\cos\theta)}\le\frac47(1-p).
+\]
+Using $Q\le2$ gives
+\begin{align*}
+ \ev_b[pL]&\le\tfrac67(1-p)+2p,\\
+ \ev_b[(pL)^2]&\le\tfrac{60}{49}(1-p)^2+\tfrac{30}7p(1-p)+4p^2\le4 .
+\end{align*}
+All the bounds hold on the arc from zero to $\theta$. Integrating the derivative of $\log M$ and using $-\log w\le(1-w)/w$ gives
+\[
+ \log M\le\tfrac{16}{15}\theta^2\big(\tfrac67(1-p)^2+2p(1-p)\big)
+ \le \tfrac{16}{15}\theta^2,\qquad M\sec\theta\le8/5 .
+\]
+Differentiation gives $0\le\phi'\le p/w$ and
+$|\phi'-p|=p(1-p)|2p-1|(1-\cos\theta)/w$.
+Hence $|2m(\phi-p\theta)|\le V\theta^3/5$. Also $|\psi-2L\phi|\le2\theta\max(1,16pL/15)$. The second moment estimate gives
+\[
+ \|\delta\|_{L^2(\ev_b)}\le 5\theta+V\theta^3/5
+\]
+since $4(1+4(16/15)^2)<25$.
+
+\newpage
+\heading{19\quad Integrating the central estimate}
+By $\cos\delta\ge1-\delta^2/2$, the bounds on $|f|$ and $M$ imply
+\[
+ \Re\Phi(\theta)\ \ge\ w^m\left(1-\tfrac45(5\theta+V\theta^3/5)^2\right)
+ \qquad (0\le\theta\le1/2).
+\]
+On this interval
+\[
+ \tfrac{47}{48}\theta^2\le 2(1-\cos\theta)\le\theta^2,\qquad
+ e^{-8V\theta^2/15}\le w^m\le e^{-47V\theta^2/96}.
+\]
+The first estimates follow by alternating Taylor bounds and the last ones by the two bounds for $-\log w$.
+
+Set $C=\int_0^\infty t^2e^{-t^2/2}\,\dd t=\sqrt{\pi/2}>1$. In \eqref{e:mainI} use $t=\sqrt{V}\theta$. The positive term on the central arc is at least
+\[
+ C\left(\frac{47}{48}\left(\frac{15}{16}\right)^{3/2}
+                 -2^{3/2}e^{-V/16}\right)>0.88 C .
+\]
+For the tail from $\sqrt{V}/2$ to infinity, factor off $e^{-t^2/4}\le e^{-V/16}$ and use a second $e^{-t^2/4}$ for integrability. With $x=48/47$, the magnitude of the negative term is at most
+\[
+ \frac{4C}{5V}\left(75x^{5/2}+30x^{7/2}+\frac{21}{5}x^{9/2}\right)<0.59 C .
+\]
+Indeed expand the square, extend the upper limit to infinity and use the even Gaussian moments $3,15,105$ at orders four, six and eight. Thus the central contribution is greater than $0.29$.
+
+\heading{The middle arc}
+For $1/2\le\theta\le\arccos(1/4)$ we have $w\ge5/8$ and $p/(b-1)\le2(1-p)$. The same integration as in Section 18 gives
+\[
+ \log M\le \tfrac{16}{5}\big(3(1-p)^2+2p(1-p)\big)(1-\cos\theta)
+ \le10(1-\cos\theta).
+\]
+Since $w^m\le e^{-V(1-\cos\theta)}$, we obtain
+\[
+ |\Phi(\theta)|\le4e^{-(V-10)(1-\cos\theta)} .
+\]
+The absolute contribution of this arc to $I$ is bounded by
+$16\pi V^{3/2}\exp(-(V-10)47/384)<0.002$.
+Here and below the numerical bounds follow by monotonicity from $V=160$. The companion file \texttt{arcs.py} verifies the roundings using rational estimates.
+\newpage
+\heading{20\quad The outer arc and the cuts of a word}
+Expand each path into a word of $2m$ unit steps. Every turn is a mandatory cut. A visit to height zero forbids a cut, so discard words turning there. Put $H$ equal to the number of runs and $c$ to the number of visits to zero. These visits occur inside distinct runs, giving $c\le H$. The contribution of the word to $B_m(z)$ is exactly
+\[
+ z^H(1+z)^R,\qquad R=2m-H-c .
+\]
+The optional cuts are independent since consecutive steps in a fixed direction are allowed.
+
+For $\arccos(1/4)\le\theta\le\pi$ and $R\ge2m/5$, the ratio of moduli satisfies
+\[
+ \left|\frac{1+re^{\ii\theta}}{1+r}\right|^R
+ \le \exp\left(-\frac{Rr(1-\cos\theta)}{(1+r)^2}\right)
+ \le e^{-3V/40}
+\]
+by $r/(1+r)^2\ge p(1-p)/2$. We bound the total tilted mass of the remaining words.
+
+\heading{Words with few optional cuts}
+Write $h=r/(1+2r)=p/2$. Dividing the real weight by $(1+2r)^{2m}$ gives $h^H(1-h)^{2m-H}(1+r)^{-c}$ per word. There are at most $2\binom{2m-1}{H-1}$ such words, even without the endpoint constraints. A word with $R<2m/5$ satisfies $H+c>8m/5$.
+
+For $r\ge1/2$ multiply each term by $(3/2)^{H+c-8m/5}\ge1$. The $c$-dependent factor becomes at most one. Summing over $H$ by the binomial theorem gives the bound
+\[
+ 2\left(\frac{(5/4)^2}{(3/2)^{8/5}}\right)^m
+\]
+since $1+h/2\le5/4$. If $r\le1/2$ then $h\le1/4$ and $H>4m/5$. The function $h^{H-2}(1-h)^{2m-H}$ increases up to $h=1/4$ on this interval, as $(H-2)/(2m-2)\ge1/4$. Bound it there, discard $(1+r)^{-c}$ and multiply by $2^{H-4m/5}\ge1$. The sum is at most
+\[
+ 32h^2\left(\frac{(5/4)^2}{2^{4/5}}\right)^m .
+\]
+In either case the bound is at most $8p^2e^{-m/10}$. The first case uses $p\ge1/2$.
+
+\newpage
+\heading{21\quad Finishing the integral bound}
+At the positive radius $r$, equation \eqref{e:integral} gives
+\[
+ \frac{B_m(r)}{(1+2r)^{2m}}
+ \ge\frac{p^2}{16}\frac{\operatorname{Cat}_{m+1}}{4^m}
+ \ge\frac{p^2}{8(m+2)^{3/2}} .
+\]
+Indeed $\lambda_{b_0}/b_0\ge v$, $(1+\lambda_{b_0})/(2b_0)\ge v/2$ and $r^2/(u+r^2v)\ge p^2/4$. Integrate $v^m\sqrt{uv}$ by the beta integral and use $\binom{2n}n\ge4^n/(2\sqrt n)$, which follows by induction from $n=1$.
+
+Thus the absolute contribution of the outer arc to $I$ is at most
+\[
+ 4\pi V^{3/2}\big(e^{-3V/40}+64(m+2)^{3/2}e^{-m/10}\big)<0.16 .
+\]
+For the last inequality use $m\ge2V$, then monotonicity from $V=160$. Combining the three arcs yields
+\[
+ I>0.29-0.002-0.16=0.128 .
+\]
+This settles every case with $V\ge160$. If $V<160$, then $\min(k,j)<320$, since $V=kj/(k+j)$. The rest of the proof gives two finite certificates, each valid for infinitely many rows.
+
+\heading{The strip at short lengths}
+Take $3\le k\le320$ and $m\ge k$. We claim that $b_{m,k}$ is a polynomial in $m$ of degree at most $k-2$ on $m\ge2$. In \eqref{e:integral} the forward difference $\Delta^\ell$ in $m$ inserts the factor
+\[
+ (\lambda-1)^\ell=(4z(1+z)v)^\ell .
+\]
+Thus $\Delta^\ell B_m(z)=O_{m,\ell}(z^{\ell+2})$ as $z\downarrow0$. The integral after division by this power has a dominating multiple of $\sqrt{v/u}$ for fixed $m,\ell$. Taking coefficients proves that $\Delta^{k-1} b_{m,k}=0$ for every $m\ge2$, as desired.
+
+In particular the polynomial
+\begin{equation}
+ D_k(m)=b_{m,k}^2-b_{m,k-1}b_{m,k+1}                       \label{e:lowD}
+\end{equation}
+has degree at most $2k-4$. We use its forward differences at $m=k$.
+
+\newpage
+\heading{22\quad The strip at long lengths}
+Take $1\le j\le320$, $m\ge\max(2,j)$ and $s=\fl{(j+1)/2}$. Put
+\[
+ R_m(t)=\frac{t^{2m}B_m(1/t)}{\operatorname{Cat}_m},\qquad
+ Q_j(m)=\prod_{i=0}^{s-1}2(2m-1-2i).
+\]
+From \eqref{e:integral}, after extracting the value at $t=0$, we have
+\begin{equation}
+ R_m(t)=\ev\left[
+ \frac{(1+t+t^2/(4v))^{m-2}(1+t+t^2/(2v))^2}
+      {1+t^2(1/v-1)}\right],                              \label{e:reverse}
+\end{equation}
+where $v$ now has the beta distribution with parameters $m+1/2,3/2$. Indeed the density before normalization at zero is proportional to $v^{m-1}\sqrt{v(1-v)}$. The normalizing constant follows from Section 12 or the beta integral.
+
+\heading{Expansion at zero}
+For $0\le h\le j+1$, the coefficient of $t^h$ inside the expectation is a sum of terms polynomial in $m$ of degree at most $h$, times $v^{-\ell}$ with $0\le\ell\le\fl{h/2}$. Use the binomial expansions of the numerator and the geometric expansion of the denominator.
+
+To justify this through order $J=j+1$, consider a numerator term $t^a v^{-l}$, $2l\le a$. For $a\le J$ truncate the geometric series after power $\fl{(J-a)/2}$ of $x=t^2(1/v-1)$. Divide the remainder, including the numerator term, by $t^J$. It tends pointwise to zero as $t\downarrow0$ and is bounded by $v^{-J/2}$, using $x/(1+x)\le1$ for even $J-a$ and $x/(1+x)\le\sqrt x$ for odd $J-a$. For $a>J$, $v^{-m}$ dominates the divided term when $0<t\le1$. Both bounds are integrable under the given beta law.
+
+Now
+\[
+ \ev[v^{-\ell}]=\prod_{i=0}^{\ell-1}\frac{m+1-i}{m-1/2-i}.
+\]
+It follows that $Q_j(m)[t^h]R_m(t)$ is a polynomial of degree at most $h+s$ on these rows. In fact it has integral values. A denominator $4^l$ from the numerator expansion accompanies a power of $v^{-1}$ at least $l$. The factor $2^\ell$ from the moment and the $s$ factors of two in $Q_j$ clear it.
+
+\newpage
+\heading{23\quad Two certificates on half-lines}
+Write $c_h=[t^h]R_m(t)$. By Section 22 the expression
+\begin{equation}
+ E_j(m)=Q_j(m)^2(c_j^2-c_{j-1}c_{j+1})                    \label{e:topD}
+\end{equation}
+is polynomial of degree at most $2j+2s$. Its sign is the sign sought at $k=2m-j$. All factors used for clearing the denominators are positive in the range considered.
+
+For each polynomial $P$ below we compute $\Delta^iP(m_0)$ for $0\le i\le D$. The exact checks give
+\[
+\begin{array}{lcccr}
+\toprule
+ P & \text{indices} & m_0&D&\text{coefficients}\\
+\midrule
+ D_k &3\le k\le320 & k &2k-4 &101\,760\\
+ E_j &1\le j\le320 &\max(2,j)&2j+2\fl{(j+1)/2}&154\,560\\
+\bottomrule
+\end{array}
+\]
+Every coefficient is nonnegative, and the coefficient for $i=0$ is positive in every case. Thus $P(m_0+n)=\sum_{i=0}^D\binom ni\Delta^iP(m_0)>0$ for every integer $n\ge0$. Choose the short strip if $k\le j$ and the long strip otherwise. This finishes the proof of Theorem 4.
+
+\heading{Reproducing the integer calculation}
+For the row generator put $K_n=(8/\pi)\int_0^1\lambda^n\sqrt{uv}\,\dd v$, so $K_0=1$, $K_1=1+2z+2z^2$. The two polynomial recurrences are
+\begin{align*}
+ (n+3)K_{n+1}&=(2n+3)(1+2z+2z^2)K_n-n(1+2z)^2K_{n-1},\\
+ (1-z)B_{m+1}&=(1+3z)B_m-z^3(K_m+2K_{m-1}+K_{m-2}).
+\end{align*}
+Integrate the derivative of $(uv)^{3/2}\lambda^n$ for the first. For the second use $(1-z)\lambda-(1+3z)=-4z(u+z^2v)$ in \eqref{e:integral}. Start with $B_2=4z^2+4z^3+2z^4$.
+
+The file \texttt{strips.py} generates these rows and evaluates \eqref{e:lowD} and \eqref{e:topD}. For each list of values it records the first term and replaces adjacent pairs by right minus left. It also checks one extra difference, which must vanish by the degree bound. The polynomial degree proofs in Sections 21--22 are essential to the inference for arbitrary $m$.
+\newpage
+\heading{References and verification}
+\begin{enumerate}[label={[\arabic*]},itemsep=8pt]
+\item G. Poullot, \href{https://arxiv.org/abs/2411.14102v3}{\emph{Vertices of the monotone path polytopes of hypersimplices}}, v3, October 2025. We use the enumeration in Proposition 5.4. Conjecture 6.2 asks for the coefficient inequalities in Theorem 1.
+\item M. Juhnke, \href{https://ems.press/content/serial-article-files/53596\#page=69}{\emph{Unimodality of certain sequences counting lattice paths}}, Problem 9 in \emph{Enumerative Combinatorics}, Oberwolfach Report 2/2026, 149--150. Conjecture 5 concerns coherent paths. Conjecture 6 concerns unrestricted paths.
+\item Principia Math in Progress, \href{https://github.com/PrincipiaMathOrg/math-solutions/blob/a1b33719539381f690f2658716ce496d796bd7c9/site-backup/mathdb-405093/mathdb-405093-solution.tex}{\emph{Log-concavity of length counts for long-step lattice paths}}, MathDB 405093. This proves Conjecture 6 and states Tasks 2--5. The polynomials $A_n$ and the initial interlacing argument come from that solution.
+\item C. Davis, \href{https://itsdavis.com/solved-conjectures/results/juhnke-lattice-paths/proof/}{\emph{Juhnke's arbitrary-step lattice-path log-concavity conjecture}}, online proof. The priority note credits [3] for the unrestricted result.
+\item G. Poullot, \href{https://ems.press/content/serial-article-files/48169\#page=60}{\emph{Is log-concavity arising through matrix recursion?}}, Problem 6, Oberwolfach Report 58/2023, 3308--3309. This earlier formulation discusses ultra-log-concavity and asks more generally for tools for polynomial matrices.
+\item P. Flajolet and A. Odlyzko, \href{https://algo.inria.fr/flajolet/Publications/FlOd90b.pdf}{\emph{Singularity analysis of generating functions}}, SIAM J. Discrete Math. \textbf{3} (1990), 216--240. The two exponents in Section 12 use the standard transfer of powers at an isolated algebraic singularity.
+\end{enumerate}
+
+\heading{Reproducing the certificate}
+\begin{itemize}
+\item \texttt{schur.py} performs the products in the basis \eqref{e:prod} and verifies the five explicit multipliers, the residual counts and the base columns in \eqref{e:cert}.
+\item \texttt{monomials.py} repeats the finite certificate in $\ZZ[x,y]$, recovers the Schur coefficients by subtraction and reconstructs each polynomial. Both programs check the seven monomial witnesses in Section 4.
+\item \texttt{examples.py} verifies the three path models, the mode identity and examples of the two Laguerre obstructions using integer and rational arithmetic.
+\item \texttt{Problem405093Coherent.lean} proves the ordinary and strict inequalities in Lean 4.31.0. The companion audit checks the named declarations and the conclusions against the unnormalized count polynomial $V_d$.
+\item For Section 23, \texttt{strips.py} checks every Newton coefficient. Independently, \texttt{independent.py} generates the rows from the radical in Section 16 and compares all 1,648,652 entries for $2\le m\le1283$. The file \texttt{arcs.py} checks the numerical bounds in Sections 18--21.
+\end{itemize}
+The two finite certificates for the diagonal restriction and the Schur certificate for coherent paths enter the proofs. The sample rows and root counts are consistency checks.
+\end{document}
