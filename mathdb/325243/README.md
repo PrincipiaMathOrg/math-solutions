@@ -1,6 +1,43 @@
 # MathDB 325243
 
-These two notes address the four follow-up tasks in [the existing solution](https://github.com/PrincipiaMathOrg/math-solutions/blob/a1b33719539381f690f2658716ce496d796bd7c9/site-backup/mathdb-325243/mathdb-325243-solution.tex). Both are AI-assisted written proofs. The code checks finite assertions using only integers and rational numbers. No Lean formalization is claimed here.
+These three notes address the four follow-up tasks in [the existing solution](https://github.com/PrincipiaMathOrg/math-solutions/blob/a1b33719539381f690f2658716ce496d796bd7c9/site-backup/mathdb-325243/mathdb-325243-solution.tex). They were developed with AI assistance. The proof of the finite counterexample at k = 155 is also formalized in Lean.
+
+## Excess degree for powers of a quadratic
+
+[Gap.pdf](Gap.pdf) · [TeX](Gap.tex) · [Lean 4.31.0](../Principia/MathDB/Problem325243Gap.lean)
+
+For fixed 0 < θ < π/2, put α = π/θ. Let dₖ be the minimum degree of a nonzero
+polynomial with nonnegative coefficients divisible by (1−2 cos(θ) z + z²)ᵏ.
+After [Example 2.11](https://arxiv.org/pdf/1210.6868#page=6), Kepka and Korbelář conjecture dₖ ≤ ⌈kα⌉ + 1.
+
+* For nonintegral α the excess dₖ − kα is bounded above and below by positive
+  angle-dependent multiples of log k for all sufficiently large k. Both bounds
+  hold also for strictly positive coefficients. Sections 1–7 give the analytic
+  proof. For integral α the weak minimum is exactly kα.
+* For P = 174 − 107z + 174z² and k = 155, the proposed bound is 388.
+  The weak and strict minimum degrees are **both 389**. Section 8 and
+  the Lean module prove this finite counterexample. The monic form occurs
+  in the theorem additive_counterexample. No numerical root approximation
+  enters the proof.
+* Section 9 gives a second exact counterexample at a fifth root of unity,
+  using a Cauchy matrix to find a separating polynomial. Sections 10–12
+  determine the transition for squares, prove the proposed bound for cubes
+  and give a family with excess one for each k ≥ 2.
+
+From mathdb, with Mathlib available at the pinned version, run
+
+    lake env lean Principia/MathDB/Problem325243Gap.lean
+    python 325243/check_gap.py
+    python 325243/verify_k232.py
+
+The first Python check independently forms P¹⁵⁵ and verifies the two
+integer lists, the sine recurrence, the exact polynomial, both public
+conclusions and all 56 named declarations including private lemmas.
+Use --integers-only to skip the Lean run. The second checker uses rational
+enclosures for the 582 inequalities at k = 232. The searches used
+floating-point linear programming. The verifiers only consume the final
+integer data. The asymptotic theorem is a written proof. No Comparator
+contract or project configuration is changed.
 
 ## Task 5 — Exact certificates for repeated-pole radii
 
@@ -29,7 +66,7 @@ python -B example.py
 
 The last index forcing constancy is one plus the minimum degree of a multiple with every coefficient positive. Sections 1–5 also give optimal norm-dependent error bounds, the rate of deterioration when coefficients vanish, and a support classification of extreme rays for every finite test length.
 
-Sections 6–7 disprove the reciprocal truncation conjecture in [Kepka and Korbelář, Section 3](https://arxiv.org/abs/1210.6868) and compute the best cost within that method. Sections 8–12 determine the limiting degree per copy of a quadratic while retaining the prescribed factors exactly. The distinct additive bound after Example 2.11 in the cited paper is left open.
+Sections 6–7 disprove the reciprocal truncation conjecture in [Kepka and Korbelář, Section 3](https://arxiv.org/abs/1210.6868) and compute the best cost within that method. Sections 8–12 determine the limiting degree per copy of a quadratic while retaining the prescribed factors exactly. The separate additive bound after Example 2.11 is disproved in Gap.
 
 ~~~text
 python -B check_multiples.py
