@@ -11,6 +11,34 @@ The unrestricted log-concavity result of Task 1 is prior work.
 | 4. Wider endpoint mixtures | Arithmetic classification for eventual real-rootedness and an explicit finite criterion for all dimensions | Sections 5–9 |
 | 5. Length distribution | Exact unrestricted mode, two-term moments and central limit theorems | Sections 10–15 |
 
+## Ultra-log-concavity for every nonnegative mixture
+
+[Ultra.pdf](Ultra.pdf) and [its source](Ultra.tex) treat the stronger
+question mentioned in Section 4 of Paths. For any nonzero nonnegative
+linear combination of Poullot’s three classes, divide each length count
+by the corresponding binomial coefficient **using the actual degree of
+that combination**. These normalized counts are strictly log-concave
+in the interior of their positive support for every dimension d ≥ 4.
+This includes the total and all three individual classes. It answers
+[Poullot’s Problem 6, Oberwolfach 2023](https://ems.press/content/serial-article-files/48169#page=60)
+for the specified recurrence and initial vector.
+
+This proof uses analysis and exact integer and rational certificates.
+From mathdb/405093 run the following with Python 3.10 or later and assertions enabled.
+
+    python ultra/edges.py
+    python ultra/mixed.py
+    python ultra/central.py
+    python ultra/outer.py
+    python ultra/ledger.py
+
+Each of the first two programs also accepts three separate parts named
+finite, even and odd. To reproduce the full check in parts, run all three.
+The finite parts include both parities of the lower strip. The even and
+odd parts cover the upper strip at each parity. Sections 2–3 justify
+the degree bounds for all the Newton checks. The last three programs
+certify the analytic estimates in Sections 4–12.
+
 ## Lean 4.31.0
 
 From the repository's mathdb directory, with its existing Mathlib pin:
@@ -60,6 +88,7 @@ checks the grid directly for dimensions 4 through 20.
 For a PDF build use a current TeX Live installation and run:
 
     latexmk -pdf Paths.tex
+    latexmk -pdf Ultra.tex
 
 This contribution was developed with AI assistance. The references in the
 paper distinguish the input statements and earlier solutions.
