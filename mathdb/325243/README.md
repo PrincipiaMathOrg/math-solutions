@@ -8,7 +8,7 @@ These two notes address the four follow-up tasks in [the existing solution](http
 
 For order three and type (5,5) with a single repeated real pole, the unique maximizer has radius strictly between 9.16268878962 and 9.16268878963. Sections 2–5 specify the function and prove optimality. This improves the radius 9 construction in [Ait-Haddou](https://arxiv.org/abs/2611.06941). [Sunil](https://hexagonmath.org/pdf/2612.01797v1) gives asymptotic results and exact order-two optima. Their results are discussed in the note.
 
-Sections 6–12 give a general decision procedure for a prescribed positive algebraic radius. The lower and upper optimization problems provably meet in finitely many steps at orders two and three. This is a termination theorem using real quantifier elimination. The programs below implement the much smaller direct certificate for degree five.
+Sections 6–15 give a general decision procedure for a prescribed positive algebraic radius. Exact optimization terminates for every order p ≤ 5 and every p ≥ s−2, in particular for all orders when s ≤ 8. Sections 13–15 use a unit-interval test, the moment geometry at polynomial maximizers and a second bound on the effective pole multiplicity. Finite termination for 6 ≤ p ≤ s−3 is left open. This is a termination theorem using real quantifier elimination. The programs below implement the much smaller direct certificate for degree five.
 
 Run from this directory with Python 3.10 or newer, without the optimization flags that disable assertions.
 

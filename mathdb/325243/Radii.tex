@@ -31,7 +31,7 @@
 \raggedbottom
 \newcommand{\project}{MATHDB 325243\enspace / \enspace ABSOLUTE MONOTONICITY}
 \newcommand{\shortname}{Exact certificates for repeated-pole radii}
-\hypersetup{pdftitle={Exact certificates for repeated-pole radii},pdfsubject={A degree-five optimum and finite termination at orders two and three}}
+\hypersetup{pdftitle={Exact certificates for repeated-pole radii},pdfsubject={A degree-five optimum and finite termination through order five and near the degree}}
 \newcommand{\R}{\mathbb R}
 \newcommand{\ii}{\mathrm i}
 \newcommand{\EE}{\mathbb E}
@@ -58,7 +58,7 @@ The radius is the largest $R$ for which $f$ is regular and all its derivatives, 
 \]
 Section 2 defines the value by a degree-seven polynomial and a rational function. A two-variable elimination and 51 small tables of rational signs prove both attainment and the global upper bound.
 
-\lead{Theorem 2.} For every fixed $s\ge1$ and order $p\ge2$, the supremum is algebraic and any positive supremum is attained. Feasibility of any specified positive algebraic radius is decidable. Finite real-algebraic lower and upper problems converge to the answer. For \emph{orders two and three} their maxima coincide after finitely many steps, giving an exact terminating algorithm in every degree.
+\lead{Theorem 2.} For every fixed $s\ge1$ and order $p\ge2$, the supremum is algebraic and any positive supremum is attained. Feasibility of any specified positive algebraic radius is decidable. Finite real-algebraic lower and upper problems converge to the answer. An exact algorithm terminates whenever $p\le5$ or $p\ge s-2$. This includes all orders in degrees up to eight. A unit-interval test controls real intervals of negativity far out in the Taylor tail.
 
 \lead{Theorem 3.} A nonpolynomial maximizer of positive radius has pole multiplicity at least $s-p+2$. More precisely, any feasible nonpolynomial of effective pole order $t$ can be strictly improved at degree $t+p-1$. The perturbation uses orthogonal polynomials of its Taylor coefficient distribution.
 
@@ -379,7 +379,7 @@ Taking $x=hj$ proves that the factor in parentheses in \eqref{e:perturb} is posi
 The new parameter $q e^{-\gamma_h h}$ belongs to $(0,1)$ by continuity. On the positive integers the polynomial factor has degree at most $(t-1)+(p-1)$. Thus the law corresponds to type $(t+p-1,t+p-1)$ at the strictly larger radius $R+h^p$. If the original function maximizes in degree $s$, we must have $s<t+p-1$, proving Theorem 3. \hfill$\square$
 
 \heading{A useful distinction}
-For order two any nonpolynomial positive maximizer must have full pole order. This conclusion also follows from [4, Theorem G], which addresses the wider class of real poles at that order. At order three we only need the possibility of losing at most one degree. For $p\ge4$ the improvement theorem by itself allows more degree loss, so the finite equality test in Section 9 has a narrower scope than the feasibility decision in the same section.
+For order two any nonpolynomial positive maximizer must have full pole order. This conclusion also follows from [4, Theorem G], which addresses the wider class of real poles at that order. At order three we only need the possibility of losing at most one degree. For $p\ge4$ the improvement theorem by itself allows more degree loss, and an additional test will be useful.
 
 The atom at zero in \eqref{e:perturb} is what lets one choose the sign of the top coefficient of the representing polynomial. Omitting that term would leave the sign to the next moment of the starting law.
 
@@ -401,9 +401,101 @@ Using $b^2-b+1/6=0$ gives the required Taylor coefficients at zero and
 \]
 This derivative has a nonnegative Taylor series at $-1-\sqrt3$, and $f_2$ itself is positive there. Taking $m=\fl{s/2}$ and $f_2(z/m)^m$ gives a function of order at least three with radius at least $m(1+\sqrt3)>s-1$. Its reduced type $(2m,2m)$ embeds in the stated class by multiplying numerator and denominator by the appropriate power of the same linear factor. For $s=1$, cancellation of the quadratic and cubic coefficients of $(1-az)e^z$ would require both $a=1/2$ and $a=1/3$, so the class is empty.
 
-Consequently at orders two and three in every nonempty case, every maximizer is nonpolynomial with positive radius. By Theorem 3 its polynomial $W$ has degree at least $s-p+1\ge s-2$. Section 9 now proves finite equality of the maxima. This completes Theorem 2. \hfill$\square$
+Consequently at orders two and three in every nonempty case, every maximizer is nonpolynomial with positive radius. By Theorem 3 its polynomial $W$ has degree at least $s-p+1\ge s-2$. Section 9 now proves finite equality of the maxima. The next sections extend the termination range. \hfill$\square$
+\newpage
+\heading{13\quad A stronger finite test}
+Here is an additional real-algebraic constraint which expands the range of exact computation. It allows one negative interval to move out along the real axis. The key observation is that its center would then have to pass between two consecutive integers.
 
-\heading{References and scope}
+For $N\ge s$ write $U_N$ for the subset of $O_N$ satisfying
+\begin{equation}
+ \forall x\ge s\quad \exists y\in[x,x+1]\quad W(y)\ge0 .
+ \label{e:unit}
+\end{equation}
+Every true law satisfies this condition because the interval contains an integer and $W(s)=g_s\ge0$. It defines a semialgebraic set by real quantifier elimination. It is closed since for each fixed $x$ the interval for $y$ is compact. Thus $U_N$ are decreasing compact sets which contain $I_N$ and have the same intersection as $O_N$. Any nonzero $W$ satisfying \eqref{e:unit} has positive leading coefficient in its actual degree, and every open interval of negativity in $[s,\infty)$ has length at most one.
+
+\lead{Lemma.} Suppose $\B>0$ and every true maximizing point has $W\ne0$ with $\deg W\ge s-4$. Then
+\[
+        \max_{U_N}R=l_N=\B \qquad\text{for all sufficiently large }N.
+\]
+
+\lead{Proof.} The lower equality follows from Section 9. Otherwise take points in $U_N$ of radius greater than $\B$ along $N\to\infty$. Pass to a subsequence converging to a true maximizer, with polynomial $W_*$. Let $d=\deg W_*$. Fix an integer $M_0\ge s$ so large that $[x^j]W_*(M_0+x)>0$ for $0\le j\le d$. These strict inequalities define a semialgebraic neighborhood of the limit point.
+
+For any point of $U_{M_0}$ in that neighborhood the shifted coefficients start positive through $d$, with at most three more positions. They end positive, ignoring zeros, by \eqref{e:unit}. Thus there are at most two sign changes. By Descartes' rule there are at most two positive real roots counted with multiplicity. On $[M_0,\infty)$, $W$ is therefore either nonnegative or negative on exactly one bounded open interval $(a,b)$.
+
+Eventually the subsequence lies in this neighborhood and $N\ge M_0$. Each such point has a negative value at some integer larger than $N$, since otherwise it would actually be feasible. Thus the midpoints $(a+b)/2$ go to infinity. We now use the \emph{fixed} set $U_{M_0}$.
+
+The midpoints obtained in this neighborhood from $U_{M_0}$ with $R>\B$ form a semialgebraic subset of the line. One can quantify over $a,b$ and require $W(x)<0$ exactly when $a<x<b$ for $x\ge M_0$. This set is unbounded above, hence contains a half-line. Choose a midpoint in $\ZZ+1/2$. Since $b-a\le1$, the open interval misses all integers, including when its length equals one. Together with the tests through $M_0$ this gives a feasible law of radius greater than $\B$, a contradiction. \hfill$\square$
+
+\newpage
+\heading{14\quad The polynomial boundary}
+At a maximizing point with $R>0$ and $q=0$ we claim that $g_s>0$. In that case $W=g_s L_s$ has degree $s-1$.
+
+Suppose instead that the polynomial law is supported on $S\subseteq\{0,\ldots,s-1\}$. The moment equations imply $p\le s$ since a positive Poisson factorial moment cannot vanish. Consider the points
+\[
+ v_j=\big(\fall{j}{1},\ldots,\fall{j}{p}\big),\quad 0\le j\le s,
+ \qquad
+ v(R)=(R,R^2,\ldots,R^p).
+\]
+Their convex hull has dimension $p$ by the Vandermonde determinant, and it contains $v(R)$. If this point lies on the boundary, a supporting hyperplane gives a nonzero polynomial $Q$ of degree at most $p$, nonnegative on $\{0,\ldots,s\}$ and zero on $S$.
+
+\lead{Extending the zero set.} We construct a nonzero polynomial $P$ of degree at most $\deg Q$ vanishing on $S$ and nonnegative on \emph{all} nonnegative integers. Group the integer zeros of $Q$ in the grid into maximal consecutive runs. They cannot cover the grid, since $\deg Q\le s$.
+\begin{itemize}
+\item An internal run of length $h$ costs at least $h$ roots of $Q$ rounded up to the next even integer, counted with multiplicity. Indeed $Q$ is positive at the two surrounding integers. The open intervals so obtained are disjoint for different runs.
+\item A run meeting an endpoint costs at least its length. Its grid points are outside the open intervals already counted.
+\end{itemize}
+For an internal run put a monic factor $x-j$ at every site $j$ of the run and repeat one factor if needed for even degree. For a run beginning at zero take each factor once. For a run ending at $s$, omit $s$ and repeat one remaining factor if the number left is odd. This costs no more than the original length. Each block product is nonnegative at every nonnegative integer, since its roots are consecutive and either its degree is even or its leftmost root is zero. The full product $P$ works because $s\notin S$.
+
+By \eqref{e:mom} the expectation of $P$ under a Poisson law of mean $R$ equals its expectation on the original law, which is zero. The Poisson law gives positive mass to every nonnegative integer, an impossibility. Thus $v(R)$ lies in the interior. For sufficiently small $\epsilon>0$, $v(R+\epsilon)$ remains in the convex hull. Its convex representation gives a polynomial law in the same degree at the larger radius. This contradicts maximality, proving the claim.
+
+\lead{Existence for $p\le s$.} The degree-$s$ Taylor polynomial of $e^z$ has radius at least one. Its derivatives at $-1$ are the alternating partial sums of the exponential series there, all nonnegative. In this range every optimum is therefore positive.
+\newpage
+\heading{15\quad Orders close to the degree}
+There is a second elementary lower bound on the effective pole multiplicity $t$ of a nonpolynomial approximant. In reduced form its numerator has degree at most $t$. Let
+\[
+ e^z(1-az)^t=\sum_{n\ge0}c_nz^n,\qquad a\ne0 .
+\]
+The logarithmic derivative gives
+\[
+ (n+1)c_{n+1}=(1+(n-t)a)c_n-a c_{n-1}\qquad(n\ge1).
+\]
+If $p\ge t+2$, then $c_{t+1}=c_{t+2}=0$ by the order conditions. The recursion backwards forces $c_0=0$, impossible. Hence $t\ge p-1$.
+
+\lead{Combining the bounds.} For $2\le p\le s$ we have a positive optimum by Section 14. At a nonpolynomial maximizer Theorem 3 and the recurrence just proved give
+\[
+ \deg W=t-1\ge\max\{s-p+1,p-2\}.
+\]
+At a polynomial maximizer $\deg W=s-1$. The hypotheses of Section 13 therefore hold if $p\le5$ or $p\ge s-2$. In either range run the inner and strengthened outer problems until their exact maxima agree. This is a stopping criterion involving only real quantifier elimination on finitely many variables at each step.
+
+\heading{The remaining orders above the degree}
+For $p>s+1$ the class is empty by the same recursion, and polynomials cannot meet the order conditions. For $p=s+1$, the condition
+\[
+ [z^{s+1}](1-az)^s e^z=0
+\]
+gives a nonzero polynomial of degree $s$ in $a$, with nonzero constant term. The numerator is determined by truncation at degree $s$. Enumerate the real algebraic roots. Negative $a$ cannot give positive radius by Section 1. For each positive $a$ write the partial fractions as $c+\sum_{i=1}^t b_i(1-az)^{-i}$, $b_t\ne0$. For the unscaled displacement $u$ and $j\ge1$,
+\[
+ [u^j] f(-R+u)=
+ \left(\frac a{1+aR}\right)^j
+ \sum_{i=1}^t\frac{b_i}{(1+aR)^i}\binom{j+i-1}{i-1}.
+\]
+The prefactor is positive. The polynomial in $j$ has fixed degree $t-1$. A negative leading coefficient excludes positive radius. Otherwise the leading coefficient is bounded below by a positive number on $0\le R\le M$ of Section 7, and the other coefficients are bounded. A uniform Cauchy root bound leaves only finitely many indices to check. Include $f(-R)\ge0$ and maximize on the compact interval, recording zero if no positive radius is feasible. This procedure also distinguishes an empty class.
+
+Together these arguments prove Theorem 2. They cover all orders for $s\le8$. The general proof of finite termination still leaves the range $6\le p\le s-3$ beyond its scope. \hfill$\square$
+
+\newpage
+\heading{Algorithm and scope}
+The following summary distinguishes the decision problem from the optimization problem. The input integers are $s\ge1$, $p\ge2$. All comparisons of algebraic numbers in the procedure are exact.
+
+\begin{enumerate}
+\item For $p>s$, use the univariate test in Section 15. This branch always terminates.
+\item For $2\le p\le s$, the class has a positive optimum. Construct the compact box in Section 7. For $N=s,s+1,\ldots$, compute the maximal $R$ on $I_N$ and $U_N$ of Sections 8 and 13. They bound $\B$ from below and above, respectively. For orders two and three the simpler outer set $O_N$ suffices.
+\item If the endpoints agree, return that algebraic number and a maximizing witness from $I_N$. This step is reached for $p\le5$ or $p\ge s-2$. For every order the interval eventually has length below any given positive tolerance.
+\item For a prescribed positive algebraic radius, use the two feasibility tests on its slice as in Section 9. They decide the question in every order, including at an algebraic endpoint.
+\end{enumerate}
+
+The distinction arises because the exact lower bound can stabilize before the upper bound has a certificate of equality. For a loss of four or more degrees, the sign-change argument in Section 13 can allow two distant negative intervals. The midpoint choice used there need not move them both off the integer grid. This is the specific limitation of the termination proof.
+
+\heading{References and implementation}
+
 {\small
 \begin{enumerate}[label={[\arabic*]},itemsep=5pt]
 \item L. Lóczi and D. I. Ketcheson, \href{https://arxiv.org/abs/1303.6651}{\emph{Rational functions with maximal radius of absolute monotonicity}}, LMS J. Comput. Math. 17 (2014), 159--205. See the single-pole class and preprint Conjectures 1.4 and 1.5.
@@ -411,5 +503,5 @@ Consequently at orders two and three in every nonempty case, every maximizer is 
 \item R. Ait-Haddou, \href{https://arxiv.org/abs/2611.06941}{\emph{Maximal Absolute Monotonicity of Balanced Rational Functions with a Single Repeated Pole}}, 2026, in particular the third-order construction.
 \item J. Sunil, \href{https://hexagonmath.org/pdf/2612.01797v1}{\emph{Threshold factors of rational approximations to the exponential grow quadratically}}, preprint, 2026, Theorems E and G and Appendix C.
 \end{enumerate}}
-The finite degree-five certificate uses exact arithmetic. The general algorithm is a termination theorem using real quantifier elimination. The companion programs implement the degree-five checks, not a general-purpose quantifier elimination system.
+The finite degree-five certificate uses exact arithmetic. The general algorithm uses real quantifier elimination. The companion programs implement the degree-five checks. The termination theorem is independent of their running times.
 \end{document}
