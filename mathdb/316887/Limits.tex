@@ -1,0 +1,504 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=26mm,headheight=15pt,headsep=9mm,footskip=13mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=0.95]{sourcesanspro}
+\usepackage{microtype,enumitem,booktabs,fancyhdr,xcolor}
+\definecolor{navy}{HTML}{142E49}
+\definecolor{teal}{HTML}{006B68}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\small\color{teal}\project}
+\fancyhead[R]{\sffamily\small\color{navy}Research note\enspace / \enspace December 2026}
+\fancyfoot[L]{\sffamily\small\color{navy}\shortname}
+\fancyfoot[R]{\sffamily\bfseries\small\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlist{leftmargin=*,itemsep=4pt,topsep=3pt,parsep=0pt}
+\newcommand{\heading}[1]{\par\addvspace{8pt}{\color{navy}\sffamily\bfseries\Large #1\par}\nopagebreak}
+\newcommand{\topline}[1]{{\color{navy}\sffamily\bfseries\fontsize{23}{25}\selectfont #1\par}\vspace{3pt}}
+\newcommand{\lead}[1]{\textcolor{teal}{\sffamily\bfseries #1}\enspace}
+\newcommand{\source}[2]{\href{#1}{#2}}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\fr}[1]{\{#1\}}
+\newcommand{\cl}[1]{\lceil #1\rceil}
+\newcommand{\ds}{\displaystyle}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\project}{MATHDB 316887\enspace / \enspace HERMITE INTERPOLATION}
+\newcommand{\shortname}{Limits of Hermite means for a fixed function}
+\hypersetup{pdftitle={Limits of Hermite means for a fixed function},pdfsubject={A single-interval convergence test, singularities, and counterexamples}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\sg}{\sigma}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\D}{\Delta}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\supp}{\operatorname{supp}}
+\begin{document}
+\topline{Limits of Hermite means\\for a fixed function}
+
+\lead{Question.} Which means occur as full limits in Horwitz's question following Conjecture 22 [1, p.~95]? We work on the positive axis, with Horwitz's nonvanishing assumption at all sufficiently large orders. The answer is a one-parameter family. Even convergence on a single interval at one fixed positive difference of orders forces convergence everywhere, uniformly over all splits.
+
+\heading{1\quad A test on one interval}
+Let $f\in C^\infty(0,\infty)$ be real with $f^{(N)}$ nowhere zero for every sufficiently large $N$. For integers $m_1>m_2\ge0$ put
+\[
+ \alpha=m_1+1,\quad \beta=m_2+1,\quad k=\alpha-\beta,\quad
+ N=\alpha+\beta,\quad n=N-1,\quad d=N+1.
+\]
+At $0<a<b$ let $P,Q$ be the interpolants of degree at most $n$ with multiplicities $\alpha,\beta$ at $a,b$ and in reverse order. The mean $M=M_{f,m_1,m_2}(a,b)$ is the unique interior solution of
+\[
+ f(M)-P(M)=(-1)^k(f(M)-Q(M)).
+\]
+For large $N$ write $F_N=|f^{(N)}|$ and $r_N=F_{N+1}/((N+1)F_N)$.
+
+\lead{Theorem 1.} The following are equivalent.
+\begin{enumerate}[label=\textbf{(\roman*)},itemsep=6pt]
+\item For some $0<a<b$ and some fixed integer $k\ge1$, the sequence $M_{f,m+k-1,m-1}(a,b)$ converges as $m\to\infty$.
+\item For some $t>0$, the sequence $r_N(t)$ converges.
+\item For some $c\in[0,\infty]$, $r_N(t)\to1/(t+c)$ locally uniformly on $(0,\infty)$, with value zero for $c=\infty$.
+\item The means converge as $N\to\infty$ locally uniformly in $0<a<b$ and uniformly in the split, to
+\[
+ \boxed{\quad \HH_c(a,b)=\frac{a+b}{2}-\frac{(b-a)^2}{2(a+b+2c)} \quad}
+\]
+for some $c\in[0,\infty]$. At infinity the second term is zero.
+\end{enumerate}
+
+\newpage
+\heading{What fixes the shift}
+For finite $c$, $\HH_c$ is the harmonic mean of $a+c,b+c$ translated back by $c$. The case $c=0$ gives the harmonic mean itself. Every finite shift occurs already for $f(t)=1/(t+c)$, at every order [2]. The arithmetic limit occurs for $f(t)=e^t$ or $e^{-t}$. Thus the two means named in the question do not exhaust the limits. The classification, beyond these examples, is the point of Theorem 1.
+
+The function $f$ is automatically real analytic. Its Taylor radius at $t>0$ has the form $t+c$ with $0\le c\le\infty$, whether or not the means converge. When finite, the nearest singularity is at $-c$, and this same $c$ occurs in Theorem 1. A pole there suffices for convergence. Section 8 computes the first correction for every pole order. The radius alone does not suffice, even if it is infinite.
+
+\lead{A different sampling rule.} One can add another equivalent condition to Theorem 1. On each interval with positive rational endpoints, choose just one admissible split for each sufficiently large $N$. The choices may depend on the interval. It suffices that some such choices give convergence on each of these intervals. No common formula for the limits is assumed.
+
+\lead{Failure of convergence.} For any prescribed $c\in[0,\infty]$ there is a completely monotone function with Taylor radii $t+c$ for which the cluster set on \emph{every} interval, under \emph{any} choice of one split at each degree, is the entire interval
+\[
+ [a,(a+b)/2].
+\]
+An absolutely monotone entire example gives $[(a+b)/2,b]$. In particular an entire generator need not have convergent means. The same examples work simultaneously for all the choices and endpoints.
+
+\heading{How the test works}
+The convergence of a mean on one interval supplies a single scalar constraint at each degree tested. We convert it to a condition on a positive measure with density proportional to
+\[
+ [u(1-u)]^m F_{2m+k}(a+(b-a)u).
+\]
+Two integrations by parts show how this measure changes at the next tested degree. The two scalar constraints force concentration at one point. A first derivative then recovers the ratio in Theorem 1. Sections 2--4 collect preliminary facts and give a criterion using the representing measure. Sections 5--7 prove the converse from the single interval and the alternative sampling rule.
+
+\newpage
+\heading{2\quad Comparing two positive densities}
+Let $\D=b-a$. For $x\in(a,b)$ write $D_-(g)$ for the expectation of $g$ at a uniform simplex average of the $d$ nodes
+\[
+ (a^{[\alpha]},b^{[\beta]},x).
+\]
+The superscripts indicate multiplicities. Write $D_+(g)$ for the expectation with the two counts reversed. The Hermite error formula and the Genocchi--Hermite formula for divided differences [1,3] give the equation for $M$ with $g=F_N$,
+\begin{equation}
+ L_g(x)=\log\frac{x-a}{b-x}
+      -\frac1k\log\frac{D_+(g)}{D_-(g)}=0 . \label{l:eq}
+\end{equation}
+We use its root for any continuous $g>0$ on $[a,b]$.
+
+\lead{Existence and monotonicity.} Suppose $0<l\le g\le U$. In $D_-$ condition on all weights except those of $x$ and one $a$. The two remaining weights split their total uniformly. Multiplication by $x-a$ turns the conditional expectation into an integral from $a$ to $x$ with integrand between $l$ and $U$, independent of $x$. Thus $D_-+(x-a)D_-'\ge l$. Pairing $x$ with one $b$ gives $D_+-(b-x)D_+'\ge l$. Consequently
+\[
+ L_g'(x)\ge(l/U)\left(\frac1{x-a}+\frac1{b-x}\right).
+\]
+The endpoint limits have opposite infinite signs, proving existence and uniqueness.
+
+\lead{Comparison.} If $g/h$ is nondecreasing, the root for $g$ is at least the root for $h$. Indeed, first remove the common node $x$. The two rescaled beta densities have ratio (plus to minus) $((t-a)/(b-t))^k$. Restoring $x$ maps $t$ to $x+V(t-x)$ with independent $V$ of density $Nv^{N-1}$ on $(0,1)$. At $s<x$ the new density ratio averages the old ratio over $a<t<s$, with weights given by the old minus density times $|t-x|^{-N}$. At $s>x$ it averages it over $s<t<b$ with the same weights. The common factor $N|s-x|^{N-1}$ cancels. The new ratio is increasing on both sides, with left values below right values.
+
+Under the minus law reweighted by $h$, this density ratio and $g/h$ have nonnegative covariance. Hence $D_+(g)/D_-(g)\ge D_+(h)/D_-(h)$. Equation \eqref{l:eq} proves comparison. The ordering is strict for a strictly increasing multiplier.
+
+\newpage
+\heading{Exact comparison functions}
+For $p\notin[a,b]$ the density $|t-p|^{-d}$ gives exactly
+\begin{equation}
+ B_p(a,b)=\frac{a+b}{2}-\frac{\D^2}{2(a+b-2p)} . \label{l:bench}
+\end{equation}
+Indeed the generator $1/(t-p)$ has divided difference $(-1)^N\prod_i(z_i-p)^{-1}$ on any $d$ nodes, by the elementary recurrence and continuity. Substitution in \eqref{l:eq} gives \eqref{l:bench}. The constant density gives $(a+b)/2$.
+
+If $r_N$ tends locally uniformly to $1/(t+c)$ with $c<\infty$ and $F_N'=-F_{N+1}$, compare with poles just to either side of $-c$. The normalized logarithmic derivatives $d^{-1}(\log g)'$ for the benchmarks are $-1/(t-p)$, and that of $F_N$ is $-r_N$. Thus the means are squeezed between the two values \eqref{l:bench}, independently of the split. If $r_N\to0$, the same argument works for either derivative sign with poles tending to infinity on either side.
+
+\lead{Quantitative bounds.} On $[a,b]$ let $\ep$ bound the error in $r_N$ from its stated limit. For $c<\infty$ take $\delta=2(b+c)^2\ep<a+c$. The poles $-c\pm\delta$ bracket the rates since
+\[
+ \frac{\delta}{(t+c)(t+c+\delta)}
+ \ge\frac{\delta}{2(b+c)^2}=\ep
+\]
+and the opposite shift gives an even larger change. It follows that
+\[
+ |M-\HH_c|\le\frac{\D^2\delta}{(a+b+2c)(a+b+2c-2\delta)} .
+\]
+For $c=\infty$, $0<\ep\D<1$, take $p=b-1/\ep$ and $p=a+1/\ep$. The resulting bound is
+\[
+ |M-\HH_\infty|\le\frac{\D^2\ep}{2(2-\ep\D)} .
+\]
+Both bounds extend to zero error. These comparisons prove (iii) $\Rightarrow$ (iv) once the sign for finite $c$ is established. They also show directly that a decreasing $F_N$ gives a mean below the arithmetic mean, and an increasing $F_N$ gives one above it.
+\newpage
+\heading{3\quad The two possible derivative tails}
+Each sufficiently high derivative has constant sign on the positive axis. If two consecutive derivatives have the same sign, the earlier is bounded away from zero on every ray $[t,\infty)$. Integrating towards infinity forces its predecessor to have that sign too, as long as the predecessor is in the nonvanishing tail. Repetition shows that infinitely many such pairs force a constant sign throughout the tail. Otherwise the signs eventually alternate.
+
+Enlarge $N_0$ if necessary. We thus have one of two cases for $N\ge N_0$,
+\[
+ F_N'=\sg F_{N+1},\qquad
+ \sg=+1\ \text{(absolutely monotone)}\quad\text{or}\quad
+ \sg=-1\ \text{(completely monotone)}.
+\]
+
+\lead{The positive sign.} For $u>0$, nonnegative Taylor terms give
+\[
+ F_{N+j}(u)/j!\le F_N(u+R)R^{-j}\quad(R>0).
+\]
+The Taylor series about $u$ is entire and equals $F_N$ to the right. For the last assertion bound the remainder at $v>u$ by using the same estimate at $v$ with $R>v-u$ and monotonicity up to $v$. The extensions agree as $u$ varies. Taking primitives shows that $f$ is entire as well.
+
+For $t>u$, normalize the terms $F_{N+j}(u)(t-u)^j/j!$ to a probability on $j$. Its mean is $(t-u)(N+1)r_N(t)$, and the derivative of this mean with respect to $\log(t-u)$ is the variance. Letting $u\downarrow0$ shows that $t r_N(t)$ is nondecreasing in $t$. The inequality $\EE[j(j-1)]\ge(\EE j)^2-\EE j$ also gives
+\begin{equation}
+ (N+2)r_{N+1}(t)\ge(N+1)r_N(t)-1/t . \label{l:parity}
+\end{equation}
+
+\lead{The negative sign.} Bernstein's theorem for completely monotone functions [4, Thm.~1.4] supplies a positive measure $\mu$ on $[0,\infty)$ such that
+\begin{equation}
+ F_{N_0+j}(t)=\int_0^\infty y^j e^{-ty}\,\mu(\dd y),\qquad j\ge0 .
+ \label{l:bern}
+\end{equation}
+The integral is finite at every $t>0$, and differentiation follows by domination at $t/2$. Cauchy--Schwarz gives $F_NF_{N+2}\ge F_{N+1}^2$, so $r_N$ is nonincreasing in $t$ and \eqref{l:parity} holds even without the subtraction.
+
+\newpage
+\heading{Radius and transport of the ratios}
+In the negative case put
+\[
+ c=\sup\left\{s\in\RR:\int_1^\infty e^{sy}\,\mu(\dd y)<\infty\right\}\in[0,\infty].
+\]
+The integral \eqref{l:bern} extends holomorphically to $\Re t>-c$. At a positive center $t$, summing the nonnegative Taylor terms towards the left by Tonelli shows that the Taylor radius is exactly $t+c$. A factor $y^j$ in the integral does not change the abscissa. For finite $c$, the only possible singularity on that circle is $-c$, hence it is singular there. The radii agree for $f$ by taking primitives and differentiating. In the positive case put $c=\infty$.
+
+In both cases the ratio of consecutive absolute Taylor coefficients of $f$ at $t$ is $r_N(t)$. Thus, with $\rho(t)=1/(t+c)$,
+\begin{equation}
+ \liminf_N r_N(t)\le \rho(t)=\limsup_N(F_N(t)/N!)^{1/N}
+                            \le\limsup_N r_N(t) . \label{l:radius}
+\end{equation}
+In particular a ratio limit, when it exists, is forced by the radius.
+
+\lead{Transport in the direction of increase.} Suppose $r_j(t)\le L$ for all $j\ge N$. For $z\ge0$ with $z<t+c$, $t+\sg z>0$ and $zL<1$, one has
+\begin{equation}
+ r_N(t+\sg z)\le\frac{L}{1-zL} . \label{l:transport}
+\end{equation}
+A lower bound transports in the same way. Indeed the Taylor expansion in this direction has only positive coefficients. For the upper bound,
+\begin{align*}
+ F_{N+1}(t+\sg z)
+ &\le L\sum_{j\ge0}(N+1+j) F_{N+j}(t)z^j/j!\\
+ &=L\left((N+1)F_N(t+\sg z)+z F_{N+1}(t+\sg z)\right).
+\end{align*}
+Reverse the inequalities for a lower bound.
+
+If $c=\infty$ and $r_N(t_0)\to0$ at one point, \eqref{l:transport} propagates this in the direction of increase of $F_N$. In the other direction use the monotonicity of $r_N(t)$ for $\sg=-1$ and of $t r_N(t)$ for $\sg=+1$. This proves (ii) $\Rightarrow$ (iii) in the entire case. Pointwise convergence of monotone functions of $t$ to a continuous limit gives locally uniform convergence, by a finite partition.
+
+\newpage
+\heading{4\quad A criterion at a finite singularity}
+Assume $c<\infty$, so $\sg=-1$. Tilt the representing measure in \eqref{l:bern} by setting $\nu(\dd y)=e^{cy}\mu(\dd y)$. All its negative exponential moments $\int e^{-\delta y}\nu(\dd y)$ with $\delta>0$ are finite.
+
+\lead{Theorem 2.} At finite $c$, two more conditions are equivalent to those in Theorem 1.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+\item At one $t>0$ the full sequence $(F_{N_0+j}(t)/j!)^{1/j}$ tends to $1/(t+c)$.
+\item For every $0<\ep<1$, all sufficiently large real $R$ satisfy
+\begin{equation}
+ \nu\big([(1-\ep)R,(1+\ep)R]\big)\ge e^{-\ep R}. \label{l:mass}
+\end{equation}
+\end{enumerate}
+This criterion allows singular and discrete measures. It excludes exponentially small mass throughout an interval of fixed relative width, arbitrarily far out on the positive axis.
+
+\lead{Proof.} A ratio limit at one point gives (a) by \eqref{l:radius} and taking geometric means, since replacing $j+N_0+1$ by $j+1$ in the consecutive ratios has asymptotic factor one. Fix $t>0$ and put $L=t+c$, $R_j=j/L$ and $q(v)=\log v-v+1$. For $j\ge1$,
+\[
+ I_j=\frac{F_{N_0+j}(t)}{R_j^j e^{-j}}
+      =\int e^{j q(y/R_j)}\,\nu(\dd y).
+\]
+Set $e^{j q(0)}=0$. By Stirling's formula (a) is equivalent to $j^{-1}\log I_j\to0$ at that point.
+
+For any $0<\eta<1$, the contribution from $|y/R_j-1|\ge\eta$ is $O(e^{-\gamma j})$ for some $\gamma>0$. Indeed $q$ is strictly negative off $1$ and decreases linearly to leading order at infinity. For small $\delta>0$, $q(v)+\delta v/L$ is bounded above by $-\gamma$ on the indicated set. Integrate the remaining factor $e^{-\delta y}$.
+
+Under (a) it follows that for each $\eta$ the mass of $[(1-\eta)R_j,(1+\eta)R_j]$ is at least $e^{-o(j)}$ in the sense that it exceeds $e^{-\gamma'j}$ eventually for every $\gamma'>0$. Here the integrand is bounded by one. Take $\eta=\ep/2$ and $j$ nearest to $LR$. The smaller interval lies inside the one in \eqref{l:mass} for all large $R$, and a sufficiently small $\gamma'$ proves (b).
+
+\newpage
+\heading{From mass back to all consecutive ratios}
+Conversely assume (b), and fix any $t>0$. Restricting the integral for $I_j$ to the window in \eqref{l:mass} at $R=R_j$ gives
+\[
+ \liminf_j j^{-1}\log I_j
+ \ge \min_{1-\ep\le v\le1+\ep} q(v)-\ep/L .
+\]
+Let $\ep\downarrow0$. The upper limit is at most zero by the Taylor radius of $F_{N_0}$ and Stirling's formula. This proves (a) at every $t$.
+
+Finally set $b_j=\log F_{N_0+j}(t)$. This sequence is convex by \eqref{l:bern}, and (a) gives
+\[
+ b_j=j\log j-j-j\log L+o(j) .
+\]
+For fixed $0<\eta<1$ bound $b_{j+1}-b_j$ between the left and right secant slopes over $\lfloor\eta j\rfloor$ steps. Subtracting $\log(j/L)$ leaves bounds tending, respectively, to
+\[
+ -\frac{(1-\eta)\log(1-\eta)}{\eta}-1,\qquad
+  \frac{(1+\eta)\log(1+\eta)}{\eta}-1 .
+\]
+Both tend to zero with $\eta$. Thus $r_{N_0+j}(t)\to1/L$ everywhere, locally uniformly by monotonicity. This proves (ii) $\Rightarrow$ (iii) for finite $c$ and the asserted equivalences with (ii) and (iii). \hfill$\square$
+
+\heading{Examples of the criterion}
+If $\nu$ has a density bounded below eventually by a positive constant times any fixed power of $y$, then \eqref{l:mass} holds. The same is true if it has atoms at increasing locations $y_i\to\infty$ with $y_{i+1}/y_i\to1$ and masses at least $e^{-o(y_i)}$. For instance
+\[
+ f(t)=\sum_{i\ge1}e^{-(t+c)i^2}
+\]
+has the shifted harmonic limit for every finite $c\ge0$. The proof uses only the sizes and positions of the positive masses. Section 9 gives the opposite extreme, with intervals on which the tilted measure vanishes.
+
+\lead{Remaining implication.} Section 2 proves (iii) $\Rightarrow$ (iv) since \eqref{l:radius} fixes $c$ and the sign at finite radius. Clearly (iv) implies (i). We now show that even the single scalar observation in (i) implies (ii).
+\newpage
+\heading{5\quad One interval and a fixed difference}
+Fix $a,b,k$ as in (i). Set $\beta=m,\ \alpha=m+k,\ N=2m+k$ and let $\xi_m=(M-a)/\D$. On $0<u<1$ define
+\[
+ h(u)=u(1-u),\qquad w_m(u)=h(u)^m F_N(a+\D u),\qquad
+ W_m=\int_0^1 w_m(u)\,\dd u .
+\]
+Write $\EE_m$ for expectation under $w_m/W_m$. For $0<\eta<1$ put
+\[
+ B_+=(1-\eta)u,\qquad B_-=\eta(1-u),\qquad
+ \psi_\eta(u)=\frac{B_+^k-B_-^k}{B_++B_-}.
+\]
+This function has the sign of $u-\eta$ and absolute value at most one.
+
+\lead{Lemma 3.} For each trial point $x=a+\D\eta$ there is a function $K_{m,\eta}$ satisfying
+\begin{equation}
+ \|K_{m,\eta}-\psi_\eta\|_\infty\le\frac{2k+1}{2m-1},\qquad
+ \operatorname{sign}\EE_m K_{m,\eta}=\operatorname{sign}(\xi_m-\eta).
+ \label{l:kernel}
+\end{equation}
+The bound is simultaneous in $u,\eta\in(0,1)$.
+
+\lead{Proof.} Group the simplex weights at $b,a,x$ as $U,V,T$, with $U+V+T=1$. Set $u=U+\eta T$. By \eqref{l:eq}, the sign in question is that of $(1-\eta)^kD_+(F_N)-\eta^kD_-(F_N)$. The two Dirichlet normalizations coincide. Dropping their common positive factor gives the integral of
+\[
+ \big((1-\eta)^k U^k-\eta^k V^k\big)(UV)^{m-1}F_N(a+\D u)
+\]
+over the triangle in $U,V$. The coordinates $u,T$ have absolute Jacobian one. For fixed $u$ let
+\[
+ A=\eta/u,\qquad C=(1-\eta)/(1-u),\qquad
+ v=(A+C)T,\quad q=A/(A+C).
+\]
+Then $U=u(1-qv)$ and $V=(1-u)(1-(1-q)v)$. Write $J=1/\max(q,1-q)$ and $P(v)=(1-qv)(1-(1-q)v)$. Since $1/(A+C)=h/(B_++B_-)$, multiplying the integral by $m$ gives $\int w_m K_{m,\eta}$, where
+\[
+ K_{m,\eta}(u)=m\int_0^J
+ \frac{B_+^k(1-qv)^k-B_-^k(1-(1-q)v)^k}{B_++B_-}
+              P(v)^{m-1}\,\dd v .
+\]
+
+\newpage
+\heading{A uniform bound even near an endpoint}
+We have $1\le J\le2$, $P(v)\ge1-v$ for $0\le v\le1$, and $P(v)\le(1-v/2)^2$ for $0\le v\le J$. Hence
+\[
+ 1\le m\int_0^J P^{m-1}\,\dd v\le\frac{2m}{2m-1},
+ \qquad m\int_0^J vP^{m-1}\,\dd v\le\frac2{2m-1}.
+\]
+The fraction in the integral for $K_{m,\eta}$ differs from $\psi_\eta$ by at most $kv$, since $B_+^k+B_-^k\le B_++B_-$. The two estimates give \eqref{l:kernel}. \hfill$\square$
+
+\heading{Evolution of the positive measures}
+Write
+\[
+ g(u)=\frac{(1-2u)^2}{h(u)}=\frac1{h(u)}-4,\qquad
+ C_m=\frac{\D^2 W_{m+1}}{m(m+1) W_m}.
+\]
+Since $F_N''=F_{N+2}$, two integrations by parts give for any fixed $\phi\in C^2[0,1]$
+\begin{align}
+ C_m\EE_{m+1}\phi
+ &=\EE_m\left[
+ g\phi-\frac2m\phi+\frac{2h'}m\phi'
+                  +\frac{h}{m(m+1)}\phi''\right] . \label{l:evol}
+\end{align}
+Both boundary terms vanish because $h^{m+1}$ vanishes to order $m+1$ at the endpoints. In particular $C_m=\EE_m g-2/m$.
+
+The monotonicity of $F_N$ confines the mass asymptotically to a half-interval. For $\sg=-1$ and each fixed $\delta>0$,
+\begin{equation}
+ \EE_m\big[(1+g)\mathbf 1_{\{u>1/2+\delta\}}\big]\to0
+ \quad\text{exponentially}. \label{l:side}
+\end{equation}
+Indeed for $0<\delta<1/2$ compare $h^{m-1}$ on this tail to $h^m$ on $[1/2,1/2+\delta/2]$. The ratio decays exponentially, $h(1+g)$ is bounded, and the factor $F_N$ can only improve the comparison. For $\sg=+1$ reflect the intervals in $1/2$. Write $I$ for the favored closed half, $[0,1/2]$ or $[1/2,1]$ respectively.
+
+\newpage
+\heading{6\quad Why the mass must concentrate}
+Suppose $\xi_m\to\xi$. Then $\xi\in I$ by comparison in Section 2. We first exclude the endpoints $0$ and $1$.
+
+If $\xi=0$, for every fixed $\eta>0$ in $(0,1)$ the sign test \eqref{l:kernel} gives $\limsup_m\EE_m\psi_\eta\le0$. Along any weakly convergent subsequence of the probability measures, with limit $\pi$, we have $\int\psi_\eta\,\dd\pi\le0$. For $k>1$, letting $\eta\downarrow0$ and using bounded convergence gives $\int u^{k-1}\,\dd\pi\le0$, so $\pi$ is concentrated at zero.
+
+For $k=1$ the limit of $\psi_\eta(0)$ is $-1$, while it is $1$ for $u>0$. Thus every such $\pi$ puts at least half its mass at zero. In both cases $\EE_m g\to\infty$. Indeed along any subsequence with bounded expectation, take a weak limit and apply the continuous truncations $\min(g,L)$, with value $L$ at the endpoints. This contradicts the atom there. Reflection treats $\xi=1$.
+
+But if $\EE_m g\to\infty$, then $C_m\to\infty$. Consequently the ratio of successive terms of $W_m/(2m+k)!$ tends to infinity. This is impossible. The Taylor radius and monotonicity give
+\[
+ W_m/(2m+k)!\le 4^{-m}\max(F_N(a),F_N(b))/N!,
+\]
+whose $m$th root stays bounded. We have proved $0<\xi<1$.
+
+\lead{Concentration at an interior point.} Put $\psi=\psi_\xi$. This is a fixed smooth function on $[0,1]$. Since $\psi_{\xi_m}\to\psi$ uniformly, the equality case of \eqref{l:kernel} gives $\EE_m\psi\to0$. Inserting this in \eqref{l:evol} both at $m$ and at the next expectation yields
+\begin{equation}
+ \EE_m[g\psi]=o(1+\EE_m g). \label{l:small}
+\end{equation}
+The expectations of $g$ are bounded. Otherwise take a subsequence where they diverge. On the favored half only the outer endpoint has unbounded $g$, and $\psi$ is nonzero there. On any closed interval away from both endpoints $g$ is bounded, and the $g$-weighted bound in \eqref{l:side} controls the other endpoint. Thus the ratio $\EE_m[g\psi]/\EE_m g$ would approach the nonzero value of $\psi$ at the outer endpoint, contradicting \eqref{l:small}.
+
+\newpage
+\heading{Extracting a local logarithmic derivative}
+It follows that $\EE_m[(g-g(\xi))\psi]\to0$. On $I$ the product has a constant sign and vanishes only at $\xi$, since $g$ is strictly monotone there and $\psi$ has the sign of $u-\xi$. Every weak limit is supported on $I$ by \eqref{l:side}, and has no endpoint atom at $0$ or $1$ by bounded $\EE_m g$. To see that the product forces concentration, truncate the product on the sign side at a fixed magnitude. The opposite sign part is bounded near $1/2$, vanishes on $I$, and has exponentially small contribution near the other endpoint by \eqref{l:side}. Its expectation tends to zero. Passing to the limit with the truncated product now puts the whole mass at $\xi$. Thus
+\[
+ w_m(u)\,\dd u/W_m\ \Longrightarrow\ \delta_\xi .
+\]
+This also covers $\xi=1/2$.
+
+Write $t_*=a+\D\xi$. One integration by parts applied to $h^{m+1}\phi F_N(a+\D u)$ gives
+\[
+ \sg\D(N+1)\EE_m[h\phi\, r_N(a+\D u)]
+ =-(m+1)\EE_m[h'\phi]-\EE_m[h\phi'] .
+\]
+For nonnegative smooth $\phi$ positive at $\xi$, divide by $\sg\D(N+1)\EE_m[h\phi]$. The weighted average of $r_N$ tends to
+\[
+ r_*=-\frac{\sg h'(\xi)}{2\D h(\xi)} .
+\]
+The support of $\phi$ can be arbitrarily small about $\xi$. For $\sg=-1$, monotonicity in $t$ therefore gives, whenever $0<t_-<t_*<t_+$,
+\begin{equation}
+ \liminf_N r_N(t_-)\ge r_*\ge\limsup_N r_N(t_+). \label{l:squeeze}
+\end{equation}
+For $\sg=+1$ apply the averaging formula with the extra factor $a+\D u$ in the numerator. Since $t r_N(t)$ is nondecreasing,
+\[
+ \limsup_N t_- r_N(t_-)\le t_* r_*\le\liminf_N t_+ r_N(t_+).
+\]
+Initially the bounds are along $N=2m+k$. They extend to all large $N$ by \eqref{l:parity}, since at an untested $j$ one has
+\[
+ j r_{j-1}(t)-1/t\le(j+1)r_j(t)\le(j+2)r_{j+1}(t)+1/t .
+\]
+
+\newpage
+\heading{Finishing the one-interval argument}
+By \eqref{l:radius} and continuity, letting $t_-,t_+\to t_*$ gives $r_*=\rho(t_*)$ in either case. For $\sg=+1$ the radius is infinite, so $r_*=0$ and the ratio converges to zero at every $0<t<t_*$. For $\sg=-1$ fix such a $t$. Transport the lower bound at $t_-$ and the upper bound at $t_+$ in \eqref{l:squeeze} to $t$ by \eqref{l:transport}, taking $t<t_-<t_*<t_+$ close enough to $t_*$. More explicitly, use $L=\max(0,r_*-\ep)$ and $L=r_*+\ep$, respectively, for all sufficiently high orders. The denominators stay positive because
+\[
+ (t_*-t)r_*=(t_*-t)/(t_*+c)<1
+\]
+with zero understood at infinity. Let $\ep\downarrow0$ and $t_\pm\to t_*$. Both transported bounds tend to $1/(t+c)$. This proves (ii), completing Theorem 1. In particular, at finite radius $r_*=\rho(t_*)$ gives $\xi=(a+c)/(a+b+2c)$, so one observed limit determines the shift. \hfill$\square$
+
+\heading{7\quad Choosing one split on each interval}
+Suppose the alternative sampling condition on page 2 holds. For $\sg=-1$ set $v_N(t)=r_N(t)$, and for $\sg=+1$ set $v_N(t)=t r_N(t)$. In either case the functions $v_N$ are monotone in a common direction. Let $l(t),U(t)$ be their lower and upper limits.
+
+If $v_N$ is nonincreasing and $x_1<x_2$, then $U(x_2)\le l(x_1)$. Otherwise select two distinct finite positive numbers strictly in the gap. Along one subsequence $v_N$ is uniformly above both numbers on $[x_1,x_2]$, and along another it is uniformly below both. At an interior point $x$ realize the two numbers as $1/(x-p_i)$ with $p_i<x$. By continuity the same strict separations, with a margin, hold for these benchmark functions on a smaller interval with rational endpoints. Comparison with \eqref{l:bench} on this interval gives disjoint closed ranges for the two subsequences, for every choice of splits. This contradicts convergence. For nondecreasing $v_N$ one gets $U(x_1)\le l(x_2)$ in the same manner, using $x/(p_i-x)$ with $p_i>x$.
+
+Thus the nonempty open gaps $(l(t),U(t))$ are pairwise disjoint and at most countably many. At every other point there is a limit, necessarily finite by \eqref{l:radius}. This gives (ii). The converse follows from (iv). \hfill$\square$
+\newpage
+\heading{8\quad Order of the nearest pole}
+Suppose $c<\infty$ and $-c$ is a pole of order $\ell$. For a given interval put $A=a+c,\ B=b+c$, $\tau=(B-A)/(A+B)$ and
+\[
+ \mathcal L(s)=\frac1s\log\frac{1+\tau s}{1-\tau s},\qquad
+ \mathcal L(0)=2\tau .
+\]
+\lead{Theorem 4.} Locally uniformly in the endpoints and uniformly over every split,
+\begin{equation}
+ M=\HH_c-\frac{AB(B-A)}{(A+B)^2}\frac{\ell-1}{d}
+                    \mathcal L(k/d)+O(d^{-2}). \label{l:pole}
+\end{equation}
+For $\ell=1$ the error from $\HH_c$ is exponentially small. For $\ell>1$ the displayed term is the first nonzero correction, even for bounded $k$.
+
+\lead{Reduction to a pure power.} Subtract the principal part of $f$ at $-c$. The remainder is holomorphic on a neighborhood of every closed disk with center $t>0$ and radius $t+c$. On a compact interval of centers the radii can all be increased by the same positive amount, since the disks are nested and the largest is compact. Cauchy's estimates and differentiation of the finitely many pole terms give on that interval
+\[
+ F_N(t)=C_N(t+c)^{-N-\ell}(1+e_N(t)),\qquad
+ \sup_t(|e_N(t)|+|e_N'(t)|)=O(N^{-1}),\qquad C_N>0 .
+\]
+Indeed the relative contribution of a pole term of order $j<\ell$ is a constant times
+\[
+ \frac{j(j+1)\cdots(j+N-1)}{\ell(\ell+1)\cdots(\ell+N-1)}
+            (t+c)^{\ell-j}=O(N^{j-\ell}),
+\]
+with the same bound for its derivative. The analytic remainder and its relative derivative are exponentially small, absorbing polynomial factors into the rate. For $\ell=1$ there are no lower pole terms.
+
+The logarithmic derivative thus differs from $-(N+\ell)/(t+c)$ by $O(1/N)$. Replacing $c$ by $c\pm C/N^2$ in the pure power brackets this logarithmic derivative for large enough fixed $C$. The comparison in Section 2 reduces the proof to a pure pole with a shift in a compact neighborhood of $c$. At $\ell=1$ use exponentially small shifts and the exact formula \eqref{l:bench}. These comparisons need positive translated endpoints only.
+
+\newpage
+\heading{The correction for a pure pole}
+Translate all nodes by $c$, writing $X=x+c$. In a uniform simplex integral with positive nodes $z_i$ replace the weights by $(v_i/z_i)/R$ where $R=\sum_i v_i/z_i$. The original average becomes $1/R$ and the Jacobian is $R^{-d}\prod_i z_i^{-1}$ by the determinant lemma, as in [5]. For $q=\ell-1$ this gives
+\begin{equation}
+ \log\frac{(X-A)B}{(B-X)A}
+    =\frac{\log\EE R_+^q-\log\EE R_-^q}{k} . \label{l:recip}
+\end{equation}
+Here $R_\pm$ are uniform simplex averages of reciprocals of the corresponding translated nodes. Take $q\ge1$, the other case being exact.
+
+Set $D=1/A-1/B>0$, $r=(1/A+1/B)/2$ and $s=k/d$. Couple the averages by retaining all common nodes and changing $k$ nodes from $1/B$ to $1/A$. For their total weight $T$ put
+\[
+ R_v=R_++vDT\quad(0\le v\le1),\qquad \mu_v=\EE R_v.
+\]
+Thus $R_1=R_-$ and $\EE T=k/d$. The variance of any such average is the population variance of its nodes divided by $d+1$, by integrating the degree-two simplex monomials. Hence $\EE R_v^q=\mu_v^q+O(1/d)$ by Taylor's formula. Under the probability reweighted by $T/\EE T$ the same conclusion holds with exponent $q-1$. Indeed weighting by one coordinate and normalizing duplicates its node in a uniform simplex average, by aggregation of Dirichlet weights. This changes the mean by $O(1/d)$ and preserves the variance bound. Averaging over the $k$ choices proves the claim.
+
+It follows uniformly that
+\[
+ \frac{\dd}{\dd v}\log\EE R_v^q
+  =qD\frac{\EE[T R_v^{q-1}]}{\EE R_v^q}
+  =q\frac{\mu_v'}{\mu_v}+O(k/d^2).
+\]
+Now $\mu_1=r+sD/2+(1/X-r)/d$ and $\mu_0=r-sD/2+(1/X-r)/d$. Dropping the common last term changes $\log(\mu_1/\mu_0)$ by $O(s/d)$. Integrating the derivative shows that the right side of \eqref{l:recip} is $-q\mathcal L(s)/d+O(d^{-2})$. The inverse of the left side at zero has value $2AB/(A+B)$ and derivative $AB(B-A)/(A+B)^2$. This proves \eqref{l:pole} for pure poles. Its coefficients are smooth in the shift near $c$, so the bracketing proves the general case. \hfill$\square$
+
+\newpage
+\heading{9\quad An entire function with maximal oscillation}
+\lead{Theorem 5.} For either sign $\sg\in\{-1,1\}$ there is a real entire function with $\sg^N f^{(N)}>0$ on $(0,\infty)$ for every $N\ge0$ such that the cluster set of its means is
+\[
+ \begin{cases}
+ [a,(a+b)/2],&\sg=-1,\\
+ [(a+b)/2,b],&\sg=+1 .
+ \end{cases}
+\]
+This holds on every $0<a<b$ and for every choice of one split at each sufficiently large $N$. For $\sg=-1$ the Taylor radii can instead be prescribed to be $t+c$ for any finite $c\ge0$.
+
+\lead{Construction.} Let $n_j=2^{j^4}$ for $j\ge2$. For even $j$ choose rationals $p_j$ with $|p_j|\le j$ so every rational occurs infinitely often. For example enumerate the rationals and repeat successively longer finite initial segments, postponing entries until the bound permits them. Set
+\begin{equation}
+ f(t)=\sum_{\substack{j\ge2\\j\ {\rm even}}}
+ e^{-3j^2 n_j}\int_{n_j/j}^{j n_j} e^{\sg(t-p_j)y}\,\dd y .
+ \label{l:blocks}
+\end{equation}
+On a complex compact set $|t|\le K$ the absolute value of each summand is eventually at most $j n_j e^{-j^2 n_j}$. Hence the sum is entire. Its derivatives have the required signs by differentiation under the integral. For the prescribed finite radius case use $\sg=-1$ and add
+\[
+ \sum_{\substack{j\ge3\\j\ {\rm odd}}} e^{-(t+c)n_j}.
+\]
+This series converges on $\Re t>-c$ and diverges to infinity as real $t\downarrow-c$. The derivative signs persist and the radii are exactly $t+c$.
+
+\lead{A prescribed subsequential limit.} Fix a rational $p$. Along the even indices at which $p_j=p$, take $N=n_j$. On every compact positive interval on which $L(t)=\sg(p-t)>0$, we claim
+\begin{equation}
+ r_N(t)\longrightarrow 1/L(t) \qquad\text{uniformly}. \label{l:virtual}
+\end{equation}
+In particular this can hold even for a positive $p$ outside the selected interval although the function is analytic at $p$.
+
+\newpage
+\heading{Why a single block determines the ratio}
+For $m=N,N+1$ the absolute derivative of order $m$ from the $j$th block is
+\[
+ e^{-3j^2 n_j}\int_{n_j/j}^{j n_j} y^m e^{-L(t)y}\,\dd y
+  =(1+o(1))e^{-3j^2 n_j}\frac{m!}{L(t)^{m+1}} .
+\]
+The estimate is uniform. Under the normalized gamma density on $[0,\infty)$ the mean of $y$ is $(m+1)/L(t)$ and its standard deviation is $\sqrt{m+1}/L(t)$. The endpoints eventually bracket the mean with distances at least a fixed multiple of $N$, so Chebyshev's inequality suffices.
+
+Earlier blocks, including any added atoms, contribute at most $C((j-1)n_{j-1})^m$ since all their frequencies are at most $(j-1)n_{j-1}$ and their order-zero absolute sum is uniformly bounded. The logarithm of the main term is $m\log n_j-3j^2 n_j+O(m)$, whereas $\log(n_j/n_{j-1})\sim4j^3\log 2$. Thus the earlier contribution is negligible.
+
+For later blocks take $\eta>0$ small enough to keep $t+\sg\eta$ positive. Their contribution is bounded by the order-zero sum at $t+\sg\eta$ times
+\[
+ \sup_{y\ge n_{j+1}/(j+1)} y^m e^{-\eta y}
+ \le \exp\!\left(-\frac{\eta n_{j+1}}{2(j+1)}\right)
+\]
+for all sufficiently large $j$. This uses $m\log y\le\eta y/2$ at the lower endpoint and the subsequent decrease of $(\log y)/y$. These estimates prove \eqref{l:virtual} by taking the ratio of the two derivatives.
+
+For $\sg=-1$ choose any rational $p<a$, and for $\sg=+1$ choose any rational $p>b$. Equation \eqref{l:virtual} and comparison with poles arbitrarily close to $p$ give $M\to B_p(a,b)$ along the indicated subsequence, uniformly in the split. The same orders $N=n_j$ therefore work for every rule selecting one split per order. These values are dense in the stated half-interval. The cluster set is closed, and monotonicity of the density precludes any value in the other half. This proves Theorem 5. \hfill$\square$
+
+\lead{What the example separates.} Positive derivatives up to sign enforce strong restrictions on a full limit. The same signs and even entire analyticity allow every value on the appropriate side of the arithmetic mean to occur along subsequences. The endpoint $a$ or $b$ is a cluster value of interior means.
+
+\newpage
+\heading{Scope and sources}
+The result addresses Task 4 following Principia's proof of Conjecture 22 [5], and the question immediately after that conjecture in Horwitz [1]. The fixed-generator assumption is essential to the argument. The companion paper \emph{Two-parameter limits and certified evaluation of Hermite means} treats generators that vary with the interpolation degree. In that setting the geometric mean, for example, occurs as a full limit.
+
+The positive half-axis matters as well. It permits integration towards infinity in the sign argument and supplies a single half-plane of analyticity for a completely monotone tail. No assertion is made here about the list of full limits on an arbitrary bounded domain.
+
+\heading{Checks of finite identities}
+The companion script \texttt{check\_limits\_exact.py} uses rational arithmetic for finite instances of the marginal kernel and for the integrations by parts in Sections 5--6. The proofs of concentration, transport and the infinite construction are analytical.
+
+\heading{References}
+{\small
+\begin{enumerate}[label={[\arabic*]},itemsep=7pt]
+\item A. Horwitz, \href{https://files.ele-math.com/articles/jmi-02-08.pdf}{\emph{Means and Hermite interpolation}}, J. Math. Inequal. \textbf{2} (2008), 75--95. See equation (4) and the question on p.~95 following Conjecture 22.
+\item Principia Math In Progress, \href{https://github.com/PrincipiaMathOrg/math-solutions/blob/a1b33719539381f690f2658716ce496d796bd7c9/site-backup/mathdb-316888/mathdb-316888-solution.tex}{\emph{MathDB 316888}}, solution of the order-independence problem. See the translated reciprocal examples for Conjecture 23.
+\item C. de Boor, \href{https://arxiv.org/abs/math/0502036}{\emph{Divided differences}}, Surv. Approx. Theory \textbf{1} (2005), 46--69.
+\item R. L. Schilling, R. Song and Z. Vondra\v cek, \href{https://doi.org/10.1515/9783110269338}{\emph{Bernstein Functions. Theory and Applications}}, 2nd ed., De Gruyter, 2012. See Theorem 1.4.
+\item Principia Math In Progress, \href{https://github.com/PrincipiaMathOrg/math-solutions/blob/a1b33719539381f690f2658716ce496d796bd7c9/site-backup/mathdb-316887/mathdb-316887-solution.tex}{\emph{A uniform harmonic limit for Hermite interpolation means}}, MathDB 316887. See the reciprocal-node identity and Task 4.
+\end{enumerate}}
+\end{document}
