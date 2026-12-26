@@ -1,0 +1,426 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=26mm,headheight=15pt,headsep=9mm,footskip=13mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=0.95]{sourcesanspro}
+\usepackage{microtype,enumitem,booktabs,fancyhdr,xcolor}
+\definecolor{navy}{HTML}{142E49}
+\definecolor{teal}{HTML}{006B68}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\small\color{teal}\project}
+\fancyhead[R]{\sffamily\small\color{navy}Research note\enspace / \enspace December 2026}
+\fancyfoot[L]{\sffamily\small\color{navy}\shortname}
+\fancyfoot[R]{\sffamily\bfseries\small\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlist{leftmargin=*,itemsep=4pt,topsep=3pt,parsep=0pt}
+\newcommand{\heading}[1]{\par\addvspace{8pt}{\color{navy}\sffamily\bfseries\Large #1\par}\nopagebreak}
+\newcommand{\topline}[1]{{\color{navy}\sffamily\bfseries\fontsize{23}{25}\selectfont #1\par}\vspace{3pt}}
+\newcommand{\lead}[1]{\textcolor{teal}{\sffamily\bfseries #1}\enspace}
+\newcommand{\source}[2]{\href{#1}{#2}}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\fr}[1]{\{#1\}}
+\newcommand{\cl}[1]{\lceil #1\rceil}
+\newcommand{\ds}{\displaystyle}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\project}{MATHDB 316888\enspace / \enspace HERMITE MEANS}
+\newcommand{\shortname}{When do two Hermite means agree?}
+\hypersetup{pdftitle={When do two Hermite means agree?},pdfsubject={Two orders, interval classification and sharp stability of the reciprocal family}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\norm}[1]{\lVert #1\rVert_\infty}
+\begin{document}
+\topline{When do two Hermite means agree?}
+Fix a real interval $I$ with nonempty interior. For integers $m_1>m_2\ge0$ let
+\[
+ n=m_1+m_2+1,\quad N=n+1,\quad d=N+1,\quad
+ \alpha=m_1+1,\quad\beta=m_2+1,\quad k=\alpha-\beta .
+\]
+We identify a pair by $(d,k)$, where $d\ge4$ and $k=d-3,d-5,\ldots>0$. The two Hermite interpolants of degree at most $n$ match $f$ to multiplicities $\alpha,\beta$ at $a<b$ and in reverse order, respectively. Write $E_P,E_Q$ for the errors $f-P,f-Q$. Horwitz's mean $M_{d,k}(a,b)$ is the unique interior solution of $E_P(x)=(-1)^kE_Q(x)$ [1].
+
+\heading{1\quad A classification from just two pairs}
+Assume $f\in C^{N+1}(I)$ and $f^{(N)}$ never vanishes, for each of the pairs considered. At included finite endpoints use one-sided derivatives. Equality of means means equality for all $a<b$ in $I$.
+
+\lead{Theorem 1.} Suppose the two pairs $(d,k),(e,l)$ are distinct, $d\le e$.
+\begin{itemize}
+\item If $d<e$, the means agree exactly for
+\[
+ \boxed{\qquad f(x)=\frac{C}{x-p}+P(x),\qquad
+ 0\ne C\in\RR,\quad p\in\RR\setminus I,\quad \deg P\le d-2 .\qquad}
+\]
+Their common value is $p+2(a-p)(b-p)/(a+b-2p)$.
+\item If $d=e$, the means agree exactly when
+\[
+ f^{(d-1)}=\sigma Q^{-d/2},\qquad \sigma\in\{-1,1\},
+ \qquad \deg Q\le2,\quad Q>0\text{ on }I.
+\]
+In that case \emph{all} splits at this degree give the same mean
+\[
+ \frac{a\sqrt{Q(b)}+b\sqrt{Q(a)}}{\sqrt{Q(a)}+\sqrt{Q(b)}}.
+\]
+\end{itemize}
+Distinct degrees need not be consecutive. This condition is important because some different degrees have identical expansions through order four even after matching their quadratic terms. Section 6 handles these coincidences. Section 9 gives quantitative stability for consecutive degrees, with a sharp exponent.
+
+\newpage
+\heading{What changes when one ignores the first few degrees?}
+Horwitz [1, Conjecture 23] asked whether order independence characterizes $C/x$. Principia [2] exhibited $1/(x+1)$ and classified generators on the positive axis when all orders are tested. Their argument compares the first two degrees. Theorem 1 answers the question of which two tests suffice and gives the following consequences for the other follow-ups in [2].
+
+\lead{Corollary 2.} Fix $n_0\ge2$ and impose the stated nonvanishing conditions for every total degree $n\ge n_0$. Independence for these degrees holds exactly for $C/(x-p)+P(x)$ as above with $\deg P\le n_0$. The common value already occurs at any two different such degrees and is the limiting mean. For the original all-orders problem put $n_0=2$.
+
+\lead{Proof.} Compare one split at $n_0$ and one at $n_0+1$. Conversely, adding a polynomial of degree at most $n_0$ changes none of the errors in question. For a single reciprocal, $C-(x-p)P_*(x)$, where $P_*$ is either interpolant, is proportional to the product of the corresponding node factors. Evaluate at $p$ to determine the constant. Cancelling the factors in the two errors gives the stated mean. This argument works on either side of a pole. \hfill$\square$
+
+If there is an admissible earlier degree $n_0-1$, a polynomial part of exact degree $n_0$ prevents independence from starting there. The pole may be at a missing endpoint. A finite included endpoint cannot be a pole, since $f$ is continuous there. On the whole real line no nondegenerate all-orders example exists. On $(0,\infty)$ precisely $p\le0$ are possible.
+
+\heading{2\quad The equation and a derivative bound}
+Put $F=|f^{(N)}|$ and let $D_-,D_+$ be the expectations of $F$ at a uniform simplex average of the $d$ nodes
+\[
+ (a^{[\alpha]},b^{[\beta]},x),\qquad
+ (a^{[\beta]},b^{[\alpha]},x)
+\]
+respectively, where brackets denote multiplicity. The Hermite error formula and the Hermite--Genocchi integral for divided differences [1,3] give
+\begin{equation}
+ \mathcal R(x)=\log\frac{x-a}{b-x}+\frac1k\log\frac{D_-(x)}{D_+(x)}=0 .
+ \label{r:res}
+\end{equation}
+Indeed the divided differences in the two errors are the expectations times the common factor $\sgn(f^{(N)})/N!$. The use of absolute values therefore preserves the equation.
+
+\newpage
+\heading{Conditioning on two simplex coordinates}
+Let $0<m\le F\le M$ on $[a,b]$. Then
+\begin{equation}
+ \mathcal R'(x)\ \ge\ \frac mM\left(\frac1{x-a}+\frac1{b-x}\right)
+ \ \ge\ \frac{4m}{M(b-a)} . \label{r:der}
+\end{equation}
+To see this, condition on all simplex weights except the weight at $x$ and one weight at $a$ in $D_-$. Given their sum $W$, the split is uniform. Write $S$ for the contribution of the other coordinates. The conditional value of $(x-a)D_-$ is
+\[
+ \int_a^x F(S+Wt)\,\dd t .
+\]
+The conditional distribution used here is independent of $x$. Thus $D_-+(x-a)D_-'\ge m$. Using $b$ in $D_+$ gives $D_+-(b-x)D_+'\ge m$. Substitute and use $k\ge1$. This proves \eqref{r:der} and also existence and uniqueness, since the residual diverges with opposite signs at the two ends.
+
+\heading{The diagonal term and smoothness}
+Set $a=t-h$, $b=t+h$, $x=t+hz$. The simplex arguments are $t+h(\pm T+zV)$, where $V$ is the weight at $x$ and $T$ is the weight on the $\alpha$ right nodes minus that on the $\beta$ left nodes for $D_+$. In particular $\EE T=k/d$. Taylor expansion in \eqref{r:res} gives
+\[
+ \operatorname{arctanh}z=\frac{\log D_+-\log D_-}{2k}
+       =\frac{F'(t)}{dF(t)}h+o(h).
+\]
+This is the local coefficient in [2]. If the two means agree, integration of the equality of these coefficients shows that for a common positive function $y$,
+\begin{equation}
+ |f^{(d-1)}|=y^{-d},\qquad |f^{(e-1)}|=c\,y^{-e},\qquad c>0 .
+ \label{r:y}
+\end{equation}
+When $e>d$, with $r=e-d$, this implies $(y^{-d})^{(r)}=C_0 y^{-e}$, $C_0\ne0$. The equation bootstraps $y$ to smoothness in the interior.
+
+When $e=d$, label the pairs so the larger first interpolation order is $m_1$ and the smaller one is $m_1'<m_1$. Fix $a$ and vary $b$. For $f\in C^j$, $j\ge N+1$, the common mean is $C^{j-m_1'}$ in $b$ by the implicit function theorem on the smaller pair. Indeed its error equation is a nonzero smooth factor times $e^{k\mathcal R}-1$ near the root, up to the available regularity, and the interpolants are linear in the endpoint jets.
+
+\newpage
+The equation for the larger pair contains $f^{(m_1)}(b)$ only once, with coefficient up to sign
+\[
+ \frac{(x-a)^\beta(x-b)^{m_1}}{(b-a)^\beta m_1!}\ne0 .
+\]
+This is the basis polynomial for the highest derivative at $b$. Solving for this derivative proves that it is $C^{j-m_1+1}$ locally. Choose $a$ to the left of any interior point and iterate. Thus smoothness follows in both cases from the hypotheses of the theorem.
+
+\heading{3\quad Normalization by fractional linear maps}
+For a fixed pair, the mean only depends on the density $F=y^{-d}$ up to scale. For an increasing fractional linear map $x=L(z)=(Az+B)/(Cz+D)$ with positive denominator, change the generator to $(Cz+D)^n f(L(z))$. Its interpolants are the transformed interpolants by preservation of multiplicities. Its derivative of order $N=n+1$ equals
+\[
+ (AD-BC)^N(Cz+D)^{-d} f^{(N)}(L(z)).
+\]
+For a quick proof, at any $z_0$ subtract the Taylor polynomial of $f$ of degree $n$ at $L(z_0)$. That polynomial transforms into a polynomial of degree at most $n$. The first remaining Taylor term gives the formula. The new mean is $L^{-1}$ of the old mean, and $y$ changes, up to scale, to $(Cz+D)y(L(z))$. We may use this change for both densities in \eqref{r:y} separately.
+
+\lead{A quadratic gives equality.} If $y^2=Q$ is a positive polynomial of degree at most two, map $[-1,1]$ onto $[a,b]$ by
+\[
+ L(z)=\frac{a(1-z)/y(a)+b(1+z)/y(b)}
+            {(1-z)/y(a)+(1+z)/y(b)} .
+\]
+The transformed square is a quadratic of equal values at the two endpoints, hence even. Symmetry gives the mean at zero for every split. Evaluating $L(0)$ proves the second formula in Theorem 1.
+
+\lead{Local coordinates.} At an interior point $t$, take $y_0=y(t)$, $u_0=y(t)y'(t)$ and
+\[
+ x=t+\frac{y_0^2 z}{1-u_0z},\qquad Y(z)=\frac{1-u_0z}{y_0}\,y(x).
+\]
+Then $Y(0)=1$, $Y'(0)=0$. Direct differentiation gives the same operator and scalar in either coordinate,
+\begin{equation}
+ \calD=y^2\frac{\dd}{\dd x}=Y^2\frac{\dd}{\dd z},\qquad
+ K=y^3 y''=Y^3Y''. \label{r:invariant}
+\end{equation}
+Derivatives of $Y$ in this formula are with respect to $z$.
+\newpage
+\heading{4\quad Two coefficients after normalization}
+In the coordinate of Section 3 write
+\[
+ Y(z)^2=1+a_2z^2+a_3z^3+a_4z^4+a_5 z^5+O(z^6).
+\]
+Define the following three rational numbers for a pair $(d,k)$,
+\begin{align*}
+ A&=\frac{k^2+3d-1}{(d+1)(d+2)},\\
+ B&=\frac{k^4+(10d+10)k^2+15d^2+20d-11}
+                  {(d+1)(d+2)(d+3)(d+4)},\qquad C=(d+2)(B-A^2).
+\end{align*}
+For the transformed endpoints $-h,h$ the mean is
+\begin{equation}
+ M=-\frac{Aa_3}{2}h^4+
+        \left(-\frac{B a_5}{2}+\frac{C+2A}{4}a_2 a_3\right)h^6+O(h^7).
+ \label{r:expansion}
+\end{equation}
+
+\lead{Derivation.} Put $\mu_j=\EE T^j$, with $T,V$ as in Section 2. The simplex moments give
+\[
+ \mu_j=\frac{j!}{d(d+1)\cdots(d+j-1)}
+ [z^j](1-z)^{-\alpha}(1+z)^{-\beta}.
+\]
+Indeed, integrating a weight monomial with exponents $i_1,\ldots,i_d$ and total $j$ gives $(d-1)!\prod i_s!/(d+j-1)!$. Consequently
+\[
+ \mu_2=\frac{k^2+d-1}{d(d+1)},\qquad
+ \frac{d\mu_3}k=A,\qquad\frac{d\mu_5}k=B,\qquad
+ \EE[TV]=\frac{k}{d(d+1)} .
+\]
+For $Y^{-d}=\sum b_j z^j$ to the required order we have
+\[
+ b_1=0,\quad b_i=-da_i/2\ \ (i=2,3),\qquad
+ b_5=-da_5/2+d(d+2)a_2a_3/4 .
+\]
+Write $\eta=M/h$. The equation $2k\operatorname{arctanh}\eta=\log D_+-\log D_-$ first gives $\eta=O(h^2)$, then $\eta=O(h^3)$ since the quadratic difference is $O(h^2|\eta|)$. Put $c_3=b_3\mu_3/k$. Expanding the two logarithms through degree five now gives
+\[
+ \eta=c_3 h^3+
+ \frac1k\left(b_5\mu_5+2b_2 c_3\EE[TV]-b_3\mu_3 b_2\mu_2\right)h^5+O(h^6).
+\]
+In the last expression use $k^2+d-3=(d+1)((d+2)A-2)$ to obtain \eqref{r:expansion}.
+
+\newpage
+\heading{5\quad Equal fourth-order coefficients}
+Writing $q=y^2$, we have $K=qq''/2-(q')^2/4$ and $\calD K=q^2q'''/2$. At the normalized origin \eqref{r:invariant} yields
+\[
+ K=a_2,\qquad \calD K=3a_3,\qquad
+ \calD^3 K=12a_2a_3+60a_5 .
+\]
+If the two values of $A$ differ, equality in \eqref{r:expansion} forces $\calD K=0$ at every point. Thus $y^2$ is quadratic. This already proves necessity when $d=e$.
+
+Now suppose $d<e$ and the values of $A$ coincide. For example, $(7,2)$ and $(17,8)$ have $A=1/3$. At fixed $A$ write $B_j,C_j$ for the expressions above with $d$ replaced by $j$ and $k^2$ replaced by $A(j+1)(j+2)-3j+1$. We claim
+\begin{equation}
+ B_d>B_e,\qquad C_e-C_d>\tfrac25(B_d-B_e). \label{r:order}
+\end{equation}
+
+\lead{Proof.} For each integer $j\ge d$ we have $3j/(j+1)\le X=(j+2)A\le j$. At $j=d$ this follows from $1\le k\le d-3$. For larger $j$ use that $3j/((j+1)(j+2))$ decreases and $j/(j+2)$ increases. Set $H=(j+3)(j+4)(j+5)$. Direct subtraction gives
+\begin{align*}
+ (j+2)H(B_j-B_{j+1})&=4E,\qquad E=(j+3)X-X^2-3(j-1),\\
+ H(C_{j+1}-C_j)&=6(j-3)+8(j+3)A-(10j+26)A^2=:U .
+\end{align*}
+The concave quadratic $E$ is positive at the two endpoints, with values $12/(j+1)-9/(j+1)^2$ and $3$. Also $U-8E/(5(j+2))$ is concave in $A$. It is positive at zero and at $A=j/(j+2)$, where $U=(4j^3+20j^2-72)/(j+2)^2$. Summation proves \eqref{r:order}. \hfill$\square$
+
+Comparing the sixth-order terms gives $a_5=\rho a_2a_3$ with $\rho=(C_d-C_e)/(2(B_d-B_e))<-1/5$. Thus in the original coordinate
+\begin{equation}
+ \calD^3 K=-\lambda K\calD K,\qquad \lambda=-4-20\rho>0 .
+ \label{r:k}
+\end{equation}
+We show that the first equation of the next section precludes any nonconstant solution of \eqref{r:k}.
+
+\newpage
+\heading{6\quad Excluding nonconstant curvature}
+Throughout this section $d<e$ and $r=e-d\ge1$. We still have the relation
+\begin{equation}
+ \left(\frac{\dd}{\dd x}\right)^r y^{-d}=C_0 y^{-(d+r)},\qquad C_0\ne0 .
+ \label{r:ode}
+\end{equation}
+Put $U=yy'$. Then $\calD U=U^2+K$. Define $P_0=1$ and
+\[
+ P_{j+1}=\calD P_j-(d+2j)U P_j .
+\]
+Induction gives $P_j=y^{d+2j}(\dd/\dd x)^j y^{-d}$, so $P_r=C_0 y^r$ and
+\begin{equation}
+ Z_0=\calD P_r-r U P_r=0 . \label{r:z}
+\end{equation}
+
+Suppose $K$ is nonconstant and satisfies \eqref{r:k}. Put $X=K$, $Y=\calD K$. Integrating twice gives constants $v_0,v_1$ with
+\[
+ Y^2=V(X)=v_0+2v_1X-\lambda X^3/3,\qquad
+ \calD Y=v_1-\lambda X^2/2 .
+\]
+Thus $P_j,Z_0$ are polynomials in $(X,Y,U)$ with derivation
+\[
+ \calD=Y\partial_X+(v_1-\lambda X^2/2)\partial_Y+(U^2+X)\partial_U .
+\]
+Write $Z_i=\calD^i Z_0$. The equations $Z_i=0$ hold on the solution for every $i$.
+
+\lead{Degree in $U$.} The first two possible terms in $P_j$ are
+\[
+ P_j=a_j U^j+b_j X U^{j-2}+\text{terms of degree at most }j-3\text{ in }U.
+\]
+Here $a_0=1$, $a_{j+1}=-(d+j)a_j$, $b_1=0$, and $b_{j+1}=j a_j-(d+j+2)b_j$ for $j\ge1$. Omit terms with negative powers. Thus $b_j/a_j\le0$ for $j\ge1$ and
+\[
+ Z_0=(r a_r-2b_r) X U^{r-1}+\text{terms of lower degree in }U.
+\]
+In particular $r=1$ forces $X=0$, which is impossible here. Take $r\ge2$.
+
+\heading{Why it is legitimate to test very large negative $X$}
+The next argument only continues a polynomial identity. It does not require a real solution of the differential equation at large negative $X$.
+
+\newpage
+For every $X\ne0$ on the actual solution, $Z_0,\ldots,Z_{r-1}$ have a common root in $U$. This remains true at every complex $(X,Y)$ with $X\ne0$ and $Y^2=V(X)$. To prove the assertion take the resultant in $U$ of
+\[
+ Z_0,\qquad Z_1+w Z_2+\cdots+w^{r-2} Z_{r-1}.
+\]
+Each coefficient in $w$ vanishes on the solution. Modulo $Y^2-V(X)$ it reduces to $a(X)+Yb(X)$. Since the actual $X$ ranges over an interval, $a^2=Vb^2$ as polynomials. A cubic has odd degree, so both $a,b$ vanish. The resultant is therefore zero for all $w$ on this curve. At $X\ne0$ the leading coefficient of $Z_0$ is nonzero. The product formula for the resultant then implies that one of its finitely many roots annihilates the second polynomial identically in $w$. This proves the assertion, including a possible drop of degree of the second polynomial.
+
+\heading{The equations at infinity}
+Set $X=-t^{-2}$, $Y=2t^{-3}\sigma(t)$ for small $t>0$, where
+\[
+ \sigma(t)=\tfrac12\sqrt{\lambda/3-2v_1 t^4+v_0t^6},\qquad
+ \sigma_0=\sigma(0)>0.
+\]
+Use $z=tU$. The derivation on the curve becomes
+\[
+ \calD=\sigma\partial_t+t^{-1}(\sigma z+z^2-1)\partial_z .
+\]
+Consequently applying $\calD$ to $t^{-j}R(t,z)$ and multiplying by $t^{j+1}$ gives
+\[
+ \mathcal T_j R=t\sigma R_t+(\sigma z+z^2-1)R_z-j\sigma R .
+\]
+The rescaled polynomials $R_j=t^jP_j$ have analytic coefficients at $t=0$, by $R_0=1$ and $R_{j+1}=\mathcal T_jR_j-(d+2j)zR_j$. Likewise
+\[
+ S_0=t^{r+1}Z_0=\mathcal T_r R_r-rzR_r,\qquad
+ S_{i+1}=\mathcal T_{r+1+i}S_i
+\]
+have analytic coefficients and $S_i=t^{r+1+i} Z_i$.
+
+By the common-root assertion, $S_0,\ldots,S_{r-1}$ have a common complex root for every sufficiently small $t>0$. The leading coefficient of $S_0$ in $z$ is the nonzero constant $-(r a_r-2b_r)$. Its roots stay bounded. Passing to a subsequence gives a common root $z_*$ at $t=0$.
+\newpage
+\heading{The contradiction}
+Let $W(z)=\sigma_0 z+z^2-1$. At $t=0$ the operator $\mathcal T_j$ reduces to $W(z)\partial_z-j\sigma_0$. If $W(z_*)\ne0$, this operator reduces any positive root multiplicity at $z_*$ by exactly one. Since $S_0(0,z)$ has degree $r-1$, successive applications contradict the common zero of $S_0,\ldots,S_{r-1}$.
+
+If $W(z_*)=0$, the recursions give
+\[
+ S_0(0,z_*)=-r(\sigma_0+z_*)\prod_{j=0}^{r-1}
+                         \big(-j\sigma_0-(d+2j)z_*\big).
+\]
+Both roots of $W$ lie outside $[-\sigma_0,0]$, whereas every possible zero of the displayed product, including the prefactor, lies inside. This again contradicts the common zero. We conclude that $K$ must be constant.
+
+\heading{7\quad From constant curvature to a single pole}
+For $d<e$ we have proved that $K$ is constant in every case. Suppose $K\ne0$. With $K$ constant, the recurrence for $P_j$ uses only the polynomial derivation $(U^2+K)\partial_U$. The leading term argument of Section 6 still applies. Hence \eqref{r:z} is a nonzero polynomial equation in $U$ with constant coefficients. Continuity forces $U$ constant. But then $P_r$ is constant and $P_r=C_0y^r$ forces $y$ constant, contradicting $K\ne0$.
+
+It follows that $y''=0$ and $y$ is affine. Its slope cannot vanish by \eqref{r:ode}. Thus $|f^{(d-1)}|=y^{-d}$ integrates to a nonzero multiple of the reciprocal of an affine function plus a polynomial of degree at most $d-2$. The root of the affine function lies outside $I$, including any finite endpoints belonging to $I$. This finishes the proof of Theorem 1. \hfill$\square$
+
+\heading{An example at the exceptional pairs}
+For fixed $d$ admitting two different splits, take $f^{(d-1)}=(1+x^2)^{-d/2}$. Every split at that degree gives the same mean, but the square $1+x^2$ is not the square of an affine polynomial. Even on an interval where all relevant higher derivatives are nonzero, agreement cannot extend to another degree. This distinguishes genuine exceptions from the fourth-order coincidences in Section 5.
+
+\newpage
+\heading{8\quad A uniform diagonal estimate}
+Fix a compact interval $I$ of length $L>0$. All norms below are supremum norms on $I$. For a pair $(d,k)$ put $F=|f^{(d-1)}|$ and $v_d=F'/(dF)$. Suppose
+\begin{equation}
+ 0<F,\qquad |F^{(j)}|\le H^j F \quad (1\le j\le3)
+ \label{r:reg}
+\end{equation}
+for some $H>0$. We claim that whenever $[t-h,t+h]\subset I$ and $h>0$,
+\begin{equation}
+ \left|M_{d,k}(t-h,t+h)-t-v_d(t)h^2\right|\le4H^3 h^4 .
+ \label{r:diag}
+\end{equation}
+The constant is independent of the order split and of the degree.
+
+\lead{Proof.} With $z=(M_{d,k}-t)/h$ held fixed and $T,V$ as in Section 2, consider
+\[
+ A_\pm(s)=\log\EE F(t+s(\pm T+zV)),\qquad 0\le s\le h .
+\]
+Since $|\pm T+zV|\le1$, the first three absolute derivatives of $A_\pm$ are bounded by $H,2H^2,6H^3$, respectively. The relation
+\[
+ U=\operatorname{arctanh}z=\frac{A_+(h)-A_-(h)}{2k}
+\]
+yields $|z|\le|U|\le Hh/k$. At zero the difference of first derivatives is $2kv_d$. The difference of second derivatives is
+\[
+ 4z\left(\frac{F''}F\EE[TV]
+                 -\left(\frac{F'}F\right)^2\EE T\,\EE V\right)
+\]
+with ratios evaluated at $t$. Its absolute value is at most $8|z|H^2$. By Taylor's theorem,
+\[
+ |U-hv_d|\le\frac{4|z|H^2h^2+2H^3h^3}{2k}\le 3H^3h^3.
+\]
+Using $|\tanh U-U|\le |U|^3/3$ proves \eqref{r:diag}. \hfill$\square$
+
+\heading{Why a normalization is needed}
+Multiplication of $f$ by an arbitrary nonzero constant preserves every mean. Consequently the data alone cannot bound the absolute distance to the classified family. For example, $e^x$ has positive distance in the norm of its $(d-1)$st derivative from this family. Otherwise its inverse $d$th root $e^{-x/d}$ would be a uniform limit of affine functions. Scaling $e^x$ makes this distance arbitrarily large with the same data.
+
+\newpage
+\heading{9\quad Stability for consecutive degrees}
+\lead{Theorem 3.} Put $N=d-1$. Choose any admissible pairs $(d,k),(d+1,l)$ on $I$. Suppose $f\in C^{N+4}(I)$ and \eqref{r:reg} holds for both $F=|f^{(N)}|$ and $G=|f^{(N+1)}|$ with the same $H$. Let
+\[
+ \delta=\sup_{a<b\text{ in }I}|M_{d,k}(a,b)-M_{d+1,l}(a,b)|,\qquad
+ y=F^{-1/d},\quad m=\min_I y,\quad M=\max_I y.
+\]
+For $0<h\le L/4$ put
+\[
+ E=3\delta/h^2+36H^3h^2,\qquad B=2HME .
+\]
+If $\ell$ is the affine chord of $y$ on $I$, then
+\begin{equation}
+ \norm{y''}\le B,\qquad
+ \norm{y'-\ell'}\le LB/2,\qquad
+ \norm{y-\ell}\le L^2B/8 . \label{r:stable}
+\end{equation}
+The chord has nonzero slope. There exists $g(x)=C/(x-p)+P(x)$, $p\notin I$, $\deg P\le N-1$, with $|g^{(N)}|=\ell^{-d}$, such that
+\[
+ \lVert f-g\rVert_{C^{N+2}(I)}\le C_{d,L,H,m,M}\, B .
+\]
+Here the norm is the maximum of the derivative norms through the indicated order. An explicit constant is given below. Taking $h=(\delta/(12H^3))^{1/4}$ when this is positive and at most $L/4$ gives a bound of order $\sqrt\delta$. This exponent is best possible on classes with uniform controls as in the theorem.
+
+\lead{Proof.} Set $V=v_d-v_{d+1}$. By \eqref{r:diag}, $|V|\le\delta/h^2+8H^3h^2$ at every point of distance at least $h$ from the ends. Also $\norm{V''}\le12H^3$ by differentiating the two logarithms three times. For $t$ within $h$ of the left end, the difference between $V(t)$ and $2V(t+h)-V(t+2h)$ is at most $12H^3h^2$. The two evaluation points are in the preceding interior region since $4h\le L$. Use the reflected argument at the right end. This gives $\norm{V}\le E$.
+
+Since $v_d=f^{(N+1)}/(d f^{(N)})$ is nonzero we have
+\[
+ v_d'=(d+1)v_d v_{d+1}-d v_d^2,\qquad
+ y''=(d+1)y v_d(v_d-v_{d+1}).
+\]
+Now $|v_d|\le H/d$. This proves the first bound in \eqref{r:stable}. The others follow by averaging $y'$ and by the linear interpolation remainder. Since $y'=-yv_d$ never vanishes, $\ell$ has nonzero slope.
+
+\newpage
+\heading{An explicit bound for the generator}
+Put $T=HM/d$, $b_0=L^2/8$, $b_1=L/2$ and $a_j=d(d+1)\cdots(d+j-1)m^{-d-j}$ for $1\le j\le3$. Both $y,\ell$ are at least $m$, with derivatives bounded by $T$. The function $w\mapsto w^{-d}$ on $w\ge m$ has its first three derivatives bounded in absolute value by $a_j$. Thus the difference of $y^{-d}$ and $\ell^{-d}$ and its first two derivatives are bounded by $B$ times, respectively,
+\begin{align*}
+ C_0&=a_1 b_0,\\
+ C_1&=a_1 b_1+a_2 T b_0,\\
+ C_2&=a_1+2a_2 T b_1+a_3 T^2 b_0 .
+\end{align*}
+Integrate $g^{(N)}=\sgn(f^{(N)})\ell^{-d}$, matching all lower derivatives at the left endpoint. This gives the required reciprocal plus polynomial, with constant in Theorem 3 bounded by
+\[
+ \max\left\{C_1,C_2,\ C_0\max_{0\le j\le N}\frac{L^j}{j!}\right\}.
+\]
+In the exact case $\delta=0$ let $h\downarrow0$. It remains to prove optimality of the exponent.
+
+\heading{10\quad Sharpness by a localized perturbation}
+Take $I=[1,2]$, $t_0=3/2$ and a smooth bump $\chi$ supported in $(-1,1)$ with $\chi''(0)\ne0$. Choose a generator $f_\ep$ by prescribing
+\[
+ f_\ep^{(N)}(x)=(1+x)^{-d}+\ep^4\chi((x-t_0)/\ep).
+\]
+For small positive $\ep$, $f_\ep^{(N)}$ stays positive and its first derivative stays negative, both bounded away from zero in absolute value. Derivatives up to four of the displayed expression stay bounded. Hence the hypotheses of Theorem 3 hold with common bounds on $H,M,1/m$. The generator $f_0$ gives identical means for the two pairs.
+
+\lead{A uniform estimate for every subinterval.} For any simplex average in \eqref{r:res}, condition on the sum $W$ of one weight at each of $a,b$ and on the other coordinates. The conditional average is uniform on an interval of length $W(b-a)$. For $d$ weights, $W$ has the beta distribution with parameters $2,d-2$, so $\EE(1/W)=d-1$. The unconditional probability of hitting the bump is at most $2\ep(d-1)/(b-a)$.
+
+\newpage
+Use the same bound with $d+1$ for the other pair. At either degree, the change of the density from its value at $\ep=0$ is supported in the bump interval and is $O(\ep^3)$ in supremum norm. Both expectations, uniformly over all $x\in(a,b)$, therefore change by at most $C\ep^4/(b-a)$. They are bounded below by a common positive constant. The mean value theorem for the logarithm and \eqref{r:der} now give a displacement of at most $C'\ep^4$ for each mean. The constants are independent of $a,b$. In particular $\delta=O(\ep^4)$.
+
+\lead{A lower bound on the distance.} Put $y_\ep=(f_\ep^{(N)})^{-1/d}$. At $t_0$,
+\[
+ y_\ep''(t_0)
+ =-\frac1d\big((1+t_0)^{-d}\big)^{-1/d-1}
+      \chi''(0)\,\ep^2+O(\ep^3).
+\]
+The unperturbed function $y_0$ is affine. On a fixed small $C^2$ neighborhood of the positive function $(1+x)^{-d}$, taking the inverse $d$th root is Lipschitz in $C^2$ by the chain rule, with a uniform constant. Any reciprocal plus polynomial sufficiently close to $f_\ep$ in $C^{N+2}$ has positive $N$th derivative with affine inverse $d$th root. Thus the distance to every such generator is at least $c\ep^2$. Generators outside that neighborhood satisfy the same lower bound for small $\ep$ after decreasing $c$. This rules out every exponent greater than $1/2$. \hfill$\square$
+
+\heading{Scope and references}
+Agreement in Theorem 1 concerns the same function on all subintervals. The stability result specifies both the derivative norm and the regularity controls. Its sharpness example works for any fixed admissible choices at two consecutive degrees. The companion exact calculations check the expansion and the algebraic comparisons. The classification and stability theorems are proved above without assuming a bound on the orders.
+
+{\small
+\begin{enumerate}[label={[\arabic*]},itemsep=5pt]
+\item A. Horwitz, \href{https://files.ele-math.com/articles/jmi-02-08.pdf}{\emph{Means and Hermite interpolation}}, J. Math. Inequal. \textbf{2} (2008), 75--95. See equation (4), Remark 5 and Conjecture 23.
+\item Principia Math In Progress, \href{https://github.com/PrincipiaMathOrg/math-solutions/blob/a1b33719539381f690f2658716ce496d796bd7c9/site-backup/mathdb-316888/mathdb-316888-solution.tex}{\emph{Order-independent Hermite means}}, MathDB 316888. Its all-orders classification and diagonal expansion motivate the four follow-ups here.
+\item C. de Boor, \href{https://arxiv.org/abs/math/0502036}{\emph{Divided differences}}, Surv. Approx. Theory \textbf{1} (2005), 46--69. See the Genocchi--Hermite formula.
+\end{enumerate}}
+\end{document}
