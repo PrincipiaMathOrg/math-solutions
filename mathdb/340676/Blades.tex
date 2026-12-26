@@ -1,0 +1,396 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=26mm,headheight=15pt,headsep=9mm,footskip=13mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=0.95]{sourcesanspro}
+\usepackage{microtype,enumitem,booktabs,fancyhdr,xcolor}
+\definecolor{navy}{HTML}{142E49}
+\definecolor{teal}{HTML}{006B68}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\small\color{teal}\project}
+\fancyhead[R]{\sffamily\small\color{navy}Research note\enspace / \enspace December 2026}
+\fancyfoot[L]{\sffamily\small\color{navy}\shortname}
+\fancyfoot[R]{\sffamily\bfseries\small\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlist{leftmargin=*,itemsep=4pt,topsep=3pt,parsep=0pt}
+\newcommand{\heading}[1]{\par\addvspace{8pt}{\color{navy}\sffamily\bfseries\Large #1\par}\nopagebreak}
+\newcommand{\topline}[1]{{\color{navy}\sffamily\bfseries\fontsize{23}{25}\selectfont #1\par}\vspace{3pt}}
+\newcommand{\lead}[1]{\textcolor{teal}{\sffamily\bfseries #1}\enspace}
+\newcommand{\source}[2]{\href{#1}{#2}}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\fr}[1]{\{#1\}}
+\newcommand{\cl}[1]{\lceil #1\rceil}
+\newcommand{\ds}{\displaystyle}
+\allowdisplaybreaks[1]
+\raggedbottom
+\usepackage{tikz}
+\newcommand{\project}{PRINCIPIA MATH\enspace / \enspace MATHDB 340676}
+\newcommand{\shortname}{Interlacing and a tree code for the blade array}
+\hypersetup{pdftitle={Interlacing and a tree code for the blade array},pdfsubject={MathDB 340676. Four follow-up questions}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\VV}{\operatorname{Var}}
+\newcommand{\atanh}{\operatorname{artanh}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\tree}{\mathcal T}
+\newcommand{\HH}{\mathcal H}
+\begin{document}
+\topline{Interlacing and a tree code\\for the blade array}
+
+The diagonal numerators of Early's blade array have simple negative zeros. Successive rows interlace strictly. We prove this by following the zeros of successive derivatives of a family of probability densities. The argument also gives a two-parameter extension and an explicit limit law for the zeros of the original polynomials.
+
+A separate bijection explains the gamma coefficients. It turns a canonical basis index into a plane increasing tree with integer and binary decorations. The branching degrees refine the array. We also give exact variances and a local normal approximation with its first correction.
+
+\heading{1\quad The array and the results}
+Write $S(n,i)$ and $c(n,i)$ for Stirling numbers of the second and unsigned first kinds. Following Early [1] and Principia [2], set
+\[
+ T_{n,k}=\sum_{i=1}^n S(n,i)c(i-1,k-1),\qquad
+ H_j(x)=\sum_{\ell\ge0}T_{j+\ell+1,\ell+1}x^\ell,\qquad
+ P_j(x)=(1-x)^{2j+1}H_j(x).
+\]
+Kim proved symmetry and the coefficient sum in [1]. Principia [2] proved gamma positivity and unimodality. Its differential equation and change of variables are
+\begin{align}
+ Y_s&=\frac{1+(h-1)Y^2}{1-Y},\qquad Y(0,h)=0,\qquad
+ Q_j(h)=j![s^j]Y_s(s,h),\label{eq:ode}\\
+ P_j(x)&=(1+x)^jQ_j\left(\frac{4x}{(1+x)^2}\right),\qquad
+ Q_j(1)=(2j-1)!!.\label{eq:gamma}
+\end{align}
+Here $Q_j(h)=\sum_r q_{j,r}h^r$ and $(-1)!!=1$. For example $Q_2=1+2h$, $Q_3=1+14h$ and $Q_4=1+88h+16h^2$. We address the four further questions in [2].
+
+\lead{Theorem 1.} $P_j$ has $j$ simple negative roots. The polynomial $Q_j$ has $\lfloor j/2\rfloor$ simple negative roots. In each family the roots of consecutive nonconstant polynomials strictly alternate. The root nearest zero belongs to the higher-index polynomial. The $Q_j$ assertion persists when leaves have any fixed positive weight.
+
+\lead{Theorem 2.} $q_{j,r}$ counts plane increasing trees on $[j+1]$ with $r$ vertices having at least two children. Each such vertex gives four choices in a reversible encoding of the canonical blade indices. Section 5 gives the full correspondence and its degree refinement.
+
+\lead{Theorem 3.} For the law $\PP(X_j=k)=[x^k]P_j(x)/P_j(1)$, with $j\ge1$,
+\[
+ \EE X_j=\frac j2,\qquad
+ \sigma_j^2=\VV X_j=\frac{4j^2-9j+8}{12(2j-1)}\sim\frac j6,\qquad
+ \frac{X_j-j/2}{\sigma_j}\ \Longrightarrow\ N(0,1).
+\]
+Section 6 strengthens this to a uniform local estimate. All three proofs apply to arbitrary degrees. The accompanying finite checks illustrate the formulas.
+
+\newpage
+\heading{2\quad A family of bell-shaped densities}
+For $a,b>0$ and $-1<u<1$, put $\alpha=(1+u)/2$ and $\beta=(1-u)/2$. Introduce the increasing bijection from $(-1,1)$ onto $\RR$ given by
+\begin{equation}
+ s=\atanh t+\tfrac u2\log(1-t^2)
+   =\alpha\log(1+t)-\beta\log(1-t),\qquad
+ \frac{\dd t}{\dd s}=\frac{1-t^2}{1-ut}.\label{eq:quant}
+\end{equation}
+When $(1+t)/2$ is beta distributed with parameters $a,b$, the density of $s$ is
+\[
+ f(s)=\frac{2^{1-a-b}}{\mathrm B(a,b)}\,
+          \frac{(1+t)^a(1-t)^b}{1-ut}.
+\]
+\lead{Lemma 1.} For each $j\ge0$, $f^{(j)}$ has exactly $j$ real zeros, all simple.
+
+This is a bell-shape argument of the kind studied in [3,4]. We give a direct proof to make the parameter range and the zero count explicit. We count variations on finite increasing lists of arguments, discarding zeros and taking the supremum over lists.
+
+\lead{Finite approximants.} Reflection exchanges $a,b$ and replaces $u$ by $-u$, so assume $u\ge0$. The beta integral gives, for imaginary $z$,
+\[
+ \EE e^{zs}=2^{uz}
+ \frac{\Gamma(a+\alpha z)}{\Gamma(a)}
+ \frac{\Gamma(b-\beta z)}{\Gamma(b)}
+ \frac{\Gamma(a+b)}{\Gamma(a+b+uz)}.
+\]
+By Euler's product limit this is a pointwise limit of
+\begin{equation}
+ e^{d z}\,
+ \frac{\prod_{k=0}^{K-1}(1+z/\mu_k)}
+ {\prod_{l=0}^{M-1}(1+z/\lambda_l)
+  \prod_{l=0}^{N-1}(1-z/\eta_l)}, \label{eq:prod}
+\end{equation}
+where $\lambda_l=(a+l)/\alpha$, $\eta_l=(b+l)/\beta$, $\mu_k=(a+b+k)/u$ and
+$d=u\log 2+\alpha\log M-\beta\log N-u\log K$. All three cutoffs tend to infinity. For $u=0$ omit the numerator and its shift term.
+
+For $u>0$, $\lambda_0<\mu_0$ and the $\mu$ spacing strictly exceeds the $\lambda$ spacing. Choose one $\lambda$ below $\mu_0$, one strictly between each consecutive pair of $\mu$'s, and one strictly above $\mu_{K-1}$. Increase $M$ to include all these choices. With the chosen rates denoted by $r_0,\ldots,r_K$ in increasing order,
+\[
+ \frac{\prod_{k<K}(1+z/\mu_k)}{\prod_{i=0}^K(1+z/r_i)}
+   =\sum_{i=0}^K \frac{w_i}{1+z/r_i},
+ \qquad w_i>0,\qquad\sum_i w_i=1 .
+\]
+Indeed at $-r_i$ precisely $i$ numerator factors and $i$ other denominator factors are negative. Evaluation at zero gives the sum. For $u=0$ take just one $\lambda$ with weight one.
+
+Thus \eqref{eq:prod} is the transform of a translate of a mixture of left exponentials convolved with the remaining one-sided exponentials. The extra chosen pole makes the mixture an ordinary density. Coincidences between a $\mu$ and an unchosen $\lambda$ cause no difficulty.
+\newpage
+\heading{2.1\quad Counting changes of sign}
+Let $\Delta_h^j g(s)=\sum_{k=0}^j(-1)^k\binom jk g(s-kh)$ for $h>0$. For a single left exponential $g(s)=r e^{rs}\mathbf1_{\{s<0\}}$, and $(m-1)h\le s<mh$ with $1\le m\le j$, the sign is that of
+\[
+ \sum_{k=m}^j(-1)^k\binom jk v^k,\qquad v=e^{-rh}\in(0,1).
+\]
+This is the Taylor remainder of $(1-v)^j$ after degree $m-1$, with sign $(-1)^m$. On $s<0$ the sign is positive. On $s\ge jh$ the sum vanishes. The pattern is independent of the rate, so every positive mixture has at most $j$ variations.
+
+Convolution with any one-sided exponential preserves this upper bound. For example, the right exponential gives, up to a positive factor depending on $s$,
+$\int_{-\infty}^s e^{ry}g(y)\,\dd y$.
+If such integrals have alternating signs at successive points, the integral up to the first point and the increments over the intervening disjoint intervals have those same alternating signs. The integrand takes the corresponding signs in order. Reversing the line handles the left exponential. Translation and convolution commute with finite differences.
+
+By the continuity theorem for characteristic functions, the laws in \eqref{eq:prod} converge weakly to the law with density $f$. Hence for fixed $h$ their signed differences converge against continuous compactly supported test functions to $\Delta_h^j f(s)\,\dd s$. If this continuous density had more than $j$ variations, nonnegative test functions in small disjoint ordered neighborhoods would detect the same violation in the approximants. Finally $h^{-j}\Delta_h^j f\to f^{(j)}$ pointwise, so $f^{(j)}$ has at most $j$ variations.
+
+All derivatives vanish at both ends of the real line. Indeed, up to the same constant as $f$,
+\[
+ f^{(j)}(s)\ \propto\
+ \frac{(1+t)^a(1-t)^b}{(1-ut)^{2j+1}}C_j(t,u),
+\]
+where $C_0=1$ and differentiation gives the polynomial recurrence
+\begin{equation}
+\begin{split}
+ C_{j+1}={}&\big[(a-b-(a+b)t)(1-ut)+(2j+1)u(1-t^2)\big]C_j\\
+            &+(1-t^2)(1-ut)\,\partial_t C_j .
+\end{split}\label{eq:rec}
+\end{equation}
+No derivative is identically zero, as $f$ is positive and vanishes at both ends. Each therefore has only finitely many zeros.
+
+If $f^{(j)}$ has $d$ distinct zeros, its derivative changes sign in each of the $d+1$ complementary intervals. This follows from the mean value theorem and the zero limits at both ends of each interval. Thus $d+1\le j+1$. Applying the same observation successively from $f$ upwards gives at least $j$ zeros, hence exactly $j$. A multiple zero would give one additional zero of $f^{(j+1)}$ at the shared point. This proves Lemma 1, including strict separation of the successive zero lists.
+
+
+\medskip
+\begin{minipage}[c]{.48\linewidth}
+\centering
+\begin{tikzpicture}[x=3.1cm,y=1.58cm,font=\footnotesize]
+\draw[gray!55] (-1,-1) rectangle (1,1);
+\draw[gray!70] (-1,0)--(1.035,0)node[right]{$t$};
+\draw[gray!70] (0,-1)--(0,1.035)node[above]{$u$};
+\foreach \x in {-1,1}{\node[below] at (\x,-1) {$\x$};}
+\foreach \y in {-1,1}{\node[left] at (-1,\y) {$\y$};}
+\draw[navy,densely dashed] plot coordinates {(-1.000,-1.0000000) (-0.975,-0.9999980) (-0.950,-0.9999844) (-0.925,-0.9999471) (-0.900,-0.9998743) (-0.875,-0.9997538) (-0.850,-0.9995731) (-0.825,-0.9993194) (-0.800,-0.9989794) (-0.775,-0.9985394) (-0.750,-0.9979850) (-0.725,-0.9973015) (-0.700,-0.9964733) (-0.675,-0.9954841) (-0.650,-0.9943168) (-0.625,-0.9929535) (-0.600,-0.9913753) (-0.575,-0.9895623) (-0.550,-0.9874937) (-0.525,-0.9851473) (-0.500,-0.9824999) (-0.475,-0.9795268) (-0.450,-0.9762021) (-0.425,-0.9724984) (-0.400,-0.9683868) (-0.375,-0.9638367) (-0.350,-0.9588158) (-0.325,-0.9532903) (-0.300,-0.9472243) (-0.275,-0.9405801) (-0.250,-0.9333181) (-0.225,-0.9253964) (-0.200,-0.9167713) (-0.175,-0.9073970) (-0.150,-0.8972254) (-0.125,-0.8862063) (-0.100,-0.8742875) (-0.075,-0.8614144) (-0.050,-0.8475308) (-0.025,-0.8325782) (0.000,-0.8164966) (0.025,-0.7992241) (0.050,-0.7806976) (0.075,-0.7608530) (0.100,-0.7396253) (0.125,-0.7169493) (0.150,-0.6927599) (0.175,-0.6669930) (0.200,-0.6395858) (0.225,-0.6104779) (0.250,-0.5796119) (0.275,-0.5469347) (0.300,-0.5123984) (0.325,-0.4759613) (0.350,-0.4375897) (0.375,-0.3972589) (0.400,-0.3549547) (0.425,-0.3106750) (0.450,-0.2644311) (0.475,-0.2162496) (0.500,-0.1661734) (0.525,-0.1142633) (0.550,-0.0605993) (0.575,-0.0052814) (0.600,0.0515695) (0.625,0.1098112) (0.650,0.1692801) (0.675,0.2297917) (0.700,0.2911413) (0.725,0.3531051) (0.750,0.4154425) (0.775,0.4778980) (0.800,0.5402041) (0.825,0.6020844) (0.850,0.6632575) (0.875,0.7234404) (0.900,0.7823526) (0.925,0.8397204) (0.950,0.8952806) (0.975,0.9487842) (1.000,1.0000000)};
+\fill[navy] (0,-0.8164966) circle (1.4pt);
+\draw[navy,densely dashed] plot coordinates {(-1.000,-1.0000000) (-0.975,-0.9487842) (-0.950,-0.8952806) (-0.925,-0.8397204) (-0.900,-0.7823526) (-0.875,-0.7234404) (-0.850,-0.6632575) (-0.825,-0.6020844) (-0.800,-0.5402041) (-0.775,-0.4778980) (-0.750,-0.4154425) (-0.725,-0.3531051) (-0.700,-0.2911413) (-0.675,-0.2297917) (-0.650,-0.1692801) (-0.625,-0.1098112) (-0.600,-0.0515695) (-0.575,0.0052814) (-0.550,0.0605993) (-0.525,0.1142633) (-0.500,0.1661734) (-0.475,0.2162496) (-0.450,0.2644311) (-0.425,0.3106750) (-0.400,0.3549547) (-0.375,0.3972589) (-0.350,0.4375897) (-0.325,0.4759613) (-0.300,0.5123984) (-0.275,0.5469347) (-0.250,0.5796119) (-0.225,0.6104779) (-0.200,0.6395858) (-0.175,0.6669930) (-0.150,0.6927599) (-0.125,0.7169493) (-0.100,0.7396253) (-0.075,0.7608530) (-0.050,0.7806976) (-0.025,0.7992241) (0.000,0.8164966) (0.025,0.8325782) (0.050,0.8475308) (0.075,0.8614144) (0.100,0.8742875) (0.125,0.8862063) (0.150,0.8972254) (0.175,0.9073970) (0.200,0.9167713) (0.225,0.9253964) (0.250,0.9333181) (0.275,0.9405801) (0.300,0.9472243) (0.325,0.9532903) (0.350,0.9588158) (0.375,0.9638367) (0.400,0.9683868) (0.425,0.9724984) (0.450,0.9762021) (0.475,0.9795268) (0.500,0.9824999) (0.525,0.9851473) (0.550,0.9874937) (0.575,0.9895623) (0.600,0.9913753) (0.625,0.9929535) (0.650,0.9943168) (0.675,0.9954841) (0.700,0.9964733) (0.725,0.9973015) (0.750,0.9979850) (0.775,0.9985394) (0.800,0.9989794) (0.825,0.9993194) (0.850,0.9995731) (0.875,0.9997538) (0.900,0.9998743) (0.925,0.9999471) (0.950,0.9999844) (0.975,0.9999980) (1.000,1.0000000)};
+\fill[navy] (0,0.8164966) circle (1.4pt);
+\draw[teal,thick] plot coordinates {(-1.000,-1.0000000) (-0.975,-1.0000000) (-0.950,-0.9999999) (-0.925,-0.9999993) (-0.900,-0.9999978) (-0.875,-0.9999947) (-0.850,-0.9999889) (-0.825,-0.9999793) (-0.800,-0.9999643) (-0.775,-0.9999423) (-0.750,-0.9999113) (-0.725,-0.9998689) (-0.700,-0.9998125) (-0.675,-0.9997393) (-0.650,-0.9996459) (-0.625,-0.9995286) (-0.600,-0.9993835) (-0.575,-0.9992060) (-0.550,-0.9989913) (-0.525,-0.9987340) (-0.500,-0.9984282) (-0.475,-0.9980673) (-0.450,-0.9976445) (-0.425,-0.9971519) (-0.400,-0.9965812) (-0.375,-0.9959232) (-0.350,-0.9951680) (-0.325,-0.9943047) (-0.300,-0.9933216) (-0.275,-0.9922057) (-0.250,-0.9909430) (-0.225,-0.9895183) (-0.200,-0.9879150) (-0.175,-0.9861148) (-0.150,-0.9840981) (-0.125,-0.9818433) (-0.100,-0.9793267) (-0.075,-0.9765227) (-0.050,-0.9734032) (-0.025,-0.9699375) (0.000,-0.9660918) (0.025,-0.9618294) (0.050,-0.9571099) (0.075,-0.9518890) (0.100,-0.9461182) (0.125,-0.9397441) (0.150,-0.9327080) (0.175,-0.9249456) (0.200,-0.9163858) (0.225,-0.9069505) (0.250,-0.8965533) (0.275,-0.8850994) (0.300,-0.8724837) (0.325,-0.8585903) (0.350,-0.8432912) (0.375,-0.8264448) (0.400,-0.8078943) (0.425,-0.7874666) (0.450,-0.7649698) (0.475,-0.7401916) (0.500,-0.7128973) (0.525,-0.6828271) (0.550,-0.6496939) (0.575,-0.6131807) (0.600,-0.5729379) (0.625,-0.5285808) (0.650,-0.4796871) (0.675,-0.4257945) (0.700,-0.3663993) (0.725,-0.3009555) (0.750,-0.2288751) (0.775,-0.1495308) (0.800,-0.0622605) (0.825,0.0336241) (0.850,0.1388245) (0.875,0.2540365) (0.900,0.3799230) (0.925,0.5170785) (0.950,0.6659820) (0.975,0.8269371) (1.000,1.0000000)};
+\fill[teal] (0,-0.9660918) circle (1.4pt);
+\draw[teal,thick] plot coordinates {(-1.000,-1.0000000) (-0.975,-0.9790540) (-0.950,-0.9580751) (-0.925,-0.9370266) (-0.900,-0.9158753) (-0.875,-0.8945920) (-0.850,-0.8731505) (-0.825,-0.8515275) (-0.800,-0.8297027) (-0.775,-0.8076579) (-0.750,-0.7853775) (-0.725,-0.7628481) (-0.700,-0.7400582) (-0.675,-0.7169983) (-0.650,-0.6936609) (-0.625,-0.6700401) (-0.600,-0.6461319) (-0.575,-0.6219339) (-0.550,-0.5974451) (-0.525,-0.5726662) (-0.500,-0.5475995) (-0.475,-0.5222484) (-0.450,-0.4966181) (-0.425,-0.4707147) (-0.400,-0.4445459) (-0.375,-0.4181204) (-0.350,-0.3914484) (-0.325,-0.3645407) (-0.300,-0.3374097) (-0.275,-0.3100685) (-0.250,-0.2825312) (-0.225,-0.2548126) (-0.200,-0.2269287) (-0.175,-0.1988959) (-0.150,-0.1707313) (-0.125,-0.1424526) (-0.100,-0.1140782) (-0.075,-0.0856266) (-0.050,-0.0571168) (-0.025,-0.0285682) (0.000,-0.0000000) (0.025,0.0285682) (0.050,0.0571168) (0.075,0.0856266) (0.100,0.1140782) (0.125,0.1424526) (0.150,0.1707313) (0.175,0.1988959) (0.200,0.2269287) (0.225,0.2548126) (0.250,0.2825312) (0.275,0.3100685) (0.300,0.3374097) (0.325,0.3645407) (0.350,0.3914484) (0.375,0.4181204) (0.400,0.4445459) (0.425,0.4707147) (0.450,0.4966181) (0.475,0.5222484) (0.500,0.5475995) (0.525,0.5726662) (0.550,0.5974451) (0.575,0.6219339) (0.600,0.6461319) (0.625,0.6700401) (0.650,0.6936609) (0.675,0.7169983) (0.700,0.7400582) (0.725,0.7628481) (0.750,0.7853775) (0.775,0.8076579) (0.800,0.8297027) (0.825,0.8515275) (0.850,0.8731505) (0.875,0.8945920) (0.900,0.9158753) (0.925,0.9370266) (0.950,0.9580751) (0.975,0.9790540) (1.000,1.0000000)};
+\fill[teal] (0,-0.0000000) circle (1.4pt);
+\draw[teal,thick] plot coordinates {(-1.000,-1.0000000) (-0.975,-0.8269371) (-0.950,-0.6659820) (-0.925,-0.5170785) (-0.900,-0.3799230) (-0.875,-0.2540365) (-0.850,-0.1388245) (-0.825,-0.0336241) (-0.800,0.0622605) (-0.775,0.1495308) (-0.750,0.2288751) (-0.725,0.3009555) (-0.700,0.3663993) (-0.675,0.4257945) (-0.650,0.4796871) (-0.625,0.5285808) (-0.600,0.5729379) (-0.575,0.6131807) (-0.550,0.6496939) (-0.525,0.6828271) (-0.500,0.7128973) (-0.475,0.7401916) (-0.450,0.7649698) (-0.425,0.7874666) (-0.400,0.8078943) (-0.375,0.8264448) (-0.350,0.8432912) (-0.325,0.8585903) (-0.300,0.8724837) (-0.275,0.8850994) (-0.250,0.8965533) (-0.225,0.9069505) (-0.200,0.9163858) (-0.175,0.9249456) (-0.150,0.9327080) (-0.125,0.9397441) (-0.100,0.9461182) (-0.075,0.9518890) (-0.050,0.9571099) (-0.025,0.9618294) (0.000,0.9660918) (0.025,0.9699375) (0.050,0.9734032) (0.075,0.9765227) (0.100,0.9793267) (0.125,0.9818433) (0.150,0.9840981) (0.175,0.9861148) (0.200,0.9879150) (0.225,0.9895183) (0.250,0.9909430) (0.275,0.9922057) (0.300,0.9933216) (0.325,0.9943047) (0.350,0.9951680) (0.375,0.9959232) (0.400,0.9965812) (0.425,0.9971519) (0.450,0.9976445) (0.475,0.9980673) (0.500,0.9984282) (0.525,0.9987340) (0.550,0.9989913) (0.575,0.9992060) (0.600,0.9993835) (0.625,0.9995286) (0.650,0.9996459) (0.675,0.9997393) (0.700,0.9998125) (0.725,0.9998689) (0.750,0.9999113) (0.775,0.9999423) (0.800,0.9999643) (0.825,0.9999793) (0.850,0.9999889) (0.875,0.9999947) (0.900,0.9999978) (0.925,0.9999993) (0.950,0.9999999) (0.975,1.0000000) (1.000,1.0000000)};
+\fill[teal] (0,0.9660918) circle (1.4pt);
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.475\linewidth}
+{\small\lead{Two ways to read the zeros.} For $a=b=1$, the curves are $C_2=0$ (dashes) and $C_3=0$ (solid). Horizontal slices show the interlacing just proved. Vertical slices concern the parameter $u$. At $t=0$ the marked points give the roots of $3u^2-2$ and $15u^3-14u$.}
+\end{minipage}
+
+\newpage
+\heading{3\quad Interlacing in the parameter}
+\lead{Lemma 2.} Suppose $0<a,b\le1$. For each fixed $t\in(-1,1)$ the polynomial $u\mapsto C_j(t,u)$ has degree $j$ and $j$ simple roots in $(-1,1)$. They strictly interlace those of $C_{j+1}(t,\cdot)$. Each root is strictly increasing as a function of $t$.
+
+\lead{The endpoint argument.} By Lemma 1 the $j$ roots in the $t$ variable for each fixed $u$ are simple and can be followed continuously in increasing order. As $u\to1$ all of them tend to $1$. To see this, specialize \eqref{eq:rec} at $u=1$ and write $v=(1+t)/2$. Up to a positive constant the limiting function to be differentiated is $v^a(1-v)^{b-1}$, and the derivative operator is $v\,\dd/\dd v$. Thus
+\[
+ v^{-a}(v\,\dd/\dd v)^j\big[v^a(1-v)^{b-1}\big]
+   =\sum_{m\ge0}(m+a)^j [w^m](1-w)^{b-1}\,v^m>0
+       \qquad(0\le v<1).
+\]
+All coefficients are nonnegative and the constant term is positive. The factors relating this expression to $C_j(t,1)$ are positive and continuous even at $t=-1$, after removal of $v^a$. Consequently $C_j(t,1)$ has no zeros on $[-1,1)$. Compactness proves the claim. Reflection shows that all the roots tend to $-1$ as $u\to-1$.
+
+Each of the $j$ continuous root curves therefore crosses any fixed level $t$ at least once. The crossings occur at distinct parameters. By \eqref{eq:rec} the degree in $u$ is at most $j$, and the endpoint calculation excludes the zero polynomial. Hence each curve crosses exactly once and each parameter root is simple. The curves increase strictly, since they are continuous one-to-one maps with the indicated endpoints. The interlacing in $t$ from Lemma 1 gives interlacing of these inverse curves in $u$, with the order reversed. This proves Lemma 2.
+
+\lead{The blade specialization.} Take $a=b=1$. Then $2f=t'(s)$. At $t=0$ put $L_j(u)=C_j(0,u)$. For $u\ne0$, the function $Y(s)=u\,t(s/u)$ solves \eqref{eq:ode} at $h=1-1/u^2$. It follows by polynomial identity that
+\begin{equation}
+ L_j(u)=u^j Q_j(1-u^{-2}),\qquad
+ P_j(x)=(1-x)^j L_j\left(\frac{1+x}{1-x}\right).
+ \label{eq:map}
+\end{equation}
+In particular $L_j$ has parity $j$ and leading coefficient $Q_j(1)=(2j-1)!!$. The increasing map $u\mapsto(u-1)/(u+1)$ sends $(-1,1)$ onto the negative half-line, proving the claim about $P_j$. The positive roots of $L_j$ likewise map to the roots of $Q_j$ by the increasing map $u\mapsto1-u^{-2}$. There are $\lfloor j/2\rfloor$ of them, the degree bound in \eqref{eq:gamma}. The simple central zero in odd degree is omitted. The positive lists still alternate, ending at a root of $L_{j+1}$. This proves the unweighted assertion.
+
+\lead{Giving leaves weight $w>0$.} Let $G'=w+G+hG^2/(1-G)$, $G(0)=0$. By the root decomposition in Section 5.2, $F_j(w,h)=G^{(j+1)}(0)$ weights each leaf by $w$ and each branch by $h$. It has degree at most $\lfloor j/2\rfloor$ in $h$, and $F_j(w,0)=w$.
+
+For $h<0$, set
+\[
+ D=\sqrt{(w+1)^2-4wh},\qquad t_0=\frac{w-1}D,\quad c=\frac{2(1-h)}D,\quad
+ u=\frac D{w+1-2h}.
+\]
+The substitution $t=t_0+cG$ gives $t'=u(1-h)(1-t^2)/(1-ut)$, using $uc=1-ut_0$ and $1-t_0^2=4w(1-h)/D^2$. Thus $F_j(w,h)$ vanishes precisely when $C_j(t_0,u)=0$ in the uniform case. Here $|t_0|<1$ and $0<u<1$. As $h$ runs from $-\infty$ to $0$, $(t_0,u)$ runs from $(0,0)$ to $((w-1)/(w+1),1)$. At $u=0$ exactly $\lfloor j/2\rfloor$ of the $t$-roots are negative by symmetry. Each of these curves must cross $t_0$, since all end at $1$. The degree bound makes these crossings unique and simple. The alternating order of the curves forces the reverse alternating order of the crossings, proving Theorem 1 in full.
+\newpage
+\heading{4\quad Where the zeros accumulate}
+Give mass $1/j$ to each zero of $L_j$. These measures converge weakly to a symmetric probability measure $\nu$ on $[-1,1]$. For $0<x<1$ set
+\[
+ A(x)=\tfrac12\big[(1+x)\log(1+x)-(1-x)\log(1-x)-2x\log x\big],
+ \qquad B(x)=\tfrac\pi2(1-x).
+\]
+The limit has no atoms and satisfies
+\begin{equation}
+ \nu((x,1])=\frac1\pi\arctan\frac{B(x)}{A(x)},\qquad
+ \frac{\dd\nu}{\dd x}(x)=\frac{\log((1+x)/x)}{2(A(x)^2+B(x)^2)}.
+ \label{eq:lim}
+\end{equation}
+Equation \eqref{eq:map} transports the limit to $P_j$. For $Q_j$ use the positive half of $\nu$ normalized to mass one and the second root map in Section 3.
+
+\lead{Coefficient growth.} Fix a real $z>1$. Use the inverse in \eqref{eq:quant} only locally at zero, with $u=z$. The expansion of $(1-t^2)/(1-zt)$ has positive coefficients. Hence so does $t(s)$ in every positive degree, with $t'(s)=\sum_j L_j(z)s^j/j!$. The first positive critical point of the direct map is $t=1/z$, at the value
+\[
+ \rho(z)=\tfrac12\big[(z+1)\log(z+1)+(z-1)\log(z-1)-2z\log z\big].
+\]
+The real inverse stays analytic up to that point and has a square-root singularity there, since $\dd^2s/\dd t^2=-z^3/(z^2-1)$ there. Pringsheim's theorem gives radius $\rho$. At $s=\rho$ monotone convergence gives $\sum_{n\ge1}[s^n]t(s)\,\rho^n=1/z$. On the rest of the circle, strict triangle inequality gives $|t(s)|<1/z$ using the first two positive coefficients. Thus the inverse continues analytically there. Local square-root inversion and compactness give a slit neighborhood at $\rho$ and continuation through the rest of the circle, as required for singularity analysis [5]. Hence
+\[
+ \frac{L_j(z)}{j!}\sim
+ \sqrt{\frac{z^2-1}{2 z^3\rho(z)}}\ \frac{\rho(z)^{-j}}{\sqrt{\pi j}}.
+\]
+\lead{Recovering the measure.} Every weak subsequential limit on the compact interval satisfies, by the leading coefficient of $L_j$ and Stirling's formula,
+\[
+ \int\log(z-y)\,\dd\nu(y)=-\log(2\rho(z)),\qquad
+ \rho(z)=\int_{-1}^1\frac{1-|y|}{2(z-y)}\,\dd y.
+\]
+The second identity follows by integration. The first determines all moments at infinity and hence the limit uniquely. It extends to the upper half-plane by principal logarithms, since $\Im\rho<0$. For $0<x<1$, $\rho(x+i0)=A(x)-iB(x)$. Taking imaginary parts by bounded convergence gives $\pi(\nu((x,1])+\nu(\{x\})/2)=-\arg\rho(x+i0)$. Continuity excludes interior atoms. The endpoint values of this tail are $1/2$ and $0$, which exclude atoms at zero and one by symmetry. Differentiation gives \eqref{eq:lim}.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Fraction of zeros above $x$ & $1/4$ & $1/2$ & $3/4$ & $9/10$\\
+\midrule
+$j=20$  & $8/20$ & $5/20$ & $3/20$ & $2/20$\\
+$j=50$  & $18/50$ & $13/50$ & $7/50$ & $4/50$\\
+$j=200$ & $71/200$ & $49/200$ & $27/200$ & $13/200$\\
+Limit, rounded & $0.351365$ & $0.242375$ & $0.133778$ & $0.060266$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\smallskip
+{\small The finite counts equal the variations of $L_0(x),\ldots,L_j(x)$. Indeed the count increases by one from degree $i-1$ to $i$ exactly when the two signs differ, by interlacing and positive leading coefficients. None of these evaluations is zero.}
+
+\newpage
+\heading{5\quad A reversible code for canonical blades}
+A canonical index in the enumeration of [1, Definition 7.8 and Proposition 8.3] consists of a partition of $[n]$, a distinguished block $T$ containing $1$, and a permutation of the other blocks, written as an unordered set of $\ell$ cycles. Within a cycle, rotate the block containing its least label to the front. This is the 2-standard convention. A block has no internal order. We use \emph{cell} for such a cycle of blocks, including a one-block cycle. The parameter is $j=n-\ell-1$.
+
+\lead{Step 1. From cells to a forest.} The intermediate object is an unordered nonempty forest with leaves labeled $1,\ldots,j+1$ and $\ell$ unlabeled internal vertices. At each internal vertex the children are partitioned into a cycle of nonempty blocks. Unary vertices are allowed.
+
+Reserve label $1$. Call $2,\ldots,j+1$ active, each representing a one-leaf tree. Call $j+2,\ldots,n$ tokens. As long as a cell has only active entries, choose the eligible cell whose smallest numerical entry is least. Form a new tree with these entries replaced by their trees and this cycle at the root. Delete the cell and activate the next unused token in increasing order, assigning it the new tree. The comparisons use the original numerical entries in the cells.
+
+When no eligible cell remains, every remaining cell contains exactly one unused token and $T$ has none. Indeed, as many unused tokens as remaining cells are left, and each cell needs at least one. Order these cells by their unused tokens and make them a path from the root down to leaf $1$. In each cell the unused token represents the next vertex of the path, or leaf $1$ at the bottom. Active entries are replaced by their trees. If the path is empty, take leaf $1$ alone. The other roots of the forest are the trees represented by $T\setminus\{1\}$.
+
+\lead{Inverse.} Trace the path to $1$ in its tree. Off the path, label the leaves by themselves, then successively code vertices whose children have codes. Give the next token to the eligible vertex with the least minimum child code. Record its child codes in the given cycle. Next, work down the path. In each cycle replace the distinguished child by the next remaining token and each other child by its code. Put the codes of the other forest roots in $T$ together with $1$. Rotate the resulting cells to standard form.
+
+This uses each numerical label once as an entry. During the forward procedure no path cell is eligible while any off-path vertex remains to be assigned a token. The off-path choices agree step by step, because their eligible child codes and minimum rule agree. The remaining token order then recovers exactly the path. This proves reversibility, including the case $\ell=0$.
+
+\lead{Step 2. Reading the path.} In any nonempty forest use the least leaf as a new root label for an increasing tree. Trace the path from its forest root down to that leaf. The set of other forest roots, if nonempty, gives one initial \emph{side forest}. Read one record for each internal vertex of the path in order from top to bottom.
+\newpage
+\heading{5.1\quad The four choices at a branch}
+Rotate each record to begin with the block containing the marked path child. Delete that child. If its block has any trees left, output them as one side forest with flag $1$. Next output each remaining block in order as one side forest with flag $0$. Empty records are allowed. The initial side forest, if present, has flag $0$.
+
+Suppose the list contains $d$ side forests. Recursing on them gives the $d$ ordered children of the new root. This produces a plane increasing tree since the root is the least label at each step. Write $g_i$ for the number of records begun after exactly $i$ sides have appeared, for $0\le i\le d$. Equivalently these are the gaps in the list of sides, including its ends.
+
+For $i<d$, the side after gap $i$ may carry either flag when $g_i>0$, and must carry $0$ otherwise. If $d\ge2$, then $g_0+g_1\ge1$, as at most one side precedes the first record. These are all the restrictions. To invert, start the indicated records in each gap. Assign every side to the latest record or, if none exists, to the initial forest. Only the first side of each record can have flag $1$. Reinsert the path child into that first side if flagged, and otherwise put it in a separate first block. Building the path upwards recovers the forest.
+
+\lead{Step 3. Removing the restrictions.} The last gap $g_d$ is free. At each other gap except the first two of a branch ($d\ge2$), record the flag $e$ as an optional bit and keep $c_i=g_i-e\ge0$. Conversely any free count and bit give $g_i=c_i+e$ and a legal flag.
+
+At a branch treat gaps $0$ and $1$ together. When both are positive use their respective flags as a selector $s$ and a second bit $b$. When only one is positive take its index as $s$ and its flag as $b$. Subtract one from gap $s$. This gives two free nonnegative counts and a pair $(s,b)$ with four choices. Conversely add one to gap $s$. If both gaps are then positive their flags are $s,b$ in order. Otherwise set the unique positive gap's flag to $b$. This explains the factor four locally.
+
+\lead{The accounting.} For a plane increasing tree $\tau$ with $j+1$ labels and $r$ branches, the sum of the child counts is $j$. There are $2j+1$ free counts, $j-2r$ optional bits, and $r$ pairs of branch bits. The total number of original cells is
+\[
+ \ell=r+\sum_i c_i+\#\{\text{optional bits equal to one}\},
+\]
+where the sum includes all vertices. Indeed every internal forest vertex is read on exactly one path. For instance, at $j=2$ and $\ell=1$ the chain contributes five choices of a gap and two choices of an optional bit. Each of the two binary trees contributes four choices, giving $T_{4,2}=15$.
+
+In particular one can select exactly one canonical index per tree by taking every free count and every bit zero. These distinguished representatives have $\ell=r$.
+
+\lead{A full example.} Take $T=\{1,2\}$ and three one-block cells $\{3,4\}$, $\{5,7\}$ and $\{6,8\}$. The tokens are $6,7,8$. Token $6$ encodes the first cell. Tokens $7,8$ give the two path records in that order. The three sides at root $1$ are leaf $2$, leaf $5$ and the tree encoded by $6$. The gaps are $(0,1,1,0)$, giving branch pair $(1,1)$ and optional bit $1$. The third side decodes to a vertex $3$ with child $4$ and optional bit $1$. All free counts vanish. The three records are accounted for by one branch and two set bits.
+
+\newpage
+\heading{5.2\quad Marking individual degrees}
+For a tree $\tau$ let $b_d(\tau)$ count vertices with $d$ children, $d\ge2$, and define
+\[
+ \mathcal Q_j(\mathbf h)=\sum_{\tau\in\tree_{j+1}}\prod_{d\ge2} h_d^{b_d(\tau)},
+\]
+where $\tree_{j+1}$ denotes the plane increasing trees on $[j+1]$. Give each original blade index $B$ the same statistics $b_d(B)$ via its decoded tree. The free counts, optional bits and branch pairs give the refined identity
+\[
+ \sum_{\ell\ge0} x^\ell
+   \sum_{B\ \text{counted by }T_{j+\ell+1,\ell+1}}\prod_{d\ge2}h_d^{b_d(B)}
+ =
+ \frac{(1+x)^j}{(1-x)^{2j+1}}
+ \mathcal Q_j\!\left(\left(\frac{4x h_d}{(1+x)^2}\right)_{d\ge2}\right).
+\]
+This weights actual canonical indices of all sizes on the diagonal. Setting every $h_d=1$ recovers $H_j$.
+
+Write $\mathcal Y=\sum_{j\ge0}\mathcal Q_j(\mathbf h)s^{j+1}/(j+1)!$. Erasing the smallest label leaves an ordered list of subtrees on disjoint label sets. Choosing these sets gives the multinomial coefficients of the exponential series, hence
+\[
+ \partial_s\mathcal Y=1+\mathcal Y+\sum_{d\ge2} h_d\mathcal Y^d.
+\]
+Putting all $h_d=h$ gives \eqref{eq:ode}, so $\mathcal Q_j(h,h,\ldots)=Q_j(h)$. This completes Theorem 2. The ordinary increasing-tree differential equation is classical [6]. The construction here connects the cycles of the canonical indices to the marked trees.
+
+\heading{6\quad The coefficient laws}
+Choose a tree uniformly in $\tree_{j+1}$ and let $R_j$ be its number of branches. Thus $\PP(R_j=r)=q_{j,r}/Q_j(1)$. In the numerator each tree of branching number $r$ contributes $4^r x^r(1+x)^{j-2r}$, with value $2^j$ at $x=1$. This gives a coupling
+\begin{equation}
+ X_j\mid R_j=r\ \stackrel{\rm d}=\ r+\operatorname{Bin}(j-2r,1/2),\qquad
+ \VV X_j=\frac j4-\frac{\EE R_j}2 .\label{eq:mix}
+\end{equation}
+In particular the conditional mean is $j/2$. The first two moments of $R_j$ give
+\begin{align}
+ \EE R_j&=\frac{(j-1)(j+4)}{3(2j-1)} &&(j\ge1),\label{eq:mean}\\
+ \VV R_j&=\frac{22j^4-44j^3-199j^2+521j-156}{45(2j-1)^2(2j-3)}
+          =\frac{11j}{180}+O(1) &&(j\ge2).\label{eq:variance}
+\end{align}
+The first formula gives Theorem 3's exact variance. The second will give the correction term. General limit theorems for degree counts in plane recursive trees precede this calculation [7].
+\newpage
+\heading{6.1\quad Exact moments}
+Put $\delta=h-1$, $w=\sqrt{1-2s}$ and $y=1-w$. The inverse equation, expanded at $h=1$, is
+\[
+ s=\int_0^Y\frac{1-v}{1+\delta v^2}\,\dd v
+  =Y-Y^2/2-\delta A_1(Y)+\delta^2 A_2(Y)+O(\delta^3),
+\]
+where $A_1(v)=v^3/3-v^4/4$ and $A_2(v)=v^5/5-v^6/6$. Coefficient comparison gives, at $h=1$,
+\[
+ Y=y,\qquad Y_h=\frac{A_1(y)}w,\qquad
+ Y_{hh}=\frac{Y_h^2+2y^2wY_h-2A_2(y)}w.
+\]
+Using $\partial_s=-w^{-1}\partial_w$ yields
+\begin{align*}
+ \partial_hY_s&=\tfrac1{12}w^{-3}+\tfrac12 w^{-1}-\tfrac43+\tfrac34 w,\\
+ \partial_h^2Y_s&=\tfrac1{48}w^{-5}+\tfrac1{60}w^{-3}-\tfrac38w^{-1}
+              +\tfrac{17}{12}w-\tfrac85 w^2+\tfrac{25}{48}w^3 .
+\end{align*}
+Take $[s^j]$ and divide by $[s^j]w^{-1}=2^{-j}\binom{2j}j$. The ratios for $w^{-3},w^{-5},w,w^3$, respectively, are
+\[
+ 2j+1,\qquad\frac{(2j+1)(2j+3)}3,\qquad
+ -\frac1{2j-1},\qquad \frac3{(2j-1)(2j-3)} .
+\]
+This proves \eqref{eq:mean}. For $j\ge2$, the $w^2$ term drops out and
+\[
+ \EE[R_j(R_j-1)]=
+ \frac{(j-2)(j-3)(5j^2+31j+36)}{45(2j-1)(2j-3)}.
+\]
+Adding $\EE R_j-(\EE R_j)^2$ gives \eqref{eq:variance}.
+
+\heading{6.2\quad Normal and local limits}
+By Theorem 1, each of $P_j/P_j(1)$ and $Q_j/Q_j(1)$ factors into probability generating functions of independent Bernoulli variables. A zero $-\lambda$ gives success probability $1/(1+\lambda)$. As the two variances grow linearly, the bounded-summand central limit theorem applies to both laws. This proves Theorem 3.
+
+In the coupling \eqref{eq:mix}, the two standardized variables converge jointly to independent standard normals. Indeed $(j-2R_j)/j\to 2/3$ in probability by \eqref{eq:mean}--\eqref{eq:variance}. The conditional characteristic function of $(X_j-j/2)/\sigma_j$ is $\cos(t/(2\sigma_j))^{j-2R_j}$. For fixed real $t$ this converges in probability, and by boundedness in $L^1$, to $e^{-t^2/2}$. Multiplying by the characteristic factor for the standardized $R_j$ and taking expectations gives the product limit.
+
+\newpage
+\heading{6.3\quad First correction to the normal density}
+Let $\varphi(z)=e^{-z^2/2}/\sqrt{2\pi}$ and $H_4(z)=z^4-6z^2+3$. Uniformly for integer $k$, with $z=(k-j/2)/\sigma_j$, we have
+\begin{equation}
+ \sigma_j\PP(X_j=k)=
+ \varphi(z)\left[1-\frac{9}{160j}H_4(z)\right]+O(j^{-2}).\label{eq:local}
+\end{equation}
+Indeed put $N=j-2R_j$. A centered fair binomial with $N$ trials has variance $N/4$ and fourth cumulant $-N/8$. The conditional mean in \eqref{eq:mix} is constant, so the fourth cumulant of $X_j$ is
+\[
+ \kappa_4=-\EE N/8+3\VV(N/4)
+          =-\EE N/8+\tfrac34\VV R_j=-3j/80+O(1).
+\]
+For the characteristic function $\chi_j$ of $X_j-j/2$, the Bernoulli factorization gives
+\[
+ |\chi_j(t)|\le \exp\big(-2\sigma_j^2\sin^2(t/2)\big).
+\]
+This follows by squaring the modulus of each factor. By symmetry the logarithm near zero is even. Each Bernoulli logarithm has bounded sixth derivative on a fixed neighborhood of zero, uniformly in its success probability. Thus
+\[
+ \log\chi_j(t)=-\sigma_j^2t^2/2+\kappa_4t^4/24+O(j|t|^6).
+\]
+In Fourier inversion set $v=\sigma_jt$. On $|v|\le j^{1/12}$ the exponential differs from
+$e^{-v^2/2}(1+\kappa_4 v^4/(24\sigma_j^4))$ by at most
+$Cj^{-2}e^{-v^2/2}(|v|^6+|v|^8)$. On the remaining domain up to $\pi\sigma_j$ the modulus bound gives a Gaussian tail. Inverting, the $v^4$ term gives $\varphi^{(4)}=H_4\varphi$, and $\kappa_4/(24\sigma_j^4)=-9/(160j)+O(j^{-2})$. This proves \eqref{eq:local} with an error independent of $k$.
+
+\heading{References}
+{\small
+\begin{enumerate}[label={\color{teal}\bfseries[\arabic*]},leftmargin=22pt,itemsep=5pt]
+\item N.\ Early, with an appendix by D.\ Kim, \href{https://arxiv.org/abs/1810.03246v4}{\emph{Honeycomb Tessellations and Graded Permutohedral Blades}}, Definition 7.8, Proposition 8.3, Conjecture 8.4 and Appendix A.
+\item Principia Math, \href{https://github.com/PrincipiaMathOrg/math-solutions/blob/a1b33719539381f690f2658716ce496d796bd7c9/site-backup/mathdb-340676/mathdb-340676-solution.tex}{\emph{Gamma positivity of the diagonal numerators of the blade array}}, MathDB 340676, 18 September 2026. See the differential equation and Tasks 2--5.
+\item M.\ Kwa\'snicki, \href{https://arxiv.org/abs/1710.11023}{\emph{A new class of bell-shaped functions}}.
+\item M.\ Kwa\'snicki and T.\ Simon, \href{https://arxiv.org/abs/1910.07752}{\emph{Characterisation of the class of bell-shaped functions}}.
+\item P.\ Flajolet and R.\ Sedgewick, \href{https://www.cambridge.org/core/books/analytic-combinatorics/7E37474C43E9B95C90BEDE082CF28708}{\emph{Analytic Combinatorics}}, Chapters IV and VI.
+\item F.\ Bergeron, P.\ Flajolet and B.\ Salvy, \href{https://algo.inria.fr/flajolet/Publications/BeFlSa92.pdf}{\emph{Varieties of increasing trees}}.
+\item H.\ Acan and P.\ Hitczenko, \href{https://arxiv.org/abs/1411.5756}{\emph{On the covariances of outdegrees in random plane recursive trees}}. See also Janson's joint normality theorem cited there.
+\end{enumerate}}
+\end{document}
