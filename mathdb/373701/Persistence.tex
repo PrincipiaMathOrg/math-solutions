@@ -1,0 +1,357 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=26mm,headheight=15pt,headsep=9mm,footskip=13mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=0.95]{sourcesanspro}
+\usepackage{microtype,enumitem,booktabs,fancyhdr,xcolor}
+\definecolor{navy}{HTML}{142E49}
+\definecolor{teal}{HTML}{006B68}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\small\color{teal}\project}
+\fancyhead[R]{\sffamily\small\color{navy}Research note\enspace / \enspace December 2026}
+\fancyfoot[L]{\sffamily\small\color{navy}\shortname}
+\fancyfoot[R]{\sffamily\bfseries\small\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlist{leftmargin=*,itemsep=4pt,topsep=3pt,parsep=0pt}
+\newcommand{\heading}[1]{\par\addvspace{8pt}{\color{navy}\sffamily\bfseries\Large #1\par}\nopagebreak}
+\newcommand{\topline}[1]{{\color{navy}\sffamily\bfseries\fontsize{23}{25}\selectfont #1\par}\vspace{3pt}}
+\newcommand{\lead}[1]{\textcolor{teal}{\sffamily\bfseries #1}\enspace}
+\newcommand{\source}[2]{\href{#1}{#2}}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\fr}[1]{\{#1\}}
+\newcommand{\cl}[1]{\lceil #1\rceil}
+\newcommand{\ds}{\displaystyle}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\project}{PRINCIPIA MATH\enspace / \enspace MATHDB 373701}
+\newcommand{\shortname}{Densities for the continued-fraction persistence criterion}
+\hypersetup{pdftitle={Densities for the continued-fraction persistence criterion},pdfsubject={MathDB 373701}}
+\newcommand{\E}{\mathcal E}
+\newcommand{\U}{\mathcal U}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\eph}{\mathrm e}
+\newcommand{\dd}{\,d}
+\newcommand{\inv}{\overline}
+\newcommand{\refnum}[1]{\textcolor{teal}{\bfseries [#1]}}
+\begin{document}
+\topline{Densities for the continued-fraction\\persistence criterion}
+
+For an irrational $\theta=[0;a_1,a_2,\ldots]$ let $q_{-1}=0$, $q_0=1$ and $q_k=a_kq_{k-1}+q_{k-2}$ for $k\ge1$. At integer depth $N\ge3$ define
+\[
+ Q_N(\theta)=\max_{k\ge0:\,q_k\le N} a_{k+1}q_k,\qquad
+ \U_N=\{\theta\in(0,1)\setminus\mathbb Q: Q_N(\theta)>N\log N\}.
+\]
+Write $C_N(B)$ for the number of integers $2\le b\le B$ with $\{\log_{10}b\}\in\U_N$. Throughout, $\log$ is natural. This is the persistence test of Hyman [1, Corollary 3.16] with the indexing of [2]. An integer with rational decimal logarithm must be a power of ten, by taking the exponent of $2$ in $b^q=10^p$. We omit these bases.
+
+\lead{What is known.} Hyman proposed a limiting proportion of $1/12$. The Principia note [2] rules out a natural density at every fixed depth. A separate Lean refutation at the survey depth is recorded by Left to Solve [3]. We address the four follow-up questions in [2].
+
+\heading{Results}
+\lead{1.\quad Fixed depth.} The limit points of $C_N(B)/(B-1)$ form the range of an explicit continuous function of $\{\log_{10} B\}$. A logarithmic density exists and equals $\mu_N=|\U_N|$. At $N=10\,000$, the following intervals are certified by integer arithmetic.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Quantity & Strict lower bound & Strict upper bound\\
+\midrule
+Lower natural density & $0.125367174324881$ & $0.125367174324882$\\
+Logarithmic density & $0.125389043915743$ & $0.125389043915744$\\
+Upper natural density & $0.125410904352400$ & $0.125410904352401$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{2.\quad Increasing depth.} Put $L=\log N$ and $B_2(x)=x^2-x+1/6$. All three densities have the same expansion
+\[
+ \frac{12}{\pi^2}\left(\frac1L-\frac1{2L^2}
+  +\frac{7/18-B_2(\{L\})/2}{L^3}\right)+O(L^{-4}).
+\]
+The fractional part of $L$ first enters at order $L^{-3}$. The entire oscillation profile has this expansion uniformly.
+
+\lead{3.\quad Increasing depth and base bound.} For every fixed $\eps>0$, if $N=N(B)\to\infty$ and $N\le B^{6/11-\eps}$, then
+\[
+ \frac{C_N(B)}{B-1}=\frac{12}{\pi^2\log N}+O_\eps((\log N)^{-2}).
+\]
+Thus the proportion tends to zero in this range, which extends beyond the scale $N=\sqrt B$.
+
+\lead{4.\quad Finite survey.} The written criterion selects 126 of the 996 survey bases at $N=10\,000$. All 996 independently certified $Q_N$ values agree with the archived data [4]. Its final classifications select 84. Section 6 identifies the difference. We make no claim about an empirical measure of digit dependence.
+
+\newpage
+\heading{1\quad Exact intervals and logarithmic density}
+For now allow any threshold $H=tN$ with $t\ge1$. Write $\U_{N,t}$ for the corresponding set and $A_q=\fl{H/q}+1$. The required case is $t=\log N$.
+
+\lead{Last convergent.} Let $k$ be the last index with $q_k\le N$. For $j<k$ we have $a_{j+1}q_j\le q_{j+1}\le q_k\le a_{k+1}q_k$. Consequently
+\[
+ Q_N=a_{k+1}q_k,\qquad
+ N<q_{k+1}=Q_N+q_{k-1}\le 2Q_N. \tag{1}
+\]
+A qualifying convergent must be this last one, since its next denominator exceeds $H$. This works even if $q_0=q_1=1$.
+
+\lead{Cylinders.} At each reduced $p/q\in(0,1)$ with $2\le q\le N$, take $1\le r<q$ such that $pr\equiv1\pmod q$. The two intervals meeting there, restricted to irrationals, have outer endpoints
+\[
+ \ell_{p/q}=\frac pq-\frac{1}{q(qA_q+r)},\qquad
+ u_{p/q}=\frac pq+\frac{1}{q(qA_q+q-r)}. \tag{2}
+\]
+The endpoint fractions supply $(0,1/A_1)$ and $(1-1/(A_1+1),1)$. In particular the first interval uses $k=0$.
+
+To see (2), the two finite continued fractions for $p/q$ differ by replacing the last digit $c\ge2$ by $c-1,1$. The preceding fractions lie on opposite sides of $p/q$ and have denominators $r$ and $q-r$. Indeed, the lower predecessor $p'/r$ satisfies $pr-qp'=1$ by the determinant identity, and the other is $(p-p')/(q-r)$. Appending a complete quotient $z$ produces
+\[
+ \frac{pz+p'}{qz+r}=\frac pq-\frac{1}{q(qz+r)}
+\]
+on the lower side. The upper side has the opposite sign and predecessor denominator $q-r$. The next digit is at least $A_q$ exactly when $z\ge A_q$. The endpoint formulas follow directly from $[0;z]$ and $[0;1,z]$. Every irrational in these intervals qualifies. No irrational can belong to two of them by (1) and uniqueness of its continued fraction. This proves disjointness for all $N\ge3$.
+
+\lead{The exact measure.} Write $\mu_{N,t}=|\U_{N,t}|$. Inversion permutes the reduced residues, as does $r\mapsto q-r$. Summing the widths gives
+\[
+ \boxed{\displaystyle
+ \mu_{N,t}=\frac1{A_1}+\frac1{A_1+1}+
+  2\sum_{q=2}^{N}\frac1q
+       \sum_{\substack{1\le r<q\\(r,q)=1}}\frac1{qA_q+r}.} \tag{3}
+\]
+
+\lead{Logarithmic density.} Over a full decade $[10^m,10^{m+1})$, an interval $(v,w)$ in logarithmic coordinates contributes $(w-v)\log10+O(10^{-m})$ to the sum of $1/b$ by integral comparison. Power-of-ten endpoints cost a summable error. For fixed $N$ there are finitely many intervals. The last incomplete decade contributes $O(1)$. Thus
+\[
+ \lim_{B\to\infty}\frac1{\log B}
+ \sum_{\substack{2\le b\le B\\\{\log_{10}b\}\in\U_{N,t}}}\frac1b
+ =\mu_{N,t}.
+\]
+Here and below holes at rational rotation numbers do not change interval lengths. Among integer bases only powers of ten can lie in those holes.
+
+\newpage
+\heading{2\quad The full profile of natural proportions}
+Put $T(x)=10^{x-1}$ for $0\le x\le1$. In the next displays integrate over the intervals of Section 1 in the $T$ coordinate. In particular $D$ is one tenth of the corresponding total length on the usual mantissa interval $[1,10]$. Write
+\[
+ J(x)=\int_0^x {\bf1}_{\U_{N,t}}(s)\,T'(s)\dd s,\qquad
+ D=J(1),\qquad P_{N,t}(x)=\frac{D/9+J(x)}{T(x)}. \tag{4}
+\]
+The endpoint values agree, $P_{N,t}(0)=P_{N,t}(1)=10D/9$. The weight $D/9$ accounts for all preceding decades.
+
+\lead{Proof of the profile formula.} Let $10^m\le B<10^{m+1}$ and $x=\log_{10}B-m$. The total real length in earlier decades is
+\[
+ D\sum_{j=0}^{m-1}10^{j+1}=D(10^{m+1}-10)/9,
+\]
+and the last decade contributes $10^{m+1}J(x)$. Replacing real lengths by integer counts costs $O(N^2)$ per decade, because (2) has $O(N^2)$ centers. For the original threshold we obtain
+\[
+ \frac{C_N(B)}{B-1}=P_{N,\log N}(x)+O\left(\frac{N^2\log(2B)}B\right). \tag{5}
+\]
+The same proof works for $t\ge1$. For $N^2\le B$ one may replace $\log(2B)$ by $1+\log(B/N^2)$, by bounding the cost in a decade by $O(\min(10^j,N^2))$.
+
+At fixed $N$, every $x\in[0,1)$ occurs as a limiting phase by choosing $B=\fl{10^{m+x}}$. Continuity and the common endpoint value identify the cluster set with the closed interval from $\min P_{N,t}$ to $\max P_{N,t}$.
+
+\lead{Where the extremes occur.} We have $0<D<9/10$. For strictness, use the interval at zero and the cylinder with all initial digits equal to one until the denominator first exceeds $N$. On that cylinder $Q_N\le N$. As a function of $T$, the derivative of $P$ is $(1-P)/T$ on the occupied intervals and $-P/T$ in the gaps. Both signs are strict since $0<P<1$, using $J\le T-1/10$. Hence minima occur at left endpoints and maxima at right endpoints. This also proves that the profile varies.
+
+\heading{The exact extremes at the survey depth}
+At $N=10\,000$ and $t=\log N$ one has $A_1=92104$. The certificate in Section 5 puts the unique minimum at $x_-=1-1/92105$ and the unique maximum at $x_+=1/92104$. Write $T_\pm=T(x_\pm)$. Then the two natural densities, in increasing order, are exactly
+\[
+ \boxed{\displaystyle
+  \frac{10D/9-1+T_-}{T_-}\,,\qquad
+  \frac{D/9+T_+-1/10}{T_+}.} \tag{6}
+\]
+Indeed $J(x_-)=D-(1-T_-)$ and $J(x_+)=T_+-1/10$. Here $D$ is the finite sum of $T(u)-T(\ell)$ over (2) and the endpoint intervals. Equation (6) gives exact quantities independently of the rounding of the decimal enclosures.
+\newpage
+\heading{3\quad A uniform law for the overshoot test}
+Fix $t\ge1$ and set
+\[
+ g(u)=\log\left(1+\frac1{\fl u+1}\right),\qquad
+ \Psi(t)=\frac{12}{\pi^2}\int_t^\infty g(u)\frac{\dd u}{u}.
+\]
+The limit law for the first denominator crossing a level has a substantial history [5]. Here the test retains the product $a_{k+1}q_k=q_{k+1}-q_{k-1}$. The subtraction affects even the second-order term.
+
+\lead{Proposition.} Uniformly for $t\ge1$, $0\le x\le1$ and any $\eps>0$,
+\[
+ \begin{aligned}
+ \mu_{N,t} &= \Psi(t)+O\left(\frac{\log^2(2N)}{Nt}\right),\\
+ |\U_{N,t}\cap(0,x)| &= x\Psi(t)+O_\eps\left(\frac{N^{-1/2+\eps}}{t}\right),\\
+ P_{N,t}(x) &= \Psi(t)+O_\eps\left(\frac{N^{-1/2+\eps}}{t}\right).
+ \end{aligned} \tag{7}
+\]
+In particular the law applies when $t$ grows with $N$.
+
+\lead{Total length.} The elementary identity
+$\#\{1\le r\le qy:(r,q)=1\}=y\varphi(q)+O(\tau(q))$
+follows by M\"obius inversion. Here $\varphi$ and $\tau$ denote the totient and divisor functions. Partial summation against $(A_q+y)^{-1}$, whose variation is $O(A_q^{-2})$, transforms (3) into
+\[
+ \mu_{N,t}=2\sum_{q\le N}\frac{\varphi(q)}{q^2}g(H/q)
+ +O\left(H^{-1}+H^{-2}\sum_{q\le N}\tau(q)\right).
+ \tag{8}
+\]
+We absorbed the $q=1$ endpoint correction into $O(H^{-1})$.
+
+By summing $\varphi(q)/q=\sum_{d\mid q}\mu(d)/d$ with the M\"obius function $\mu$,
+\[
+ \sum_{q\le z}\frac{\varphi(q)}q=\frac{6z}{\pi^2}+O(\log(2z)).
+\]
+On $[1,N]$ the function $g(H/v)/v$ is bounded by $1/H$ and has total variation $O(\log(2N)/H)$. Between jumps integrate $g(H/v)/v^2\le1/(Hv)$. At $v=H/j$ the jump is $O(1/(Hj))$, summed for $t\le j\le H$. Partial summation in (8), followed by $u=H/v$, gives the first line of (7). Extending the integral from $H$ to infinity costs $O(1/H)$.
+
+\lead{Spatial distribution.} For $q\ge2$ the total weight at $p/q$ is $q^{-2}w_{A_q}(r/q)$ with
+\[
+ w_A(y)=\frac1{A+y}+\frac1{A+1-y},\qquad \int_0^1w_A(y)\dd y=2\log(1+1/A).
+\]
+The standard inverse-residue box estimate [6, equation (10)] counts pairs $pr\equiv1\bmod q$ with $1\le p\le qx$, $1\le r\le qy$ as $xy\varphi(q)+O_\eps(q^{1/2+\eps})$. Rounding the ends costs $O(1)$ in the main term. Partial summation in $y$ costs $O(1/A_q)$ in supremum norm plus variation. The aggregate error is therefore
+\[
+ \ll_\eps \sum_{q\le N}\frac{q^{1/2+\eps}}{q^2 A_q}
+ \ll_\eps N^{1/2+\eps}/H.
+\]
+Cutting an interval instead of assigning all its length to its center costs $O(1/H)$ by disjointness. The endpoint intervals contribute $O(1/H)$ as well. This proves the second line of (7). Integration by parts with the smooth weight $T'$ gives $J(x)=(T(x)-1/10)\Psi(t)$ up to the same error. Use (4) and $T\ge1/10$ for the last line.
+
+\newpage
+\heading{Expansion of the limiting tail}
+For $u\ge2$ put $d(u)=1-\{u\}$. Expansion of $\log(1+1/(u+d(u)))$ with a uniform remainder yields
+\[
+ \frac{g(u)}u=\frac1{u^2}-\frac{d(u)+1/2}{u^3}
+          +\frac{d(u)^2+d(u)+1/3}{u^4}+O(u^{-5}). \tag{9}
+\]
+The means of the two periodic coefficients are $1$ and $7/6$, respectively. A bounded periodic function of mean zero has a bounded primitive, so its integral against $u^{-j}$ from $t$ to infinity is $O(t^{-j})$. To retain the third-order term, use the continuous periodic primitive $-B_2(\{u\})/2$ of $d(u)-1/2$, which itself has mean zero. Integration by parts gives
+\[
+ \int_t^\infty \frac{d(u)-1/2}{u^3}\dd u
+    =\frac{B_2(\{t\})}{2t^3}+O(t^{-4}).
+\]
+Substitution in (9) proves
+\[
+ \Psi(t)=\frac{12}{\pi^2}\left(\frac1t-\frac1{2t^2}
+   +\frac{7/18-B_2(\{t\})/2}{t^3}\right)+O(t^{-4}). \tag{10}
+\]
+Setting $t=\log N$ in (7) yields the three expansions on page 1. The oscillation at fixed $N$ is smaller than every fixed power of $1/\log N$ as $N$ tends to infinity.
+
+\lead{Comparison with the next denominator.} For the test $q_{k+1}>H$ at the last $q_k\le N$, the lower-side digit cutoff in (2) becomes $\fl{H/q-r/q}+1$. Writing $u=H/q$, the defining integral on each side in (8) is now
+\[
+ \int_0^1\frac{\dd y}{\fl{u-y}+1+y}
+ =\int_0^1\frac{\dd z}{u+z}=\log(1+1/u),
+\]
+since $1-\{u-y\}$ is uniform. The integrand has just one possible jump and variation $O(u^{-2})$, so the same coprime count applies. Integrating against $\dd u/u$ gives $1/t-1/(4t^2)+O(t^{-3})$ before the factor $12/\pi^2$. This explains the effect of retaining the product in the test.
+
+\heading{4\quad When depth grows with the base bound}
+The preceding estimates and (5) already give a zero limit when $N\to\infty$ with $N^2=o(B)$, using the refined rounding cost. We give a uniform main term beyond this range. Only this section requires $N$ large enough that $\log N>2$.
+
+\lead{Two symmetric comparisons.} Set $H=N\log N$. Around every reduced fraction $p/q$ in $[0,1]$ with $q\le N$ put the interval of radius
+\[
+ \eta_q(c)=\frac1{q(H+cq)},\qquad c=0\ \text{or}\ 2,
+\]
+clipped at $0$ and $1$. Denote the unions by $V_c$. Away from rationals,
+$V_2\subset\U_N\subset V_0$ by (2), since $H<qA_q\le H+q$. Even the larger intervals are disjoint. For distinct centers the separation is at least $1/(qq')$, and $(q+q')/H<1$.
+
+\lead{Continuous lengths.} Their lengths are
+\[
+ |V_c|=2\sum_{q\le N}\frac{\varphi(q)}{q(H+cq)}
+       =\frac{12}{\pi^2\log N}+O((\log N)^{-2}).
+\]
+The two half intervals give the term at $q=1$. Replace $H+cq$ by $H$, at a total cost $O(N^2/H^2)$, and sum $\varphi(q)/q$ as in Section 3. The elementary coprime count used in (8) now gives, uniformly in $x$,
+\[
+ |V_c\cap(0,x)|=x|V_c|+O\left(\frac1H\sum_{q\le N}\frac{\tau(q)}q\right)
+             =x|V_c|+O\left(\frac{\log^2(2N)}H\right).
+\]
+A cut through one interval is absorbed in this bound. Integrating against $T'$ and summing decades as in (4) shows that the main term is uniform in the last phase. It remains to justify rounding on the integer grid.
+
+\newpage
+\heading{Controlling rounding errors across a decade}
+Let $X=10^m$ be the start of a decade, truncated if needed at $B$. We may discard all decades with $X<B^{3/4}$ at a total cost $O(B^{3/4})$ in both lengths and counts. There are $O(\log B)$ remaining decades. For each, the integer count differs from the real length by at most
+\[
+ O\left(1+\frac{N^2}K+N^{3/2}(KX)^{1/6}+N^2 X^{-1/6}\right) \tag{11}
+\]
+for any integer $K\ge1$. This bound also applies to a partial decade.
+
+\lead{Proof.} Handle the two endpoint intervals and any interval cut by the last phase directly, at a cost $O(1)$ per interval. For fixed $q\ge2$, the remaining whole intervals have endpoints
+\[
+ z_p^\pm=X\,10^{p/q\pm\eta_q(c)},\qquad
+ p\in I_q,\quad(p,q)=1,
+\]
+where $I_q\subseteq[1,q-1]$ is an interval of integers. We use half-open intervals temporarily. Switching the inclusion convention at an endpoint costs at most the discrepancy bound below, since singletons are limits of intervals. Thus one may use either convention even for an integral endpoint.
+
+The rounding correction for $(z_p^-,z_p^+]$ is $\{z_p^-\}-\{z_p^+\}$. For each of its two sums subtract the mean $1/2$ per point, which cancels. Integrating the discrepancy bound for intervals, then applying the Erd\H{o}s--Tur\'an inequality [7], bounds the sum of all corrections in absolute value by a constant times
+\[
+ \frac{N^2}{K}+
+ \sum_{\pm}\sum_{h=1}^K\frac1h\sum_{2\le q\le N}
+ \left|\sum_{\substack{p\in I_q\\(p,q)=1}}\eph(hz_p^\pm)\right|,
+ \qquad \eph(u)=\exp(2\pi i u).
+\]
+
+
+Insert $\sum_{d\mid(p,q)}\mu(d)$, write $q=dk$, $p=dj$ and take absolute values after the sum over $j$. On the resulting subinterval of $[0,k]$ the phase $f(j)=hX10^{j/k\pm\eta_{dk}(c)}$ has positive third derivative comparable to $\lambda=hX/k^3$. The third derivative test [8, III] gives
+\[
+ \left|\sum_j\eph(f(j))\right|\ll
+ k\lambda^{1/6}+k^{1/2}\lambda^{-1/6}
+ =k^{1/2}(hX)^{1/6}+k(hX)^{-1/6}.
+\]
+This bound is valid for subintervals by using $k$ as an upper bound for their length. For very short intervals the trivial bound suffices. Since
+$\sum_{d\le N}\sum_{k\le N/d}k^\alpha\ll_\alpha N^{1+\alpha}$ for $\alpha>0$, summing over $d,k$ and then over $h$ yields (11).
+
+\lead{Choice of cutoff.} Take $K=\lceil B^{1/11}\rceil$. If $N\le B^{6/11-\eps}$, the last three terms of (11) are respectively
+\[
+ O(B^{1-2\eps}),\qquad O(B^{1-3\eps/2}),\qquad
+ O(B^{12/11-1/8-2\eps}).
+\]
+Each exponent is strictly below one. The sum over decades therefore saves a power of $B$, even after omitting powers of ten. Both comparison counts have the main term on page 1 with error $O_\eps(B/(\log N)^2)$. Squeezing proves the claim. No assertion is made here for all faster growth laws.
+\newpage
+\heading{5\quad Certifying the extrema without floating point}
+The finite certificate consists of \texttt{persistence.c} and \texttt{check\_persistence.py}. The following details justify the comparison tolerances. At $N=10\,000$, the latter program bounds $\log10$ by
+\[
+ 2\sum_{j=0}^{69}\frac{u^{2j+1}}{2j+1}
+ <\log10<
+ 2\sum_{j=0}^{69}\frac{u^{2j+1}}{2j+1}
+       +\frac{2u^{141}}{141(1-u^2)},\qquad u=\frac9{11}.
+\]
+This gives $92103<40\,000\log10<92104$. Thus $qA_q=q(\fl{92103/q}+1)$ can be computed entirely with integers.
+
+\lead{Enumeration.} The C program starts with $0/1,1/N$. If $a/b,p/q$ are consecutive Farey fractions of order $N$, the next is
+\[
+ \frac{kp-a}{kq-b},\qquad k=\fl{(N+b)/q}.
+\]
+Indeed the new determinant is one, the new denominator is at most $N$, and its sum with $q$ exceeds $N$. Any reduced fraction strictly between determinant-one neighbors has denominator at least the sum, as follows by expressing its numerator-denominator vector in the two neighboring vectors. The recurrence therefore visits every fraction in order. At $a/b$ in the interior, $bp-aq=1$ gives the lower predecessor denominator $r\equiv-q\bmod b$. The checker independently computes the number of centers by a totient sieve,
+$K=1+\sum_{q\le N}\varphi(q)=30\,397\,487$.
+
+\lead{Directed integer evaluation.} Write $S=2^{96}$. To compute $S\,T(x)$, take $n/d=1-x$ from (2). Use the first 96 binary digits of $n/d$ and the factors $10^{-2^{-j}}$, $1\le j\le96$. The case $n=d$ uses $\fl{S/10}$ directly. Products in scale $S$ round down, with the operands split into two 48-bit halves so that $\fl{ab/S}$ is exact. The square-root routine finds the largest $y$ with $y^2<xS$, by the equivalent comparison $\fl{y^2/S}<x$. It loses at most one unit.
+
+Starting at $\fl{S/10}$, successive square roots approximate the scaled factors to within $j+2$ units at step $j$. The first square root has Lipschitz constant at most two on the input range. All subsequent inputs exceed $S/4$, where the scaled square root has derivative at most one. All factors are in $[0,1]$ after scaling. Product errors add, even when precomputed in groups of twelve bits. There are at most 96 factors and 104 product roundings. Truncating the binary exponent costs at most $\log10<3$ units. Hence
+\[
+ |\,\widehat T-S T(x)\,|<96\cdot98+104+3<12000=:e_0.
+\]
+The endpoint denominators are at most $10^4(92103+2\cdot10^4)<2^{31}$. Shifting their numerators by 96 bits stays below $2^{127}$. The split products and the final cross multiplications stay below $2^{117}$.
+
+\lead{Comparisons.} Each scaled prefix sum and total $D$ has error at most $E_0=2K e_0$. The first pass computes the total. A second pass compares $(D+9J)/(9T)$ at every relevant endpoint, allowing $10E_0$ on its scaled numerator and $9e_0$ on its denominator. All left endpoints except $x_-$ exceed $0.12537$ in profile value. All right endpoints except $x_+$ lie below $0.12541$. Rational interval division for the two exceptions gives page 1. For (3) each reciprocal rounded down in scale $S$ loses less than one unit, so a total allowance of $2K$ suffices.
+
+\newpage
+\heading{6\quad The finite survey and the written test}
+At $N\ge8$, (1) gives $Q_N>N/2>N/\log N$. Thus the sufficient condition $Q_N<N/\log N$ for the class called CONV in [1, Corollary 3.16] never fires. This observation is independent of numerical precision. It does not say that digit statistics cannot converge.
+
+The accompanying \texttt{check\_survey.py} evaluates the continued-fraction rule for $2\le b\le1000$ after deleting $10,100,1000$. At $N=10\,000$, all 996 computed values agree exactly with the field \texttt{Qstar} in the archived survey [4]. The following cross-tabulation uses \texttt{cls\_final} for the rows and the thresholds of Corollary 3.16 for the columns.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Archived label & CONV & TRANS & PERS & Total\\
+\midrule
+CONV  & 0 & 753 & 21 & 774\\
+TRANS & 0 & 117 & 21 & 138\\
+PERS  & 0 & 0 & 84 & 84\\
+\midrule
+Total & 0 & 870 & 126 & 996\\
+\bottomrule
+\end{tabular}
+\end{center}
+The binary PERS indicator differs in 42 rows. With all three labels distinguished, 795 rows differ. For instance $b=21$ has $q_8=7588$, $a_9=15$ and $Q_N=113820>92103.4$, yet its archived label is CONV. The numerical notes in [4] already mention the count 126 from floating-point computation. The exact agreement of every $Q_N$ rules out floating-point error in these products as an explanation for the difference in labels. No inference about how the labels were assigned is needed.
+
+For $N=200\,000$ the same test selects 109 bases, with 19 selected at both depths. This applies the test afresh to the whole range at each depth. It makes no assumption that persistence is monotone in $N$.
+
+\lead{Certification.} For a positive integer $b=2^k y$ with $1\le y<2$, write $\log b=k\log2+\log y$. Apply the positive series from Section 5 with $u=(y-1)/(y+1)\le1/3$ and 48 terms, bounding the tail geometrically. The code scales by $2^{160}$ and allows one unit for each downward division. Intervals for $\log b/\log10$ pass through the continued-fraction algorithm by exact integer divisions and reciprocation. Each digit is accepted only when both endpoints have the same floor and the lower remainder is positive. The same enclosure method determines $\fl{N\log N}$.
+
+\heading{Sources and checks}
+{\small\setlength{\parskip}{3pt}
+\refnum{1} J.\ M.\ Hyman, \href{https://arxiv.org/abs/2603.18243v1}{\emph{Why Eight Percent of Benford Sequences Never Converge}} (2026). Definition 3.11, Corollary 3.16 and Conjecture 3.17.
+
+\refnum{2} Principia Math, \href{https://github.com/PrincipiaMathOrg/math-solutions/blob/a1b33719539381f690f2658716ce496d796bd7c9/site-backup/mathdb-373701/mathdb-373701-solution.tex}{\emph{Nonexistence of the proposed persistence density}}, MathDB 373701, Tasks 2--5.
+
+\refnum{3} Left to Solve, \href{https://lefttosolve.com/p/arxiv-2603.18243}{arXiv-2603.18243} and \href{https://github.com/lefttosolve2/open-math-agents/pull/8540}{Lean proof, PR 8540}.
+
+\refnum{4} J.\ M.\ Hyman, \href{https://github.com/machyman/hyman2026eight/blob/0ffdd7cf0e6f660c789b5fe95bdcef61fa1d48ca/data/survey_calibrated.json}{archived survey}, \href{https://github.com/machyman/hyman2026eight/blob/0ffdd7cf0e6f660c789b5fe95bdcef61fa1d48ca/docs/numerical_analysis.md}{numerical notes} and \href{https://github.com/machyman/hyman2026eight/blob/0ffdd7cf0e6f660c789b5fe95bdcef61fa1d48ca/src/cmi_analysis.py}{implementation}, revision \texttt{0ffdd7c}.
+
+\refnum{5} Ya.\ G.\ Sinai and C.\ Ulcigrai, \href{https://arxiv.org/abs/0710.1283}{\emph{Renewal-type limit theorem for the Gauss map and continued fractions}}.
+
+\refnum{6} I.\ E.\ Shparlinski, \href{https://arxiv.org/abs/1103.2879}{\emph{Modular hyperbolas}}, Theorem 13 and equation (10).
+
+\refnum{7} G.\ Martin, E.\ P.\ White and C.\ H.\ Yip, \href{https://arxiv.org/pdf/2107.01311}{Erd\H{o}s--Tur\'an inequality}, Proposition 4.4.
+
+\refnum{8} N.\ D.\ Elkies, \href{https://people.math.harvard.edu/~elkies/M229.19/vdc.pdf}{\emph{Exponential sums III}}, estimate III on page 1.
+}
+\end{document}
