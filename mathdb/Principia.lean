@@ -57,6 +57,7 @@ import Principia.MathDB.Problem329636
 import Principia.MathDB.Problem329723
 import Principia.MathDB.Problem330132
 import Principia.MathDB.Problem330197
+import Principia.MathDB.Problem330197Sharp
 import Principia.MathDB.Problem330198
 import Principia.MathDB.Problem330839
 import Principia.MathDB.Problem331409
