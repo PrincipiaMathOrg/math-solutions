@@ -1,0 +1,599 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=26mm,headheight=15pt,headsep=9mm,footskip=13mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=0.95]{sourcesanspro}
+\usepackage{microtype,enumitem,booktabs,fancyhdr,xcolor}
+\definecolor{navy}{HTML}{142E49}
+\definecolor{teal}{HTML}{006B68}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\small\color{teal}\project}
+\fancyhead[R]{\sffamily\small\color{navy}Research note\enspace / \enspace December 2026}
+\fancyfoot[L]{\sffamily\small\color{navy}\shortname}
+\fancyfoot[R]{\sffamily\bfseries\small\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlist{leftmargin=*,itemsep=4pt,topsep=3pt,parsep=0pt}
+\newcommand{\heading}[1]{\par\addvspace{8pt}{\color{navy}\sffamily\bfseries\Large #1\par}\nopagebreak}
+\newcommand{\topline}[1]{{\color{navy}\sffamily\bfseries\fontsize{23}{25}\selectfont #1\par}\vspace{3pt}}
+\newcommand{\lead}[1]{\textcolor{teal}{\sffamily\bfseries #1}\enspace}
+\newcommand{\source}[2]{\href{#1}{#2}}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\fr}[1]{\{#1\}}
+\newcommand{\cl}[1]{\lceil #1\rceil}
+\newcommand{\ds}{\displaystyle}
+\allowdisplaybreaks[1]
+\raggedbottom
+\usepackage{tikz}
+\newcommand{\project}{FLOOR SUMS\enspace / \enspace CHAMBERLAND AND DILCHER}
+\newcommand{\shortname}{A sharp sign correction for quadratic remainder sums}
+\hypersetup{pdftitle={A sharp sign correction for quadratic remainder sums},pdfsubject={Class numbers, square residues and the limits of two floor sums}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\sq}{\operatorname{sq}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Leg}[2]{\left(\frac{#1}{#2}\right)}
+\newcommand{\RRR}{\mathcal R}
+\newcommand{\Lean}[1]{\texttt{\small #1}}
+\linespread{1.20}
+\setlength{\parskip}{7pt plus 1pt minus 1pt}
+\begin{document}
+\pdfbookmark[1]{A sharp sign correction}{qtr.1}
+\topline{A sharp sign correction for\\quadratic remainder sums}
+Chamberland and Dilcher [1, Section 7] ask for identities involving square residues and the sum
+\[
+      f(N)=\sum_{j=1}^{\fl{N/4}}\fl{\sqrt{jN}}-\frac{N^2-1}{12}.
+\]
+We treat Section 7 of the first arXiv version. The mixed-prime formula admits a sharp correction.
+
+\lead{The sign.} At $N=15$, formula (7.1) gives $26/3$ for a sum equal to $14/3$. In fact the printed value is always too large by at least four. We give the exact gap and, using the classical class-number-two classification, determine all 44 moduli at which it equals four.
+
+\lead{The index.} As [10] observes, the quotient printed in (7.14) tends to $-1/8$. Its proposed limit $-1/4$ holds with $f(4n+3)$ in the numerator. A finite differencing argument proves all four limits without any class-number estimate.
+
+\begin{center}\begin{tikzpicture}[x=0.135cm,y=0.20cm]
+\fill[teal!6] (0,-10.5) rectangle (105,10.5);
+\draw[navy!16] (0,-8)--(105,-8);
+\node[anchor=east,font=\sffamily\footnotesize,text=navy] at (0,-8) {-8};
+\draw[navy!16] (0,-4)--(105,-4);
+\node[anchor=east,font=\sffamily\footnotesize,text=navy] at (0,-4) {-4};
+\draw[navy!16] (0,0)--(105,0);
+\node[anchor=east,font=\sffamily\footnotesize,text=navy] at (0,0) {0};
+\draw[navy!16] (0,4)--(105,4);
+\node[anchor=east,font=\sffamily\footnotesize,text=navy] at (0,4) {4};
+\draw[navy!16] (0,8)--(105,8);
+\node[anchor=east,font=\sffamily\footnotesize,text=navy] at (0,8) {8};
+\node[anchor=north,font=\sffamily\footnotesize,text=navy] at (0,-10.5) {0};
+\node[anchor=north,font=\sffamily\footnotesize,text=navy] at (21,-10.5) {21};
+\node[anchor=north,font=\sffamily\footnotesize,text=navy] at (42,-10.5) {42};
+\node[anchor=north,font=\sffamily\footnotesize,text=navy] at (63,-10.5) {63};
+\node[anchor=north,font=\sffamily\footnotesize,text=navy] at (84,-10.5) {84};
+\node[anchor=north,font=\sffamily\footnotesize,text=navy] at (105,-10.5) {105};
+\draw[teal,line width=0.78pt] (0,-5.333333)--(1,-4.333333);
+\draw[teal,line width=0.78pt] (1,-4.333333)--(2,-3.333333);
+\draw[teal,line width=0.78pt] (2,-3.333333)--(3,-2.333333);
+\draw[teal,line width=0.78pt] (3,-2.333333)--(4,-1.333333);
+\draw[teal,line width=0.78pt] (4,-1.333333)--(5,-0.333333);
+\draw[navy!65,line width=0.60pt,densely dashed] (5,-0.333333)--(5,-4.333333);
+\draw[teal,line width=0.78pt] (5,-4.333333)--(6,-3.333333);
+\draw[navy!65,line width=0.60pt,densely dashed] (6,-3.333333)--(6,-7.333333);
+\draw[teal,line width=0.78pt] (6,-7.333333)--(7,-6.333333);
+\draw[teal,line width=0.78pt] (7,-6.333333)--(8,-5.333333);
+\draw[teal,line width=0.78pt] (8,-5.333333)--(9,-4.333333);
+\draw[teal,line width=0.78pt] (9,-4.333333)--(10,-3.333333);
+\draw[teal,line width=0.78pt] (10,-3.333333)--(11,-2.333333);
+\draw[teal,line width=0.78pt] (11,-2.333333)--(12,-1.333333);
+\draw[teal,line width=0.78pt] (12,-1.333333)--(13,-0.333333);
+\draw[teal,line width=0.78pt] (13,-0.333333)--(14,0.666667);
+\draw[navy!65,line width=0.60pt,densely dashed] (14,0.666667)--(14,-3.333333);
+\draw[teal,line width=0.78pt] (14,-3.333333)--(15,-2.333333);
+\draw[teal,line width=0.78pt] (15,-2.333333)--(16,-1.333333);
+\draw[teal,line width=0.78pt] (16,-1.333333)--(17,-0.333333);
+\draw[teal,line width=0.78pt] (17,-0.333333)--(18,0.666667);
+\draw[teal,line width=0.78pt] (18,0.666667)--(19,1.666667);
+\draw[teal,line width=0.78pt] (19,1.666667)--(20,2.666667);
+\draw[navy!65,line width=0.60pt,densely dashed] (20,2.666667)--(20,-1.333333);
+\draw[teal,line width=0.78pt] (20,-1.333333)--(21,-0.333333);
+\draw[navy!65,line width=0.60pt,densely dashed] (21,-0.333333)--(21,-2.333333);
+\draw[teal,line width=0.78pt] (21,-2.333333)--(22,-1.333333);
+\draw[teal,line width=0.78pt] (22,-1.333333)--(23,-0.333333);
+\draw[teal,line width=0.78pt] (23,-0.333333)--(24,0.666667);
+\draw[navy!65,line width=0.60pt,densely dashed] (24,0.666667)--(24,-3.333333);
+\draw[teal,line width=0.78pt] (24,-3.333333)--(25,-2.333333);
+\draw[teal,line width=0.78pt] (25,-2.333333)--(26,-1.333333);
+\draw[navy!65,line width=0.60pt,densely dashed] (26,-1.333333)--(26,-9.333333);
+\draw[teal,line width=0.78pt] (26,-9.333333)--(27,-8.333333);
+\draw[teal,line width=0.78pt] (27,-8.333333)--(28,-7.333333);
+\draw[teal,line width=0.78pt] (28,-7.333333)--(29,-6.333333);
+\draw[teal,line width=0.78pt] (29,-6.333333)--(30,-5.333333);
+\draw[teal,line width=0.78pt] (30,-5.333333)--(31,-4.333333);
+\draw[teal,line width=0.78pt] (31,-4.333333)--(32,-3.333333);
+\draw[teal,line width=0.78pt] (32,-3.333333)--(33,-2.333333);
+\draw[teal,line width=0.78pt] (33,-2.333333)--(34,-1.333333);
+\draw[teal,line width=0.78pt] (34,-1.333333)--(35,-0.333333);
+\draw[navy!65,line width=0.60pt,densely dashed] (35,-0.333333)--(35,-2.333333);
+\draw[teal,line width=0.78pt] (35,-2.333333)--(36,-1.333333);
+\draw[teal,line width=0.78pt] (36,-1.333333)--(37,-0.333333);
+\draw[teal,line width=0.78pt] (37,-0.333333)--(38,0.666667);
+\draw[teal,line width=0.78pt] (38,0.666667)--(39,1.666667);
+\draw[teal,line width=0.78pt] (39,1.666667)--(40,2.666667);
+\draw[teal,line width=0.78pt] (40,2.666667)--(41,3.666667);
+\draw[navy!65,line width=0.60pt,densely dashed] (41,3.666667)--(41,-4.333333);
+\draw[teal,line width=0.78pt] (41,-4.333333)--(42,-3.333333);
+\draw[teal,line width=0.78pt] (42,-3.333333)--(43,-2.333333);
+\draw[teal,line width=0.78pt] (43,-2.333333)--(44,-1.333333);
+\draw[teal,line width=0.78pt] (44,-1.333333)--(45,-0.333333);
+\draw[navy!65,line width=0.60pt,densely dashed] (45,-0.333333)--(45,-2.333333);
+\draw[teal,line width=0.78pt] (45,-2.333333)--(46,-1.333333);
+\draw[teal,line width=0.78pt] (46,-1.333333)--(47,-0.333333);
+\draw[teal,line width=0.78pt] (47,-0.333333)--(48,0.666667);
+\draw[teal,line width=0.78pt] (48,0.666667)--(49,1.666667);
+\draw[teal,line width=0.78pt] (49,1.666667)--(50,2.666667);
+\draw[teal,line width=0.78pt] (50,2.666667)--(51,3.666667);
+\draw[teal,line width=0.78pt] (51,3.666667)--(52,4.666667);
+\draw[teal,line width=0.78pt] (52,4.666667)--(53,5.666667);
+\draw[teal,line width=0.78pt] (53,5.666667)--(54,6.666667);
+\draw[navy!65,line width=0.60pt,densely dashed] (54,6.666667)--(54,2.666667);
+\draw[teal,line width=0.78pt] (54,2.666667)--(55,3.666667);
+\draw[teal,line width=0.78pt] (55,3.666667)--(56,4.666667);
+\draw[navy!65,line width=0.60pt,densely dashed] (56,4.666667)--(56,0.666667);
+\draw[teal,line width=0.78pt] (56,0.666667)--(57,1.666667);
+\draw[teal,line width=0.78pt] (57,1.666667)--(58,2.666667);
+\draw[teal,line width=0.78pt] (58,2.666667)--(59,3.666667);
+\draw[navy!65,line width=0.60pt,densely dashed] (59,3.666667)--(59,-4.333333);
+\draw[teal,line width=0.78pt] (59,-4.333333)--(60,-3.333333);
+\draw[teal,line width=0.78pt] (60,-3.333333)--(61,-2.333333);
+\draw[teal,line width=0.78pt] (61,-2.333333)--(62,-1.333333);
+\draw[teal,line width=0.78pt] (62,-1.333333)--(63,-0.333333);
+\draw[teal,line width=0.78pt] (63,-0.333333)--(64,0.666667);
+\draw[teal,line width=0.78pt] (64,0.666667)--(65,1.666667);
+\draw[teal,line width=0.78pt] (65,1.666667)--(66,2.666667);
+\draw[navy!65,line width=0.60pt,densely dashed] (66,2.666667)--(66,-1.333333);
+\draw[teal,line width=0.78pt] (66,-1.333333)--(67,-0.333333);
+\draw[teal,line width=0.78pt] (67,-0.333333)--(68,0.666667);
+\draw[teal,line width=0.78pt] (68,0.666667)--(69,1.666667);
+\draw[navy!65,line width=0.60pt,densely dashed] (69,1.666667)--(69,-2.333333);
+\draw[teal,line width=0.78pt] (69,-2.333333)--(70,-1.333333);
+\draw[teal,line width=0.78pt] (70,-1.333333)--(71,-0.333333);
+\draw[teal,line width=0.78pt] (71,-0.333333)--(72,0.666667);
+\draw[teal,line width=0.78pt] (72,0.666667)--(73,1.666667);
+\draw[teal,line width=0.78pt] (73,1.666667)--(74,2.666667);
+\draw[teal,line width=0.78pt] (74,2.666667)--(75,3.666667);
+\draw[navy!65,line width=0.60pt,densely dashed] (75,3.666667)--(75,1.666667);
+\draw[teal,line width=0.78pt] (75,1.666667)--(76,2.666667);
+\draw[teal,line width=0.78pt] (76,2.666667)--(77,3.666667);
+\draw[teal,line width=0.78pt] (77,3.666667)--(78,4.666667);
+\draw[teal,line width=0.78pt] (78,4.666667)--(79,5.666667);
+\draw[teal,line width=0.78pt] (79,5.666667)--(80,6.666667);
+\draw[navy!65,line width=0.60pt,densely dashed] (80,6.666667)--(80,2.666667);
+\draw[teal,line width=0.78pt] (80,2.666667)--(81,3.666667);
+\draw[teal,line width=0.78pt] (81,3.666667)--(82,4.666667);
+\draw[teal,line width=0.78pt] (82,4.666667)--(83,5.666667);
+\draw[teal,line width=0.78pt] (83,5.666667)--(84,6.666667);
+\draw[navy!65,line width=0.60pt,densely dashed] (84,6.666667)--(84,4.666667);
+\draw[teal,line width=0.78pt] (84,4.666667)--(85,5.666667);
+\draw[teal,line width=0.78pt] (85,5.666667)--(86,6.666667);
+\draw[teal,line width=0.78pt] (86,6.666667)--(87,7.666667);
+\draw[teal,line width=0.78pt] (87,7.666667)--(88,8.666667);
+\draw[teal,line width=0.78pt] (88,8.666667)--(89,9.666667);
+\draw[navy!65,line width=0.60pt,densely dashed] (89,9.666667)--(89,1.666667);
+\draw[teal,line width=0.78pt] (89,1.666667)--(90,2.666667);
+\draw[navy!65,line width=0.60pt,densely dashed] (90,2.666667)--(90,0.666667);
+\draw[teal,line width=0.78pt] (90,0.666667)--(91,1.666667);
+\draw[teal,line width=0.78pt] (91,1.666667)--(92,2.666667);
+\draw[teal,line width=0.78pt] (92,2.666667)--(93,3.666667);
+\draw[teal,line width=0.78pt] (93,3.666667)--(94,4.666667);
+\draw[teal,line width=0.78pt] (94,4.666667)--(95,5.666667);
+\draw[teal,line width=0.78pt] (95,5.666667)--(96,6.666667);
+\draw[navy!65,line width=0.60pt,densely dashed] (96,6.666667)--(96,2.666667);
+\draw[teal,line width=0.78pt] (96,2.666667)--(97,3.666667);
+\draw[teal,line width=0.78pt] (97,3.666667)--(98,4.666667);
+\draw[teal,line width=0.78pt] (98,4.666667)--(99,5.666667);
+\draw[teal,line width=0.78pt] (99,5.666667)--(100,6.666667);
+\draw[teal,line width=0.78pt] (100,6.666667)--(101,7.666667);
+\draw[navy!65,line width=0.60pt,densely dashed] (101,7.666667)--(101,-0.333333);
+\draw[teal,line width=0.78pt] (101,-0.333333)--(102,0.666667);
+\draw[teal,line width=0.78pt] (102,0.666667)--(103,1.666667);
+\draw[teal,line width=0.78pt] (103,1.666667)--(104,2.666667);
+\draw[navy!65,line width=0.60pt,densely dashed] (104,2.666667)--(104,-5.333333);
+\draw[teal,line width=0.78pt] (104,-5.333333)--(105,-4.333333);
+\draw[navy!65,line width=0.60pt,densely dashed] (105,-4.333333)--(105,-5.333333);
+\fill[navy] (0,-5.333333) circle (2pt);
+\end{tikzpicture}\end{center}
+
+{\small\color{navy}Shift the 105 square residues through $t$ grid units. The graph shows their sum, divided by 105 and centered at 52. The downward jumps count repeated residues. Section 5 bounds the unshifted value by a second moment.}
+\newpage
+\pdfbookmark[1]{1. Statements and notation}{qtr.2}
+\heading{1\quad Statements and notation}
+For $N\ge1$ let $[k]_N$ denote the least nonnegative residue of $k$ modulo $N$. Write
+\[
+ R(N)=\sum_{k=0}^{N-1}[k^2]_N,\quad S_N=R(N)/N,\quad
+ d=\sq(N)=\prod_{p^\nu\parallel N} p^{\fl{\nu/2}} .
+\]
+Thus $d$ is the largest integer whose square divides $N$. For a negative quadratic discriminant $\Delta$, let $h(\Delta)$ count proper classes of primitive positive definite integral binary quadratic forms. With $w(\Delta)$ the number of units of the corresponding order, put
+\[
+ h^*(\Delta)=2h(\Delta)/w(\Delta),\qquad
+ H(N)=\sum_{\substack{c\mid N\\c\equiv0,3\ (4)}} h^*(-c).
+\]
+In particular $h^*(-3)=1/3$ and $h^*(-4)=1/2$. For every other such discriminant $w=2$. A nonfundamental discriminant contributes the class number of its own order.
+
+\lead{Conjectures 7.1 and 7.2.} For two distinct odd primes and arbitrary positive exponents, the corrected mixed case and the case of two primes congruent to three are given on pages 4 and 6. The sign correction concerns only the mixed case. Page 5 proves its sharp effect.
+
+\lead{Conjectures 7.3 and 7.4.} The squarefree divisor identity and its inversion hold as stated. They follow on page 8 from a formula for every positive modulus, with the contributions from square divisors and even endpoints retained.
+
+\lead{Conjecture 7.5.} For $0\le s<4$ we prove
+\[
+               \lim_{n\to\infty}\frac{f(4n+s)}{4n+s}=\frac{1-s}{8}.
+\]
+The argument also gives the four slopes in Garcia's paired sum. Section 7 identifies the obstruction to an endpoint bound on prime moduli.
+
+\lead{Earlier solutions.} The notes [8--10] in the Principia archive already prove Conjectures 7.2--7.5 with the intended index. Page 16 identifies the steps completed here in their Lean notation.
+\newpage
+\heading{A complete-residue identity}
+Our class-number input is the following theorem of Sil [2]. For every $N\ge1$,
+\begin{equation}
+              S_N=\frac{N-\sq(N)}2-H(N).                  \label{q:sil}
+\end{equation}
+The two-prime formulas use the standard order class-number formula as well. For $-u$ fundamental and $t\ge1$ it reads
+\begin{equation}
+   h^*(-ut^2)=h^*(-u)\,t
+       \prod_{\ell\mid t,\ \ell\ {\rm prime}}
+          \left(1-\frac{\chi_{-u}(\ell)}{\ell}\right),     \label{q:order}
+\end{equation}
+where $\chi_{-u}$ is the Kronecker character. Normalizing by the unit count incorporates the change of units for $u=3,4$.
+
+Both inputs are proved in [2]. In the attached Lean files they are the declarations \Lean{closed\_formula} and \Lean{orderClassNumberFormula} in the namespace \Lean{SquareResidue}. The latter uses the same order class numbers as the former. The definition of a class number is independent of the character sums used in its evaluation.
+
+\lead{Collecting by discriminant.} Each index $c$ in $H(N)$ has a unique expression $ut^2$ with $-u$ fundamental. Thus for each $u\mid N$ of this type, sum \eqref{q:order} over $t$ with $t^2\mid N/u$. Equivalently $t\mid\sq(N/u)$. The correction multiplying $h^*(-u)$ is multiplicative in $t$, so the sum factors.
+
+For a prime $p$ write $U_p(j)=1+p+\cdots+p^{j-1}$, including $U_p(0)=0$. Summing the local corrections through exponent $j$ gives
+\[
+  1+\sum_{i=1}^j p^i\left(1-\frac{\chi_{-u}(p)}p\right)
+             = U_p(j+1)-\chi_{-u}(p)U_p(j).
+\]
+In particular this is $U_p(j+1)$ when $p\mid u$. This last observation determines the sign in the mixed case.
+\newpage
+\pdfbookmark[1]{2. Two prime powers and the sign in (7.1)}{qtr.4}
+\heading{2\quad Two prime powers and the sign in (7.1)}
+Put $N=p^\alpha q^\beta$ for distinct odd primes and positive exponents. In this and the next two pages let
+\[
+ A=\fl{\alpha/2},\quad A'=\cl{\alpha/2},\qquad
+ B=\fl{\beta/2},\quad B'=\cl{\beta/2}.
+\]
+Thus $\sq(N)=p^A q^B$. Suppose first that $p\equiv1$ and $q\equiv3\bmod4$. Symbols with an odd prime in the denominator are Legendre symbols.
+
+\lead{Theorem 1.} In the mixed case,
+\begin{align}
+ S_N={}&\frac{N-p^Aq^B}{2} - U_q(B')\Bigg[
+       \left(U_p(A+1)-\Leg pq U_p(A)\right) h^*(-q)\notag\\
+       &\hspace{43mm}{}+U_p(A')h^*(-pq)\Bigg].                 \label{q:mixed}
+\end{align}
+The last plus sign replaces the inner minus sign in [1, (7.1)].
+
+\lead{Proof.} A divisor $c$ contributes to $H(N)$ precisely when its $q$-exponent is odd. An even $p$-exponent then gives fundamental part $-q$ with $\chi_{-q}(p)=(p/q)$ by quadratic reciprocity. The conductor exponents at $p,q$ run from zero through $A,B'-1$. Page 3 gives the first contribution.
+
+An odd $p$-exponent gives fundamental part $-pq$. Both conductor primes divide the fundamental discriminant. Thus their corrections sum to $U_p(A')U_q(B')$. These are additional terms of the same divisor sum $H(N)$, which enters \eqref{q:sil} with a minus sign. \hfill$\square$
+
+\lead{Size of the error.} Let $\Delta_N$ be the right side as printed minus $S_N$. Subtraction in \eqref{q:mixed} gives
+\begin{equation}
+       \boxed{\Delta_N=2 U_p(A')U_q(B') h^*(-pq).}              \label{q:gap}
+\end{equation}
+At $p=5,q=3,\alpha=\beta=1$ the squares for $1\le k\le7$ have residues $1,4,9,1,10,6,4$. By reflection $R(15)=70$. With $h^*(-3)=1/3$ and $h^*(-15)=2$, the printed value is $7-(1/3-2)=26/3$.
+\newpage
+\heading{The minimum gap and all cases of equality}
+\lead{Theorem 2.} For every modulus in Theorem 1, $\Delta_N\ge4$. Equality holds precisely when $\alpha,\beta\in\{1,2\}$ and $h(-pq)=2$. There are exactly 44 such moduli.
+
+\lead{An elementary second class.} The principal form of discriminant $-pq$ represents one. Since $4\mid p+q$, the form
+\[
+      Q(x,y)=p x^2+p x y+\frac{p+q}{4}y^2
+\]
+is integral. It is primitive because $p$ does not divide $(p+q)/4$. Its discriminant is $-pq$, and
+\[
+                 4 Q(x,y)=p(2x+y)^2+q y^2.
+\]
+If $Q=1$, then $2x+y=0$ since $p\ge5$. A nonzero even $y$ would give $qy^2\ge12$, and $y=0$ would give $Q=0$. Hence $Q$ does not represent one and belongs to a different proper class. This proves $h^*(-pq)=h(-pq)\ge2$.
+
+Each $U$ in \eqref{q:gap} is at least one and is one precisely at index one. This gives the bound and the criterion for equality.
+
+\lead{Counting the moduli.} Here $-pq$ is a fundamental discriminant. The odd entries in the classical list for class number two [3,4] give the following possibilities. Each pair is ordered by the residue conditions.
+\begin{center}\small
+\begin{tabular}{@{}rrrrrrrrrrrr@{}}
+\toprule
+$pq$ & 15 & 35 & 51 & 91 & 115 & 123 & 187 & 235 & 267 & 403 & 427\\
+\midrule
+$p$ & 5 & 5 & 17 & 13 & 5 & 41 & 17 & 5 & 89 & 13 & 61\\
+$q$ & 3 & 7 & 3 & 7 & 23 & 3 & 11 & 47 & 3 & 31 & 7\\
+\bottomrule
+\end{tabular}
+\end{center}
+Unique factorization distinguishes all $11\cdot4$ choices. \hfill$\square$
+
+The Lean proof of the criterion uses only the two forms above. The values in the table are checked separately from exact residue sums. The exhaustiveness of the table uses [3,4] in the written argument.
+\newpage
+\heading{Two primes congruent to three}
+\lead{Theorem 3.} Let $p\ne q$ be primes with $p\equiv q\equiv3\bmod4$. With the notation of page 4 we have
+\begin{align}
+ S_N={}&\frac{N-p^Aq^B}2\notag\\
+ &- U_p(A') \left[U_q(B+1)+\Leg pq U_q(B)\right]h^*(-p) \notag\\
+ &- U_q(B') \left[U_p(A+1)+\Leg qp U_p(A)\right]h^*(-q). \label{q:same}
+\end{align}
+This is equation (7.2) of [1]. For a proof by valuation strata see [8].
+
+\lead{Proof.} Now a divisor $p^i q^j$ contributes precisely when the exponents have opposite parities. For odd $i$ and even $j$ the fundamental part is $-p$. The conductor exponents range from zero through $A'-1$ at $p$ and through $B$ at $q$.
+
+At $p$ the character vanishes. At $q$ quadratic reciprocity gives
+\[
+        \chi_{-p}(q)=\Leg qp=-\Leg pq .
+\]
+Consequently the local sums are $U_p(A')$ and $U_q(B+1)+(p/q)U_q(B)$. For even $i$ and odd $j$ interchange the two primes. Add the two contributions to $H(N)$ and apply \eqref{q:sil}. \hfill$\square$
+
+\lead{Why the two plus signs coexist.} In \eqref{q:same} the Legendre symbols are in opposite orders. In a convention using only $(p/q)$, the second bracket has a minus sign before its character term. This rewriting leaves the sign of the whole class-number contribution unchanged.
+
+For $\alpha=\beta=1$, the two brackets and both exterior geometric factors are one. Thus $S_{pq}=(pq-1)/2-h^*(-p)-h^*(-q)$. When one prime is three its term is $1/3$, in agreement with the unit convention on page 2.
+\newpage
+\pdfbookmark[1]{3. Counting the boundary squares}{qtr.7}
+\heading{3\quad Counting the boundary squares}
+Write $s=N\bmod4$, $h=\fl{N/2}$, $m=\fl{N/4}$ and $d=\sq(N)$. Let $F(N)=f(N)+(N^2-1)/12$ be the uncentered quarter sum. We give the finite calculation behind [1, Proposition 2.1] in the normalization of the formal proofs [5].
+
+\lead{Theorem 4.} For every $N\ge1$,
+\begin{align}
+ f(N)={}&\frac{(N-1)(1-s)}8+\frac{d-1}4
+       -\frac{\one_{2\mid N}}8+\frac{\one_{4\mid N}}2
+       -\frac{H(N)}2.                                     \label{q:all}
+\end{align}
+
+\lead{Proof.} Count pairs with $1\le k\le h$, $1\le j\le m$, $k^2\le jN$. We have $mN<(h+1)^2$ and $h^2<(m+1)N$. Counting by $j$ gives $F(N)$. For fixed $k$ the count is $m-\fl{k^2/N}+\one_{N\mid k^2}$. The integers with $N\mid k^2$ are exactly the multiples of $N/d$, by prime valuations. There are $\fl{d/2}$ of these in $[1,h]$.
+
+The reflection $k\mapsto N-k$ pairs the residues away from zero and the even midpoint. At an even midpoint the residue is zero for $s=0$ and $h$ for $s=2$. It follows that
+\[
+ 2\sum_{k=1}^h[k^2]_N=R(N)+h\,\one_{s=2}.
+\]
+Combining the two counts gives
+\begin{equation}
+ F(N)=hm-\frac{h(h+1)(2h+1)}{6N}
+      +\frac{S_N}2+\fl{d/2}+\frac14\one_{s=2}.             \label{q:finite}
+\end{equation}
+Use \eqref{q:sil} and $2\fl{d/2}=d-1+\one_{4\mid N}$. Subtract $(N^2-1)/12$ and simplify for the four values of $s$. This gives \eqref{q:all}. \hfill$\square$
+\newpage
+\pdfbookmark[1]{4. Odd squarefree moduli and inversion}{qtr.8}
+\heading{4\quad Odd squarefree moduli and inversion}
+\lead{Theorem 5.} For odd squarefree $N$, put $\delta(N)=\one_{N\equiv3\ (4)}$. Then
+\begin{align}
+ f(N)&=\frac{1-N}{4}\,\delta(N)-
+         \frac12\sum_{\substack{c\mid N\\c\equiv3\ (4)}} h^*(-c),\label{q:73}\\
+ \delta(N)h^*(-N)&=\sum_{c\mid N}\mu(N/c)
+             \left(\frac{1-c}2\,\delta(c)-2f(c)\right).    \label{q:74}
+\end{align}
+We read the left side of \eqref{q:74} as zero when $N\equiv1\bmod4$. These are Conjectures 7.3 and 7.4. The two formulas and their equivalence also appear in [9].
+
+\lead{Proof.} Here $d=1$ in \eqref{q:all} and neither even correction occurs. The only possible discriminants are the negatives of divisors congruent to three. The first term in \eqref{q:all} vanishes for $s=1$ and is $(1-N)/4$ for $s=3$. This proves \eqref{q:73}.
+
+Define $a(c)$ to be $h^*(-c)$ for $c\equiv3\bmod4$, and zero otherwise. Then
+\[
+             b(N):=\frac{1-N}2\delta(N)-2f(N)=\sum_{c\mid N}a(c).
+\]
+Every divisor of an odd squarefree number is odd and squarefree. Thus the same identity holds for every $b(c)$ in the inversion at $N$. Interchanging the two finite sums gives
+\[
+ \sum_{c\mid N}\mu(N/c)b(c)=
+     \sum_{u\mid N}a(u)\sum_{v\mid N/u}\mu(v)=a(N).
+\]
+In particular the Möbius argument is the quotient $N/c$. At $N=1$ all three functions $a,b,f$ vanish. \hfill$\square$
+
+The proof of the remaining limits will use only \eqref{q:finite}. We first estimate the mean of the normalized residues by a real-variable argument on a finite grid.
+\newpage
+\pdfbookmark[1]{5. Differencing the complete sum}{qtr.9}
+\heading{5\quad Differencing the complete sum}
+Let $b_N(x)=[x]_N-(N-1)/2$ and
+\[
+           T(t)=\sum_{k=0}^{N-1} b_N(t+k^2),\qquad
+           Q_N=\sum_{t=0}^{N-1}T(t)^2 .
+\]
+Here $x,t$ are integral. For the graph on page 1 extend $[x]_N=x-N\fl{x/N}$ to real $x$ and plot $T(t)/N$. At integral shifts $\sum_{t\bmod N} b_N(t)=0$, and $T(0)=R(N)-N(N-1)/2$.
+
+\lead{Theorem 6.} For all integers $N,H\ge1$,
+\begin{equation}
+ \left|\frac{R(N)}{N^2}-\frac{N-1}{2N}\right|^3
+                  \le \frac8H+\frac{16H}{N}.               \label{q:cubic}
+\end{equation}
+In particular $R(N)/N^2\to1/2$. Choosing $H$ of order $\sqrt N$ gives an error $O(N^{-1/6})$. The point of this estimate is its short finite proof.
+
+\lead{Progressions.} If $d\ge1$, consider $B=\sum_{k\bmod N} b_N(x+dk)$. For $0\le i<d$ the inequality $b_N(y+u)\le b_N(y)+u$ for $u\ge0$ gives
+\[
+   b_N(y+d)-d\le b_N(y+i)\le b_N(y)+d.
+\]
+Substitute $y=x+dk$ and sum first over $i$, then over $0\le k<N$. The middle sum is zero since it runs through $d$ complete periods. At either end the sum of the shifted $b_N$ values over $k$ is $B$. This proves
+\begin{equation}
+               \left|\sum_{k\bmod N} b_N(x+dk)\right|\le Nd . \label{q:step}
+\end{equation}
+Only the upper bound on forward increments has been used. It allows downward jumps of arbitrary size.
+\newpage
+\heading{A second moment controls the value at zero}
+\lead{Averaging over shifts.} Periodicity gives
+\[
+ H T(t)=\sum_{k\bmod N}\sum_{i=0}^{H-1}b_N(t+(k+i)^2).
+\]
+Apply Cauchy--Schwarz in $k$, square out the inner sum and sum in $t$. This gives $H^2 Q_N\le N\sum_{0\le i,j<H} C(i,j)$, where
+\[
+ C(i,j)=\sum_{k,t\bmod N} b_N(t+(k+i)^2)b_N(t+(k+j)^2).
+\]
+On the diagonal, $C(i,i)\le N^4$. When $i<j$, translate $t$ to remove the first square. We obtain
+\[
+ C(i,j)=\sum_{u\bmod N}b_N(u)
+        \sum_{k\bmod N} b_N(u+j^2-i^2+2(j-i)k).
+\]
+In \eqref{q:step} the step is $2(j-i)\le2H$. Since $|b_N|\le N$, this gives $|C(i,j)|\le2HN^3$. By symmetry the same bound holds if $j<i$. Thus
+\begin{equation}
+                    Q_N\le N^5/H+2HN^4 .                   \label{q:moment}
+\end{equation}
+
+\lead{Recovering the unshifted sum.} Put $A=|T(0)|\le N^2$. If $A=0$ the result follows. Otherwise let $m=\cl{A/(2N)}\le N$. We have $T(t+u)\le T(t)+Nu$ for every integer $u\ge0$. When $T(0)<0$, use $t=0$ and $0\le u<m$. When $T(0)>0$, take $t=-u$ instead.
+
+In both cases at least $m$ distinct shifts modulo $N$ have $|T|\ge A/2$. Therefore $Q_N\ge mA^2/4\ge A^3/(8N)$. Insert \eqref{q:moment} and divide by $N^6$ to obtain \eqref{q:cubic}. \hfill$\square$
+
+The identical argument with any shift in place of zero bounds the entire graph at its grid points.
+\newpage
+\heading{An exact second moment}
+A refinement on paper gives a sharper estimate. If $N=2^e m$ with $m$ odd, then
+\begin{align}
+ \frac{12 Q_N}{N^4}
+   &=c_e\prod_{p^\nu\parallel m}
+        \left(1+\frac1p-\frac{1}{p^{\nu+1}}\right)-\frac1N,
+       \qquad c_e=\begin{cases}
+             1 & e=0,\\
+             3-5/2^e & e\ge1.
+           \end{cases}                                      \label{q:prod}
+\end{align}
+
+\lead{Proof.} Expand $Q_N$ by writing the second index as $k+u$. For $g=(2u,N)$, the progression $x+2uk$ runs $g$ times through the residues congruent to $x$ modulo $g$. Thus $\sum_{k\bmod N}b_N(x+2uk)=N b_g(x)$. Grouping the remaining shift by its residue modulo $g$ gives
+\[
+ Q_N=\sum_{u\bmod N}\frac{N^2}{g}
+                       \sum_{j\bmod g} b_g(j)b_g(j+u^2).
+\]
+If $r=[u^2]_g$, exactly $r$ terms wrap around. Writing $b_g(j+r)=b_g(j)+r-g\one_{j\ge g-r}$ gives the inner sum $g(g^2-1)/12-gr(g-r)/2$.
+
+Here $r=0$ unless $N$ is even and $u$ odd, when $r=g/2$. Indeed $g\mid2u$ and an even $u$ makes $2u\mid u^2$ for $u\ne0$. For odd $u$ only a factor two can be missing. Set $J(m)=\sum_{v\bmod m}(v,m)^2=\sum_{d\mid m} d^2\phi(m/d)$. For odd $N$ this gives $12Q_N/N^2=J(N)-N$. For even $N$ it gives
+\[
+       12Q_N/N^2=8J(N/2)-6\cdot 2^{e-1}J(m)-N .
+\]
+Indeed $g=2(u,N/2)$ in the even case. Summing $g^2$ gives $8J(N/2)$ over all $u$ and $4\cdot2^{e-1}J(m)$ over odd $u$, since each residue modulo $m$ has $2^{e-1}$ odd lifts. Each odd term incurs a correction $6r(g-r)=3g^2/2$.
+
+Now $J(p^\nu)/p^{2\nu}=1+1/p-1/p^{\nu+1}$ and $J$ is multiplicative. This proves \eqref{q:prod}. \hfill$\square$
+
+The product is at most $3\sum_{d\mid N}1/d$. The peak argument therefore improves the error in the normalized mean to $O((\log(2N)/N)^{1/3})$.
+\newpage
+\pdfbookmark[1]{6. The four limits and the numerator in (7.14)}{qtr.12}
+\heading{6\quad The four limits and the numerator in (7.14)}
+Define the real quantity
+\[
+       L(N)=\frac{N-\sq(N)}4-\frac{R(N)}{2N}.
+\]
+Equation \eqref{q:sil} identifies $L(N)$ with $H(N)/2$. For the limits we can use $L(N)$ directly. Indeed $\sq(N)^2\mid N$ implies $\sq(N)\le\sqrt N$, and Theorem 6 gives
+\begin{equation}
+ \frac{L(N)}N=
+       \frac14\left(1-\frac{\sq(N)}N\right)-\frac{R(N)}{2N^2}
+              \longrightarrow0.                            \label{q:small}
+\end{equation}
+This argument applies also to sequences of perfect squares and to moduli with unboundedly many distinct prime factors.
+
+\lead{Conjecture 7.5.} In the proof of \eqref{q:all}, replace $H(N)/2$ by $L(N)$ using its definition in \eqref{q:finite}. With $s=N\bmod4$ and $d=\sq(N)$, the result is
+\[
+ \frac{f(N)}N=\frac{1-s}{8}+\frac{d}{4N}-\frac{L(N)}N+
+     \frac{1}{N}\left(\frac{s-1}{8}-\frac14
+                    -\frac{\one_{2\mid N}}8+\frac{\one_{4\mid N}}2\right).
+\]
+Consequently the four limits on the progressions $N=4n+s$ are
+\[
+ \begin{array}{c|cccc}
+      s&0&1&2&3\\ \hline
+      \lim f(N)/N &1/8&0&-1/8&-1/4 .
+ \end{array}
+\]
+
+As noted in [10], the last display of [1, (7.14)] uses $s=2$ in the numerator and $s=3$ in the denominator. Taken literally it gives
+\[
+ \frac{f(4n+2)}{4n+3}
+   =\frac{f(4n+2)}{4n+2}\left(1-\frac{1}{4n+3}\right)
+           \longrightarrow -\frac18 .
+\]
+The value $-1/4$ follows upon changing the numerator to $f(4n+3)$. The attached proof also uses uniqueness of limits to refute the literal assertion.
+\newpage
+\pdfbookmark[1]{7. Application to Garcia’s paired sum}{qtr.13}
+\heading{7\quad Application to Garcia's paired sum}
+For $n\ge4$ put $q=4n-1$, $M=\fl{n^2/q}$, $D=Mq+2n$, $r=n\bmod4$. Define
+\[
+ A=\sum_{j=1}^M\fl{\sqrt{jq}}+
+    \sum_{j=0}^{M-1}\left\lfloor\frac{1+\sqrt{4jq+3q-4}}{2}\right\rfloor .
+\]
+Garcia [6] asks for $A/D\to1/3$ along the primes $q$. The proof in [7] already covers every $n$. We give a formal proof of the further slope and endpoint statements from [5].
+
+\lead{Exact reduction.} With $\delta=\one_{\sq(q)\equiv3\ (4)}$ one has
+\begin{equation}
+              D/3-A=\frac{r(n-1)}6+\frac{1+\delta}2+L(q).   \label{q:paired}
+\end{equation}
+Here [5, pp.~3--5] gives the finite double count, also checked in Lean. In that count $E$ is the number of positive $j<n$ with $q\mid j^2$. The two identities needed are
+\[
+ 6q(A+M)+qn(n+1)=12nqM+6qE+3R(q),
+ \qquad \sq(q)=4E+1+2\delta.
+\]
+The second follows by counting multiples of $q/\sq(q)$ through $\fl{q/4}$. Using $M=(n-r)/4$ and the definition of $L$ gives \eqref{q:paired}.
+
+\lead{Limits.} Since $q/n\to4$, equation \eqref{q:small} yields
+\[
+             \frac{D/3-A}{n}-\frac r6\longrightarrow0.
+\]
+This proves the slopes in all four rows and on their prime subsequences. As $D\ge n^2/2$, it also proves Garcia's ratio limit. Every $c>r/6$ gives $|A-D/3|\le cn+C$ throughout the row, for some finite $C$ covering the initial indices. Taking all rows together, every $c>1/2$ works.
+\newpage
+\heading{Why the limiting coefficient fails}
+\lead{Theorem 7.} Fix $0\le r<4$. In the row $n\equiv r\bmod4$, the coefficients $c$ for which $|A-D/3|\le cn+C$ with some constant $C$ are exactly $c>r/6$. This remains true upon restricting to prime $q$. The corresponding set for all rows is $(1/2,\infty)$ in either family.
+
+\lead{Proof.} We give a version of the prime construction in [5] using powers of a single small prime. Take an arbitrarily large integer $J$. Dirichlet's theorem gives arbitrarily large primes
+\[
+              q\equiv4(r+4)3^{2J}-1\pmod{16\cdot3^{2J}},
+\]
+since the indicated residue is odd and coprime to three. Thus $n=(q+1)/4$ has residue $r$ modulo four and $3^{2J}\mid n$.
+
+For $0\le i<J$, write $a=3^i$ and $b=n/a\ge a$. The form $a x^2+xy+b y^2$ is primitive with discriminant $1-4n=-q$. Its smallest positive value is $a$. Indeed,
+\[
+    a x^2+xy+b y^2\ge a(x^2-|xy|+y^2)\ge a
+                 \qquad ((x,y)\ne(0,0)).
+\]
+The last factor in parentheses is a positive integer. Equality is attained at $(1,0)$. A proper integral change of variables preserves the represented values, so these $J$ forms lie in distinct classes.
+
+Consequently $L(q)=H(q)/2\ge J/6$ by \eqref{q:sil}, using just $w\le6$. Equation \eqref{q:paired} gives
+\[
+                  D/3-A-rn/6\ge J/6
+\]
+since $(1+\delta)/2-r/6\ge0$. This exceeds any prescribed additive allowance when $J$ is large. The upper statement was proved on the preceding page. Taking $r=3$ proves both global assertions. \hfill$\square$
+\newpage
+\pdfbookmark[1]{8. Scope of the formal verification}{qtr.15}
+\heading{8\quad Scope of the formal verification}
+The accompanying README fixes the exact revisions of the sources. It gives the commands for the two toolchains and the audit files listing the principal declarations. The checks use the Lean kernel and \Lean{leanchecker}.
+
+\lead{Finite means and limits.} The modules \Lean{ResidueMean} and \Lean{FloorLimits} import the natural square-root definitions and reductions from [5]. They require no class-number theory. In particular the following statements can be checked on the Lean 4.31.0 toolchain of [7].
+\begin{itemize}
+\item \Lean{squareResidues\_cubic} and \Lean{squareResidues\_limit} prove \eqref{q:cubic} and $R(N)/N^2\to1/2$ for all moduli.
+\item \Lean{corrected75}, \Lean{printed75\_limit} and \Lean{printed75\_false} give the limits on page 12 and refute the printed last assertion.
+\item \Lean{garcia\_limit}, \Lean{pairedGap\_limit} and \Lean{uniform\_above\_row} give the ratio limit, the four slopes and the upper estimates.
+\end{itemize}
+
+\lead{Class numbers.} A separate Lean 4.34.1 verification uses [2] and the exact paired and quarter formulas from [5]. The module \Lean{CD} proves \Lean{corrected71\_full}, \Lean{conjecture72\_full}, \Lean{conjecture73} and \Lean{conjecture74}. In the first two declarations $a,b$ denote the exponents minus one. In \Lean{SignGap}, the gap criterion is \Lean{signGap\_four\_iff} and \Lean{listed\_signGap} verifies the witnesses. In \Lean{EqualityCases}, the finite set has cardinality 44 and every member attains four. Only the converse in \Lean{reachesFour\_iff\_of\_classification} takes the class-number-two list as a hypothesis.
+
+\Lean{FormGrowth} and \Lean{SharpPaired} prove the prime construction and both versions of Theorem 7. The formal quantity \Lean{classSum} is $H/2$ and the sign of \Lean{pairedGap} is $D/3-A$.
+
+\lead{Written steps.} The analytic classification [3,4] excluding other pairs on page 5 and the stronger second moment \eqref{q:prod} are outside these Lean proofs.
+\newpage
+\pdfbookmark[1]{The Principia statements and finite checks}{qtr.16}
+\heading{The Principia statements and finite checks}
+The Principia notes [8--10] are dated 29 September 2026. Their written proofs cover the last four conjectures, including the last index correction. The new files retain the original definitions wherever their quantifiers permit it.
+
+\lead{Two primes.} In \Lean{P370786.Conjecture72} the function $S(a,b)$ and the two symbol values are parameters fixed before the universal quantifiers over $p,q$. For $a=b=1$ this forces $S(1,1)=(pq-1)/2-H(p)-H(q)$ for every such pair. Taking the alternating sum over $p=3,7$ and $q=11,19$ gives $0=(3-7)(11-19)/2=16$. Thus the archived predicate cannot hold for any fixed arguments. The written formula in [8] has the required dependence on the primes. Our \Lean{archived72} binds $p,q$ first, uses $R(p^a q^b)/(p^a q^b)$ and evaluates both symbols. It uses the archived integer geometric sums and concludes an equality in $\mathbb Q$.
+
+\lead{The two squarefree identities.} For divisors $d\equiv3\bmod4$, the rational function \Lean{archivedH} counts the proper classes with weight $2/w$. It is zero on the other divisors. The theorem \Lean{archived73} supplies the floor identity required by \Lean{P370788.main\_spine}. That theorem then yields \Lean{archived74}, with the archived Möbius sum.
+
+\lead{The four limits.} The original floor sum uses an inclusive interval from one to $\fl{N/4}$. The lemma \Lean{archived\_floor\_sum} reindexes it from zero. Theorem \Lean{archived75} proves all four limits for the rational function in [10]. We supply the missing $s=2$ limit to \Lean{P370789.printed\_limit} and use the resulting limit to disprove the literal (7.14).
+
+\heading{Finite checks}
+The script \Lean{check\_quarters.py} uses exact fractions and integer square roots. It enumerates primitive reduced forms $[a,b,c]$ with $-a<b\le a\le c$ and $b\ge0$ if $a=c$. For a discriminant of absolute value at most $Y$ we need only $3a^2\le Y$. These counts provide a check of the class-number normalization independent of the Lean derivation at $N=15$.
+
+For $1\le N\le6000$ the script reproduces \eqref{q:sil} and \eqref{q:all}. There are 764 mixed products, 517 products of the second type and 2432 odd squarefree moduli, allowing overlaps. In addition, it sums the residues directly at all 44 witnesses on page 5, including those beyond 6000. For $1\le N\le600$ it checks both expressions for the second moment on page 11 and the peak inequality. These are finite comparisons.
+\newpage
+\pdfbookmark[1]{References}{qtr.17}
+\heading{References}
+\begin{enumerate}[label={[\arabic*]},leftmargin=2.3em,itemsep=5pt]
+\item Marc Chamberland and Karl Dilcher, \emph{Sums of the floor function related to class numbers of imaginary quadratic fields}, \source{https://arxiv.org/abs/2510.04387v1}{arXiv:2510.04387v1} (2025), Proposition 2.1 and Section 7.
+\item Sil, \source{https://math.stackexchange.com/a/5141323}{answer to Math Stack Exchange question 4654032} (2026). See also TheSil, \source{https://github.com/TheSil/mse_4654032/tree/53060445304b883229d9d3bf3dd05d8b14dfd972}{\emph{Sum of squares modulo n}}, including the Lean proof of \eqref{q:sil}.
+\item Alan Baker, \source{https://doi.org/10.2307/1970739}{\emph{Imaginary quadratic fields with class number 2}}, Annals of Mathematics \textbf{94} (1971), 139--152.
+\item H. M. Stark, \source{https://doi.org/10.2307/2005481}{\emph{On complex quadratic fields with class-number two}}, Mathematics of Computation \textbf{29} (1975), 289--302, Theorem 1.
+\item \source{https://github.com/osvo/math-solutions/tree/dcc58d55f3cf238700bd496d03c13600c0abd67a/mathdb/357173}{\emph{Class numbers and two square-root sums}}, companion note and finite Lean reductions for MathDB 357173 (2026), Sections 1--3 and 7--8.
+\item Jorge Garcia, \emph{Class Number of the Imaginary Quadratic Field and Quadratic Residues Identities}, \source{https://arxiv.org/abs/2301.02951v1}{arXiv:2301.02951v1} (2023), Conjecture 6.6.
+\item Principia Math In Progress, \source{https://github.com/PrincipiaMathOrg/math-solutions/blob/a1b33719539381f690f2658716ce496d796bd7c9/site-backup/mathdb-357173/mathdb-357173-solution.tex}{\emph{An explicit estimate for Garcia's paired floor sum}}, MathDB 357173 (2026), original estimate and follow-up questions.
+\item Principia Math In Progress, \source{https://github.com/PrincipiaMathOrg/math-solutions/blob/a1b33719539381f690f2658716ce496d796bd7c9/site-backup/mathdb-370786/mathdb-370786-solution.tex}{\emph{Quadratic remainder sums for two primes congruent to three modulo four}}, MathDB 370786 (2026). See also the \source{https://github.com/PrincipiaMathOrg/math-solutions/blob/a1b33719539381f690f2658716ce496d796bd7c9/mathdb/Principia/MathDB/Problem370786.lean}{Lean file}.
+\item Principia Math In Progress, \source{https://github.com/PrincipiaMathOrg/math-solutions/blob/a1b33719539381f690f2658716ce496d796bd7c9/site-backup/mathdb-370788/mathdb-370788-solution.tex}{\emph{A squarefree floor sum and its class-number inversion}}, MathDB 370787 and 370788 (2026). See also the \source{https://github.com/PrincipiaMathOrg/math-solutions/blob/a1b33719539381f690f2658716ce496d796bd7c9/mathdb/Principia/MathDB/Problem370788.lean}{Lean file}.
+\item Principia Math In Progress, \source{https://github.com/PrincipiaMathOrg/math-solutions/blob/a1b33719539381f690f2658716ce496d796bd7c9/site-backup/mathdb-370789/mathdb-370789-solution.tex}{\emph{The four limiting values of a square-root floor sum}}, MathDB 370789 (2026). See also the \source{https://github.com/PrincipiaMathOrg/math-solutions/blob/a1b33719539381f690f2658716ce496d796bd7c9/mathdb/Principia/MathDB/Problem370789.lean}{Lean file}.
+\end{enumerate}
+
+\lead{Source versions.} Equation numbers refer to [1], version 1. The \source{https://mathdb.com/p/v901ec716b63/conjecture-on-the-floor-function-sum-for-a-product-of-powers}{MathDB 370785 statement} reproduces the inner minus in (7.1). The companion calculation [5, pp.~19--22] gives the corrected identity. The present article proves the optimal gap, counts its equality cases and verifies the formulas in Lean.
+\end{document}
