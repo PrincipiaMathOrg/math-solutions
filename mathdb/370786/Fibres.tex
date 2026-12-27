@@ -1,0 +1,741 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=26mm,headheight=15pt,headsep=9mm,footskip=13mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=0.95]{sourcesanspro}
+\usepackage{microtype,enumitem,booktabs,fancyhdr,xcolor}
+\definecolor{navy}{HTML}{142E49}
+\definecolor{teal}{HTML}{006B68}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\small\color{teal}\project}
+\fancyhead[R]{\sffamily\small\color{navy}Research note\enspace / \enspace December 2026}
+\fancyfoot[L]{\sffamily\small\color{navy}\shortname}
+\fancyfoot[R]{\sffamily\bfseries\small\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlist{leftmargin=*,itemsep=4pt,topsep=3pt,parsep=0pt}
+\newcommand{\heading}[1]{\par\addvspace{8pt}{\color{navy}\sffamily\bfseries\Large #1\par}\nopagebreak}
+\newcommand{\topline}[1]{{\color{navy}\sffamily\bfseries\fontsize{23}{25}\selectfont #1\par}\vspace{3pt}}
+\newcommand{\lead}[1]{\textcolor{teal}{\sffamily\bfseries #1}\enspace}
+\newcommand{\source}[2]{\href{#1}{#2}}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\fr}[1]{\{#1\}}
+\newcommand{\cl}[1]{\lceil #1\rceil}
+\newcommand{\ds}{\displaystyle}
+\allowdisplaybreaks[1]
+\raggedbottom
+\usepackage{tikz}
+\newcommand{\project}{SQUARE RESIDUES\enspace / \enspace MATHDB 370786}
+\newcommand{\shortname}{Square residues by denominator and by multiplier}
+\hypersetup{pdftitle={Square residues by denominator and by multiplier},pdfsubject={Character coefficients, extremal counts and class-number computations}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\sq}{\operatorname{sq}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\ph}{\varphi}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\Mo}{\emph{Moments}}
+\linespread{1.20}
+\setlength{\parskip}{7pt plus 1pt minus 1pt}
+\begin{document}
+\pdfbookmark[1]{Square residues by denominator and by multiplier}{fib.1}
+\topline{Square residues by denominator\\and by multiplier}
+For a modulus $N$ and a multiplier $c$ coprime to it, consider the $N$ fractions
+\[
+                      \fr{c k^2/N},\qquad 0\le k<N.
+\]
+Reducing them to lowest terms separates the local obstructions from the multiplicities. For example, at $N=72$, $c=1$ there are only twelve different fractions. Their denominators and the number of occurrences of each fraction are shown below.
+
+\begin{center}
+\begin{tikzpicture}[x=11cm,y=.66cm,font=\sffamily\small]
+\node[navy,anchor=east] at (-.02,6.8){$D$};
+\node[navy,anchor=west] at (1.03,6.8){Copies};
+\foreach \row/\den/\freq in {6/1/6,5/2/6,4/8/12,3/9/4,2/18/4,1/72/8}{
+ \draw[navy!19] (0,\row)--(1,\row);
+ \node[navy,anchor=east] at (-.02,\row){$\den$};
+ \node[navy,anchor=west] at (1.03,\row){$\freq$};
+}
+\foreach \pos/\labelx in {0/0,.25/{1/4},.5/{1/2},.75/{3/4},1/1}{
+ \draw[navy!25,dashed] (\pos,.65)--(\pos,6.4);
+ \node[navy,below] at (\pos,.58){$\labelx$};
+}
+\foreach \row/\den/\nu in {6/1/0,5/2/1,4/8/1,3/9/2,3/9/5,3/9/8,2/18/1,2/18/7,2/18/13,1/72/1,1/72/25,1/72/49}{
+  \fill[teal] ({\nu/\den},\row) circle (3pt);
+}
+\end{tikzpicture}
+\end{center}
+{\small\color{navy}Each dot represents one fraction $u/D$. The last column gives the multiplicity per dot. For instance, $1/72$, $25/72$ and $49/72$ occur eight times each.}
+
+\lead{Which multipliers are extremal?} For every even Bernoulli order $r\ge2$, the absolute sum over these fractions is largest precisely when $c$ is a square or the negative of a square modulo $N$. The same classification holds in odd orders after the first-order endpoint correction, unless every odd sum vanishes.
+
+\lead{How large is the first-order error?} We also count its extreme values in each fixed arithmetic progression, including the squarefree subfamily when nonempty. The upper limit on the modulus changes the count and the distribution of the prime divisors near the cutoff.
+\newpage
+\pdfbookmark[1]{1. Counting the fibres}{fib.2}
+\heading{1\quad Counting the fibres}
+This note takes up the valuation, even-modulus and uniform-bound questions of [1, Tasks 2--4], and the nonsquarefree, error and algorithm questions of [2, Tasks 2, 3 and 5]. The companion paper \Mo{} [3] develops the higher moments. The original conjectures in these two sources have already been treated there. Our starting point is a denominator-by-denominator count.
+
+Let $G_D=(\ZZ/D\ZZ)^\times$, and for $x\in G_D$ write
+\[
+        \rho_D(x)=\#\{j\bmod D:j^2\equiv x\bmod D\},\qquad
+        \sq(n)=\prod_{p^e\parallel n}p^{\fl{e/2}} .
+\]
+Use $\rho_1=1$ and the single reduced fraction $0/1$ at denominator one. Unless otherwise noted $c\in G_N$. For general $c$ divide $N,c$ by their greatest common divisor $l$. Every resulting fraction is repeated $l$ times in the original list.
+
+\lead{Theorem 1.} Let $D\mid N$, $q=N/D$ and $0\le u<D$ with $(u,D)=1$. Call $D$ admissible if $v_p(q)$ is even for every $p\mid D$. In that case factor $q=t^2 g$ with all prime factors of $t$ dividing $D$ and $(g,D)=1$. The number of occurrences of $u/D$ is
+\begin{equation}
+        \boxed{\displaystyle
+        \begin{cases}
+        \sq(q)\rho_D(c^{-1}gu)&D\text{ admissible},\\
+        0&\text{otherwise}.
+        \end{cases}}                                        \label{fi:root}
+\end{equation}
+
+\lead{Proof.} The required congruence is $ck^2\equiv qu\bmod N$. At $p\mid D$ the valuation of $qu$ is less than $v_p(N)$, hence must equal $2v_p(k)$. This gives admissibility and $t\mid k$. Put $k=tj$. Now $j$ ranges modulo $tgD$, and division by $t^2$ gives
+\[
+                   g\mid j^2,\qquad cj^2\equiv gu\bmod D .
+\]
+There are $\sq(g)$ choices modulo $g$, independently of the $\rho_D(c^{-1}gu)$ choices modulo $D$, and each pair has $t$ lifts. Since $t\sq(g)=\sq(q)$, this proves \eqref{fi:root}. \hfill$\square$
+\newpage
+\heading{All unit characters, including the prime two}
+Let $\FF(D)$ consist of the fundamental discriminants $d$ with $|d|\mid D$, including $1$. Write $\chi_d(x)=(d/x)$ for the Kronecker symbol, read on units modulo $D$. For odd $p$ put $p^*=(-1)^{(p-1)/2}p$. Then
+\[
+ d=d_2\prod_{p\in J}p^*,\qquad
+ J\subseteq\{p\mid D:p\text{ odd prime}\},\quad
+ d_2\in\{1,-4,8,-8\},\quad |d_2|\mid D
+\]
+gives the members of $\FF(D)$ exactly once. This is the prime-discriminant factorization. The character for $p^*$ is the Legendre symbol modulo $p$ by quadratic reciprocity.
+
+\lead{Unit roots.} For $x\in G_D$,
+\begin{equation}
+                     \rho_D(x)=\sum_{d\in\FF(D)}\chi_d(x).
+                                                              \label{fi:characters}
+\end{equation}
+At an odd prime power $p^e$ the number of roots is $1+(x/p)$. Each nonzero root modulo $p$ lifts uniquely, since the derivative is a unit. At $2^e$, the number for odd $x$ is
+\[
+   \begin{array}{c|c|l}
+    e & \rho_{2^e}(x)&\text{character sum}\\ \hline
+    1&1&1\\
+    2&2\one_{x\equiv1\ (4)}&1+\chi_{-4}(x)\\
+    e\ge3&4\one_{x\equiv1\ (8)}&1+\chi_{-4}(x)+\chi_8(x)+\chi_{-8}(x).
+   \end{array}
+\]
+For $e\ge3$ the kernel of squaring has four elements. Indeed $2^e\mid(j-1)(j+1)$ for odd $j$ exactly when $j\equiv\pm1\bmod 2^{e-1}$. All odd squares are one modulo eight, and the image has the required size $2^{e-3}$. Multiplication of the local counts proves \eqref{fi:characters}.
+
+The characters in \eqref{fi:characters} are distinct, by the local formulas and the Chinese remainder theorem. They give the full dual of $G_D/G_D^2$, since that quotient has order equal to the kernel size $\rho_D(1)$. This also holds for $D=1,2$.
+\newpage
+\heading{First moments on each denominator}
+For a negative discriminant $d$ let $h(d)$ be the number of proper classes of primitive positive definite binary quadratic forms of discriminant $d$, and $w(d)$ the unit count of the order. Put $h^*(d)=2h(d)/w(d)$. This is $1/3$ at $-3$, $1/2$ at $-4$ and $h(d)$ otherwise.
+
+For $D>1$ and $c\in G_D$, put $\UU_D(c)=\sum_{j\in G_D}\fr{cj^2/D}$. Then
+\begin{equation}
+ \UU_D(c)=\frac{\ph(D)}2-
+     \sum_{\substack{d\in\FF(D)\\d<0}}
+       \chi_d(c) h^*(d)\!
+       \prod_{\substack{p\mid D\\p\nmid d}}(1-\chi_d(p)).    \label{fi:unit}
+\end{equation}
+All products indexed by $p$ are over primes. The formula includes moduli with arbitrary powers of two.
+
+\lead{Proof.} Count roots by \eqref{fi:characters} and use $\chi_d(c^{-1})=\chi_d(c)$. The principal sum over $u\in G_D$ of the representatives $u/D$ in $(0,1)$ is $\ph(D)/2$ by reflection. The centered weight $u/D-1/2$ cancels against every even character. For a negative fundamental discriminant the finite class-number formula is
+\[
+            \sum_{j=1}^{|d|}\chi_d(j)B_1(j/|d|)=-h^*(d),
+\]
+as recalled in [3, p.~6] from [4]. Repetition up to any multiple $m$ of $|d|$, with weight $B_1(j/m)$, leaves this sum unchanged. Indeed summing over the lifts of each residue gives $B_1(j/|d|)$ by the linear formula for $B_1$. Terms at multiples of $|d|$ have zero weight from the character. Inclusion-exclusion over the extra primes of $D$ gives the product in \eqref{fi:unit}. \hfill$\square$
+
+By Theorem 1 the full first moment is therefore
+\begin{equation}
+ S_N(c)=\sum_{k=0}^{N-1}\fr{ck^2/N}
+        =\sum_{\substack{D\mid N,\ D>1\\D\ {\rm admissible}}}
+                     \sq(N/D)\UU_D(cg^{-1}).                \label{fi:valuation}
+\end{equation}
+The factor $g$ is formed separately for each $D$. It accounts for primes missing from the reduced denominator.
+\newpage
+\pdfbookmark[1]{2. Collecting by conductor}{fib.5}
+\heading{2\quad Collecting by conductor}
+Write $U_x(j)=1+x+\cdots+x^{j-1}$ for $j\ge1$, and $U_x(0)=0$. For $d\in\FF(N)$ put $m=N/|d|$ and
+\begin{equation}
+       C_1(N,d)=\prod_{p^j\parallel\sq(m)}
+                  \big(U_p(j+1)-\chi_d(p)U_p(j)\big).        \label{fi:c1}
+\end{equation}
+Every coefficient is positive. The product is one when $\sq(m)=1$.
+
+\lead{Theorem 2.} For every $N\ge1$ and $c\in G_N$,
+\begin{equation}
+ \boxed{\displaystyle S_N(c)=\frac{N-\sq(N)}{2}
+            -\sum_{\substack{d\in\FF(N)\\d<0}}
+                    \chi_d(c)h^*(d) C_1(N,d).}              \label{fi:class}
+\end{equation}
+The coefficient at $c=1$ can also be obtained from Sil's identity [4] and the order class-number formula, as in [5, p.~3]. We derive the whole dependence on $c$ using the valuations in \eqref{fi:valuation}.
+
+The principal part in \eqref{fi:unit} counts half the entries away from zero, by Theorem 1. Fix $d<0$ with $|d|\mid N$ and consider only admissible $D$ divisible by $|d|$. For $p^e\parallel N$ put $f=v_p(D)$, $\delta=v_p(|d|)$ and $\chi=\chi_d(p)$. Positive $f$ requires $e-f$ even. The factors of $\sq(q)$, of $\chi_d(g)$ and of the last product in \eqref{fi:unit} separate over primes.
+
+If $\delta>0$, then $\chi=0$ and $f=e-2i\ge\delta$ gives local weight $p^i$. The sum is $U_p(1+\fl{(e-\delta)/2})$, exactly the local factor of \eqref{fi:c1} with a missing factor read as one.
+
+If $\delta=0$, the choice $f=0$ contributes $p^{\fl{e/2}}\chi^e$. The choices $f=e-2i>0$ contribute $p^i(1-\chi)$. With $k=\fl{e/2}$ the sum is
+\[
+ p^k\chi^e+(1-\chi)U_p(\cl{e/2})=U_p(k+1)-\chi U_p(k)
+\]
+for either parity of $e$. Multiplication proves the formula. \hfill$\square$
+\newpage
+\heading{Three odd primes and an even example}
+\lead{The odd subsets that contribute.} For an odd modulus $N=\prod_{i=1}^k p_i^{e_i}$ the negative fundamental discriminants in \eqref{fi:class} are exactly $-u$ with $u$ a product of a subset containing an odd number of primes congruent to three modulo four. In particular if $p,q,\ell$ are distinct and all three are $3\bmod4$, the list is
+\[
+                         -p,\quad -q,\quad -\ell,\quad -pq\ell.
+\]
+For $N=p^\alpha q^\nu\ell^\gamma$ the coefficient of $h^*(-p)$ before the outside minus sign is
+\begin{align*}
+ &\chi_{-p}(c)\,U_p(\cl{\alpha/2})\\
+ &\quad{}\times\big(U_q(j+1)-\chi_{-p}(q)U_q(j)\big)
+            \big(U_\ell(k+1)-\chi_{-p}(\ell)U_\ell(k)\big),
+\end{align*}
+where $j=\fl{\nu/2}$, $k=\fl{\gamma/2}$. The other single prime coefficients follow by permutation. The last coefficient is
+\[
+     \chi_{-pq\ell}(c)\,U_p(\cl{\alpha/2})U_q(\cl{\nu/2})U_\ell(\cl{\gamma/2}).
+\]
+This last character is necessary even at three distinct primes of exponent one.
+
+\lead{The even example on page 1.} For $N=72=2^3 3^2$, the admissible denominators are $1,2,8,9,18,72$. The negative fundamental discriminants dividing $72$ in absolute value are $-3,-4,-8,-24$. Formula \eqref{fi:class} gives
+\begin{align*}
+ S_{72}(c)=33
+    &-4\chi_{-3}(c)/3-5\chi_{-4}(c)/2\\
+    &-3\chi_{-8}(c)-2\chi_{-24}(c).
+\end{align*}
+Indeed $h^*(-8)=1$, $h^*(-24)=2$, and the first two special weights remain visible. At $c=1$ this gives $145/6$, also obtained by summing the fractions with their multiplicities on page 1.
+\newpage
+\pdfbookmark[1]{3. All Bernoulli orders and their signs}{fib.7}
+\heading{3\quad All Bernoulli orders and their signs}
+Use $B_1(x)=x-1/2$ and for every integer $r\ge1$ put
+\[
+ M_r(N;c)=\sum_{k=0}^{N-1}B_r\big(\fr{ck^2/N}\big),\qquad
+ E_r(N;c)=M_r(N;c)+\one_{r=1}\frac{\sq(N)}2.
+\]
+Thus $E_1=S_N(c)-(N-\sq(N))/2$. The endpoint correction is defined as written, even for a nonunit. In that case $l=(c,N)$ gives $M_r(N;c)=lM_r(N/l;c/l)$, hence
+\[
+       E_1(N;c)=lE_1(N/l;c/l)+\frac{\sq(N)-l\sq(N/l)}2.
+\]
+From here on $c$ is again a unit.
+
+For $d\in\FF(N)$ and $m=N/|d|$ define
+\begin{align*}
+ A_r(d)&=\sum_{j=1}^{|d|}\chi_d(j)B_r(j/|d|),\\
+ C_r(N,d)&=m^{1-r}\!\!\prod_{p^j\parallel\sq(m)}
+       \big(U_{p^{2r-1}}(j+1)-\chi_d(p)p^{r-1}U_{p^{2r-1}}(j)\big).
+\end{align*}
+Set $\FF_r(N)=\{d\in\FF(N):\sgn(d)=(-1)^r\}$. For $r=1$ this notation gives \eqref{fi:c1} and $A_1(d)=-h^*(d)$ on the indicated set.
+
+\lead{Theorem 3.} We have the expansion
+\begin{equation}
+         \boxed{E_r(N;c)=\sum_{d\in\FF_r(N)}
+                          \chi_d(c) A_r(d) C_r(N,d).}        \label{fi:all}
+\end{equation}
+All coefficients $A_r(d)C_r(N,d)$ occurring in it are nonzero with the same sign $(-1)^{\fl{r/2}+1}$. In particular
+\begin{equation}
+                         |E_r(N;c)|\le |E_r(N;1)|.           \label{fi:max}
+\end{equation}
+The normalization in \eqref{fi:max} at $r=1$ matters. The comparison is for deviation from $(N-\sq(N))/2$.
+\newpage
+\heading{The primitive value in each coefficient}
+\lead{Proof of Theorem 3.} Theorem 2 deals with $r=1$. For $r\ge2$ use the Fourier expansion in [3, pp.~2--5], with $s=(-1)^r$. In the frequency $h$ put $t=(h,N)$, $u=h/t$ and $n=N/t$. With $e(x)=\exp(2\pi i x)$ we have
+\[
+                  \sum_{k\bmod N}e(chk^2/N)
+                       =t\sum_{k\bmod n}e(cuk^2/n).
+\]
+The real component for even $r$ and the imaginary component for odd $r$ vanish unless $sn\equiv0,1\bmod4$. In that case the component of the inner sum is $\sqrt n\,\chi_{sn}(cu)$, since $(cu,n)=1$.
+
+Write $sn=df^2$ with $d$ fundamental. Then $\chi_{sn}(c)=\chi_d(c)$, as $c$ is coprime to $n$. Relative to the untwisted formula every term with this primitive discriminant is therefore multiplied by the same $\chi_d(c)$. The Fourier series is absolutely convergent. By [3, equation (8)] the coefficient after collecting these terms is
+\begin{align*}
+  &A_r(d)\sum_{f^2\mid m}
+       (m/f^2)^{1-r}f\prod_{p\mid f}(1-\chi_d(p)p^{-r})\\
+  &\quad=A_r(d)m^{1-r}\prod_{p^j\parallel\sq(m)}
+       \left(1+(1-\chi_d(p)p^{-r})\sum_{i=1}^j p^{(2r-1)i}\right).
+\end{align*}
+The local factors are positive and equal those in $C_r(N,d)$. Finally the primitive evaluation is
+\[
+ A_r(d)=(-1)^{\fl{r/2}+1}\frac{2r!}{(2\pi)^r}
+                 \sqrt{|d|}\,L(r,\chi_d).
+\]
+Positivity of the Euler product proves the sign assertion, including $d=1$ at even orders. The triangle inequality gives \eqref{fi:max}. \hfill$\square$
+
+As a check, when $N$ is squarefree the product in $C_r$ is empty and $C_r(N,d)=(N/|d|)^{1-r}$. At odd squarefree $N$ the first-order sum reduces to the discriminants $-u$ with $u\mid N$ and $u\equiv3\bmod4$.
+\newpage
+\heading{All cases of equality}
+\lead{Theorem 4.} If $r$ is even, equality in \eqref{fi:max} holds exactly when
+\begin{equation}
+                   c\in G_N^2\cup(-G_N^2).                  \label{fi:signed}
+\end{equation}
+The same holds for odd $r$ if $-1\notin G_N^2$. If $-1\in G_N^2$ and $r$ is odd, every $E_r(N;c)$ is zero.
+
+In \eqref{fi:signed} the actual values are $E_r(N;u^2)=E_r(N;1)$ and $E_r(N;-u^2)=(-1)^r E_r(N;1)$. Thus the extremizing classes are common to all nonzero orders. The exceptional condition $-1\in G_N^2$ is equivalent to $4\nmid N$ with every odd prime divisor congruent to one modulo four.
+
+\lead{Proof.} Let $V=G_N/G_N^2$ and write $z$ for the image of $-1$. This is a finite vector space over the field with two elements, written multiplicatively. By page 3 the characters of $V$ are precisely $\chi_d$ for $d\in\FF(N)$, with $\chi_d(z)=\sgn(d)$.
+
+For even orders the expansion includes exactly the characters with $\chi(z)=1$. Its coefficients all have one sign and none is zero. Since the principal character is present, equality forces every such character to take value one at the image of $c$. Their common kernel is the subgroup generated by $z$. Indeed in the quotient by that subgroup every nonidentity vector is separated from the identity by a linear functional. This proves \eqref{fi:signed}.
+
+For odd orders and nonidentity $z$, the characters with $\chi(z)=-1$ form a coset of the preceding group of characters. Equality requires that all take the same value at $c$. Dividing by one chosen character recovers the even condition. If $z$ is the identity there are no odd characters. Substituting the resulting classes in \eqref{fi:all} gives the actual values. Finally the unit root counts at $-1$ on page 3 give the local criterion. \hfill$\square$
+
+For $N=1,2$ the group is trivial. These two cases are included, with all corrected odd sums zero.
+\newpage
+\heading{Recovery from the multipliers}
+Fix $N,r$, write $a_d=A_r(d)C_r(N,d)$ and let $V=G_N/G_N^2$. We can evaluate $E_r(N;c)$ on $V$ without choosing a preferred lift of $c$. The square classes give the inversion
+\begin{equation}
+      a_d=\frac1{|V|}\sum_{c\in V}\chi_d(c)E_r(N;c)
+                         \qquad(d\in\FF_r(N)).              \label{fi:inverse}
+\end{equation}
+For $r=1$ this recovers all the fundamental class numbers in \eqref{fi:class} at a single modulus. It requires only one twist in each class, or one per pair $\{c,-c\}$ when these classes differ. Indeed both factors on the right have the same parity under negation. This describes data requirements for this transform. It does not imply that direct evaluation of the twists is the fastest algorithm.
+
+\lead{Second moments.} Orthogonality in \eqref{fi:all} also yields, for $u\in G_N$,
+\begin{equation}
+ \frac1{\ph(N)}\sum_{c\in G_N} E_r(N;c)E_r(N;uc)
+                    =\sum_{d\in\FF_r(N)}\chi_d(u)a_d^2.     \label{fi:second}
+\end{equation}
+The mean square is the case $u=1$. For two orders of opposite parity the corresponding average is zero, since the sets of characters are disjoint. Both \eqref{fi:inverse} and \eqref{fi:second} follow by multiplying out the finite sums. A nontrivial character sums to zero by multiplying its argument by an element where its value is $-1$.
+
+\lead{Rank.} Let $\epsilon_r=(-1)^{\fl{r/2}+1}$. The real symmetric matrix
+\[
+                  \big(\epsilon_r E_r(N;uv^{-1})\big)_{u,v\in V}
+\]
+is positive semidefinite of rank $|\FF_r(N)|$. Each character vector with index $d\in\FF_r(N)$ is an eigenvector of eigenvalue $|V||a_d|$, and the other character vectors have eigenvalue zero. This is immediate from the same orthogonality and the common sign. In particular, when $-1$ is a nonsquare the rank is exactly $|V|/2$ for every order.
+\newpage
+\pdfbookmark[1]{4. Effective first-order bounds}{fib.11}
+\heading{4\quad Effective first-order bounds}
+Write $S_N=S_N(1)$, $d_N=\sq(N)$ and
+\[
+   H(N)=\sum_{\substack{u\mid N\\u\equiv0,3\ (4)}}h^*(-u),\quad
+   \Sigma(N)=\sum_{t\mid N}t^{-1/2},\quad
+   W(N)=\sum_{p\mid N}p^{-1/2}.
+\]
+Here $H$ uses all eligible discriminants, including those of nonmaximal orders. We use Sil's formula [4] and the class-number evaluation in [3, p.~6],
+\begin{equation}
+ S_N=\frac{N-d_N}{2}-H(N),\qquad
+ \frac{\pi H(N)}{\sqrt N}
+     =\sum_{\substack{t\mid N\\N/t\equiv0,3\ (4)}}
+                t^{-1/2} L(1,\chi_{-N/t}).                  \label{fi:L}
+\end{equation}
+
+\lead{Proposition 5.} For every unit $c$,
+\begin{equation}
+   |S_N(c)-N/2|\le d_N/2+H(N)
+       \le\frac{d_N}2+\frac{\sqrt N}\pi (2+\log N)\Sigma(N). \label{fi:upper}
+\end{equation}
+The first bound is attained at $c=1$. For a nonprincipal character modulo $u$ we have $|L(1,\chi)|\le2+\log u$. Indeed the sum through $u$ has absolute value at most $1+\log u$. Partial sums starting just after $u$ are bounded by $u$ by periodicity and cancellation. Partial summation bounds the remaining series by one. Combine this with \eqref{fi:L} and Theorem 3.
+
+If $N$ has at most $k$ distinct prime factors and $p_i$ is the $i$th prime, then
+\[
+    \Sigma(N)\le\prod_{p\mid N}(1-p^{-1/2})^{-1}
+                 \le\prod_{i=1}^k(1-p_i^{-1/2})^{-1}.
+\]
+This gives the uniform bound $O_k(\sqrt N\log(2N))$ in [1, Task 4], with an explicit constant and the actual prime-factor bound available before that simplification. For squarefree $N$ one can replace the first product by $\prod_{p\mid N}(1+p^{-1/2})$.
+\newpage
+\heading{From square residues to the quarter sum}
+For $s=N\bmod4$, define
+\[
+ f(N)=\sum_{j=1}^{\fl{N/4}}\fl{\sqrt{jN}}-\frac{N^2-1}{12},
+       \qquad \Delta(N)=f(N)-\frac{(1-s)N}{8}.
+\]
+The full endpoint calculation [5, Theorem 4] simplifies to
+\begin{equation}
+                  4\Delta(N)=d_N-2H(N)-\one_{s=1\ {\rm or}\ 2}.
+                                                               \label{fi:error}
+\end{equation}
+In particular, if $N$ is odd and squarefree, put $\delta(N)=\one_{N\equiv3\ (4)}$. Then
+\begin{equation}
+ 0\le\frac{1-N}{4}\delta(N)-f(N)
+    =\frac{H(N)}2
+    \le\frac{\sqrt N}{2\pi}
+         \sum_{\substack{t\mid N\\ N/t\equiv3\ (4)}}
+                   \frac{2+\log(N/t)}{\sqrt t}.             \label{fi:oddb}
+\end{equation}
+This proves the effective deviation bound for [2, Task 3] and retains the dependence on all eligible divisors. The right side is at most
+\[
+       \frac{\sqrt N}{2\pi}(2+\log N)
+                             \prod_{p\mid N}(1+p^{-1/2}).
+\]
+Equality at zero on the left occurs exactly when every prime divisor is one modulo four.
+
+\lead{Uniform convergence for all moduli.} For fixed $\eps>0$ the product $\prod_{p\mid N}(1-p^{-1/2})^{-1}$ is at most $C_\eps N^\eps$. For example, take the product over the finitely many primes where $(1-p^{-1/2})^{-1}>p^\eps$ as $C_\eps$. Using \eqref{fi:upper} with a smaller exponent proves
+\[
+        \left|\frac{S_N}N-\frac12\right|
+               +\frac{|\Delta(N)|}N\ll_\eps N^{-1/2+\eps}.
+\]
+The next results determine the extra factor on the scale below $N^\eps$. They also show why the exponent $1/2$ by itself does not give a uniform bound with a constant.
+\newpage
+\heading{A comparison valid at every modulus}
+Put
+\[
+ U(N)=\sum_{\substack{p\mid N\\p\equiv3\ (4)}}p^{-1/2},\qquad
+ \eta(N)=
+ \begin{cases}
+   1&4\mid N\text{ or the odd part of }N\text{ is }3\bmod4,\\
+   \min(1,U(N))&\text{otherwise}.
+ \end{cases}
+\]
+The second case includes integers with no eligible discriminants. Consider any of the four nonnegative quantities
+\begin{equation}
+ R(N)\in\left\{\frac{H(N)}{\sqrt N},\
+       \frac{N/2-S_N}{\sqrt N},\
+       \frac{|\Delta(N)|}{\sqrt N},\
+       \frac{\max(0,-\Delta(N))}{\sqrt N}\right\}.           \label{fi:R}
+\end{equation}
+
+\lead{Theorem 6.} Uniformly for positive integers $N$,
+\begin{equation}
+        \log(1+R(N))
+          =\log\big(1+\eta(N)e^{W(N)}\big)+O(\log\log(3N)).
+                                                               \label{fi:compare}
+\end{equation}
+In particular the left side is at most $W(N)+O(\log\log(3N))$. For any fixed prime $p_0\equiv3\bmod4$, it equals $W(N)+O_{p_0}(\log\log(3N))$ on multiples of $p_0$.
+
+The comparison for $H$ when $N\equiv3\bmod4$ is in [6, Theorem 2]. We give the argument with the eligibility factor to treat the other cases. By \eqref{fi:L} and \eqref{fi:error}, each quantity in \eqref{fi:R} differs by a bounded amount from a fixed positive multiple of $H(N)/\sqrt N$. This changes the logarithm with one added by at most a constant.
+
+Let $T_N$ denote the sum of the weights $t^{-1/2}$ in \eqref{fi:L}, without the $L$-values. We will show that
+\begin{equation}
+ T_N\asymp\eta(N)\Sigma(N),\qquad
+ \log(1+H(N)/\sqrt N)=\log(1+T_N)+O(\log\log(3N)).          \label{fi:eligible}
+\end{equation}
+The comparison of the weights includes $T_N=\eta(N)=0$.
+\newpage
+\heading{The share of eligible divisors}
+Write $N=2^b M$ with $M$ odd. The factor from powers of two in $\Sigma(N)$ lies between one and $(1-2^{-1/2})^{-1}$. If $b\ge2$, every odd $t\mid N$ is eligible and $T_N\asymp\Sigma(N)$. Suppose now $b=0$ or $1$. Then an eligible $t$ is exactly $2^b u$ where $u\mid M$ and $M/u\equiv3\bmod4$.
+
+Let $\chi_4$ be the nonprincipal character modulo four. Under probability proportional to $u^{-1/2}$ on divisors of $M$, the mean of $\chi_4(u)$ is
+\[
+ P=\prod_{\substack{p^e\parallel M\\p\equiv3\ (4)}}
+       \frac{1-x+x^2-\cdots+(-x)^e}
+            {1+x+\cdots+x^e},\qquad x=p^{-1/2}.
+\]
+Each factor is positive, even when $e$ is odd. If $M\equiv3\bmod4$ the eligible fraction is $(1+P)/2\ge1/2$. Otherwise it is $(1-P)/2$.
+
+In the latter case let $P_p$ be the factor at $p$. Its deficit $1-P_p$ is twice the sum of odd powers through $e$ divided by the ordinary geometric sum. Since $0<x\le1/\sqrt3$ we have
+\[
+           2x(1-x)\le1-P_p\le2x/(1-x^2).
+\]
+Thus $1-P\le\min(1,\sum_p(1-P_p))$ and $1-P\ge1-\exp(-\sum_p(1-P_p))$ give $1-P\asymp\min(1,U(N))$. This proves the first estimate of \eqref{fi:eligible}.
+
+Finally each prime dividing $N$ contributes $p^{-1/2}+O(1/p)$ to $\log\Sigma(N)$, uniformly in the exponent. The elementary estimate for the prime harmonic sum, also obtained by partial summation from [7], gives
+\begin{equation}
+                     \log\Sigma(N)=W(N)+O(\log\log(3N)).
+                                                               \label{fi:sigma}
+\end{equation}
+This separates an obstruction at primes congruent to three from the contribution of the whole prime support.
+\newpage
+\heading{Controlling the class-number factors}
+We recall the elementary exceptional-character argument from [6, pp.~8--9]. For sufficiently large $Q$, at most one primitive nonprincipal real character of conductor at most $Q$ has $L(1,\chi)\le(\log Q)^{-4}$. The values at one are nonnegative by continuity from $t>1$. We use only negative fundamental discriminants, where the class-number formula gives strict positivity.
+
+Suppose two distinct such primitive characters $\chi_1,\chi_2$ occur. Their product is nonprincipal by uniqueness of primitive induction. For nonprincipal characters of modulus at most $Q^2$, partial summation as on page 11 gives $|L(t,\chi)|\ll\log Q$ and $|L'(t,\chi)|\ll\log^2 Q$ for $1\le t\le2$. For the derivative use the weight $x^{-t}\log x$. At $t=1+(\log Q)^{-6}$ this implies
+\[
+  1\le\zeta(t)L(t,\chi_1)L(t,\chi_2)L(t,\chi_1\chi_2)
+                      \ll(\log Q)^{6-8+1}.
+\]
+For the lower bound, at each prime pair the negative entries among $1,a,b,ab$ with positive ones, where $a,b$ are the local character values. Each pair gives a positive geometric series in $p^{-2t}$. The displayed bounds contradict each other for large $Q$.
+
+Apply this with $Q=N$. If $-u$ is the possible exceptional primitive discriminant in \eqref{fi:L}, its entire family has total weight
+\[
+       \sum_{j^2\mid N/u}\frac{j}{\sqrt{N/u}}
+                 \le\sum_{j\mid\sq(N/u)}\frac1j\le1+\log N .
+\]
+For every other term the loss from removing Euler factors is at most
+\[
+ \prod_{p\mid N}(1-1/p)^{-1}\le\zeta(2)\sum_{d\mid N}1/d\ll\log(3N).
+\]
+
+If $T_N>2(1+\log N)$, this leaves $H(N)/\sqrt N\gg T_N/(\log N)^5$. Otherwise $\log(1+T_N)=O(\log\log(3N))$. The upper bound follows in either case from \eqref{fi:L} and the period bound on page 11. This proves \eqref{fi:eligible}, and \eqref{fi:sigma} now proves Theorem 6. \hfill$\square$
+\newpage
+\pdfbookmark[1]{5. Sharp maximum in a progression}{fib.16}
+\heading{5\quad Sharp maximum in a progression}
+Fix integers $m\ge1$ and $u$, and put $g=(u,m)$. Let $\mathcal N_X$ consist of the positive $N\le X$ with $N\equiv u\bmod m$. One may impose either or both of the following extra restrictions.
+\begin{itemize}
+ \item Require $X/2<N\le X$.
+ \item Require $N$ squarefree, provided $g$ is squarefree.
+\end{itemize}
+If $g$ has a square factor greater than one, the squarefree sample is empty. For a prime cutoff $y$ put
+\[
+                        P(y)=\sum_{p\le y}\frac1{\sqrt p}.
+\]
+
+\lead{Theorem 7.} For every choice of $R$ in \eqref{fi:R} and every fixed $A>0$, with $y=\log X$,
+\begin{equation}
+ \max_{N\in\mathcal N_X}\log(1+R(N))
+       =P(y)+O_{A,m}\left(\frac{\sqrt y}{(\log y)^A}\right)
+       \sim\frac{2\sqrt y}{\log y}.                         \label{fi:extreme}
+\end{equation}
+The prime number theorem [7] permits replacing $P(y)$ by $\int_2^y \dd t/(\sqrt t\log t)$ to the same precision. In particular on every such sample there are errors larger than $\sqrt N$ times any fixed power of $\log N$. Here the number of distinct prime factors is allowed to grow with the modulus.
+
+\lead{Proof.} Write $L=\log y$. For an upper bound, Theorem 6 reduces the question to maximizing $W(N)$ under $\sum_{p\mid N}\log p\le y$. An initial segment of primes is optimal since smaller primes cost less and contribute more. By the prime number theorem with arbitrary fixed logarithmic saving, the total cost through $y(1+L^{-A-1})$ exceeds $y$. The extra contribution to $P(y)$ up to this cutoff is $O_A(\sqrt y/L^{A+2})$. This proves the upper bound after absorbing the $O(L)$ error in Theorem 6.
+\newpage
+\heading{Placing the modulus in the required class}
+For the lower bound put $v=y(1-L^{-A-1})$ and
+\[
+                D_0=g\prod_{\substack{p\le v\\p\nmid m}}p.
+\]
+By [7] the prime cost is $v+O_{A,m}(y/L^{A+2})$. Thus $U=X/D_0$ has $\log U\sim y/L^{A+1}$. Choose a prime $\ell\in(U/2,U]$ with
+\begin{equation}
+              \ell\equiv (u/g)(D_0/g)^{-1}\pmod{m/g}.
+                                                               \label{fi:cofactor}
+\end{equation}
+The class is reduced, since both factors are units modulo $m/g$. At modulus one there is no restriction. Such primes exist by the prime number theorem in fixed progressions, and they exceed $2y$ for large $y$.
+
+Now $N=D_0\ell$ is in the required progression and the upper half of the interval. It is squarefree if $g$ is squarefree. Choose once and for all a prime $p_0\equiv3\bmod4$ not dividing $m$. It divides $D_0$ eventually. Thus Theorem 6 gives
+\[
+ \log(1+R(N))=W(N)+O_m(L)
+    \ \ge\ P(v)-O_m(L)=P(y)-O_{A,m}(\sqrt y/L^A).
+\]
+The omitted primes dividing $m$ cost a bounded amount. This proves \eqref{fi:extreme}. \hfill$\square$
+
+\lead{The sharp rate in the first-moment limit.} For [10, Task 2], in the same samples,
+\[
+ \max_{N\in\mathcal N_X}\frac{N/2-S_N}{\sqrt N}
+  =\exp\left((2+o(1))\frac{\sqrt{\log X}}{\log\log X}\right).
+\]
+For the upper half of the interval, division by $\sqrt N$ turns the display into the corresponding maximum of $|S_N/N-1/2|$ with an additional factor $X^{-1/2}$ outside the exponential. The constant factor between one and $\sqrt2$ is absorbed by the $o(1)$. The same holds for $|\Delta(N)|/N$. At growing normalized absolute errors the sign of $\Delta(N)$ is negative by \eqref{fi:error}.
+\newpage
+\heading{How often large errors occur}
+We now vary the prime cutoff $y$ independently of $X$. Take $y\to\infty$ and put
+\[
+ L=\log y,\quad b=y/L^2,\quad T=(\log X-y)/b,\quad
+             C=\frac{\pi^2}3.
+\]
+Assume $T\ge L^{-B}$ and $\log X\le y^K$ with fixed $B>0$, $K>1$. Use the uniform distribution on any sample $\mathcal N_X$ defined on page 16. For any of the quantities $R$ in \eqref{fi:R} consider
+\[
+             \mathcal A=\{\log(1+R(N))\ge P(y)\}.
+\]
+One may use the strict inequality, require several of these conditions together, or perturb each threshold by $O_M(\sqrt y/L^M)$ for every fixed $M$.
+
+\lead{Theorem 8.} If $T\to\tau\in(0,\infty]$, then
+\begin{equation}
+   \log\Prob(\mathcal A)=-y+b\Lambda(\tau)+o(b),\qquad
+   \Lambda(\tau)=\begin{cases}
+       2\sqrt{C\tau}-\tau&\tau<C,\\
+       C&\tau\ge C .
+   \end{cases}                                             \label{fi:count}
+\end{equation}
+For the full range of $T$, including decreasing windows, one has for every fixed $A>0$
+\begin{equation}
+                  \log\Prob(\mathcal A)
+                      =-y+b M_L(T)+O(y/L^A),                \label{fi:high}
+\end{equation}
+where $M_L$ is the two-parameter minimum of [3, equations (41)--(42)] at $a=1/2$. In particular if $T\to0$, the log of the count is
+\[
+              2b\sqrt{CT}\left(1-\frac1L+O(L^{-2})\right).
+\]
+All constants and the onset of the estimates may depend on the fixed progression, the indicated fixed parameters and the threshold family. The progression modulus does not grow with $X$.
+
+This transfers the estimates of \Mo{} to the first moment in finite samples. The proof uses the two sides of Theorem 6 on different sets of integers.
+\newpage
+\heading{The primes dividing a large-error modulus}
+\lead{Theorem 9.} If $T\to\tau\in(0,\infty]$, put $c_*=\max(1,\sqrt{C/\tau})$ with $C/\infty=0$. Conditional on $\mathcal A$, for a fixed bounded interval $J$ of positive length, the fraction of primes with
+\[
+                     t_p=(p/y-1)L\in J
+\]
+that divide $N$ converges in probability to
+\[
+                    \frac1{|J|}\int_J \frac{\dd t}{1+\exp(c_*t/2)} .
+\]
+Deviations by any fixed tolerance have probability exponentially small in $b$. More generally the measures $\mu_y=b^{-1}\sum_{p\mid N}\delta_{t_p}$ satisfy the conditional large deviation principle of [3, Theorem 7] with $a=1/2$. The speed is $b$, the reference density is $(1+\exp(t/2))^{-1}$, and both the balance and energy constraints in that theorem apply.
+
+\lead{Proof of Theorems 8 and 9.} We check the counting argument for [3, Proposition 8 and Theorem 10] with the additional arithmetic restrictions. Set $z=y^{3/4}$, and use the centered score
+\[
+       Y(U)=\sqrt y\sum_{z<p\le U}
+                       \frac{\one_{p\mid N}-\one_{p\le y}}{\sqrt p}.
+\]
+For the upper bound, losses from missing primes through $z$ can be discarded. Theorem 6 gives
+\[
+           \log(1+R(N))\le P(y)+Y(\infty)/\sqrt y+O_K(L).
+\]
+Here $\log\log(3N)\le K L+O(1)$ by the upper bound on $X$. Thus the event implies $Y(\infty)\ge-y/L^M$ for every fixed $M$ and all sufficiently large $y$, also with the permitted perturbations.
+
+We may bound the weighted count from above by the count on all positive integers through $X$, using the same nonnegative weight. The change of denominator costs $O_m(\log\log X)$ in the logarithm. Indeed $N=g\ell$ with $\ell$ a prime in the required reduced class modulo $m/g$ and $X/(2g)<\ell\le X/g$ gives $\gg_m X/\log X$ members of the sample.
+\newpage
+\heading{Realizing the lower bound with squarefree integers}
+The lower construction in [3, pp.~23--25, 31, 41] gives patterns of selected primes in $(z,2y]$ with product $P$ and score $Y(2y)>y/L^M$ for a sufficiently large fixed $M$. It leaves a margin $\log X-\log P\gg bL^{-D}$ for some fixed $D$. Here $D$ can depend on the requested precision. The weighted formula with tests uses $T\to\tau>0$ or infinity, for which a fixed positive multiple of $b$ suffices.
+
+To realize the patterns we replace the small-prime divisibility condition in [3] by the following construction. Set
+\[
+ D_0=g\prod_{\substack{p\le z\\p\nmid m}}p,\qquad
+ U=X/(D_0P),\qquad N=D_0P\ell.
+\]
+Take $\ell$ prime in $(U/2,U]$ in the residue class \eqref{fi:cofactor} with $D_0$ there replaced by $D_0P$. We have $\log D_0=O_m(z)$ and $\log U\gg bL^{-D}$. Thus $\ell>2y$, and there are $\gg_m U/\log U$ choices uniformly over the patterns. Every resulting integer is in the sample, with exactly the chosen block pattern. In particular it is squarefree if $g$ is squarefree.
+
+As $p_0\mid D_0$ for large $y$, Theorem 6 gives
+\[
+         \log(1+R(N))\ge P(y)+Y(2y)/\sqrt y-O_{m,K}(L).
+\]
+Only the fixed primes dividing $m$ can be missing up to $z$. The margin in the score absorbs all the errors, including threshold perturbations. This proves membership even with strict inequalities.
+
+Each pattern has probability $\gg_m1/(D_0P\log U)$ in our sample. Its Haar probability in the block is at most $1/P$. Thus the cost of the comparison is $O_{m,K}(z+L)$ in the logarithm, smaller than $y/L^A$ for every fixed $A$. The patterns are disjoint. The weight $\exp(b\int h\,\dd\mu_y)$ for any fixed continuous compactly supported $h$ depends only on this block. The weighted count of [3, Proposition 6] and the scalar estimate of [3, Theorem 10] follow, giving both theorems. \hfill$\square$
+\newpage
+\pdfbookmark[1]{6. Computing the class number}{fib.21}
+\heading{6\quad Computing the class number}
+For [2, Task 5] take an odd squarefree $n\equiv3\bmod4$. We seek $h^*(-n)$, which equals the class number for $n>3$. When $n\equiv1\bmod4$ the left side of the inversion in [2] is defined to be zero. The following comparison concerns exact evaluation in the nonzero case.
+
+\lead{Two inversions.} Write $\tau(n)$ and $\sigma(n)$ for the number and sum of positive divisors. With $\delta$ as on page 12 and $\mu$ the M\"obius function, \eqref{fi:oddb} gives
+\begin{equation}
+ h^*(-n)=\sum_{d\mid n}\mu(n/d)
+       \left(\frac{1-d}{2}\delta(d)-2f(d)\right).             \label{fi:invfloor}
+\end{equation}
+Indeed the expression in parentheses is $H(d)$, a divisor sum whose inversion picks out $h^*(-n)$. Alternatively use $H(d)=(d-1)/2-S_d$ by \eqref{fi:L}.
+
+With all divisors given, direct evaluation of every floor sum in \eqref{fi:invfloor} makes exactly
+\[
+                     \sum_{d\mid n}\fl{d/4}
+                            =\frac{\sigma(n)-2\tau(n)}4
+\]
+integer square-root calls. Divisors pair as $d,n/d$ in opposite odd classes modulo four, so their mean residue modulo four is two. In the second method reflection $j\leftrightarrow d-j$ leaves exactly
+\[
+                      \sum_{d\mid n}\frac{d-1}2
+                            =\frac{\sigma(n)-\tau(n)}2
+\]
+squared-remainder evaluations. These counts refer to the direct loops, without reusing work across different divisors.
+
+Both methods can keep integer accumulators. In the first use $6H(d)$ from \eqref{fi:invfloor}. In the second multiply $H(d)$ by $2n$, so every denominator divides the common scale. All partial sums have $O(\log n)$ bits, since there are at most $n$ divisors and each summand is bounded by a fixed power of $n$.
+\newpage
+\heading{One character sum or an enumeration of forms}
+\lead{The half sum.} Put $\chi=\chi_{-n}$, so on integers this is the Jacobi symbol with denominator $n$. Then
+\begin{equation}
+                  h^*(-n)=\frac{\sum_{1\le j<n/2}\chi(j)}
+                                      {2-\chi(2)}.          \label{fi:half}
+\end{equation}
+Indeed let $B=\sum_{j=1}^{n-1}j\chi(j)=-n h^*(-n)$ by page 4. Doubling permutes the residues, so
+\[
+ B=\chi(2)\left(2B-n\sum_{n/2<j<n}\chi(j)\right)
+   =\chi(2)\left(2B+n\sum_{1\le j<n/2}\chi(j)\right).
+\]
+The second equality uses oddness. This proves \eqref{fi:half}, also at $n=3$ where the denominator is three. The direct loop uses $(n-1)/2$ symbol evaluations and does not need a factorization of $n$.
+
+\lead{Positive definite forms.} By the reduction theorem [8], each proper class has one representative $[a,b,c]$ with
+\[
+          b^2-4ac=-n,\quad -a<b\le a\le c,\qquad
+                         b\ge0\ \text{if }a=c .
+\]
+Primitivity is automatic since any common prime factor of the coefficients would have its square dividing $n$. Also $3a^2\le n$. Set $A=\fl{\sqrt{n/3}}$.
+
+For each $1\le a\le A$ there are exactly $a$ odd integers $b$ in $(-a,a]$. A direct enumeration thus tests $A(A+1)/2$ pairs for integrality of $c=(n+b^2)/(4a)$, followed by the order and tie conditions. At $n=3$ give the single form the weight $1/3$. Else each accepted form contributes one.
+
+The denominator $2-\chi(2)$, the unit count at $-3$ and the tie condition when $a=c$ have different origins. They are needed for the independent methods to agree at the smallest discriminants.
+\newpage
+\heading{Enumerating only the integral candidates}
+For a different implementation write $b=2x+1$. The condition that $c$ be integral becomes
+\begin{equation}
+                x^2+x+(n+1)/4\equiv0\pmod a.                \label{fi:quad}
+\end{equation}
+Each solution modulo $a$ gives exactly one representative with $-a<b\le a$. Let $\nu_n(a)$ be the number of solutions, with $\nu_n(1)=1$. It is multiplicative by the Chinese remainder theorem. For $e\ge1$,
+\[
+ \nu_n(p^e)=
+ \begin{cases}
+  2\one_{n\equiv7\ (8)}&p=2,\\
+  \one_{e=1}&p\text{ odd},\ p\mid n,\\
+  1+\chi_{-n}(p)&p\text{ odd},\ p\nmid n .
+ \end{cases}
+\]
+At two the derivative $2x+1$ is odd and both classes solve the congruence precisely when $8\mid n+1$. At odd primes complete the square. If $p\mid n$, the double root does not lift modulo $p^2$ since $n$ is squarefree. Every other root is simple and lifts uniquely.
+
+\lead{Work after computing the roots.} Enumerate the surviving pairs using the residue lists for each $a$ and test the remaining inequalities. The exact number of candidates is
+\begin{equation}
+             \sum_{a=1}^{A}\nu_n(a)
+                      \le\sum_{a=1}^{A}\tau(a)
+                      \le A(1+\log A).                     \label{fi:work}
+\end{equation}
+The last bound follows by summing $\fl{A/d}$ over $d\le A$. This count excludes the initial construction of the lists.
+
+To construct each composite list, let $p$ be the least prime factor of $a$ and write $a=p^e m$ with $p\nmid m$. For $m>1$ the two lists for $p^e,m$ are already available in increasing order of modulus. Compute one inverse of $p^e$ modulo $m$, then combine each pair of roots using a constant number of integer operations. For $m=1$ and $e>1$ lift the preceding prime-power list. These two operations produce no duplicates.
+\newpage
+\heading{Arithmetic cost of the comparison}
+Consider unit-cost addition, multiplication, division with remainder and comparisons on $O(\log n)$-bit integers, with enough bits for intermediate products. Put $L_n=\log(2n)$. We count a square root by binary search in $O(L_n)$ operations and a Jacobi symbol by the Euclidean algorithm in $O(L_n)$ operations, including powers of two removed in that algorithm.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Method & Main loop count & Arithmetic operations\\
+\midrule
+Floor inversion & $(\sigma(n)-2\tau(n))/4$ & $O(\sigma(n)L_n)$\\
+Residue inversion & $(\sigma(n)-\tau(n))/2$ & $O(\sigma(n))$\\
+Half character sum & $(n-1)/2$ & $O(nL_n)$\\
+Direct reduced forms & $A(A+1)/2$ & $O(n)$\\
+Lists, prime scans & $\sum_{a\le A}\nu_n(a)$ & $O(A L_n+\sum_{p\le A}p)$\\
+Lists, random prime roots & $\sum_{a\le A}\nu_n(a)$ & $O(A L_n)$ expected\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The first two rows permit trial division through $\sqrt n$ and generating the divisor list with its M\"obius signs. These costs are absorbed in the last column. For either list method, a least-prime-factor sieve, extraction of prime powers, lifting and inverses take $O(A L_n)$ operations in total. The combinations and the final candidate tests use \eqref{fi:work}. Storing all lists takes $O(A L_n)$ words.
+
+The deterministic method tests all $p$ residues at each prime $p\le A$, for an additional $\sum_{p\le A}p=O(A^2/\log(2A))$ operations by [7]. Alternatively a standard Las Vegas algorithm for fixed-degree root finding over a prime field [9, Section 3.10] takes $O(\log(2p))$ expected field operations in degree two. In that algorithm each splitting attempt uses a bounded number of polynomial operations and a power with $O(\log p)$ bits in its exponent, with a success probability bounded below. Inversions at fixed degree add $O(\log p)$ word operations per attempt.
+
+Using schoolbook arithmetic, multiplying the last column by $O(L_n^2)$ gives conservative bit-operation bounds. The randomized cost permits independent random bits. The result of every method is exact. The bounds refer to these algorithms and exclude the extra validation steps in the verifier.
+\newpage
+\pdfbookmark[1]{Exact comparisons in small cases}{fib.25}
+\heading{Exact comparisons in small cases}
+Here are the counts from \texttt{check\_fibres.py}. The first three count integer square roots in the inversion, remainder evaluations in its paired variant and Jacobi symbols in the numerator of \eqref{fi:half}. The next two count candidates before and after the integrality test for reduced forms. The last counts the initial residue trials at primes for the deterministic list method.
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{5.1pt}
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+$n$&$h^*(-n)$&Floors&Residues&Symbols&Pairs&Integral&Trials\\
+\midrule
+3&$1/3$&0&1&1&1&1&0\\
+15&2&4&10&7&3&3&2\\
+23&3&5&11&11&3&3&2\\
+231&12&92&188&115&36&13&17\\
+3003&8&1336&2680&1501&496&10&160\\
+10007&77&2501&5003&5003&1653&87&381\\
+15015&96&8048&16112&7507&2485&109&568\\
+65535&112&27856&55720&32767&10878&125&2127\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For example, at $n=65535$ exactly 125 pairs pass the integrality test. The remaining conditions reduce this to 112 forms. Generating the lists requires work in addition to the 125 tests, including 2127 trials at primes. The columns measure different operations and do not give elapsed times.
+
+All five deterministic calculations agree for the 609 squarefree $n\equiv3\bmod4$ through 3000 and for the displayed examples. The two enumerations compare the actual sets of forms. The list method uses a least-prime-factor sieve. Extra checks include testing primitivity, checking for duplicates and computing the count independently by trial division. Only the deterministic methods were run.
+
+\lead{Multipliers.} For every $1\le N\le192$ the same program compares all unit multiples with the valuation and character formulas. For $11\,230$ units and orders one through six there are $67\,380$ comparisons and as many tests of the equality criterion. They include $44\,256$ equality cases. The unshifted mean square in \eqref{fi:second} is checked $1152$ times. There are also $18\,528$ direct checks of reduction by a common factor for $1\le c\le N$.
+\newpage
+\pdfbookmark[1]{The finite count in Lean}{fib.26}
+\heading{The finite count in Lean}
+Here is the precise arithmetic statement behind the admissible case of Theorem 1. For positive $t,g,D$, put $m=gD$, $M=t^2m$ and take nonnegative $c,u$ with $(g,D)=1$ and $(c,M)=1$. Write $C(n;c,v)$ for the number of $x\in\ZZ/n\ZZ$ satisfying $cx^2=v$. Then
+\begin{equation}
+  C(M;c,t^2gu)=t\,C(g;1,0)\,C(D;c,gu).                     \label{fi:formal}
+\end{equation}
+The count applies to arbitrary $u$. In particular it works at $g=1$, at $D=1$ and when some prime of $t$ also divides $g$.
+
+\lead{The lift.} Take representatives $0\le i<t$, $0\le j<m$. The map
+\[
+                       (i,j)\longmapsto t(im+j)
+\]
+is a bijection onto the representatives modulo $M$ divisible by $t$. To invert it, divide the representative by $t$, then take quotient and remainder modulo $m$. Every solution on the left of \eqref{fi:formal} belongs to its image. The unit condition implies $t^2\mid k^2$, hence $t\mid k$. The equation on the image reduces to $cj^2\equiv gu\bmod m$, independently of $i$.
+
+\lead{The product.} The Chinese remainder equivalence converts the condition on $j$ to two equations. Modulo $g$ the right side vanishes, and $c$ cancels. Modulo $D$ the right side remains $gu$. Counting the product of the two solution sets gives \eqref{fi:formal}. When $g=h^2s$ with $s$ squarefree, apply the lift again to $C(g;1,0)$. The only root of zero modulo $s$ is zero. This gives $C(g;1,0)=h$ without a coprimality assumption on $h,s$.
+
+\lead{The obstruction.} Let $q=t^2pv$ with $p$ prime, $p\mid D$ and $p\nmid vu$. If $(c,qD)=1$ and $ck^2\equiv qu\bmod qD$, divide out $t^2$ as above. The equation $cj^2\equiv pvu\bmod pvD$ gives $p\mid j$. Reducing it modulo $p^2$ now gives $p\mid vu$, a contradiction. This covers $v_p(q)=2i+1$ by taking $t=p^i$.
+
+\lead{Scope.} The Lean proofs take the displayed factorizations as input. The accompanying guide lists the checked declarations. The character expansions, limiting estimates and arithmetic costs have written proofs.
+\newpage
+\pdfbookmark[1]{References}{fib.27}
+\heading{References}
+\begin{enumerate}[label={[\arabic*]},leftmargin=2.3em,itemsep=6pt]
+\item Principia Math In Progress, \source{https://github.com/PrincipiaMathOrg/math-solutions/blob/a1b33719539381f690f2658716ce496d796bd7c9/site-backup/mathdb-370786/mathdb-370786-solution.tex}{\emph{Quadratic remainder sums for two primes congruent to three modulo four}}, MathDB 370786 (2026), Tasks 2--4.
+\item Principia Math In Progress, \source{https://github.com/PrincipiaMathOrg/math-solutions/blob/a1b33719539381f690f2658716ce496d796bd7c9/site-backup/mathdb-370788/mathdb-370788-solution.tex}{\emph{A squarefree floor sum and its class-number inversion}}, MathDB 370787 and 370788 (2026), Tasks 2, 3 and 5.
+\item \emph{Extremes and smooth laws for quadratic Bernoulli sums} (2026), companion paper \texttt{Moments.pdf} in the same directory, especially Sections 1 and 4--8.
+\item Sil, \source{https://math.stackexchange.com/a/5141323}{answer to Math Stack Exchange question 4654032} (2026). See TheSil, \source{https://github.com/TheSil/mse_4654032/tree/53060445304b883229d9d3bf3dd05d8b14dfd972}{\emph{Sum of squares modulo n}}, especially the theorem \texttt{SquareResidue.closed\_formula}.
+\item \source{https://github.com/osvo/math-solutions/tree/70fcbe3e0b8006ab48adda10ca7cf115384e9687/mathdb/370785}{\emph{A sharp sign correction for quadratic remainder sums}}, companion note and Lean files for MathDB 370785 (2026), pp.~3 and 7.
+\item \source{https://github.com/osvo/math-solutions/tree/dcc58d55f3cf238700bd496d03c13600c0abd67a/mathdb/357173}{\emph{Class numbers and two square-root sums}}, companion note and finite Lean reductions for MathDB 357173 (2026), Section 4.
+\item Hugh L. Montgomery and Robert C. Vaughan, \emph{Multiplicative Number Theory I. Classical Theory}, Cambridge University Press (2007), \source{https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/15.0_pp_358_396_Primes_in_arithmetic_progressions_II.pdf}{Corollary 11.19}.
+\item Wolfram MathWorld, \source{https://mathworld.wolfram.com/ReducedBinaryQuadraticForm.html}{\emph{Reduced Binary Quadratic Form}}, reduction conditions and uniqueness for positive definite forms under $\mathrm{SL}_2(\ZZ)$.
+\item Andrew V. Sutherland, \source{https://math.mit.edu/classes/18.783/2023/LectureNotes3.pdf}{MIT 18.783, Lecture 3} (Fall 2023), Section 3.10 on root finding in finite fields.
+\item Principia Math In Progress, \source{https://github.com/PrincipiaMathOrg/math-solutions/blob/a1b33719539381f690f2658716ce496d796bd7c9/site-backup/mathdb-370789/mathdb-370789-solution.tex}{\emph{The four limiting values of a square-root floor sum}}, MathDB 370789 (2026), Task 2.
+\end{enumerate}
+
+\lead{Attribution.} The archived notes [1, 2, 10] establish the original results for the floor and remainder sums. We use the complete first-moment identity of [4]. The questions treated here concern extensions, their sharpness, and comparisons of exact computations.
+\end{document}
