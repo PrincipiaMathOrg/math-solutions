@@ -1,0 +1,505 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=26mm,headheight=15pt,headsep=9mm,footskip=13mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=0.95]{sourcesanspro}
+\usepackage{microtype,enumitem,booktabs,fancyhdr,xcolor}
+\definecolor{navy}{HTML}{142E49}
+\definecolor{teal}{HTML}{006B68}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\small\color{teal}\project}
+\fancyhead[R]{\sffamily\small\color{navy}Research note\enspace / \enspace December 2026}
+\fancyfoot[L]{\sffamily\small\color{navy}\shortname}
+\fancyfoot[R]{\sffamily\bfseries\small\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlist{leftmargin=*,itemsep=4pt,topsep=3pt,parsep=0pt}
+\newcommand{\heading}[1]{\par\addvspace{8pt}{\color{navy}\sffamily\bfseries\Large #1\par}\nopagebreak}
+\newcommand{\topline}[1]{{\color{navy}\sffamily\bfseries\fontsize{23}{25}\selectfont #1\par}\vspace{3pt}}
+\newcommand{\lead}[1]{\textcolor{teal}{\sffamily\bfseries #1}\enspace}
+\newcommand{\source}[2]{\href{#1}{#2}}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\fr}[1]{\{#1\}}
+\newcommand{\cl}[1]{\lceil #1\rceil}
+\newcommand{\ds}{\displaystyle}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\project}{PARTITIONS\enspace / \enspace RECIPROCAL NORMS}
+\newcommand{\shortname}{The norm of a partition at fixed perimeter}
+\hypersetup{pdftitle={The norm of a partition at fixed perimeter},pdfsubject={All-order expansion, crossing representation and three transitions}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Geom}{\operatorname{Geom}}
+\newcommand{\Law}{\mathcal L}
+\begin{document}
+\topline{The norm of a partition\\at fixed perimeter}
+For a nonempty partition $\lambda=(\lambda_1,\ldots,\lambda_\ell)$ with parts in decreasing order, let $P=\lambda_1+\ell-1$ and $N=\prod_i\lambda_i$. Consider
+\[
+   W_\beta(n)=\sum_{P=n}N^{-\beta},\qquad W(n)=W_1(n).
+\]
+Lagarias and Sun [1, Appendix A] bounded $W(n)$ between $(e^{-\gamma}+o(1))n$ and $n$. After Theorem A.2 they asked whether both limiting ratios are one. We answer this question and determine the deficit from the upper bound to every order. The convention for an empty partition of perimeter one does not affect $n\ge2$. All formulas here count only nonempty partitions unless stated otherwise.
+
+\lead{Theorem 1.} Write $L=\log n$ and $u=L+\gamma$, with Euler's constant $\gamma$. Then
+\[
+ \boxed{\displaystyle
+ W(n)=n-u+\frac{u+1/2}{n}
+        +\frac{u^2/2+\pi^2/12-5/12}{n^2}
+        +O\left(\frac{L^3}{n^3}\right).}
+\]
+For every fixed integer $J\ge0$ there are computable polynomials $P_j$ such that
+\[
+ W(n)=n-u+\sum_{j=1}^{J}\frac{P_j(L)}{n^j}
+                      +O_J\left(\frac{L^{J+1}}{n^{J+1}}\right),
+ \qquad \deg P_j=j,\qquad [x^j]P_j(x)=1/j.
+\]
+
+\lead{Three scales for powers.} The rest of the paper studies a partition drawn with probability $N^{-\beta}/W_\beta(n)$ at perimeter $n$. Near $\beta=1$ its largest part, divided by $n$, has a family of beta limits. Below one, a first crossing of a sum of independent geometric variables gives the entire partition with vanishing total variation error. Its mass relative to the unrestricted product changes regime at $\beta=1/2$. The fluctuations of its largest part change regime at $\beta=1/3$. We give the limits throughout all three windows of width $1/\log n$.
+\newpage
+\heading{1\quad A beta integral and its continuation}
+Delete a largest part $k$. Each remaining part $j\le k$ increments the perimeter by one and contributes $1/j$. Thus
+\begin{align*}
+ F(z)=\sum_{n\ge1}W(n)z^n
+  &=\sum_{k\ge1}\frac{z^k}{k}\prod_{j=1}^k(1-z/j)^{-1}\\
+  &=\sum_{k\ge1}z^k B(k,1-z)
+    =z\int_0^1\frac{(1-t)^{-z}}{1-zt}\,\dd t .
+\end{align*}
+All interchanges are absolutely convergent on compact subsets of $|z|<1$, as one sees by replacing $z$ by its modulus. With $v=1-t$ and $w=1-z$, subtract the value of the rational factor at $v=0$ to obtain
+\[
+             F(z)=\frac{z}{w^2}
+                    -\frac{z^2}{w}\int_0^1\frac{v^{1-z}}{w+zv}\,\dd v.
+\]
+The integral converges locally uniformly in $\{\Re z<2\}\setminus[1,\infty)$. The denominator is bounded away from zero on each compact subset, uniformly for $v\in[0,1]$. This supplies a continuation past every other point of the unit circle.
+
+For $0<w<1/2$ put $b=w/(1-w)$. In the original integral extend the interval $0<v<1$ to the positive axis, and subtract its tail. Euler's reflection formula yields
+\begin{align*}
+ F(z)&=\int_0^1\frac{v^{w-1}}{v+b}\,\dd v
+      =\frac{\pi b^{w-1}}{\sin(\pi w)}-S(w),&
+ S(w)&=\sum_{j\ge0}\frac{(-b)^j}{j+1-w}.
+\end{align*}
+The series is holomorphic on $|w|<1/3$. Use the principal logarithm of $w$ and the analytic logarithm of $1-w$ vanishing at zero. The identity theorem on the slit disk gives
+\begin{equation}
+ F(z)= w^{-2}A(w)e^{w\log w}-S(w),\qquad
+ A(w)=(1-w)\frac{\pi w}{\sin(\pi w)}e^{-w\log(1-w)}. \label{norm:sing}
+\end{equation}
+In particular $A$ is analytic at zero. Write $A(w)=\sum_{j\ge0}a_jw^j$. The first coefficients are
+\[
+ a_0=1,\quad a_1=-1,\quad a_2=1+\pi^2/6,\quad a_3=-1/2-\pi^2/6.
+\]
+\newpage
+\heading{2\quad Coefficients to arbitrary order}
+Take $m_*=J+2$. On a local sector $|\arg w|\le\pi-\phi$ with $0<\phi<\pi/2$, \eqref{norm:sing} is
+\[
+ \sum_{m=0}^{m_*}w^{m-2}\sum_{i=0}^m\frac{a_{m-i}}{i!}\log^i w
+   -\sum_{j=0}^J [w^j]S(w)\,w^j
+   +O_J\left(|w|^{J+1}(1+|\log w|^{J+3})\right).
+\]
+Here $w\log w$ tends uniformly to zero. The subtracted polynomial has eventually zero coefficients in $z$. The error, meaning the continued function minus the displayed finite sums, has coefficients $O_J(n^{-J-2}(1+L)^{J+3})$. Indeed deform Cauchy's contour in the region of Section 1. Use two segments $w=t e^{\pm i\theta}$, $\pi/2<\theta<\pi-\phi$, from $1/n$ to a fixed small distance, joined near zero by the arc through $w=1/n$. On the segments $|z|^{-n-1}\le C e^{-cnt}$, and on the arc it is bounded. Scale $t$ by $1/n$ and close the far ends outside a circle of radius $1+\delta$ in $z$, for some $\delta>0$. This proves the error bound directly.
+
+For the finite terms, on a fixed neighborhood of $\alpha=m-2$ use
+\[
+ [z^n](1-z)^\alpha
+   =\frac{\Gamma(n-\alpha)}{\Gamma(n+1)\Gamma(-\alpha)}
+   \sim \frac{n^{-\alpha-1}}{\Gamma(-\alpha)}
+                     \sum_{r\ge0}c_r(\alpha)n^{-r}.
+\]
+The symbol denotes the full expansion of the gamma ratio, multiplied by the entire reciprocal gamma factor, including at its zeros. By uniform Stirling expansion, with $B_j$ the Bernoulli polynomials,
+\[
+ \sum_{r\ge0}c_r(\alpha)v^r
+ =\exp\left(\sum_{j\ge1}
+ \frac{(-1)^{j+1}(B_{j+1}(-\alpha)-B_{j+1}(1))}{j(j+1)}v^j\right)
+\]
+as formal series. The scaled ratio $n^{\alpha+1}\Gamma(n-\alpha)/\Gamma(n+1)$ admits termwise differentiation to any fixed order by Cauchy's estimate for its uniform remainder. Differentiation of the original identity $i$ times supplies the factor $\log^i w$.
+\newpage
+\heading{The polynomials and the first two corrections}
+The terms $m=0,1$ give exactly $n-H_n^{(1)}$, where $H_j^{(i)}=\sum_{k=1}^j k^{-i}$. For $m\ge2$ the zero of $1/\Gamma(-\alpha)$ lowers the logarithmic degree by at least one. Thus the term $m=J+2$ is $O_J(n^{-J-1}(1+L)^{J+1})$, which also absorbs the contour error. Collecting the other terms gives the finite formula
+\[
+ P_j(x)=
+ \sum_{m=0}^{j+1}\sum_{i=0}^{m}\frac{a_{m-i}}{i!}
+ \left.\frac{\dd^i}{\dd\alpha^i}
+ \left(\frac{e^{-(\alpha-m+2)x}c_{j+1-m}(\alpha)}{\Gamma(-\alpha)}\right)
+ \right|_{\alpha=m-2}.
+\]
+For $m=1$ the positive-order $c_r$ vanish at $-1$ since the scaled ratio is identically one there. Hence only $m=i=j+1$ can give degree $j$ for $j\ge1$. Write $\alpha=j-1+s$. Then $1/\Gamma(-\alpha)=(-1)^j(j-1)!\,s+O(s^2)$. Multiplication by $e^{-sx}$ gives leading coefficient $1/j$ as claimed.
+
+For clarity, the first two corrections can also be checked without the Bernoulli formula. For $n\ge2$ the terms through $m=2$ have coefficient
+\[
+ n-H_n^{(1)}+\frac{1+H_n^{(1)}}n-\frac1{n^2}
+       =n-u+\frac{u+1/2}{n}-\frac{5}{12n^2}+O(n^{-3}).
+\]
+Up to a polynomial, the term $m=3$ is
+\[
+ w\left((1+\pi^2/6)\log w-\tfrac12\log^2 w+\tfrac16\log^3 w\right).
+\]
+The coefficients of $\log w,\log^2 w,\log^3 w$ for $n\ge1$ are respectively
+\[
+  -\frac1n,\qquad \frac{2H_{n-1}^{(1)}}n,\qquad
+  -\frac3n\left((H_{n-1}^{(1)})^2-H_{n-1}^{(2)}\right),
+\]
+by differentiating the binomial series. Taking the first difference due to $w$ and using $H_{n-1}^{(2)}=\pi^2/6+O(1/n)$ gives $(u^2/2+\pi^2/12)/n^2+O(L^2/n^3)$. This proves Theorem 1. \hfill$\square$
+\newpage
+\heading{3\quad An exact model with independent counts}
+For $\beta>0$ set
+\[
+ q_j=j^{-\beta},\qquad
+ H_k(t)=\prod_{j=2}^k(1-tq_j)^{-1},\qquad C_k=H_k(1),\qquad C_0=0.
+\]
+Empty products equal one. A variable with law $\Geom(a)$ has masses $(1-a)a^r$ at $r=0,1,\ldots$. Let $Y_j$ be independent with laws $\Geom(q_j)$ for $2\le j\le n$. Write $T_k=\sum_{2\le j\le k}Y_j$. Put $K=\max(\{1\}\cup\{j:Y_j>0\})$ and
+\[
+                     \mathcal A_n=\{K+T_n\le n+1\}.
+\]
+When $\mathcal A_n$ occurs, add $n+1-K-T_n$ ones to the counts. This gives a bijection from admissible count vectors onto partitions of perimeter $n$, including the all-ones partition. Therefore
+\begin{equation}
+ \frac{W_\beta(n)}{C_n}=\PP(\mathcal A_n),\qquad
+ \PP(K\le k)=\frac{C_k}{C_n}\quad (1\le k\le n).
+ \label{norm:pad}
+\end{equation}
+The vector of non-one multiplicities under the partition law is exactly the product vector conditioned on $\mathcal A_n$. Its total variation distance from the product law is $1-W_\beta(n)/C_n$, where total variation is the supremum of differences in event probabilities.
+
+Conditionally on $K=k\ge2$, delete a single $k$. The remaining counts on $2,\ldots,k$ have their original product law by memorylessness. For $k=1$ there are no such counts. Since $C_k-C_{k-1}=q_kC_k$ including $k=1$, this gives
+\begin{equation}
+              C_n-W_\beta(n)=\sum_{k=1}^n q_k C_k\,\PP(T_k>n-k).
+ \label{norm:reject}
+\end{equation}
+For $\beta=1$ we have $C_k=k$. Before conditioning, $K$ is exactly uniform. By Theorem 1 the total variation cost of the conditioning is $(L+\gamma)/n+O(L/n^2)$. This also explains the linear main term in Theorem 1. For a direct proof, use $T_k\le T_n$ in \eqref{norm:reject} to bound $n-W(n)$ by $\EE T_n=H_{n-1}^{(1)}$.
+\newpage
+\heading{4\quad The window at one}
+\lead{Theorem 2.} Let $\beta=1+\tau/L$, $b=e^{-\tau}$ and $a=\int_0^1 e^{-\tau s}\,\dd s$. Uniformly for $\tau$ in a fixed bounded real interval,
+\[
+      C_n\sim n^a,\qquad
+      1-\frac{W_\beta(n)}{C_n}\sim\frac{abL}{n}.
+\]
+Let $K$ and $T$ now denote the largest part and the number of parts greater than one in the partition drawn at perimeter $n$. If $\tau\to\tau_*$ then
+\[
+ \left(\frac K n,\frac{T-aL}{\sqrt{aL}}\right)
+       \ \Longrightarrow\ (U,Z),
+ \qquad \PP(U\le x)=x^{\exp(-\tau_*)}\quad(0\le x\le1),
+\]
+where $Z$ is standard normal, independent of $U$. In particular the number of ones divided by $n$ converges to $1-U$.
+
+\lead{Proof.} At exponent one the product is exactly $n$. In $\log C_n$ all terms beyond the linear term in $q_j$ change by $O(1/L)$, by differentiation and comparison with $\sum_{j\ge2}(\log j)j^{-3/2}$. The sum of the linear differences differs from its integral over $[1,n]$ by $O(1/L)$. Indeed the derivative in $x$ of $(x^{-\tau/L}-1)/x$ is $O((1+\log x)/(Lx^2))$ there. Thus
+\[
+ \log C_n=L+\int_1^n\frac{x^{-\tau/L}-1}{x}\,\dd x+O(1/L)
+            =aL+O(1/L).
+\]
+For fixed $x\in(0,1)$, restricting the original log product to $\fl{nx}<j\le n$ gives $\log(C_n/C_{\fl{nx}})=b\log(1/x)+o(1)$. Under the independent law conditioned on $K\le\fl{nx}$ the remaining count is $T_{\fl{nx}}$. Its mean and variance are $aL+O_x(1)$ by the same estimates and $\sum q_j^2=O(1)$. Its absolute third centered moments summed over the independent variables are $O(L)$. The central limit theorem and \eqref{norm:pad} give joint convergence before conditioning on $\mathcal A_n$. The vanishing rejection probability proved next transfers it to the desired law.
+\newpage
+\heading{The loss in the product model}
+A single estimate gives the rejection probability in Theorem 2 and for every fixed $\beta>1/2$. Uniformly for $\beta$ in any compact subinterval of $(1/2,\infty)$, put $m_n=\EE T_n=\sum_{j=2}^n 1/(j^\beta-1)$. Then
+\begin{equation}
+             1-W_\beta(n)/C_n\sim q_n m_n .\label{norm:small}
+\end{equation}
+Indeed there are constants $c,C>0$ on this interval with $\EE e^{cT_n}\le e^{C m_n}$, by the independent geometric products. Take $d=\cl{A(m_n+L^2)}$ for a sufficiently large fixed $A$. Then $\PP(T_n>d)$ and $\EE(T_n-d)_+$ decrease faster than every power of $1/n$. Also $d=o(n)$ and $dq_n=o(1)$ uniformly, since for a lower endpoint $\beta_0>1/2$ we have $m_n=O((1+L)n^{\max(1-\beta_0,0)})$.
+
+In \eqref{norm:reject} the terms $k<n-d$ cost at most $C_n\PP(T_n>d)$. On the remaining strip $q_k C_k\sim q_n C_n$ uniformly. The sum of the tail probabilities there is between $\EE\min(T_{n-d},d+1)$ and $m_n$. These bounds are equivalent since $m_n-m_{n-d}=O(dq_n)=o(1)$ and $m_n$ stays bounded away from zero. This proves \eqref{norm:small}. In Theorem 2, $m_n=aL+O(1)$ and $q_n=b/n$. \hfill$\square$
+
+For fixed $\beta>1$ this also gives
+\[
+ \begin{split}
+ C_n-W_\beta(n)&\sim C_\infty n^{-\beta}
+                             \sum_{j=2}^\infty\frac1{j^\beta-1},\\
+ C_\infty-W_\beta(n)&\sim C_\infty\, n^{1-\beta}/(\beta-1),
+ \qquad C_\infty=\prod_{j=2}^\infty(1-j^{-\beta})^{-1}.
+ \end{split}
+\]
+The second line follows by summing the tail of the log product. The non-one counts, extended by zeros, converge in total variation to the infinite product law by \eqref{norm:small} and the union bound $\sum_{j>n}q_j=o(1)$.
+\newpage
+\heading{The largest parts throughout the sparse range}
+There is a useful description even when $(\beta-1)L$ is unbounded. Assume $\beta$ stays in a compact subinterval of $(1/2,\infty)$ and $m_n\to\infty$. Map each non-one part $j$, counting repetitions, to
+\[
+                  I_n(j)=\int_j^n x^{-\beta}\,\dd x.
+\]
+The counts in any finite family of disjoint bounded intervals in $[0,\infty)$ converge jointly to independent Poisson variables with means the interval lengths. They are asymptotically independent of $(T-m_n)/\sqrt{m_n}$, which tends to a standard normal. In particular $I_n(K)$ tends to a mean-one exponential, and the $r$ largest parts on this scale converge to the first $r$ arrivals of a unit-rate Poisson process for every fixed $r$.
+
+By \eqref{norm:small} it suffices to prove these statements for the independent counts. We have $\sum_{j=2}^n q_j^2=O(1)$, so $\int_1^n x^{-\beta}\dd x=m_n+O(1)\to\infty$. The least index with $I_n(j)\le B$ tends to infinity for fixed $B$. On that range the largest $q_j$ tends to zero. By integral comparison the sum of $q_j$ on each interval tends to its length. Expanding the log generating function of its count at $s\in[0,1]$ gives
+\[
+             (s-1)\sum q_j+O\Big(\sum q_j^2\Big),
+\]
+with vanishing error. Disjoint intervals involve independent counts. Their total has bounded expectation, so removing them does not affect the normal limit. The remaining variance is $m_n+O(1)$ and the sum of absolute centered third moments is $O(m_n)$, proving the joint assertion. The order-statistic statement follows by counting points up to finitely many thresholds.
+
+For instance take $\beta=1+\eta$, $\eta\downarrow0$, and $n^{-\eta}/\eta\to c$ with $0\le c<\infty$. Then $m_n\to\infty$ and
+\[
+                  \eta\log K+\log\eta
+                        \ \Longrightarrow\ -\log(c+E)
+\]
+for $E$ a mean-one exponential, since $K^{-\eta}/\eta=I_n(K)+n^{-\eta}/\eta$. This includes a standard Gumbel limit at $c=0$.
+\newpage
+\heading{5\quad The mass transition at one half}
+\lead{Theorem 3.} Uniformly on every compact subinterval of $0<\beta<1$,
+\[
+        -\log\frac{W_\beta(n)}{C_n}
+                   \sim \frac{n^{1-2\beta}}{1-\beta}.
+\]
+Consequently the ratio tends to one for fixed $\beta>1/2$ and to zero for fixed $0<\beta<1/2$. If $\beta=1/2+\tau/L$ with $\tau$ bounded, then
+\[
+            W_\beta(n)/C_n=\exp(-2e^{-2\tau})+o(1).
+\]
+In particular the limiting proportion at $\beta=1/2$ is $e^{-2}$.
+
+\lead{Proof.} As before use the independent variables from Section 3. Integral comparison and a split into a fixed initial block and its complement give $m_n\sim n q_n/(1-\beta)$ uniformly. Indeed $q_j/(1-q_j)\sim q_j$ uniformly as $j\to\infty$. For $0<\delta\le1/2$,
+\[
+         \PP(|T_n-m_n|>\delta m_n)\le 2e^{-c\delta^2 m_n}
+\]
+with a uniform constant $c>0$. The log moment generating function of the centered sum is bounded by $C s^2m_n$ for $|s|$ small, by bounding its second derivative using $q_j\le 2^{-\beta}<1$ uniformly. Apply Markov's inequality with $s$ a small constant times $\pm\delta$.
+
+Choose $\delta=q_n^{1/4}+m_n^{-1/4}$. The tail is $o(\min(1,m_n q_n)\exp(-2m_n q_n))$, since $\delta^2m_n$ dominates both $m_n q_n$ and $\log n$. Up to this additive error, \eqref{norm:pad} bounds the ratio below and above by
+\[
+        \PP(K\le n+1-(1+\delta)m_n),\qquad
+        \PP(K\le n+1-(1-\delta)m_n)
+\]
+respectively. These bounds use set inclusions and require no independence between $K$ and $T_n$. The negative log of each probability equals the sum of $-\log(1-q_j)$ over $(1+o(1))m_n$ consecutive final indices. Since $m_n=o(n)$, both sums are asymptotic to $m_n q_n$. The stated tail error is negligible even if this last quantity tends to zero. \hfill$\square$
+\newpage
+\heading{6\quad An exact first-crossing identity}
+Below one half, an estimate of $\log(W_\beta/C_n)$ may leave an exponentially large relative uncertainty in $W_\beta$. We next obtain an equivalent for $W_\beta$ itself. This method also describes the entire random partition when the acceptance event in Section 3 is rare.
+
+Take $\beta\ge0$, $q_j=j^{-\beta}$ and any $0<t<1$. Now $H_k(t)$ is finite even at $\beta=0$. Use mutually independent variables
+\[
+ D\sim\Geom(t),\qquad X_j\sim\Geom(tq_j)\quad(j\ge2),\qquad
+ S_k=\sum_{j=2}^k X_j.
+\]
+Define $V_k=k+D+S_k$ for $k\ge1$ and stop at $\kappa=\min\{k:V_k\ge n\}$. We always have $\kappa\le n$. Form a partition $\Lambda$ by the following rule.
+\begin{enumerate}[label=\arabic*.,leftmargin=1.8em]
+\item If $\kappa=1$, use $n$ ones.
+\item If $\kappa=k\ge2$, use $D$ ones and $X_j$ copies of $j$ for $2\le j<k$. Use $1+n-k-D-S_{k-1}$ copies of $k$.
+\end{enumerate}
+The latter count is at least one since $V_{k-1}<n$. Equivalently, cut $X_k$ back to the first value reaching $n$ and then add one largest part. The perimeter is exactly $n$.
+
+\lead{Identity.} For every function $f$ on the finite set of partitions of perimeter $n$,
+\begin{equation}
+ \sum_{P(\lambda)=n}N(\lambda)^{-\beta} f(\lambda)
+  =\EE\left[H_\kappa(t)t^{\kappa-n}
+              \frac{q_\kappa(1-tq_\kappa)}{1-t}\, f(\Lambda)\right].
+ \label{norm:walk}
+\end{equation}
+Indeed a partition with maximum $k\ge2$ and multiplicities $d_j$ occurs precisely for $D=d_1$, $X_j=d_j$ for $2\le j<k$ and $X_k\ge d_k-1$. The preceding level is then $n-d_k<n$, and earlier ones are smaller. Its probability is
+\[
+ (1-t)H_{k-1}(t)^{-1}\, t^{n-k} N(\lambda)^{-\beta}/q_k.
+\]
+This gives \eqref{norm:walk} since $H_{k-1}(t)=H_k(t)(1-tq_k)$. For $k=1$ the probability is $t^{n-1}$ and the same identity holds directly.
+\newpage
+\heading{7\quad A multiplicative equivalent and a sampling law}
+Write
+\[
+ \mu_k(t)=\sum_{j=2}^k\frac{t q_j}{1-t q_j},\qquad
+ v_k(t)=\sum_{j=2}^k\frac{t q_j}{(1-t q_j)^2},\qquad
+ t_k=\frac1{1+q_k}.
+\]
+The first two quantities are the mean and variance of $S_k$ at parameter $t$. Choose the center and the parameter by
+\[
+ h=\max\{k\ge1:k+\mu_k(t_k)\le n\},\qquad
+ q=q_h,\quad t=t_h,\quad \mu=\mu_h(t),\quad v=v_h(t).
+\]
+The inequality holds at $k=1$ and its left side is strictly increasing in $k$.
+
+\lead{Theorem 4.} Suppose $0\le\beta<1$ may vary with $n$ and $n^{1-\beta}\to\infty$. For the single product at this center,
+\[
+          \boxed{\displaystyle W_\beta(n)\sim H_h(t)t^{h-n}.}
+\]
+The law of the partition constructed in Section 6 at $t=t_h$ has total variation distance $o(1)$ from the partition law proportional to $N^{-\beta}$.
+
+Write $K$ for the largest part and $D_*$ for the number of ones under the latter law. There is joint convergence
+\[
+ \left(\frac{(1+q)(h-K)-D_*}{\sqrt v},\ qD_*\right)
+                   \ \Longrightarrow\ (Z,B)
+ \qquad\text{whenever } q\to q_* .
+\]
+Here $Z$ is standard normal and independent of $B$. If $q_*=0$ then $B$ is a mean-one exponential. If $q_*>0$ then $B$ has the law $q_*\,\Geom(1/(1+q_*))$. The statement includes every fixed $0\le\beta<1$.
+
+\lead{Two endpoints.} At $\beta=0$ the factors in \eqref{norm:walk} at $t=1/2$ are exactly $2^{n-1}$ for all $k$, so the construction samples uniformly without error. In the other direction the hypothesis $n^{1-\beta}\to\infty$ allows $\beta$ to approach one from below outside any fixed window of Section 4. Theorem 2 describes what changes in that window.
+\newpage
+\heading{Moment estimates at the center}
+We prove Theorem 4 along arbitrary admissible sequences of exponents. First $h\asymp n$, and
+\begin{align}
+ \mu&\sim\frac{h q}{1-\beta},&
+ v&\sim(1+q)\mu,&
+           0\le n-h-\mu&=O(1).\label{norm:mom}
+\end{align}
+We give details because the first few geometric variables need care for powers tending to zero.
+
+For a general $k\to\infty$ take $t_k$ and first suppose $\beta$ stays bounded away from zero. Both moments are $O(\sum_{j\le k}q_j)=O(k)$. When also $k^{1-\beta}\to\infty$, we have $q_k\to0$ and
+\[
+              \sum_{j=2}^k q_j
+              =\frac{k^{1-\beta}-1}{1-\beta}+O(1)
+              \sim\frac{k q_k}{1-\beta}.
+\]
+Both moments are equivalent to this sum, by dropping a fixed initial segment and then bounding $\sup_{j>J} q_j$ as $J\to\infty$.
+
+If $\beta\to0$, the largest geometric mean is $O(\log k)$ since $1+q_k-2^{-\beta}\ge c(q_k+\beta)\gg1/\log k$. For $j\ge\sqrt k$ one has $t_k q_j\le\sqrt{q_k}/(1+q_k)\le1/2$. The indices below $\sqrt k$ thus cost at most $O(\sqrt k\log^2 k)=o(kq_k)$ in either moment. For $j\ge\delta k$, $q_j/q_k\to1$ uniformly for every $\delta>0$. The means there are asymptotic to $q_k$ and the variances to $(1+q_k)q_k$. The intervening range $\sqrt k\le j<\delta k$ contributes $O(k q_k\delta^{1-\beta})$ by integral comparison. Letting $\delta\downarrow0$ proves the moment equivalents at $k$ also in this case.
+
+These arguments, applied on subsequences, give $\mu_k(t_k)=O(k)$ uniformly. Hence $h\asymp n$ and $h q\to\infty$, proving the first two estimates in \eqref{norm:mom}. For the last, $t_{h+1}-t_h=O(\beta q/h)$, and $\mu'_h(s)=v_h(s)/s=O(h)$ for $t_h\le s\le t_{h+1}$ by the same bounds at $h+1$. The new summand at $h+1$ is $q_{h+1}\le1$. Maximality of $h$ proves the assertion.
+\newpage
+\heading{A global bound for the change of measure}
+For $k\ge1$ put
+\[
+ R_k=\frac{H_k(t)t^{k-h}}{H_h(t)},\qquad
+ G_k=R_k\frac{q_k(1-tq_k)}{1-t}.
+\]
+The ratios $R_k/R_{k-1}=1/(1+q-q_k)$ for $k\ge2$ show $R_k\le R_h=1$. Also $G_1=R_1$, and $G_k=(q_k/q)R_{k-1}$ for $k\ge2$. Thus $G_k\le1$ for $k=1$ or $k\ge h$.
+
+\lead{An envelope.} If $h q\ge4$, $h\ge4$ and $2^{1-\beta}(1-2/h)\ge1$, then
+\begin{equation}
+                \sup_k G_k\le B_h=(1-2/(h q))^{-\beta}.
+                \label{norm:env}
+\end{equation}
+These conditions hold eventually because $(1-\beta)\log h\to\infty$. For $2\le k\le h-2/q$ one has $k^{1-\beta}(1-k/h)\ge1$. Indeed its logarithm is concave and both endpoint values of the product are at least one, the right one being $2(1-2/(h q))^{1-\beta}$. Consequently
+\[
+ q_k-q=q_k(1-(k/h)^\beta)
+   \ge \beta q_k(1-k/h)\ge\beta/k
+   \ge 1-(k/(k+1))^\beta .
+\]
+The last inequality follows from convexity of $(1+x)^{-\beta}$. Hence $G_{k+1}/G_k=(k/(k+1))^\beta/(1+q-q_k)\ge1$ throughout this range. For $h-2/q<k<h$ the bound follows immediately from $R_{k-1}\le1$. This proves \eqref{norm:env}.
+
+\lead{A lower estimate.} On $|k-h|\le h/2$ and for large $h$, the mean value theorem gives $|q_j-q|\le C\beta q|j-h|/h$ between $k-1$ and $h$. The logarithms of the successive ratios of $R_j$ are bounded in absolute value by $C|q_j-q|$ there. Indeed $\beta q=O(1/\log h)$. Therefore
+\[
+ (1-G_k)_+\le C\left(\frac{\beta|k-h|}{h}
+                   +\frac{\beta q}{h}\big(1+|k-h|^2\big)\right).
+\]
+\newpage
+\heading{Quantitative error and exact sampling}
+All increments of $V_k$ are at least one, so pathwise $|\kappa-h|\le |V_h-n|$. If $\kappa>h$, use $V_{\kappa-1}\le n-1$ for this inequality. Since $\EE D=1/q$, \eqref{norm:mom} gives
+\[
+          \EE(\kappa-h)^2=O(v+q^{-2}).
+\]
+Thus the probability of leaving $|k-h|\le h/2$ is $O((v+q^{-2})/h^2)$. Integrate the lower estimate of the preceding page on that interval and use $(1-G_k)_+\le1$ outside. For the excess use \eqref{norm:env}. We get
+\begin{equation}
+ \EE |G_\kappa-1|
+       =O\left(\frac1{h q}+\frac{\beta q^2}{1-\beta}\right)=o(1).
+                  \label{norm:rate}
+\end{equation}
+Indeed $\beta\sqrt v/h\le\beta(qv+1/q)/(2h)$, and $v/h=O(1)$ and $v/h=O(q/(1-\beta))$. The second term on the right of \eqref{norm:rate} vanishes since $\beta q^2=O(1/\log h)$ for $\beta\le1/2$, while for $\beta\ge1/2$ we have $q^2\le1/h$ and $1/(1-\beta)\le\log h$ eventually.
+
+By \eqref{norm:walk}, $W_\beta(n)/(H_h(t)t^{h-n})=\EE G_\kappa$. Also the partition law is obtained from the output $\Lambda$ by weighting it by $G_\kappa/\EE G_\kappa$. Consequently both the relative error in the equivalent and the total variation error in Theorem 4 have the bound in \eqref{norm:rate}.
+
+\lead{Exact rejection sampler.} Whenever the finite hypotheses of \eqref{norm:env} hold, generate $\Lambda$ as in Section 6, accept it with probability $G_\kappa/B_h$ and repeat independently on failure. The accepted partition has exactly the target distribution, with mean number of trials
+\[
+       \frac{B_h}{\EE G_\kappa}
+         =1+O\left(\frac1{h q}+\frac{\beta q^2}{1-\beta}\right)
+\]
+in the regime of Theorem 4. For smaller $n$ the trivial envelope $1/q$ always works. This is a distributional statement using exact probabilities. The count of trials excludes the cost of computing the parameters and simulating the variables within a trial.
+\newpage
+\heading{Inverting the random sum}
+Set $r=\sqrt v+1/q$. Then $r=o(h)$ and $\kappa-h=O_{\PP}(r)$ by the second moment estimate. We show
+\begin{equation}
+           S_\kappa-S_h=q(\kappa-h)+o_{\PP}(\sqrt v).
+             \label{norm:incr}
+\end{equation}
+For fixed $C$ consider all $|k-h|\le Cr$. Here $tq_j$ is bounded away from one and the summands have variances $O(q)$ for the intervening indices. By Kolmogorov's maximal inequality applied on both sides of $h$, the largest centered increment in this window is $O_{\PP}(\sqrt{q r})=o_{\PP}(\sqrt v)$, since $q r=q\sqrt v+1$ and $v\to\infty$. The means at $h$ equal $q$, and their variation costs $O_C(\beta q r^2/h)=o(1)$ in the cumulative sum, by the mean value theorem and \eqref{norm:rate}. Let $C$ tend to infinity to obtain \eqref{norm:incr}.
+
+Given $\kappa=k$ the overshoot $V_\kappa-n$ has law $\Geom(tq_k)$ by memorylessness. On the same window these laws have a common exponential tail. Thus $V_\kappa-n=O_{\PP}(1)$. By \eqref{norm:mom} and \eqref{norm:incr},
+\[
+                (1+q)(h-\kappa)-D
+                      =S_h-\mu+o_{\PP}(\sqrt v).
+\]
+For a geometric variable of mean $m$, the third absolute centered moment is at most $C(1+m)$ times its variance, by summing its first three moments. If $\beta$ is bounded below by a positive constant all means are bounded. When $\beta\to0$ the largest mean is $O(\log h)$ and $v=h^{1-o(1)}$. Hence in either case the Lyapunov ratio is $o(1)$. This proves $(S_h-\mu)/\sqrt v\Rightarrow Z$ along all the sequences under consideration.
+
+The variable $D$ is independent of $S_h$ and $\PP(D\ge j)=t^j$, giving the asserted limits for $qD$. Except on the vanishing event $\kappa=1$, the output has exactly $D$ ones and maximum $\kappa$. The total variation estimate transfers the joint convergence to the desired law. \hfill$\square$
+\newpage
+\heading{8\quad The fluctuation transition at one third}
+For fixed $0<\beta<1$, $h\sim n$ and $v\sim n^{1-\beta}/(1-\beta)$. In the notation of Theorem 4 the two scales are $\sqrt v$ for the centered non-one count and $1/q$ for the number of ones. Thus, with $E$ a mean-one exponential independent of the standard normal $Z$,
+\[
+ \begin{array}{ll}
+       (h-K)/\sqrt v\ \Rightarrow Z, & 0<\beta<1/3,\\[2pt]
+       q(h-K)\ \Rightarrow E, & 1/3<\beta<1 .
+ \end{array}
+\]
+At $\beta=1/3+\tau/\log n$ with $\tau\to\tau_*$ finite, Theorem 4 gives the explicit transition
+\[
+ \boxed{\displaystyle
+ \frac{n-n^{1-\beta}/(1-\beta)-K}{n^{1/3}}
+   \ \Longrightarrow\
+       \sqrt{\tfrac32 e^{-\tau_*}}\,Z+ e^{\tau_*}E .}
+\]
+
+\lead{Why the explicit center works.} Write $A=1/(1-\beta)$, $B=1/(1-2\beta)$ in this window. Uniformly for bounded $\tau$, expand
+\[
+ \mu=\sum_{j=2}^h \frac{j^{-\beta}}{1+q-j^{-\beta}}
+     = A h^{1-\beta}+(B-A)h^{1-2\beta}+O(L).
+\]
+Indeed the quadratic terms are $\sum j^{-2\beta}-q\sum j^{-\beta}$ and the remainder is bounded by $C\sum j^{-3\beta}=O(L)$. The denominators stay bounded away from zero. The two power sums are evaluated to $O(1)$ by integral comparison. Substituting $h=n-\mu+O(1)$ and expanding once more yields
+\[
+        n-h=A n^{1-\beta}+(B-2A)n^{1-2\beta}+O(L).
+\]
+The additional $-A$ comes from the derivative of $A x^{1-\beta}$ at $n$. The coefficient $B-2A$ vanishes at $1/3$ and is $O(1/L)$ throughout this window. Thus the explicit center differs from $h$ by $o(n^{1/3})$. Keeping the actual $\beta$ in the leading term is essential.
+\newpage
+\heading{9\quad A local limit including the edge}
+The first crossing also gives individual probabilities. Write $\varphi$ and $\Phi$ for the density and distribution function of a standard normal, and let
+\[
+                  f_d(x)=\int_0^\infty e^{-y}\varphi(x-dy)\,\dd y
+                       \qquad(d\ge0).
+\]
+In particular $f_0=\varphi$. Assume the hypotheses of Theorem 4 and write $K$ for the largest part under the target law.
+
+\lead{Theorem 5.} The following estimates hold uniformly over all integers $1\le k\le n$.
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item If $1/(q\sqrt v)\to d<\infty$, then
+\[
+          \frac{\sqrt v}{1+q}\,\PP(K=k)
+            = f_d\left(\frac{(1+q)(h-k)}{\sqrt v}\right)+o(1).
+\]
+\item If $q\sqrt v\to0$, then
+\[
+          q^{-1}\PP(K=k)=e^{-q(h-k)_+}
+                              \Phi\left(\frac{h-k}{\sqrt v}\right)+o(1).
+\]
+\end{enumerate}
+The second formula retains a normal distribution function in a window of width $\sqrt v$ at the edge of the exponential profile. In particular $\PP(K=h)\sim q/2$ in this regime.
+
+\lead{A local central limit estimate.} Recall that $S_k$ uses the common parameter $t=t_h$. Put $\mu_k=\mu_k(t)$ and $v_k=v_k(t)$. For $h/2\le k\le 3h/2$ one has $v_k\asymp v$, by the moment estimates of Section 7 or by splitting the decreasing variances into successive blocks. Uniformly there,
+\begin{equation}
+       \sup_{m\in\ZZ}
+       \left|\sqrt{v_k}\PP(S_k=m)
+           -\varphi\left(\frac{m-\mu_k}{\sqrt{v_k}}\right)\right|=o(1).
+              \label{norm:llt}
+\end{equation}
+For variance $v'$ the geometric characteristic function has modulus $(1+4v'\sin^2(\theta/2))^{-1/2}$. A fixed fraction of $v_k$ comes from summands of uniformly bounded variance. If $\beta$ stays away from zero use all of them. If $\beta\to0$ use $j\ge\sqrt h$, as in Section 7.
+\newpage
+\heading{Proof of the two profiles}
+On $[-\pi,\pi]$ the product of these moduli is bounded by $\exp(-c v_k\theta^2)$ with $c>0$. The centered characteristic functions at $\theta=y/\sqrt{v_k}$ converge to $e^{-y^2/2}$ by the Lyapunov argument of Section 7, along any sequence of such indices. Fourier inversion and dominated convergence, with the oscillatory factor bounded by one, prove \eqref{norm:llt}. We also have the uniform convergence of the standardized distribution functions by the central limit theorem and continuity of $\Phi$.
+
+By memorylessness at the crossing, $\PP(V_k=n)=(1-tq_k)\PP(\kappa=k)$. Therefore
+\begin{equation}
+ \PP(K=k)=\frac{G_k}{\EE G_\kappa}\,
+            \frac{\PP(D+S_k=n-k)}{1-tq_k}.
+ \label{norm:atom}
+\end{equation}
+For each fixed $C$, on $|k-h|\le Cr$ with $r=\sqrt v+1/q$, the estimates of Section 7 imply
+\[
+ G_k=1+o(1),\qquad
+ \frac1{1-tq_k}=1+q+o(1),\qquad
+ v_k/v\to1,\qquad
+ n-k-\mu_k=(1+q)(h-k)+O(1).
+\]
+Indeed $|v_k-v|=O_C(q r)$, and the error from replacing the nearby means by $q$ is $O_C(\beta q r^2/h)$.
+
+\lead{Normal and mixed regimes.} In (i), $r=O(\sqrt v)$ and $D/\sqrt v\Rightarrow d E$, by the geometric tail or Markov's inequality if $d=0$. Apply \eqref{norm:llt} to \eqref{norm:atom} conditionally on $D$ and integrate. The result is (i) in the central window by bounded continuity of $\varphi$, uniformly for the bounded shifts there, using its bounded derivative.
+
+If $|k-h|/\sqrt v\to\infty$ with $h/2\le k\le3h/2$, then $|n-k-\mu_k|\ge |k-h|-O(1)$ by monotonicity. Tightness of $D/\sqrt v$ and \eqref{norm:llt} give a vanishing scaled probability. Outside this range $\PP(K=k)\le C\PP(|\kappa-h|\ge h/2)=O(v/h^2)$ by \eqref{norm:env} and Section 7. Multiplication by $\sqrt v$ still gives $o(1)$ since $v=O(h)$. The density $f_d$ vanishes at infinity, proving uniformity.
+\newpage
+\heading{The exponential regime}
+In (ii), $q\to0$, and $\beta$ is bounded away from zero since otherwise along a subsequence $q\sqrt v=h^{1/2-o(1)}$. Put $U_k=n-k-S_k$. On $|k-h|\le C/q$, \eqref{norm:atom} gives
+\[
+      q^{-1}\PP(K=k)
+         =\big(1+o(1)\big)\EE\left[t^{(U_k)_+}
+                                        \mathbf 1_{\{U_k\ge0\}}\right]
+\]
+since $(1-t)/q=t\to1$. The function $x\mapsto t^{x_+}$ is $O(q)$-Lipschitz, and $\EE|U_k-(h-k)|=O_C(1+\sqrt v)$. We may thus replace the power inside the expectation by $e^{-q(h-k)_+}$ at cost $o(1)$, using $\log t=-q+O(q^2)$. The central limit estimate gives $\PP(U_k\ge0)=\Phi((h-k)/\sqrt v)+o(1)$. This is uniform even for unbounded standardized shifts, by the limits of $\Phi$ at both ends.
+
+For $k\ge2$ the factor $1/(1-tq_k)$ is bounded, $G_k$ is bounded and $v_k=O(v)$ for $k\le n$ by $h\asymp n$ and decreasing variances. When $q(h-k)\to+\infty$, we have $\EE U_k\ge h-k$. Except on an event of probability $O(v/(h-k)^2)=o(1)$ the power is at most $t^{(h-k)/2}=o(1)$. When $q(k-h)\to+\infty$ the probability of $U_k\ge0$ tends to zero by the same estimate. Finally $\PP(K=1)=1/W_\beta(n)\le1/W(n)\sim1/n$ and $nq\to\infty$. This proves (ii) on the entire range. \hfill$\square$
+
+\heading{References and checks}
+{\small
+\begin{enumerate}[label={[\arabic*]},itemsep=4pt]
+\item J. C. Lagarias and C. Sun, \href{https://doi.org/10.1007/s11139-024-00893-8}{\emph{Asymptotics of reciprocal supernorm partition statistics}}, Ramanujan J. \textbf{65} (2024), 487--520. See also \href{https://arxiv.org/abs/2308.15303v1}{Appendix A of the preprint}.
+\item P. Flajolet and A. Odlyzko, \href{https://algo.inria.fr/flajolet/Publications/FlOd90b.pdf}{\emph{Singularity analysis of generating functions}}, SIAM J. Discrete Math. \textbf{3} (1990), 216--240. Background for Sections 1--2.
+\item P. Duchon, P. Flajolet, G. Louchard and G. Schaeffer, \href{https://doi.org/10.1017/S0963548304006315}{\emph{Boltzmann samplers for the random generation of combinatorial structures}}, Combin. Probab. Comput. \textbf{13} (2004), 577--625. Background on sampling with a size parameter.
+\end{enumerate}
+The companion \texttt{check\_norms.py} checks exact finite identities from Sections 1, 3 and 6 by independent enumeration, including every output mass of the crossing rule in its test range.}
+\end{document}

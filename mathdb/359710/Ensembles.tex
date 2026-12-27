@@ -1,0 +1,550 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=26mm,headheight=15pt,headsep=9mm,footskip=13mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=0.95]{sourcesanspro}
+\usepackage{microtype,enumitem,booktabs,fancyhdr,xcolor}
+\definecolor{navy}{HTML}{142E49}
+\definecolor{teal}{HTML}{006B68}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\small\color{teal}\project}
+\fancyhead[R]{\sffamily\small\color{navy}Research note\enspace / \enspace December 2026}
+\fancyfoot[L]{\sffamily\small\color{navy}\shortname}
+\fancyfoot[R]{\sffamily\bfseries\small\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlist{leftmargin=*,itemsep=4pt,topsep=3pt,parsep=0pt}
+\newcommand{\heading}[1]{\par\addvspace{8pt}{\color{navy}\sffamily\bfseries\Large #1\par}\nopagebreak}
+\newcommand{\topline}[1]{{\color{navy}\sffamily\bfseries\fontsize{23}{25}\selectfont #1\par}\vspace{3pt}}
+\newcommand{\lead}[1]{\textcolor{teal}{\sffamily\bfseries #1}\enspace}
+\newcommand{\source}[2]{\href{#1}{#2}}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\fr}[1]{\{#1\}}
+\newcommand{\cl}[1]{\lceil #1\rceil}
+\newcommand{\ds}{\displaystyle}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\project}{MATHDB 359710 \& 359712\enspace / \enspace PARTITIONS}
+\newcommand{\shortname}{The first differences between three reciprocal supernorm statistics}
+\hypersetup{pdftitle={The first differences between three reciprocal supernorm statistics},pdfsubject={Pointwise and cumulative estimates, variable powers and the residual partition}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\M}{\widehat N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eg}{e^\gamma}
+\begin{document}
+\topline{The first differences between three\\reciprocal supernorm statistics}
+For a nonempty partition $\lambda=(\lambda_1,\ldots,\lambda_\ell)$ in decreasing order, put
+\[
+    S=\sum_i\lambda_i,\quad M=\lambda_1,\quad P=M+\ell-1,\qquad
+    \M(\lambda)=\prod_i p_{\lambda_i},
+\]
+where $p_j$ is the $j$th prime. Write $W_X(n)$ for the sum of $1/\M(\lambda)$ at $X=n$, and $C_X(n)$ for the sum at $X\le n$, with $X=S,P,M$. We include the empty partition once in every cumulative sum for $n\ge1$, as in [1, (3.4)--(3.6)]. All pointwise results below use $n\ge2$. Write $L=\log n$ and $H_n=\prod_{j\le n}(1-1/p_j)^{-1}=C_M(n)$.
+
+\lead{Theorem 1.} The three pointwise sums are asymptotic to $\eg/n$. Their first separation on the inverse logarithmic scale is
+\[
+ \boxed{\quad W_S(n)-W_P(n)\sim\frac{\pi^2\eg}{12n L^2}.\quad}
+\]
+In fact $W_M(n)=H_n/p_n$, and for each fixed $A>0$,
+\[
+       \frac{W_P(n)}{W_M(n)}=1+O_A(L^{-A}),\qquad
+       \frac{W_S(n)}{W_M(n)}=1+\frac{\pi^2}{12L^2}+o(L^{-2}).
+\]
+The corresponding cumulative differences are
+\[
+ H_n-C_S(n)\sim\frac{\pi^2\eg}{12 L},\qquad
+ H_n-C_P(n)\sim\frac{\eg\log L}{n}.
+\]
+In particular $C_X(n)-\eg(L+\log L)\to0$ for all three statistics.
+
+Lagarias and Sun [1] proved the cumulative equivalents, suggested a negative limiting constant after Theorem 3.3 of their preprint, and discussed boundedness of the difference for size after Theorem 3.4. The limit above uses their convention for the empty partition. Omitting it subtracts one. The pointwise equivalents themselves are known [1--4]. We address the differences, the distributions and the eight follow-up questions in [2,3].
+\newpage
+\heading{1\quad Crossing of the pointwise sums}
+We give a more precise result for weights depending on the number of parts and the exponent of the supernorm. It applies both to unrestricted multiplicities and to distinct parts. Fix $h=0$ or $1$ and use one factor
+\[
+       q_j=z p_{j+h}^{-\beta},\qquad
+       \beta=1+\tau/L
+\]
+per part $j$, with $0<z<p_{1+h}$, $\tau$ real and bounded. Now $W_X,C_X$ refer to these weights for the whole experiment, including the cumulative sums. Set
+\[
+ H_n=\begin{cases}
+   \prod_{j\le n}(1-q_j)^{-1}&\text{unrestricted},\\
+   \prod_{j\le n}(1+q_j)&\text{distinct},
+ \end{cases}
+ \qquad B=nq_n,\qquad \chi=z e^{-\tau},\quad a=1+\tau .
+\]
+The shift $h=1$ will be useful for the distribution at an exact length. Unless specified otherwise estimates are uniform for $z$ in compact subintervals of $(0,p_{1+h})$ and $\tau$ in compact intervals. Write $\zeta$ for the Riemann zeta function.
+
+\lead{Theorem 2.} In either multiplicity convention, for every fixed $A>0$,
+\begin{align}
+ \frac{W_M(n)}{q_n H_n}&=1+O(q_n),&
+ \frac{W_P(n)}{q_n H_n}&=1+O_A(L^{-A}),\label{sup:mp}\\
+ \frac{W_S(n)}{q_n H_n}&=1+\frac{\zeta(2)\chi}{L^2}
+                     \left(a-\frac{\chi}{2}\right)+o(L^{-2}).\label{sup:lead}
+\end{align}
+Let $\tau_0$ be the unique real solution of $2(1+\tau_0)=z e^{-\tau_0}$. For fixed $z$, on every compact interval with $\tau_0$ in its interior and all sufficiently large $n$, the difference $W_S(n)-W_P(n)$ changes sign exactly once, from negative to positive. The crossing satisfies
+\[
+              \beta_n=1+\frac{\tau_0}{L}
+                           -\frac{\tau_0\log L}{L^2}
+                           +O(L^{-2}).
+\]
+Section 5 gives the remaining constant at order $L^{-2}$ using a third-order expansion of the normalized sums. This is a statement on intervals of width $O(1/\log n)$ in the exponent.
+
+\newpage
+\heading{The remaining partition}
+Use independent counts $Y_j$ for $1\le j\le n$. In the unrestricted case let $\PP(Y_j=r)=(1-q_j)q_j^r$ for $r\ge0$. In the distinct case use a Bernoulli law with success probability $q_j/(1+q_j)$. Denote this product law by $\nu$. Write $S=\sum jY_j$, $T=\sum Y_j$ and $M=\max\{j:Y_j>0\}$, with $M=0$ on the empty configuration. These random variables always refer to the product law when appearing under $\PP$ or $\EE$.
+
+\lead{Theorem 3.} The two losses in the cumulative sums satisfy
+\begin{align}
+ 1-C_S(n)/H_n &\sim \zeta(2)\chi^2/(2L^2), \label{sup:cums}\\
+ 1-C_P(n)/H_n &\sim q_n z\log L .\label{sup:cump}
+\end{align}
+Choose a partition with probability proportional to its weight in one of the three pointwise ensembles. Delete one copy of a largest part. For the law $\nu_X$ of the residual partition, identified with its count vector, the total variation distances satisfy
+\begin{align}
+ d_{\TV}(\nu_M,\nu)+d_{\TV}(\nu_P,\nu)&=O_A(L^{-A})\quad(A>0),\label{sup:tvp}\\
+ d_{\TV}(\nu_S,\nu)&\sim \frac{\chi\log 2}{L}.\label{sup:tvs}
+\end{align}
+In particular the three residual laws have the same weak limits for any common sequence of observables whenever one limit exists. The error for the size ensemble is one logarithmic order larger for the law than for its total mass in \eqref{sup:lead}.
+
+\lead{Length.} In all three ensembles, if $\ell$ is the number of parts, then
+\[
+           \frac{\ell-1-z\log L}{\sqrt{z\log L}}\ \Longrightarrow\
+                   \mathcal N(0,1).
+\]
+The Kolmogorov error is $O(1/\sqrt{\log L})$. Under $\nu$, both mean and variance of $T$ are $z\log L+O(1)$, and the sum of absolute third centered moments is $O(\log L)$. Indeed $\max q_j\le\rho<1$ eventually, $\sum q_j^2=O(1)$ and $\sum q_j=z\log L+O(1)$ by Mertens' theorem and $\sum_{p\le x}(\log p)/p=O(\log x)$. Apply Berry--Esseen, then \eqref{sup:tvp}--\eqref{sup:tvs}. This gives the length limit asked in [2].
+\newpage
+\heading{2\quad The local estimates}
+We prove the pointwise expansions uniformly also for complex $\tau$ in compact sets, keeping $z$ real. A complex expectation means a normalized sum. Its absolute variation is bounded by a constant times the product law with parameters $|q_j|$. In fact the ratio of absolute to complex normalizing factors has logarithm bounded above by
+\[
+ C\sum_{j\le n}\big(|q_j|-\Re q_j\big)
+ \ \le\ \frac{C'}{L^2}\sum_{p\le p_{n+h}}\frac{(\log p)^2}{p}=O(1).
+\]
+The factorwise bound follows by squaring $|1\pm q_j|$ and using $|q_j|\le\rho<1$. The same reasoning works for independent Poisson variables of means $q_j$ or convex combinations with $B/j$, since $\sum (|B|-\Re B)/j=O(1)$. All concentration and absolute-value bounds below may thus use the corresponding positive dominating laws.
+
+\lead{Variation of the prime weights.} For $1\le k\le n$ put $b_k=k q_k$. Let $v(y)$ solve $\operatorname{li}(v(y))=e^y$ on the large positive branch and $r(y)=\log v(y)$. Put
+\[
+             D=\beta r'(L)-1,\qquad E=-\beta r''(L).
+\]
+Asymptotic inversion of the prime number theorem gives
+\begin{align}
+ B&=\frac{\chi}{L}\left(1+\frac{1-a\log L}{L}
+                        +O\left(\frac{(\log L)^2}{L^2}\right)\right),\notag\\
+ D&=\frac aL+\frac{2+\tau-\log L}{L^2}
+                    +O\left(\frac{(\log L)^2}{L^3}\right),&
+ E&=\frac1{L^2}+O\left(\frac{\log L}{L^3}\right). \label{sup:bde}
+\end{align}
+Here $\operatorname{li}$ may be taken as the integral from $2$. The classical prime number theorem with remainder gives $p_{k+h}=v(\log k)(1+O_A((\log k)^{-A}))$ for every fixed $A$. This follows by bracketing with the inverse integral and using the mean value theorem. The fixed shift in the index is immaterial. To justify the derivatives without differentiating a prime number estimate, use
+\[
+ r'=r e^{y-r}=1+1/r+2/r^2+O(r^{-3}),
+ \qquad r=y+\log y+(\log y-1)/y+O((\log y)^2/y^2)
+\]
+by integration by parts in $\operatorname{li}$ and substitution. The exact identity $r''=r'(1+r'/r-r')$ gives $r''=-1/r^2+O(r^{-3})$ and another differentiation gives $r'''=O(r^{-3})$. These imply \eqref{sup:bde}.
+
+\newpage
+\heading{The lattice recurrence}
+For $\sqrt n/2\le k\le n$, $s_k=\log(n/k)$, Taylor expansion of the smooth ratio gives
+\begin{equation}
+ \frac{b_k}{B}=1+D s_k+\frac{D^2+E}{2}s_k^2
+                 +O\left(\frac{s_k^3}{L^3}+L^{-5}\right).
+ \label{sup:ratio}
+\end{equation}
+Indeed the logarithm of the ratio is $D s_k+E s_k^2/2+O(s_k^3/L^3+L^{-5})$. This exponent is uniformly bounded. At all sites $|q_k|\le C/(k\log(k+1))$ and $|B|\asymp1/L$.
+
+Write $p(j)=\PP(S=j)$ for the normalized product coefficients, retaining $p_i$ with a subscript for primes. Logarithmic differentiation of the finite product gives, for $j\ge1$,
+\begin{equation}
+       j p(j)=\sum_{k=1}^j a_k p(j-k),\qquad
+       a_k=\one_{k\le n}b_k+e_k,\qquad
+       e_k=\sum_{\substack{i m=k\\i\le n,\ m\ge2}}\sigma_m i q_i^m ,
+ \label{sup:rec}
+\end{equation}
+where $\sigma_m=1$ for unrestricted counts and $\sigma_m=(-1)^{m-1}$ for distinct parts. The error satisfies
+\[
+           |e_k|\le C/k,\qquad \sum_{k\ge1}|e_k|\le C .
+\]
+For the first bound use $i|q_i|^m\le C m\rho^{m-2}/k$. For the second sum $i|q_i|^2/(1-\rho)$ over all $i$. The power series manipulations are valid in a neighborhood of the closed unit disk for each fixed $n$ sufficiently large.
+
+\lead{A uniform local bound.} First $j|p(j)|\le C$ by bounded variation and bounded coefficients. Splitting \eqref{sup:rec} at $k=j/2$ then gives
+\[
+                   j |p(j)|\le C/\log(j+1)\qquad(1\le j\le n).
+\]
+For small $k$ use $|p(j-k)|\le 2C/j$ and $\sum_{k\le j/2}|a_k|\le Cj/\log(j+1)$. For the remaining terms use the uniform bound on $a_k$ and bounded variation. We will also use these estimates with independent Poisson counts of means $(1-t)B/i+tq_i$, $0\le t\le1$. In that case $e_k=0$ and the leading kernel is $(1-t)B+tb_k$ for $k\le n$.
+\newpage
+\heading{One more term in the local law}
+For $\sqrt n\le j\le n$ we claim that
+\begin{equation}
+ j p(j)=B+B(D-B)s_j+O\big((1+s_j)^2/L^3\big).
+ \label{sup:local}
+\end{equation}
+For the interpolated Poisson variables we need only $j p_t(j)=B+O((1+s_j)/L^2)$. We give the details, since the first-order cancellation in the pointwise difference makes a crude cumulative estimate insufficient.
+
+\lead{Discarding large indices.} For counts restricted to $i<j$, the probability of total size at least $j$ is $O(L^{-2})$. To prove it under a positive dominating law, denote this truncated sum by $V$. Sum its recurrence after dividing by the size. This gives
+\[
+  \PP(V\ge j)=\sum_{k\ge1}a_k^{(<j)}
+        \EE\left[\frac{\one_{V+k\ge j}}{V+k}\right].
+\]
+The higher powers cost $O(1/j)$. For $V\ge j$ the leading kernel contributes at most $C\PP(V\ge j)/L$, since $\sum_{k<j}|b_k|\le Cj/L$. At $V=v<j$ its contribution is at most $C v/(jL)$. Indeed the final $v$ weights $|b_k|$ before $j$ sum to $O(v/L)$, by taking $v\le j/2$ and $v>j/2$ separately. Finally $\EE V=O(j/L)$. This proves the estimate upon absorption and applies equally to the interpolated counts.
+
+Now $S<j$ requires all counts with $i\ge j$ to vanish. Their joint zero probability is
+\[
+  1-\sum_{i=j}^n q_i+O((1+s_j)^2/L^2)
+       =1-Bs_j+O((1+s_j)^2/L^2).
+\]
+Here $\sum_{i=j}^n|q_i|\le C(1+s_j)/L$ is bounded, and \eqref{sup:ratio} gives the last equality by harmonic summation. The estimate holds with the interpolated means as well. Independence and the preceding tail estimate give the same expression for $\PP(S<j)$.
+
+\lead{Replacing the kernel by its endpoint.} In \eqref{sup:rec} the terms with $e_k$ cost $O(1/j)$ by splitting at $j/2$. For $k<\sqrt j$ the replacement of $b_k$ by $b_j$ costs $O(j^{-1/2})$. For larger $k$, the smooth approximation used in \eqref{sup:ratio} on $\log k\ge L/4$ gives
+\[
+       |b_k-b_j|\le C L^{-2}\log(j/k)+O(L^{-5}).
+\]
+
+\newpage
+\heading{Two logarithmic moments}
+The corresponding average of $\log(j/k)$ is $O(1/L)$, since
+\[
+ \sum_{l<j}\log\frac{j}{j-l}\,|p(l)|\le C/L .
+\]
+For $l\le j/2$ use $\log(j/(j-l))\le 2l/j$ and the local bound. For $l>j/2$ use $|p(l)|\le C/(j L)$ and sum the logarithms. This proves $j p(j)=b_j\PP(S<j)+O(L^{-3})$, hence \eqref{sup:local}. The identical argument with the interpolated kernel proves the asserted first approximation there.
+
+For $0\le j<n$ put $h_j=-\log(1-j/n)$. It follows that
+\begin{align}
+ \sum_{j<n}h_j p(j)&=\zeta(2)B+\zeta(3)B(D-B)+O(L^{-3}),\notag\\
+ \sum_{j<n}h_j^2 p(j)&=2\zeta(3)B+O(L^{-2}),&
+ \sum_{j<n}h_j^3 |p(j)|&=O(L^{-1}).
+ \label{sup:hm}
+\end{align}
+Indeed $j<\sqrt n$ costs $O(n^{-1/2})$ by bounded variation. In the remaining sum use \eqref{sup:local} and
+\[
+ \int_0^1\frac{-\log(1-x)}x\,\dd x=\zeta(2),\qquad
+ \int_0^1\frac{\log(1-x)\log x}{x}\,\dd x=\zeta(3),\qquad
+ \int_0^1\frac{\log^2(1-x)}x\,\dd x=2\zeta(3).
+\]
+The first two follow by series expansion. In the last, substitute $1-x$ and expand the denominator.
+
+For clarity, in these Riemann sums every fixed integrand $(-\log(1-x))^i(-\log x)^j/x$, $i\ge1$, $j\ge0$, gives an error smaller than any inverse power of $L$. On the end intervals of length $n^{-1/2}$ both sums and integrals cost $O(n^{-1/2}(1+L)^{i+j})$, omitting the endpoints in sums. On the remaining interval the total variation is at most a fixed power of $1+L$, by differentiating and using $-\log(1-x)=O(x)$ near zero. The same estimates hold with the two endpoints interchanged.
+
+These computations give the change in the local weight at $n-S$. We still have to subtract the configurations for which $S\ge n$. Their probability has the same order as the first correction to the pointwise sum.
+\newpage
+\heading{3\quad The mass lost at the size cutoff}
+We prove the expansion
+\begin{equation}
+       \PP(S\ge n)=\frac{\zeta(2)}2 B^2+
+                    \zeta(3)\left(B^2D-\frac{B^3}3\right)+O(L^{-4}).
+         \label{sup:loss}
+\end{equation}
+
+\lead{Removal of higher powers.} Compare the distribution with that of independent Poisson counts of means $q_i$. Its probability generating function for the size differs from the Poisson product by the multiplier
+\[
+        \exp\left(\sum_{k\ge1}\frac{e_k}{k}(w^k-1)\right)=\sum_{l\ge0}c_l w^l.
+\]
+The coefficients have sum one, and $\sum(1+l)|c_l|=O(1)$ by absolute majorization of the exponential and its first derivative, using $\sum|e_k|=O(1)$. Convolution with this series changes the tail probability at $n$ by $O(1/n)$. For $l<n/2$ use the Poisson local bound on the $l$ sites immediately preceding $n$. For $l\ge n/2$ use bounded variation and the first absolute moment of the multiplier. This also treats the alternating higher powers for distinct parts.
+
+\lead{The constant comparison kernel.} Start the interpolation at Poisson means $B/i$, $1\le i\le n$. Denote its size by $S_0$. The coefficients of $\exp(B\sum_{i=1}^n w^i/i)$ through degree $n-1$ agree with those of $(1-w)^{-B}$. With $H_n^{(1)}=\sum_{i=1}^n1/i$, summing them gives
+\[
+       \PP(S_0<n)=\exp(-B H_n^{(1)})\prod_{i=1}^{n-1}(1+B/i).
+\]
+Expanding the logarithm, with linear term $-B/n=O(L^{-4})$, yields
+\[
+             \PP(S_0\ge n)=\zeta(2)B^2/2-\zeta(3)B^3/3+O(L^{-4}).
+\]
+
+\lead{Changing the kernel.} At interpolation parameter $0\le t\le1$ let $S_t$ denote the weighted sum of the independent Poisson counts specified in Section 2. Differentiating its probability generating function, or just the finite sum for its probability below $n$, gives
+\begin{equation}
+     \frac{\dd}{\dd t}\PP(S_t\ge n)
+        =\sum_{k=1}^n\frac{b_k-B}{k}\PP(n-k\le S_t<n).
+           \label{sup:interp}
+\end{equation}
+
+\newpage
+\heading{The mixed term in the loss}
+The indices $k<\sqrt n$ in \eqref{sup:interp} cost $O(n^{-1/2})$ using the local bound on the final $k$ sites. The indices $k>n-\sqrt n$ cost the same by bounded variation. For the remaining indices, Section 2 gives
+\begin{align*}
+ b_k-B&=BD s_k+O\left(s_k^2/L^3+L^{-6}\right),\\
+ \PP(n-k\le S_t<n)&=B h_k+O\left(\frac{h_k+h_k^2}{L^2}
+                                             +n^{-1/2}\right).
+\end{align*}
+For the second line sum $j p_t(j)=B+O((1+s_j)/L^2)$, dividing by $j$ and comparing the decreasing functions $1/j$ and $s_j/j$ with their integrals. The product of the main terms in \eqref{sup:interp} gives $\zeta(3) B^2D+O(L^{-4})$. Every error term contributes $O(L^{-4})$ in total by the same integrable logarithmic products used in \eqref{sup:hm}, or the extra factor $n^{-1/2}$. The bounds are uniform in $t$. Integrating gives \eqref{sup:loss}.
+
+\lead{The cumulative sum.} The normalized mass of all partitions with size at most $n$ is $\PP(S\le n)$. Since $p(n)=O(1/(n L))$, \eqref{sup:loss} proves \eqref{sup:cums}. In particular the loss is already of second order. Contributions where two parts together exceed $n$ cannot be neglected at the precision of Theorem 1.
+
+\heading{4\quad Pointwise comparison}
+At $j=n$, equation \eqref{sup:rec} gives
+\[
+  \frac{W_S(n)}{q_n H_n}
+       =\frac{n p(n)}{B}
+       =\sum_{j<n}\frac{b_{n-j}}B p(j)+O(L/n).
+\]
+Indeed $\sum e_k p(n-k)=O(1/n)$ as above. Sites with $n-j<\sqrt n$ contribute $O(n^{-1/2})$ since $b_{n-j}/B=O(L)$ and $p(j)=O(1/(nL))$ there. Inserting \eqref{sup:ratio} yields
+\[
+ \frac{W_S(n)}{q_n H_n}
+   = 1-\PP(S\ge n)+D\sum_{j<n}h_jp(j)
+                +\frac{D^2+E}{2}\sum_{j<n} h_j^2p(j)+O(L^{-4}).
+\]
+Here the logarithmic moments can be restored on the omitted final sites at negligible cost. The cubic remainder uses the last estimate in \eqref{sup:hm}.
+
+\newpage
+\heading{The third-order expansion}
+Combining \eqref{sup:hm} and \eqref{sup:loss} gives the formula
+\begin{equation}
+ \boxed{\ \frac{W_S(n)}{q_n H_n}
+   =1+\zeta(2)B(D-B/2)
+       +\zeta(3)B\left(2D^2+E-2BD+\frac{B^2}3\right)+O(L^{-4}).\ }
+ \label{sup:third}
+\end{equation}
+The term $\zeta(2)BD$ comes from the varying prime weights. The negative term $-\zeta(2)B^2/2$ is the loss at the cutoff. This proves \eqref{sup:lead}.
+
+\lead{Deleting one largest part.} In a size-$n$ partition the deleted part must have index $n-S$, where $S$ now refers to the residual vector. For perimeter $n$ its index must be $n-T$. For maximum $n$ it must be $n$. In each case call the index $K$. With ties allowed the unnormalized measure of the remaining counts divided by $q_n H_n$ has density
+\begin{equation}
+                \frac{q_K}{q_n}\,\one_{\{K\ge1,\ M\le K\}}
+                 \quad\text{relative to }\nu .
+              \label{sup:density}
+\end{equation}
+Set this expression to zero if $K<1$. In the distinct case replace $M\le K$ by $M<K$. This identity counts each partition once, also when the largest part was repeated. The sum of the density is $W_X(n)/(q_nH_n)$. It immediately gives the maximum formula, with the extra factor $(1+q_n)^{-1}$ for distinct parts.
+
+For perimeter, the absolute mass of $T>L^2$ under a dominating product is smaller than $n^{-A}$ for every fixed $A$. Indeed $\EE u^T\le L^C$ for some fixed $u>1$ close to one, by $\sum |q_j|=O(\log L)$. Even a factor $O(nL)$ from the density is harmless. In the remaining range the probability of an index in the last $\lceil L^2\rceil+1$ sites being occupied is $O(L/n)$. The ratio $q_{n-T}/q_n$ is $1+O_A(L^{-A})$ there by the inverse logarithmic integral estimate, taken to arbitrary order. This proves \eqref{sup:mp}. For real parameters it proves \eqref{sup:tvp} as well by integration of the absolute density difference and normalization.
+
+For later use, for all $0<z\le z_0<p_{1+h}$ and $\tau=0$, the size ratio is $1+O(1/L)$ uniformly even as $z$ decreases to zero. Indeed the error in the kernel satisfies $|e_k|\le C z^2/k$, $\sum|e_k|\le C z^2$, while the ratios $b_{n-j}/B$ are independent of $z$. The local upper bound and logarithmic moment bound of Section 2 are uniform on this range. The loss is at most $O(1/L)$ by Markov's inequality.
+\newpage
+\heading{5\quad The crossing and its location}
+The normalized difference
+\[
+             F_n(\tau)=\frac{L^2}{\zeta(2)}
+                         \frac{W_S(n)-W_P(n)}{q_n H_n}
+\]
+converges locally uniformly to $\chi(a-\chi/2)$, where $a=1+\tau$ and $\chi=z e^{-\tau}$. This convergence holds on complex compact sets by the proof. All factors defining $F_n$ are holomorphic there for sufficiently large $n$, since $|q_j|\le\rho<1$. Cauchy's formula gives convergence of the derivatives as well.
+
+For real $\tau$, $a-\chi/2$ is strictly increasing and has exactly one zero $\tau_0>-1$. The limiting function has positive derivative $\chi(1+\chi/2)$ at that zero. On a small real neighborhood $F_n$ is therefore strictly increasing for large $n$, with opposite signs at the ends. On the rest of any fixed compact interval containing that neighborhood, convergence keeps $F_n$ away from zero. The positive normalization preserves sign. This proves existence and uniqueness in the stated window.
+
+\lead{The next displacement.} Write $a_0=1+\tau_0$ and $\tau_n=(\beta_n-1)L$. At $\tau=\tau_0$, $\chi=2a_0$. Formula \eqref{sup:bde} gives
+\[
+        D-B/2=\frac{1+(a_0^2-1)\log L}{L^2}
+                  +O\left(\frac{(\log L)^2}{L^3}\right)
+\]
+and
+\[
+       2D^2+E-2BD+B^2/3=
+          \frac{1-2a_0^2/3}{L^2}+O\left(\frac{\log L}{L^3}\right).
+\]
+Divide the difference in \eqref{sup:third} and \eqref{sup:mp} by $\zeta(2)B$ and multiply by $L$. The resulting function equals $a-\chi/2+O((\log L)/L)$ locally uniformly, with the same order of error for the first derivative. Its zero is within $O((\log L)/L)$ of $\tau_0$. Taylor expansion gives
+\begin{equation}
+ \tau_n=\tau_0-\tau_0\frac{\log L}{L}
+     -\frac{1+(\zeta(3)/\zeta(2))(1-2a_0^2/3)}{(1+a_0)L}
+     +O\left(\frac{(\log L)^2}{L^2}\right).
+ \label{sup:cross}
+\end{equation}
+Here $(a_0^2-1)/(1+a_0)=\tau_0$. This proves Theorem 2. For ordinary reciprocal supernorms $z=1$, the crossing occurs strictly below exponent one for all sufficiently large $n$. We have not assumed any global monotonicity in the exponent. \hfill$\square$
+
+\newpage
+\heading{6\quad The residual partition at fixed size}
+Return to real parameters. The density \eqref{sup:density} for size vanishes on the event $F=\{S+M>n\}$ for the unrestricted ensemble. In the distinct case use $F=\{S+M\ge n\}$. These descriptions include $K<1$. Off $F$ the density is at least one, since the weights are decreasing. Consequently
+\[
+ \PP(F)\le d_{\TV}(\nu_S,\nu)
+     \le \PP(F)+\left|1-\frac{q_n H_n}{W_S(n)}\right|.
+\]
+This follows by integrating the positive part of one minus the normalized density. The extra term is $O(L^{-2})$.
+
+For any fixed $0<c<1$, independence gives
+\[
+ \PP(M>cn)=\sum_{cn<j\le n}q_j+O_c(L^{-2})
+       =\frac{\chi\log(1/c)+o(1)}{L}.
+\]
+In particular $M>n/2$ suffices for $F$. For the reverse estimate fix $0<\eps<1/4$ and $0<\delta<1/4$. If $M<(1/2-\eps)n$, then $F$ requires at least $2\eps n$ mass besides a single largest part. The probability of at least two parts of indices above $\delta n$, counting multiplicity, is $O_\delta(L^{-2})$ by the second factorial moment. Otherwise the mass of indices at most $\delta n$ must be at least $2\eps n$. Its expectation is at most $C\delta n/L$ for large $n$ with an absolute implied factor for the fixed parameter ranges, since $\sum_{j\le x}1/\log(j+1)=O(x/\log(x+1))$. Thus
+\[
+ \limsup_{n\to\infty}\left(L\PP(F)-\chi\log\frac1{1/2-\eps}\right)
+        \le C\delta/\eps .
+\]
+A boundary site at the cutoff costs $O(1/(nL))$. Let $\delta$, then $\eps$, decrease to zero. This proves \eqref{sup:tvs}.
+
+\lead{Uniformity for small weights.} At $\tau=0$ we will need a bound for the unnormalized measure, uniformly for $0<z\le z_0<p_{1+h}$. Here $\PP(F)\le\PP(S\ge n/2)=O(1/L)$ by the first moment. On the complement of $F$ use the lower bound one on the density. Its integrated absolute difference from one is
+\[
+            W_S(n)/(q_n H_n)-1+2\PP(F)=O(1/L)
+\]
+by Section 4. This estimate is useful even for rare length slices.
+
+\newpage
+\heading{The cumulative perimeter loss}
+Under $\nu$ the complement of perimeter at most $n$ is $M+T>n+1$. Write $d=\lceil L^2\rceil$ and call the last $d$ indices the final block. The event $T>d$ has negligible probability as in Section 4. At least one part must therefore lie in the block. The probability of at least two, counting repetitions, is $O((d q_n)^2)$, negligible compared with $q_n\log L$.
+
+Write $T_0$ for the number of parts before the block. When the block contains exactly one part at $n-r$ with $0\le r<d$, the event is $T_0>r$. The probability of this single-part configuration is $q_{n-r}$ times the probability that the entire block is empty, for either multiplicity convention. By independence the contribution is
+\[
+     (1+o(1)) q_n\sum_{0\le r<d}\PP(T_0>r)
+       =(1+o(1))q_n\EE\min(T_0,d)\sim q_n z\log L.
+\]
+We used $\EE T_0=z\log L+O(1)$ and the same exponential tail bound. This proves \eqref{sup:cump} and finishes Theorem 3. \hfill$\square$
+
+\heading{A finer comparison of perimeter and maximum}
+In the original unrestricted ensemble $W_P(n)>W_M(n)$ eventually. We record also a mean estimate on a much smaller scale than any inverse power of $\log n$:
+\begin{equation}
+ \sum_{X<n\le2X}\left(\frac{W_P(n)}{W_M(n)}-1\right)
+              \sim(\log 2)\log\log X . \label{sup:mean}
+\end{equation}
+Indeed in \eqref{sup:density} the missing probability for perimeter is $\PP(M+T>n)\sim q_n\log L$ by the argument above, with $T_0\ge r$ replacing $T_0>r$. On $T\le d$ and with no occupied site in the final block, every residual is admissible. The excess of $p_n/p_{n-T}$ over one is at least $2T/p_n$ there, since the neighboring primes in this range are odd. By independence, the expectation of $T$ on this event is the probability of an empty block times $\EE[T_0\mathbf 1_{\{T_0\le d\}}]\sim\log L$. This proves the strict inequality. In combination with Theorem 1 it gives
+\[
+                       W_S(n)>W_P(n)>W_M(n)
+\]
+eventually, in reverse order to the inequalities between the cumulative sums.
+\newpage
+\heading{7\quad Evaluation of the normalizing product}
+For the original multiplicities and parameters, Mertens' product theorem gives $H_n\sim\eg L$. Its usual refinement [1, Lemma 4.5] gives $H_n=\eg(L+\log L)+o(1)$. Theorems 2 and 3 now imply all the assertions of Theorem 1.
+
+To finish \eqref{sup:mean} write $\Delta_n=C_M(n)-C_P(n)\sim\eg\log\log n/n$. For integer $X$,
+\[
+ \sum_{X<n\le 2X}n(W_P(n)-W_M(n))
+   =(X+1)\Delta_X-2X\Delta_{2X}+\sum_{X<n<2X}\Delta_n.
+\]
+The boundary terms cancel to $o(\log\log X)$, while the sum is asymptotic to $\eg(\log 2)\log\log X$. By the eventual strict sign we may replace the factor $n$ by $\eg/W_M(n)$ with vanishing relative error. The same conclusion for real $X$ follows by using integer endpoints. This proves \eqref{sup:mean}. \hfill$\square$
+
+\lead{The critical window.} To evaluate the product in the more general experiment take $h=0$ and put $F(v)=(1-v)^{-1}$ or $1+v$, respectively. For bounded real $\tau$ and fixed $0<z<2$ we have
+\begin{align*}
+ H_n&\sim L^z C_F(z)\exp\left(z\int_0^1\frac{e^{-\tau u}-1}{u}\,\dd u\right),\\
+ C_F(z)&=e^{\gamma z}\prod_{p\ \mathrm{prime}}(1-1/p)^z F(z/p).
+\end{align*}
+At $\tau=0$ this follows from Mertens' product and absolute convergence after the linear terms cancel. To compare with that case expand $\log F(v)=v+O(v^2)$. The nonlinear differences have sum $o(1)$ by dominated convergence. The linear difference is $z\sum_{p\le p_n}(e^{-\tau(\log p)/L}-1)/p$. On $\log p\le\eps L$ it is $O(\eps)$ by the weighted prime sum. On the remaining interval the prime harmonic sum and partial summation give the displayed integral with the lower cutoff $\eps$, since $\log p_n/L\to1$.
+
+Thus all three pointwise sums are asymptotic to $\chi H_n/(nL)$ with an explicit constant. For distinct parts and $z=1,\tau=0$, this yields
+\[
+                        W_X(n)\sim\frac{\eg}{\zeta(2)n},
+                   \qquad X=S,P,M,
+\]
+by the Euler product. This answers the two distinct-part questions in [2,3].
+
+\newpage
+\heading{8\quad Positive recurrences and fixed powers}
+\lead{Transfer for a positive kernel.} Suppose $u_0>0$ and
+\[
+ n u_n=\sum_{k=1}^n a_k u_{n-k},\qquad a_k\ge0,\qquad
+ a_k\sim\alpha/\log k,\quad\alpha>0.
+\]
+Then, with $U_n=\sum_{j=0}^n u_j$,
+\begin{equation}
+ U_n\sim u_0\exp\left(\sum_{k\le n}a_k/k\right),\qquad
+ n u_n\sim a_n U_n . \label{sup:transfer}
+\end{equation}
+In particular $U_n\sim c(\log n)^\alpha$ implies $n u_n\sim c\alpha(\log n)^{\alpha-1}$, as asked in [3]. No monotonicity of the kernel is needed.
+
+Indeed the generating series is $u_0\exp(\sum_{k\ge1}a_k w^k/k)$. Truncate the exponent at $n$. Its normalized coefficients give the distribution of $\sum_{k\le n} k Z_k$ for independent Poisson counts of means $a_k/k$. The mean size is $O(n/L)$, proving the first equivalent by Markov's inequality. Also $U_{\lfloor n/2\rfloor}\sim U_n$ by the same argument or the first formula. First $j u_j\le C U_j$ by the recurrence. Splitting at $j/2$ as in Section 2 gives $j u_j\le C U_j/\log(j+1)$. At $n$ the contribution from $k\le n/2$ is now $O(U_n/L^2)$. For $k>n/2$ the kernel is uniformly asymptotic to $a_n$, proving the other equivalent.
+
+\lead{Powers greater than one.} Take $q_j=p_j^{-\beta}$ for a \emph{fixed} $\beta>1$ and put
+\[
+ H_\infty=\begin{cases}\zeta(\beta)&\text{unrestricted},\\
+              \zeta(\beta)/\zeta(2\beta)&\text{distinct}.\end{cases}
+\]
+Then in either convention
+\begin{equation}
+                       W_X(n)\sim H_\infty p_n^{-\beta}
+                       \quad(X=S,P,M). \label{sup:fixed}
+\end{equation}
+The maximum result follows from the product. For perimeter use \eqref{sup:density} with a single infinite product law, setting the integrand to zero if the residual contains a part above $n$. The number of residual parts has a finite exponential moment for some base greater than one. On $T\le n/2$ the ratio is bounded and tends to one on each fixed configuration. On $T>n/2$ the exponential tail absorbs the polynomial growth of $q_n^{-1}$.
+
+\newpage
+\heading{The size sum for a summable power}
+Write $u_j=W_S(j)$ with the empty term $u_0=1$. The infinite-product recurrence for $u_j$ has the same coefficients as \eqref{sup:rec} at $k\le j$, now with all positive indices allowed. In particular
+\[
+           a_k=kq_k+O_\beta(k^{1-2\beta})\sim k q_k .
+\]
+For $i m=k$ with $m\ge2$ use $i q_i^m\le i^{1-2\beta}(2^{-\beta})^{m-2}$ and sum the resulting geometric series with polynomial factors in $m$. Thus $a_k\to0$ and $\sum_{k\le n}|a_k|=o(n)$.
+
+We first prove $u_n\le C q_n$ for $n\ge1$ by induction. For $k\le n/2$ the prime number theorem gives $q_{n-k}/q_n\le (p_n/p_{\lceil n/2\rceil})^\beta\le C_1$. Use the induction hypothesis, giving at most $C C_1 q_n\sum_{k\le n/2}|a_k|\le C n q_n/2$ for large $n$. For $k>n/2$ use $|a_k|\le C_2 n q_n$ and $\sum u_j=H_\infty$. Choose $C$ to cover $2C_2H_\infty$ and the finitely many starting values. With this bound proved, the first contribution is $o(nq_n)$ and the second divided by $n q_n$ tends to $H_\infty$ by dominated convergence over $j=n-k$. This finishes \eqref{sup:fixed} and the fixed-power questions in [2,3].
+
+\lead{A common limiting law.} In this summable range each of the three residual laws converges in total variation to the same infinite product. Indeed every finite configuration eventually passes the largest-part test and the factor $q_K/q_n$ tends to one on it. Its normalized mass converges by \eqref{sup:fixed}. The limiting law is supported on finite configurations since $\sum q_j<\infty$, so pointwise convergence of masses to this probability law gives total variation convergence.
+
+\heading{9\quad Explicit remainders for the original weights}
+Return to unrestricted $q_j=1/p_j$. We give explicit answers to Task 2 in both [2] and [3]. For $n\ge10^7$,
+\[
+ \boxed{\qquad |n W_S(n)-\eg|\le\frac{40}{\log n},\qquad
+                   |n W_P(n)-\eg|\le\frac{6}{\log n}.\qquad}
+\]
+The extra factor $\log\log n$ allowed in [2] is unnecessary. The estimates below use no unspecified threshold from the asymptotic proof.
+\newpage
+\heading{A calculation with explicit constants}
+Write $A=L+\log L$. We use the classical bounds summarized in [5, p.~2, (1.3)--(1.5)], including Dusart's lower bound,
+\[
+ k(\log k+\log\log k-1)<p_k< k(\log k+\log\log k)
+                   \quad(k\ge6),\qquad p_k\ge k\log k .
+\]
+Also [1, Lemma 4.5] gives $-1/L^2\le H_n-\eg A\le 2\log L/L$ since $p_n>2\,278\,383$. Thus $|H_n-\eg A|\le1$ and $H_n\le 5L/2$ using $\eg<2$ and $L\ge16$.
+
+The unrestricted coefficients of \eqref{sup:rec} satisfy $0\le a_k\le2$ and $0\le e_k\le6/k$. Indeed for $k=im$ with $m\ge2$, $ki/p_i^m\le m\,2^{2-m}$ and $\sum_{m\ge2}m\,2^{2-m}=6$. Thus $a_k\le1+6/k\le2$ for $k\ge6$. For $k=1,\ldots,5$ direct substitution gives $1/2,11/12,29/40,1/16+2/9+4/7,1/32+5/11$. For $\sqrt n\le k\le n$ this gives $a_k\le 2/L+6/\sqrt n\le3/L$. For $n/2\le k\le n$ we have the tighter bounds
+\[
+           1/A\le a_k\le 1/(A-2)+12/n.
+\]
+In fact $\log(n/2)+\log\log(n/2)-1\ge A-2$ in this range of $L$.
+
+\lead{Size.} For $1\le j\le n$ first use $jp(j)\le2$. For $n/2\le j\le n$, the terms $k<\sqrt n$ in the recurrence cost at most $4\sqrt n/(n/2-\sqrt n)\le1/L$, and the others at most $3/L$. Thus $p(j)\le8/(nL)$ on this half. At $j=n$ the upper bound is
+\begin{align*}
+ n p(n)&\le\frac1{A-2}+\frac{12}n+
+              \frac8{nL}\left(2\sqrt n+\frac{3n}{2L}\right)
+           \le \frac1{A-2}+\frac{13}{L^2}.
+\end{align*}
+Here $12 L^2/n+16 L/\sqrt n\le1$. On the other hand
+\[
+ \EE S=\sum_{j\le n}\frac{j}{p_j-1}
+         \le \sqrt n+\frac{n}{L/2-1/\sqrt n}\le3n/L ,
+\]
+using $p_j\ge j+1$ on the first range. The terms with $k\ge n/2$ alone give $n p(n)\ge(1-6/L)/A$ by Markov's inequality. Multiply by $H_n$. The upper excess over $\eg$ is at most $5/(A-2)+32.5/L$ and the lower deficit at most $13/L$. This proves the first bound.
+
+\newpage
+\heading{Perimeter and the size of the remainder}
+The exponential moment needed here has a simple explicit bound
+\[
+ \EE(3/2)^T=\prod_{j=1}^n\left(1+\frac1{2p_j-3}\right)
+         \le\prod_{j=1}^n(1+1/j)=n+1.
+\]
+Hence $\PP(T>\sqrt n)\le(n+1)(3/2)^{-\sqrt n}\le n^{-3}$. For $k\ge n-\sqrt n$ the lower bound on $p_k$ gives
+\[
+             p_k/n\ge(1-1/\sqrt n)(A-1-4/\sqrt n)\ge A-2.
+\]
+Also $\PP(M>n-\sqrt n)\le2/\sqrt n$ by the union bound. For the lower estimate use the intersection of $T\le\sqrt n$ and $M\le n-\sqrt n$, whose probability is at least $1-1/L$. Since $p_n<nA$, \eqref{sup:density} yields
+\[
+        \frac{1-1/L}{A}\le\frac{n W_P(n)}{H_n}
+                 \le \frac1{A-2}+n^{-2}.
+\]
+This gives the second claimed bound, using $A-2\ge L$. All elementary exponential comparisons in this section hold at $L=16$ and persist by monotonicity of $L^j e^{-cL}$ on the respective ranges.
+
+\lead{The asymptotic scale of these bounds is sharp.} For $X=S,P,M$,
+\[
+          n W_X(n)=\eg\left(1+\frac1L+
+                        O\left(\frac{\log L}{L^2}\right)\right).
+\]
+Indeed $p_n/n=L+\log L-1+O(\log L/L)$ by the same prime expansion as in Section 2, while $H_n=\eg(L+\log L)+O((\log L)/L)$ by [1]. Apply Theorem 1. Thus a bound of order $o(1/L)$ about $\eg$ would fail for each statistic.
+
+\heading{Scope of the computations}
+The accompanying program \texttt{check\_ensembles.py} compares exact rational weights from direct partition enumeration, independent occupation products and logarithmic derivative recurrences. It also checks the convention for the empty partition separately. The asymptotic conclusions use the estimates in the proof. The companion paper on length studies the transition in the number of ones at a prescribed length. A separate note treats the ordinary reciprocal norm in the appendix question of [1].
+\newpage
+\heading{Questions and sources}
+The follow-up questions concern the pointwise sums. Their answers are located as follows.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Source & Question & Result\\
+\midrule
+{[2]}, Task 2 & Perimeter error & Section 9, $6/(n\log n)$\\
+{[2]}, Task 3 & Fixed powers & Section 8, \eqref{sup:fixed}\\
+{[2]}, Task 4 & Distinct parts & Section 7\\
+{[2]}, Task 5 & Length & Section 1, Theorem 3\\[2pt]
+{[3]}, Task 2 & Size error & Section 9, $40/(n\log n)$\\
+{[3]}, Task 3 & Positive recurrence & Section 8, \eqref{sup:transfer}\\
+{[3]}, Task 4 & Distinct parts & Section 7\\
+{[3]}, Task 5 & Fixed powers & Section 8, \eqref{sup:fixed}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The perimeter decomposition is already in [2], and [3] uses the size recurrence for the leading equivalent. The formalization described in [4] also addresses that leading size assertion. The comparison here uses the next two orders, an interpolation of the logarithmic derivative and the law left after deleting one largest part. The order statements, as well as the constants and the crossing, concern the indicated regimes only.
+
+\heading{References}
+{\small
+\begin{enumerate}[label={[\arabic*]},itemsep=6pt]
+\item J. C. Lagarias and C. Sun, \href{https://doi.org/10.1007/s11139-024-00893-8}{\emph{Asymptotics of reciprocal supernorm partition statistics}}, Ramanujan J. \textbf{65} (2024), 487--520. Numbering in this note follows the \href{https://arxiv.org/abs/2308.15303v1}{2023 preprint}. See Sections 3--4 and Appendix A.
+\item Principia Math In Progress, \href{https://github.com/PrincipiaMathOrg/math-solutions/blob/a1b33719539381f690f2658716ce496d796bd7c9/site-backup/mathdb-359710/mathdb-359710-solution.tex}{\emph{The reciprocal supernorm perimeter asymptotic}}, MathDB 359710, 2026.
+\item Principia Math In Progress, \href{https://github.com/PrincipiaMathOrg/math-solutions/blob/a1b33719539381f690f2658716ce496d796bd7c9/site-backup/mathdb-359712/mathdb-359712-solution.tex}{\emph{The norm--supernorm relation for the size ensemble}}, MathDB 359712, 2026.
+\item TrureTuring, \href{https://www.trureturing.org/research/lagarias-sun-2024-supernorm-size-asymptotic/}{\emph{Lagarias--Sun 2024 supernorm size asymptotic}}, research dossier and description of the Lean proof of the size equivalent.
+\item C. Axler, \href{https://cs.uwaterloo.ca/journals/JIS/VOL22/Axler/axler17.pdf}{\emph{New Estimates for the $n$th Prime Number}}, J. Integer Seq. \textbf{22} (2019), Article 19.4.2. See p.~2 for the stated ranges of Rosser, Rosser--Schoenfeld and Dusart.
+\end{enumerate}}
+\end{document}

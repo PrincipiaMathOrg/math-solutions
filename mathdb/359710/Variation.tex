@@ -1,0 +1,515 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=26mm,headheight=15pt,headsep=9mm,footskip=13mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=0.95]{sourcesanspro}
+\usepackage{microtype,enumitem,booktabs,fancyhdr,xcolor}
+\definecolor{navy}{HTML}{142E49}
+\definecolor{teal}{HTML}{006B68}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\small\color{teal}\project}
+\fancyhead[R]{\sffamily\small\color{navy}Research note\enspace / \enspace December 2026}
+\fancyfoot[L]{\sffamily\small\color{navy}\shortname}
+\fancyfoot[R]{\sffamily\bfseries\small\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlist{leftmargin=*,itemsep=4pt,topsep=3pt,parsep=0pt}
+\newcommand{\heading}[1]{\par\addvspace{8pt}{\color{navy}\sffamily\bfseries\Large #1\par}\nopagebreak}
+\newcommand{\topline}[1]{{\color{navy}\sffamily\bfseries\fontsize{23}{25}\selectfont #1\par}\vspace{3pt}}
+\newcommand{\lead}[1]{\textcolor{teal}{\sffamily\bfseries #1}\enspace}
+\newcommand{\source}[2]{\href{#1}{#2}}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\fr}[1]{\{#1\}}
+\newcommand{\cl}[1]{\lceil #1\rceil}
+\newcommand{\ds}{\displaystyle}
+\allowdisplaybreaks[1]
+\raggedbottom
+\usepackage{tikz}
+\newcommand{\project}{RANDOM PARTITIONS\enspace / \enspace CONDITIONING}
+\newcommand{\shortname}{The sharp range of the conditioning error for random partitions}
+\hypersetup{pdftitle={The sharp range of the conditioning error for random partitions},pdfsubject={Total variation, local limits with residue classes, and arbitrary sets of part sizes}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ph}{\varphi}
+\newcommand{\Law}{\mathcal L}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Zmod}[1]{\mathbb Z/#1\mathbb Z}
+\begin{document}
+\topline{The sharp range of the conditioning\\error for random partitions}
+Choose a partition uniformly among the partitions of $n$. A classical way to approximate the multiplicities of its parts is to use independent geometric counts whose expected total size is $n$. How much information about the constraint on the total can one recover by observing an arbitrary set of part sizes?
+
+Let $I$ be the observed indices and $\rho_n$ the fraction of the variance of the independent total contributed by them. Measure the error by total variation between the true and independent laws on the full vector of counts in $I$. If $\rho_n\to\rho<1/2$, the limit of this error depends only on $\rho$. At $\rho=1/2$ an interval of possible limits opens up. At each threshold $1-1/d$, $d=2,3,\ldots$, the upper endpoint jumps again.
+
+\lead{An example.} At variance share $1/2$, every number in an interval with endpoints
+\[
+                    0.166064\qquad\text{and}\qquad 0.533231
+\]
+to six decimal places is attainable as a limit. A suitable consecutive block of unobserved indices gives the lower endpoint. Leaving the even sizes unobserved gives the upper endpoint. In the latter case the observed size must have the same parity as $n$ after conditioning.
+
+\lead{Scope.} We prove a sharp interval theorem for all deterministic, possibly varying choices of $I$. It holds for ordinary uniform partitions, partitions into distinct parts, any fixed positive bound on multiplicities, and a class of multiplicative weights including fractional powers of the norm and the supernorm. We also identify the limiting error for particular choices through finitely many residue probabilities. The proof uses a local limit estimate uniform over arbitrary sets contributing a positive fraction of the variance.
+% range figure
+\medskip
+\begin{center}
+\begin{tikzpicture}[x=15cm,y=6.9cm,font=\sffamily\small]
+\foreach \y/\t in {0/0,0.25/0.25,0.5/0.50,0.75/0.75,1/1} {
+   \draw[navy!14] (0,\y) -- (0.9,\y);
+   \node[anchor=east,text=navy] at (0,\y) {\t};
+}
+\foreach \x/\t in {0/0,0.25/{1/4},0.5/{1/2},0.6666667/{2/3},0.75/{3/4},0.9/{9/10}} {
+   \draw[navy!17] (\x,0) -- (\x,1);
+   \node[anchor=north,text=navy] at (\x,-0.012) {$\t$};
+}
+\draw[navy!70] (0,1) -- (0,0) -- (0.9,0);
+\fill[teal!16] plot coordinates {(0.500000,0.533231) (0.518519,0.537126) (0.537037,0.541285) (0.555556,0.545719) (0.574074,0.550441) (0.592593,0.555465) (0.611111,0.560810) (0.629630,0.566493) (0.648148,0.572538) (0.666667,0.578971)} -- plot coordinates {(0.666667,0.259359) (0.648148,0.247169) (0.629630,0.235526) (0.611111,0.224385) (0.592593,0.213704) (0.574074,0.203446) (0.555556,0.193580) (0.537037,0.184078) (0.518519,0.174913) (0.500000,0.166064)} -- cycle;
+\fill[teal!16] plot coordinates {(0.666667,0.706896) (0.675926,0.709017) (0.685185,0.711221) (0.694444,0.713512) (0.703704,0.715894) (0.712963,0.718370) (0.722222,0.720945) (0.731481,0.723625) (0.740741,0.726413) (0.750000,0.729316)} -- plot coordinates {(0.750000,0.322675) (0.740741,0.314823) (0.731481,0.307204) (0.722222,0.299803) (0.712963,0.292608) (0.703704,0.285608) (0.694444,0.278792) (0.685185,0.272151) (0.675926,0.265676) (0.666667,0.259359)} -- cycle;
+\fill[teal!16] plot coordinates {(0.750000,0.791226) (0.755556,0.792549) (0.761111,0.793908) (0.766667,0.795304) (0.772222,0.796739) (0.777778,0.798215) (0.783333,0.799732) (0.788889,0.801293) (0.794444,0.802898) (0.800000,0.804551)} -- plot coordinates {(0.800000,0.369793) (0.794444,0.364108) (0.788889,0.358548) (0.783333,0.353105) (0.777778,0.347777) (0.772222,0.342556) (0.766667,0.337440) (0.761111,0.332423) (0.755556,0.327503) (0.750000,0.322675)} -- cycle;
+\fill[teal!16] plot coordinates {(0.800000,0.840360) (0.803704,0.841257) (0.807407,0.842173) (0.811111,0.843108) (0.814815,0.844063) (0.818519,0.845038) (0.822222,0.846034) (0.825926,0.847052) (0.829630,0.848093) (0.833333,0.849156)} -- plot coordinates {(0.833333,0.406863) (0.829630,0.402466) (0.825926,0.398143) (0.822222,0.393894) (0.818519,0.389715) (0.814815,0.385603) (0.811111,0.381557) (0.807407,0.377575) (0.803704,0.373654) (0.800000,0.369793)} -- cycle;
+\fill[teal!16] plot coordinates {(0.833333,0.872208) (0.835979,0.872852) (0.838624,0.873508) (0.841270,0.874174) (0.843915,0.874852) (0.846561,0.875541) (0.849206,0.876243) (0.851852,0.876956) (0.854497,0.877682) (0.857143,0.878421)} -- plot coordinates {(0.857143,0.437143) (0.854497,0.433592) (0.851852,0.430090) (0.849206,0.426637) (0.846561,0.423231) (0.843915,0.419870) (0.841270,0.416555) (0.838624,0.413283) (0.835979,0.410052) (0.833333,0.406863)} -- cycle;
+\fill[teal!16] plot coordinates {(0.857143,0.894359) (0.859127,0.894843) (0.861111,0.895333) (0.863095,0.895829) (0.865079,0.896333) (0.867063,0.896844) (0.869048,0.897363) (0.871032,0.897889) (0.873016,0.898422) (0.875000,0.898964)} -- plot coordinates {(0.875000,0.462557) (0.873016,0.459600) (0.871032,0.456678) (0.869048,0.453791) (0.867063,0.450937) (0.865079,0.448116) (0.863095,0.445327) (0.861111,0.442569) (0.859127,0.439841) (0.857143,0.437143)} -- cycle;
+\fill[teal!16] plot coordinates {(0.875000,0.910562) (0.876543,0.910936) (0.878086,0.911315) (0.879630,0.911698) (0.881173,0.912086) (0.882716,0.912479) (0.884259,0.912877) (0.885802,0.913279) (0.887346,0.913686) (0.888889,0.914099)} -- plot coordinates {(0.888889,0.484328) (0.887346,0.481810) (0.885802,0.479318) (0.884259,0.476851) (0.882716,0.474410) (0.881173,0.471992) (0.879630,0.469599) (0.878086,0.467229) (0.876543,0.464882) (0.875000,0.462557)} -- cycle;
+\fill[teal!16] plot coordinates {(0.888889,0.922870) (0.890123,0.923168) (0.891358,0.923468) (0.892593,0.923772) (0.893827,0.924079) (0.895062,0.924389) (0.896296,0.924703) (0.897531,0.925020) (0.898765,0.925340) (0.900000,0.925664)} -- plot coordinates {(0.900000,0.503283) (0.898765,0.501101) (0.897531,0.498939) (0.896296,0.496796) (0.895062,0.494673) (0.893827,0.492568) (0.892593,0.490481) (0.891358,0.488412) (0.890123,0.486362) (0.888889,0.484328)} -- cycle;
+\draw[teal,line width=1pt] (0.500000,0.166064) -- (0.500000,0.533231);
+\draw[teal,line width=1.15pt] plot coordinates {(0.500000,0.533231) (0.513889,0.536128) (0.527778,0.539172) (0.541667,0.542367) (0.555556,0.545719) (0.569444,0.549232) (0.583333,0.552914) (0.597222,0.556771) (0.611111,0.560810) (0.625000,0.565039) (0.638889,0.569469) (0.652778,0.574109) (0.666667,0.578971)};
+\fill[teal] (0.500000,0.533231) circle[radius=1.3pt];
+\draw[teal,line width=1pt] (0.666667,0.578971) -- (0.666667,0.706896);
+\draw[teal,line width=1.15pt] plot coordinates {(0.666667,0.706896) (0.673611,0.708479) (0.680556,0.710108) (0.687500,0.711785) (0.694444,0.713512) (0.701389,0.715290) (0.708333,0.717120) (0.715278,0.719004) (0.722222,0.720945) (0.729167,0.722945) (0.736111,0.725005) (0.743056,0.727127) (0.750000,0.729316)};
+\fill[teal] (0.666667,0.706896) circle[radius=1.3pt];
+\draw[teal,line width=1pt] (0.750000,0.729316) -- (0.750000,0.791226);
+\draw[teal,line width=1.15pt] plot coordinates {(0.750000,0.791226) (0.754167,0.792215) (0.758333,0.793224) (0.762500,0.794253) (0.766667,0.795304) (0.770833,0.796377) (0.775000,0.797472) (0.779167,0.798590) (0.783333,0.799732) (0.787500,0.800898) (0.791667,0.802090) (0.795833,0.803307) (0.800000,0.804551)};
+\fill[teal] (0.750000,0.791226) circle[radius=1.3pt];
+\draw[teal,line width=1pt] (0.800000,0.804551) -- (0.800000,0.840360);
+\draw[teal,line width=1.15pt] plot coordinates {(0.800000,0.840360) (0.802778,0.841031) (0.805556,0.841713) (0.808333,0.842405) (0.811111,0.843108) (0.813889,0.843822) (0.816667,0.844548) (0.819444,0.845285) (0.822222,0.846034) (0.825000,0.846796) (0.827778,0.847570) (0.830556,0.848357) (0.833333,0.849156)};
+\fill[teal] (0.800000,0.840360) circle[radius=1.3pt];
+\draw[teal,line width=1pt] (0.833333,0.849156) -- (0.833333,0.872208);
+\draw[teal,line width=1.15pt] plot coordinates {(0.833333,0.872208) (0.835317,0.872690) (0.837302,0.873179) (0.839286,0.873673) (0.841270,0.874174) (0.843254,0.874682) (0.845238,0.875195) (0.847222,0.875716) (0.849206,0.876243) (0.851190,0.876777) (0.853175,0.877318) (0.855159,0.877866) (0.857143,0.878421)};
+\fill[teal] (0.833333,0.872208) circle[radius=1.3pt];
+\draw[teal,line width=1pt] (0.857143,0.878421) -- (0.857143,0.894359);
+\draw[teal,line width=1.15pt] plot coordinates {(0.857143,0.894359) (0.858631,0.894721) (0.860119,0.895087) (0.861607,0.895456) (0.863095,0.895829) (0.864583,0.896207) (0.866071,0.896588) (0.867560,0.896973) (0.869048,0.897363) (0.870536,0.897757) (0.872024,0.898155) (0.873512,0.898557) (0.875000,0.898964)};
+\fill[teal] (0.857143,0.894359) circle[radius=1.3pt];
+\draw[teal,line width=1pt] (0.875000,0.898964) -- (0.875000,0.910562);
+\draw[teal,line width=1.15pt] plot coordinates {(0.875000,0.910562) (0.876157,0.910842) (0.877315,0.911125) (0.878472,0.911411) (0.879630,0.911698) (0.880787,0.911989) (0.881944,0.912282) (0.883102,0.912578) (0.884259,0.912877) (0.885417,0.913178) (0.886574,0.913482) (0.887731,0.913789) (0.888889,0.914099)};
+\fill[teal] (0.875000,0.910562) circle[radius=1.3pt];
+\draw[teal,line width=1pt] (0.888889,0.914099) -- (0.888889,0.922870);
+\draw[teal,line width=1.15pt] plot coordinates {(0.888889,0.922870) (0.889815,0.923093) (0.890741,0.923318) (0.891667,0.923544) (0.892593,0.923772) (0.893519,0.924002) (0.894444,0.924234) (0.895370,0.924467) (0.896296,0.924703) (0.897222,0.924940) (0.898148,0.925179) (0.899074,0.925420) (0.900000,0.925664)};
+\fill[teal] (0.888889,0.922870) circle[radius=1.3pt];
+\draw[teal,line width=1pt] (0.900000,0.925664) -- (0.900000,0.932500);
+\fill[teal] (0.900000,0.932500) circle[radius=1.3pt];
+\draw[navy,line width=1.15pt] plot coordinates {(0.000000,0.000000) (0.010000,0.002432) (0.020000,0.004888) (0.030000,0.007370) (0.040000,0.009877) (0.050000,0.012411) (0.060000,0.014971) (0.070000,0.017558) (0.080000,0.020173) (0.090000,0.022816) (0.100000,0.025488) (0.110000,0.028190) (0.120000,0.030921) (0.130000,0.033684) (0.140000,0.036477) (0.150000,0.039303) (0.160000,0.042162) (0.170000,0.045054) (0.180000,0.047980) (0.190000,0.050941) (0.200000,0.053938) (0.210000,0.056972) (0.220000,0.060043) (0.230000,0.063153) (0.240000,0.066302) (0.250000,0.069491) (0.260000,0.072721) (0.270000,0.075994) (0.280000,0.079310) (0.290000,0.082671) (0.300000,0.086077) (0.310000,0.089530) (0.320000,0.093031) (0.330000,0.096581) (0.340000,0.100183) (0.350000,0.103836) (0.360000,0.107543) (0.370000,0.111305) (0.380000,0.115123) (0.390000,0.119000) (0.400000,0.122938) (0.410000,0.126937) (0.420000,0.131000) (0.430000,0.135129) (0.440000,0.139325) (0.450000,0.143592) (0.460000,0.147932) (0.470000,0.152346) (0.480000,0.156838) (0.490000,0.161409) (0.500000,0.166064) (0.510000,0.170805) (0.520000,0.175634) (0.530000,0.180557) (0.540000,0.185575) (0.550000,0.190692) (0.560000,0.195914) (0.570000,0.201243) (0.580000,0.206684) (0.590000,0.212243) (0.600000,0.217924) (0.610000,0.223732) (0.620000,0.229673) (0.630000,0.235754) (0.640000,0.241982) (0.650000,0.248362) (0.660000,0.254904) (0.670000,0.261615) (0.680000,0.268505) (0.690000,0.275583) (0.700000,0.282860) (0.710000,0.290347) (0.720000,0.298058) (0.730000,0.306005) (0.740000,0.314205) (0.750000,0.322675) (0.760000,0.331432) (0.770000,0.340497) (0.780000,0.349895) (0.790000,0.359650) (0.800000,0.369793) (0.810000,0.380356) (0.820000,0.391378) (0.830000,0.402902) (0.840000,0.414979) (0.850000,0.427667) (0.860000,0.441038) (0.870000,0.455172) (0.880000,0.470171) (0.890000,0.486157) (0.900000,0.503283)};
+\node[anchor=west,text=navy,font=\sffamily\bfseries\small] at (0.012,0.935) {Limiting total variation};
+\node[anchor=west,text=teal] at (0.046,0.695) {Upper endpoint $F_D(\rho)$};
+\draw[teal!80] (0.32,0.685) -- (0.413,0.685) -- (0.5,0.533231);
+\node[anchor=west,text=navy] at (0.048,0.38) {Lower endpoint $F_1(\rho)$};
+\draw[navy!70] (0.317,0.37) -- (0.377,0.37) -- (0.5,0.166064);
+\node[anchor=west,text=teal!85!black,font=\sffamily\bfseries\small] at (0.57,0.445) {Attainable};
+\node[anchor=north,text=navy] at (0.45,-0.095) {Observed variance share $\rho$};
+\end{tikzpicture}
+\end{center}
+{\small Theorem 1 gives the entire vertical interval at each $\rho$. The picture stops at $9/10$. The thresholds continue to accumulate at $1$.}
+\newpage
+\heading{1\quad The conditioning problem}
+Fix $b\in\{1,2,\ldots\}\cup\{\infty\}$ as a bound on the multiplicity of every part and let $F(v)=\sum_{k=0}^b v^k$. Let $q_j\in(0,1]$ be nonincreasing, regularly varying with index $-\beta$, $0\le\beta<1$. Thus
+\[
+             q_{\fl{xj}}/q_j\longrightarrow x^{-\beta}
+                                      \qquad(x>0).
+\]
+A partition of $n$ with multiplicities $k_j\le b$ receives weight $\prod_j q_j^{k_j}$. We normalize these weights to a probability. In addition to $q_j=1$, examples are $q_j=j^{-\beta}$ and $q_j=p_j^{-\beta}$, where $p_j$ is the $j$th prime. In the last example regular variation follows from $p_j\sim j\log j$.
+
+For $N>0$ take independent variables
+\[
+    \PP(X_j=k)=v_j^k/F(v_j)\quad (0\le k\le b),\qquad
+    v_j=q_j e^{-j/N}.
+\]
+For any set $U$ of positive integers write
+\[
+      X_U=(X_j)_{j\in U},\qquad S_U=\sum_{j\in U} jX_j,\qquad
+                 m_U=\EE S_U,\quad B_U=\Var S_U.
+\]
+Omitting $U$ indicates all indices. Each $S$ is almost surely finite by the exponential tail. Choose $N=N_n$ so that $m=n$. The mean is continuous and strictly increasing from zero to infinity, as also follows from Section 2. The conditional law of all counts given $S=n$ is exactly the partition law because the additional factor $e^{-n/N}$ is constant.
+
+The observed set $I=I_n$ is arbitrary and deterministic. Write $J=I^c$ and
+\[
+          \rho_n=B_I/B,\qquad
+          \Delta_n=d_{\TV}\big(\Law(X_I\mid S=n),\Law(X_I)\big).
+\]
+Our convention is $d_{\TV}(P,Q)=\sup_E|P(E)-Q(E)|$. Independence gives the exact identity
+\begin{equation}
+        \Delta_n=\frac12\EE\left|
+              \frac{\PP(S_J=n-k)|_{k=S_I}}{\PP(S=n)}-1\right|.
+                 \label{var:tv}
+\end{equation}
+The quotient is the density on the full vector $X_I$. Observing only $S_I$ gives precisely the same distance.
+\newpage
+\heading{The interval theorem}
+Let $\ph,\Phi$ denote the density and distribution function of a standard normal $Z$. For $0<\rho<1$ define
+\[
+  L_\rho(x)=\frac{1}{\sqrt{1-\rho}}
+             \exp\left(-\frac{\rho x^2}{2(1-\rho)}\right),\qquad
+  F_d(\rho)=\EE\big(L_\rho(Z)-1/d\big)_+,\quad d=1,2,\ldots
+\]
+so $\EE L_\rho(Z)=1$. The function $L_\rho$ is the ratio of the centered normal density with variance $1-\rho$ to $\ph$. In particular $F_1(\rho)$ is the total variation distance between those two normal laws.
+
+\lead{Theorem 1.} The following hold for each fixed weight sequence and multiplicity bound as above.
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=5pt]
+\item $\Delta_n\to0$ if and only if $\rho_n\to0$. Also $\Delta_n\to1$ if and only if $\rho_n\to1$.
+\item If $\rho_n\to\rho\in(0,1)$, every limit point of $\Delta_n$ belongs to
+\[
+            \boxed{\displaystyle
+             [\,F_1(\rho), F_D(\rho)\,],\qquad
+                          D=\left\lfloor\frac1{1-\rho}\right\rfloor .}
+\]
+Every point of this interval is attained as an ordinary limit by some sequence $I_n$ with $\rho_n\to\rho$. One can take $I_n\subseteq\{1,\ldots,n\}$.
+\end{enumerate}
+
+\lead{Closed form.} With
+\[
+        c_d=\left(\frac{2(1-\rho)}{\rho}
+                         \log\frac d{\sqrt{1-\rho}}\right)^{1/2},
+\]
+integrating on $\{|Z|<c_d\}$ gives
+\[
+        F_d(\rho)=2\Phi(c_d/\sqrt{1-\rho})-1
+                         -\frac{2\Phi(c_d)-1}{d}.
+\]
+For fixed $\rho$, these numbers increase strictly with $d$ and are less than one. The first two thresholds are at $\rho=1/2$ and $2/3$. They arise from the maximum possible variance carried by the multiples of one integer.
+\newpage
+\heading{Background and the role of arithmetic}
+For uniform partitions the independent geometric construction goes back to Fristedt [1]. Arratia and Tavar\'e [2] developed a general theory of independent processes conditioned on weighted sums, including the total variation reduction in \eqref{var:tv}. Pittel [3] obtained the small-error regimes for observing the small parts or the large parts of a uniform partition. DeSalvo and Menz [4, Theorems 2.4, 4.13] give quantitative normal approximations under local limit hypotheses and applications to restricted partitions. We use the same conditioning principle.
+
+The additional question here is which errors are possible if only the variance fraction is prescribed and the indices can be selected arbitrarily. An ordinary local normal approximation for the unobserved sum may fail even if both variances are large. For example, suppose the unobserved indices are the even positive integers together with $1$. The support of the unobserved sum then has span one. In the uniform distinct-part model the lone count of ones approaches an unbiased Bernoulli variable. In a model with $q_1<1$ the limiting probabilities of the two parities can differ. The support alone does not specify the error.
+
+Our local estimate includes the probabilities of residue classes modulo a bounded integer. Arithmetic corrections involving rational frequencies occur more generally in lattice local limits. For example Dolgopyat and Hafouta [5] study expansions with such corrections for independent, uniformly bounded integer-valued variables. Here the individual summands $jX_j$ can be unbounded, the indices grow with $n$, and the unobserved set can change at every $n$. We give the Fourier estimate directly for these sums.
+
+\lead{Structure of the argument.} A positive fraction of the size variance forces a positive density of indices in a block of length comparable to $N$. That density controls all but finitely many rational frequencies. Each frequency which survives forces nearly all the unobserved variance onto multiples of its denominator. The combined divisibility condition bounds the possible denominators by $1/(1-\rho)$. Finally the exact likelihood ratio in \eqref{var:tv} gives a finite mixture of normal integrals. A construction using sparse additional indices realizes the intermediate values.
+
+The weights $p_j^{-\beta}$ arising from reciprocal supernorms [6] motivated this question. In that example the product at $N$ is the size tilt from the companion paper [7]. The proofs below are independent of the other asymptotic results for that model.
+\newpage
+\heading{2\quad Size variance and the relevant scale}
+Let $Q=q_{\fl N}$ for large $N$, $A=NQ$, and $q_*=\lim q_j$. Write $a(v)=vF'(v)/F(v)$ and $c(v)=v a'(v)$ for a single count's mean and variance. Define
+\[
+     A_1(v)=a(v)/v,\qquad A_2(v)=c(v)/v,\qquad
+     A_1(0)=A_2(0)=1 .
+\]
+On compact subsets of $[0,1)$ these extensions are continuous and positive. For bounded multiplicities the same holds up to one. For unrestricted multiplicities $A_1(v)=(1-v)^{-1}$ and $A_2(v)=(1-v)^{-2}$.
+
+\lead{Moment estimates.} As $N\to\infty$,
+\begin{align}
+ \frac{m}{AN}&\longrightarrow
+       \int_0^\infty x^{1-\beta}e^{-x}A_1(q_* e^{-x})\,\dd x,\notag\\
+ \frac{B}{AN^2}&\longrightarrow
+       \int_0^\infty x^{2-\beta}e^{-x}A_2(q_* e^{-x})\,\dd x,
+                    \label{var:mom}\\
+ \sum_{j\ge1}j^3\EE|X_j-\EE X_j|^3&=O(AN^3). \notag
+\end{align}
+Both integrals are finite and positive. The same first two limits over a fixed residue class modulo $d$ have an extra factor $1/d$. Restricting the sums to $j/N$ in a fixed interval restricts the integrals to that interval.
+
+\lead{Proof.} Regular variation and monotonicity give uniform convergence of $q_{\fl{xN}}/Q$ to $x^{-\beta}$ on compact subintervals of $x>0$, by bracketing on a fixed fine grid. For fixed $0<\eta<1-\beta$ we have
+\begin{equation}
+     q_j/Q\le C(N/j)^{\beta+\eta}\quad(j\le N),
+ \qquad
+     q_j/Q\ge c(N/j)^{\beta+\eta}\quad(j\ge N).
+                  \label{var:slow}
+\end{equation}
+Indeed $q_k/q_{2k}\le2^{\beta+\eta}$ for large $k$. Iterate over dyadic multiples and use monotonicity for the final factor of at most two. A larger constant covers the finite initial indices. In particular $A\gg N^{1-\beta-\eta}$.
+\newpage
+\heading{Blocks and tails}
+On $0<a_0\le j/N\le a_1<\infty$ the limits in \eqref{var:mom} are Riemann sums, also on every fixed residue class. Here $v_j\asymp Q$, $c(v_j)\asymp Q$, with constants depending on the block. For $j\ge N$ all count moments up to order three are $O(Qe^{-j/N})$, giving uniformly small normalized tails beyond $a_1 N$ as $a_1\to\infty$.
+
+If $q_*<1$, all indices except possibly a fixed initial segment have first three count moments $O(v_j)$. For $r=1,2,3$ their contribution with weight $j^r$ up to $a_0 N$, $a_0<1$, is at most
+\[
+                C A N^r a_0^{r+1-\beta-\eta}
+\]
+by \eqref{var:slow}. A fixed number of exceptional indices costs $O(N^r)$ since the corresponding unbounded geometric moments are $O((1-e^{-j/N})^{-r})$. If $q_*=1$, then $q_j=1$ for all $j$, $\beta=0$ and $A=N$. The same geometric bound shows that each weighted term for $j\le N$ is $O(N^r)$, giving a normalized cost $O(a_0)$. This argument covers finite multiplicities as well. Centering changes the third absolute moment bound by at most a constant factor. This proves \eqref{var:mom}. \hfill$\square$
+
+The moment bounds also justify the choice of $N$ in Section 1. Differentiation on compact $N$-intervals gives $m'(N)=B/N^2>0$. The exponential tail gives $m\to0$ at zero and \eqref{var:mom} gives $m\to\infty$ at infinity. In particular $N_n\to\infty$ and $n/N_n\asymp A$.
+
+Two consequences will be used repeatedly. For each fixed $\xi>0$ and every set $U$ with $B_U\ge\xi B$, the Lyapunov ratio is $O_\xi(A^{-1/2})$. Therefore
+\begin{equation}
+                      (S_U-m_U)/\sqrt{B_U}\ \Longrightarrow\ Z .
+                       \label{var:clt}
+\end{equation}
+One may truncate the infinite sums with a variance error $o(B)$ before applying Lyapunov's theorem. Also, if $\sum_{j\in U}v_j=O(1)$, then $B_U=o(B)$. On each fixed block $a_0\le j/N\le a_1$ its variance is $O_{a_0,a_1}(N^2)$, and we can make the normalized variance outside the block arbitrarily small.
+\newpage
+\heading{3\quad A local estimate retaining the residue classes}
+\lead{Theorem 2.} Fix $\xi>0$. For some fixed integer $R\ge1$, uniformly over all $U$ with $B_U\ge\xi B$ and all integers $k$,
+\begin{equation}
+ \sqrt{B_U}\,\PP(S_U=k)
+ =\ph\left(\frac{k-m_U}{\sqrt{B_U}}\right)
+           R\,\PP(S_U\equiv k\bmod R)+o(1).
+                  \label{var:modular}
+\end{equation}
+The integer $R$ depends on $\xi$, the weights and the multiplicity rule. Any fixed multiple of the $R$ constructed below works as well. For the sum over all indices the residue probabilities tend to $1/R$ and hence
+\begin{equation}
+                  \sqrt B\,\PP(S=n)\longrightarrow\ph(0).
+                   \label{var:normal}
+\end{equation}
+
+\lead{Proof.} Put $\chi_U(\theta)=\EE e^{\ii\theta S_U}$. There is a constant $c>0$ depending only on the multiplicity rule with
+\[
+      |\chi_U(\theta)|\le
+        \exp\left(-c\sum_{j\in U}v_j(1-\cos(j\theta))\right).
+\]
+For finite $b$ use the outcomes zero and one. Their probability product is at least $v_j/(b+1)^2$, and their two cross terms bound the loss in squared modulus from below. In the unrestricted case the squared modulus is
+\[
+        \big(1+2v_j(1-\cos(j\theta))/(1-v_j)^2\big)^{-1},
+\]
+giving the same bound by dropping the denominator $(1-v_j)^2$ inside the parentheses and using $\log(1+x)\gg x$ on $[0,4]$.
+
+Fix $0<a_0<a_1<\infty$ so that the variance outside $a_0 N\le j\le a_1 N$ is below $\xi B/2$ for all sufficiently large $n$, by Section 2. Within the block each index contributes at most $C Q N^2$ to $B$ and has $v_j\ge c'Q$. Consequently the set $U$ contains at least $\kappa N$ indices of this block for some $\kappa>0$. We use only this density to locate the possible peaks of $|\chi_U|$ on the frequency circle.
+\newpage
+\heading{Localization at rational frequencies}
+Let $D_0$ be a fixed integer greater than $4a_1/\kappa+2$. Choose $\delta>0$ small enough that $a_1\delta<\pi/(2D_0)$. On the frequency circle take the arcs of radius $\delta/N$ about all distinct $2\pi u/d$ with $1\le d\le D_0$. The arcs are disjoint for large $N$.
+
+We claim that off these arcs $|\chi_U(\theta)|\le e^{-c_1 A}$. Write $\alpha=\theta/(2\pi)$ and $\|x\|_{\ZZ}$ for distance to the nearest integer. It suffices to show that for some fixed $\eta>0$ fewer than $\kappa N/2$ integers $1\le j\le a_1N$ can satisfy $\|j\alpha\|_{\ZZ}\le\eta$. Indeed at least $\kappa N/2$ of the observed block of $U$ then give $1-\cos(j\theta)\ge 1-\cos(2\pi\eta)>0$.
+
+Suppose at least $\kappa N/2$ satisfy the inequality. Two successive such integers differ by $d\le D_0$, by averaging the gaps. Write $\alpha=u/d+\lambda$ with $|d\lambda|\le2\eta$. If $\lambda=0$ we are done. Otherwise, in each residue class modulo $d$, the varying part $j\lambda$ progresses with step of absolute value $d|\lambda|$ over a range of length at most $a_1 N|\lambda|$. Hence the total number of solutions over the $d$ classes is bounded by
+\begin{align*}
+       (a_1N|\lambda|+3)(d+2\eta/|\lambda|)
+        &\le 4a_1N\eta+3D_0+6\eta/|\lambda|.
+\end{align*}
+If $|\lambda|>\delta/(2\pi N)$, choose $\eta<1/4$ with $(4a_1+12\pi/\delta)\eta<\kappa/4$. The displayed bound is then below $\kappa N/2$ for large $N$, a contradiction. This proves the claim.
+
+On an arc write $\theta=\theta_0+w$, $\theta_0=2\pi u/d$ in lowest terms. For block indices divisible by $d$, $1-\cos(j\theta)\gg N^2 w^2$. For the others the phase stays a fixed distance from zero modulo $2\pi$, so the same bound holds by the choice of $\delta$. Therefore
+\begin{equation}
+          |\chi_U(\theta_0+w)|\le e^{-c_2 B w^2}
+                      \qquad(|w|\le\delta/N).
+                       \label{var:arc}
+\end{equation}
+\newpage
+\heading{The height of a rational peak}
+For every fixed rational frequency $\theta_0=2\pi u/d$ in lowest terms and every fixed real $y$, we have
+\begin{equation}
+ e^{-\ii y m_U/\sqrt{B_U}}\chi_U(\theta_0+y/\sqrt{B_U})
+       =\chi_U(\theta_0)e^{-y^2/2}+o(1)
+                  \qquad(B_U\ge\xi B).
+           \label{var:peak}
+\end{equation}
+This identity also describes how residues interact with the normal fluctuations. To prove it, take any sequence of such sets and put $E=\{j\in U:d\nmid j\}$. On further subsequences either $w_E=\sum_{j\in E}v_j$ tends to infinity or it stays bounded.
+
+If $w_E\to\infty$, both sides vanish. For the shifted frequency use
+\[
+ 1-\cos(x+z)\ge \tfrac12(1-\cos x)-(1-\cos z),
+\]
+by the triangle inequality applied to complex exponentials and squaring. On $E$ the unshifted loss $1-\cos(j\theta_0)$ is bounded below by a positive constant depending only on $d$. The perturbation in the sum of losses costs at most
+\[
+    \frac{y^2}{2B_U}\sum_{j\in U} j^2 v_j=O(y^2),
+\]
+because $c(v)\gg v$ for both multiplicity rules. The damping estimate of Section 3 now applies.
+
+If $w_E$ stays bounded, then $B_E=o(B)$ by Section 2. The extra phase $y(S_E-m_E)/\sqrt{B_U}$ is negligible in mean absolute value, including after multiplication by $e^{\ii\theta_0 S_E}$. On $U\setminus E$ the rational phase is identically one and the normal limit \eqref{var:clt} applies with variance asymptotic to $B_U$. Independence gives \eqref{var:peak} in this case too. The subsequence argument proves the estimate uniformly over the admissible sets.
+
+In particular, if the residues of $S_U$ modulo a fixed integer converge in distribution, they converge jointly with $(S_U-m_U)/\sqrt{B_U}$ to independent limits. To see this, expand each residue indicator into its finite Fourier series and apply \eqref{var:peak} and the continuity theorem for characteristic functions.
+\newpage
+\heading{Fourier inversion}
+For an arc centered at $\theta_0$ substitute $w=y/\sqrt{B_U}$ in the inversion integral. Its contribution to $\sqrt{B_U}\,\PP(S_U=k)$ is
+\[
+    e^{-\ii k\theta_0}\chi_U(\theta_0)
+               \ph\left(\frac{k-m_U}{\sqrt{B_U}}\right)+o(1).
+\]
+Indeed $\delta\sqrt{B_U}/N\to\infty$. The absolute integral of the difference in \eqref{var:peak} on the scaled arc tends to zero by \eqref{var:arc} and dominated convergence. The remaining factor $e^{-\ii(k-m_U)y/\sqrt{B_U}}$ has modulus one, giving uniformity over $k$. The complement of the arcs costs $O(\sqrt B\,e^{-c_1 A})=o(1)$ by the polynomial growth of $A$.
+
+Take $R=D_0!$ or a fixed multiple. Every center belongs to the grid $2\pi r/R$ and every other grid point lies outside the arcs for large $n$. In the sum of the main terms we can therefore include all grid points at cost $o(1)$. The finite Fourier sum is
+\[
+          \sum_{r=0}^{R-1}e^{-2\pi\ii kr/R}\chi_U(2\pi r/R)
+                              =R\,\PP(S_U\equiv k\bmod R).
+\]
+This proves \eqref{var:modular}. For the full set of indices, each nonzero grid frequency has a positive density of nonmultiples of its denominator in the block. Their $v_j$ sum is at least a fixed positive multiple of $A$, and the characteristic function tends to zero there. This gives \eqref{var:normal}. \hfill$\square$
+
+\lead{Uniformity.} The block and the integers $D_0,R$ were chosen with $\xi$ fixed before choosing the observed sets. In particular \eqref{var:modular} implies
+\begin{equation}
+         \sup_k\PP(S_U=k)\le C_\xi/\sqrt B\qquad (B_U\ge\xi B).
+                   \label{var:uniform}
+\end{equation}
+This bound also applies when $U$ contains no consecutive indices. The residue probabilities in \eqref{var:modular} account for the possible concentration on a sublattice.
+\newpage
+\heading{4\quad The divisibility constraint}
+Assume $\rho_n\to\rho<1$. Fix $\xi=(1-\rho)/2$ and take $R$ as in Theorem 2, enlarged if necessary to be divisible by every positive integer at most $1/(1-\rho)$. On any subsequence we can pass to a further one on which the probabilities of $S_J$ modulo $R$ converge. Write $p$ for the resulting law on $\Zmod R$.
+
+Consider the frequencies $2\pi r/R$ where the limiting characteristic function is nonzero. Define $d$ to be the least common multiple of their reduced denominators, including the denominator one of the zero frequency. Thus $d\mid R$. For each surviving frequency of denominator $e$, the damping bound requires
+\[
+                 \sum_{\substack{j\in J\\e\nmid j}} v_j=O(1).
+\]
+Taking a finite union of these exceptions gives the same statement for $d$. By Section 2 the variance in $J$ outside the multiples of $d$ is $o(B)$. The variance on all multiples of $d$ is asymptotic to $B/d$. Hence
+\begin{equation}
+                   1-\rho\le 1/d .
+                         \label{var:div}
+\end{equation}
+All surviving frequencies are trivial on translation by $d$. Finite Fourier inversion shows that $p$ is invariant under this translation. Thus for some probability vector $(p_0,\ldots,p_{d-1})$,
+\[
+                R\,p(r)=d p_{r\bmod d}\qquad(0\le r<R).
+\]
+In particular, if $d=1$ the limiting residues are uniform.
+
+\lead{Why take the least common multiple?} The surviving frequencies need not form a subgroup. For $q_j=1$ and distinct parts, take $J$ to consist of the multiples of four and the single index one. The latter count approaches a Bernoulli variable of parameter $1/2$. At frequency $\pi/2$ the characteristic function tends to $(1+\ii)/2$, whereas at $\pi$ it tends to zero. Taking the subgroup generated by all surviving frequencies, equivalently the least common multiple of their denominators, avoids any closure assumption.
+
+If $d>1$, the set $I$ contains all but $O(1)$ of the total $v_j$ mass of the class $j\equiv1\bmod d$. On a fixed block the mass of this class is of order $A$. Thus every nonzero frequency modulo $d$ for $S_I$ vanishes in the limit. Its residues tend to the uniform law on $\Zmod d$.
+\newpage
+\heading{The limiting likelihood ratio}
+\lead{Theorem 3.} Let $0<\rho<1$. On every subsequence as in Section 4, the limiting error is
+\begin{equation}
+          \lim\Delta_n=\frac1{2d}
+                  \sum_{a=0}^{d-1}\EE|d p_a L_\rho(Z)-1|.
+                  \label{var:mix}
+\end{equation}
+In particular this formula applies to a specified sequence of sets even if the distributions of the residues are far from uniform.
+
+\lead{Proof.} Put $Z_I=(S_I-m_I)/\sqrt{B_I}$. Since $m=n$, Theorem 2 gives, uniformly in $k$,
+\[
+ \frac{\PP(S_J=n-k)}{\PP(S=n)}
+  =\frac{\exp(-(k-m_I)^2/(2 B_J))}{\sqrt{1-\rho_n}}\,
+                      R\,\PP(S_J\equiv n-k\bmod R)+o(1).
+\]
+At $k=S_I$ the first factor is $L_{\rho_n}(Z_I)$. The second factor is $d p_{(n-S_I)\bmod d}+o(1)$ along the chosen subsequence. By \eqref{var:peak} and Section 4, $Z_I$ and $(n-S_I)\bmod d$ converge jointly to a standard normal and an independent uniform residue. This also holds when $n$ varies modulo $d$ since translations and reflection preserve uniformity. All factors are bounded for $\rho_n$ in a compact subinterval of $(0,1)$. Inserting in \eqref{var:tv} proves \eqref{var:mix}. \hfill$\square$
+
+\lead{Lower and upper bounds.} The expression in \eqref{var:mix} is convex and symmetric in the probability vector. It is minimized at the uniform vector by averaging all permutations. The minimum is $\frac12\EE|L_\rho(Z)-1|=F_1(\rho)$. A maximum is attained at a point mass since every probability vector is a convex combination of such vectors. The value there is
+\[
+     \frac{d-1}{2d}+\frac1{2d}\EE|dL_\rho(Z)-1|
+             =\EE(L_\rho(Z)-1/d)_+=F_d(\rho).
+\]
+Use \eqref{var:div} and monotonicity in $d$ to get the claimed upper endpoint $F_D(\rho)$. This proves the bounds for every limit point.
+\newpage
+\heading{5\quad Vanishing and maximal errors}
+Suppose first that $\rho_n\to0$. In Section 4 the only possible $d$ is one. Consequently the distribution of $S_J$ modulo the fixed $R$ tends to uniformity along the full sequence. We have $(S_I-m_I)/\sqrt B\to0$ in probability by Chebyshev's inequality, also when some $B_I$ vanish. The uniform likelihood formula in the proof of Theorem 3 shows that the density in \eqref{var:tv} converges to one in probability and stays bounded. Hence $\Delta_n\to0$.
+
+If $\rho_n\to1$, use \eqref{var:uniform} for $I$. For every $\eta>0$,
+\begin{align*}
+ \PP(|S_I-m_I|>\eta\sqrt B\mid S=n)
+    &\le\frac{\sup_k\PP(S_I=k)}{\PP(S=n)}
+           \PP(|S_J-m_J|>\eta\sqrt B)\\
+    &\le C(1-\rho_n)/\eta^2\longrightarrow0 .
+\end{align*}
+Here the two centered sums are negatives of each other on $S=n$. Without conditioning, the probability of this event tends to $\PP(|Z|>\eta)$ by \eqref{var:clt}. Let $\eta\downarrow0$ to obtain $\Delta_n\to1$.
+
+The two converses follow by compactness. Any subsequence of the variance fractions has a convergent further subsequence. At an interior limit the bounds of Section 4 are strictly between zero and one, whereas the endpoint limits just proved give opposite errors. This proves part (i) of Theorem 1.
+
+\lead{A criterion for the smallest interior error.} For $0<\rho<1$ the error tends to $F_1(\rho)$ if and only if $S_J$ becomes uniform modulo the fixed $R$ in Theorem 2 chosen as in Section 4. Indeed in \eqref{var:mix} equality at the lower endpoint requires the $p_a$ to be equal. If $d p_a<1<d p_b$ for two indices, the absolute values have opposite signs inside them on a neighborhood of $L_\rho(Z)=1$, an event of positive probability. The triangle inequality is then strict after averaging. Apply the subsequence argument. Equivalently, uniformity modulo every fixed positive integer suffices and is necessary, since the modulus $R$ may be enlarged by any fixed factor.
+\newpage
+\heading{A criterion for the largest error}
+For $0<\rho<1$ there is also an exact criterion at the upper end:
+\begin{equation}
+           \Delta_n\to F_D(\rho)\quad\Longleftrightarrow\quad
+           \sum_{\substack{j\in J\\D\nmid j}}v_j\longrightarrow0 .
+                \label{var:max}
+\end{equation}
+For $D=1$ this holds automatically. Suppose $D\ge2$. Equality in the upper bound of Section 4 forces $d=D$ by strict monotonicity, and the limiting vector must be a point mass. Indeed for $0<p_a<1$ the convex bound on $|d p_a L_\rho(Z)-1|$ obtained by mixing weights zero and one is strict wherever $d L_\rho(Z)>1$. This event has positive probability. Therefore on every such subsequence $|\chi_J(2\pi/D)|\to1$. The damping estimate forces the sum in \eqref{var:max} to tend to zero.
+
+Conversely this sum tending to zero implies with probability tending to one that no index in $J$ outside the multiples of $D$ is used, by the union bound $\PP(X_j>0)\le v_j$. Thus $S_J$ is zero modulo $D$ with probability tending to one. The frequency $2\pi/D$ survives. Since $D$ divides $R$, necessarily $D\mid d$ and \eqref{var:div} yields $d=D$. The point mass in \eqref{var:mix} gives the upper endpoint.
+
+\heading{6\quad Attaining both endpoints}
+For $x>0$ let $G(x)$ be the variance integral in \eqref{var:mom} over $[0,x]$ divided by its value over $[0,\infty)$. This is continuous, strictly increasing from zero to one. Set $G(\infty)=1$. For a given $0<\rho<1$ and any integer $1\le d\le D$, choose $x_d$ by
+\[
+                         G(x_d)=d(1-\rho).
+\]
+Leave unobserved the set $J_0=\{j:d\mid j,\ j\le x_d N\}$. This includes the possibility of all multiples of $d$. Then $B_{J_0}/B\to1-\rho$ by the residue version of \eqref{var:mom}. The choice $d=D$ achieves the upper endpoint by \eqref{var:max}. For $d=1$ every nonzero rational frequency is damped on a full block in $J_0$, giving the lower endpoint.
+\newpage
+\heading{Attaining the intermediate values}
+Suppose $D\ge2$ and start with $J_0$ for $d=D$. We add indices of negligible variance to vary the residue distribution. Fix $\lambda\ge0$. Let
+\[
+        j_0=\fl{N\log A/2},\qquad
+        v_0'=q_{j_0} e^{-j_0/N},\qquad
+        k_n=\fl{\lambda/v_0'} .
+\]
+Take the first $k_n$ indices $j\ge j_0$ with $j\equiv1\bmod D$ and add them to $J_0$, obtaining $J$. They are disjoint from $J_0$. By \eqref{var:slow},
+\[
+        v_0'\to0,\qquad N v_0'\gg
+              \frac{\sqrt A}{(\log A)^{\beta+\eta}}\longrightarrow\infty.
+\]
+Thus $k_n=o(N)$, and $v_j/v_0'\to1$ uniformly on the added indices by regular variation at $j_0$ and the exponential factor. Their total $v_j$ tends to $\lambda$, and their aggregate size variance is $O_\lambda(N^2\log^2 A)=o(B)$.
+
+Their total count converges in law to a Poisson variable $Y_\lambda$ of mean $\lambda$. Indeed $\log(F(v z)/F(v))=v(z-1)+O(v^2)$ uniformly for $|z|\le1$ as $v\to0$. This gives convergence of every residue probability of the added size modulo $D$ to that of $Y_\lambda$ since all added indices are one modulo $D$.
+
+The original $J_0$ damps every grid frequency whose reduced denominator does not divide $D$. In fact within a fixed positive block below the cutoff, a positive proportion of the multiples of $D$ are nonmultiples of that denominator. At the remaining grid frequencies the characteristic function is that of the added counts and tends to a nonzero Poisson characteristic function. Thus the integer in Section 4 is exactly $D$, and the limiting value is
+\[
+       \frac1{2D}\sum_{a=0}^{D-1}
+          \EE\left|D\,\PP(Y_\lambda\equiv a\bmod D)L_\rho(Z)-1\right|.
+\]
+It is continuous in $\lambda$, equals $F_D(\rho)$ at zero and tends to $F_1(\rho)$ at infinity by the finite Fourier formula for Poisson residues. The intermediate value theorem and the separate construction for $F_1$ give the whole interval.
+\newpage
+\heading{Finite observations and examples}
+One can restrict the observed sets in all of these constructions to $\{1,\ldots,n\}$. Indeed $n/N\asymp A$ and $A$ grows at least as a positive power of $N$. Hence
+\[
+   \PP(\text{some }X_j>0\text{ for }j>n)
+                     \le \sum_{j>n}e^{-j/N}=o(1),
+   \qquad
+   \sum_{j>n}j^2 c(v_j)=o(B).
+\]
+The extra coordinates are identically zero in the conditional law. Replacing them by deterministic zeros in both laws thus changes the distance by $o(1)$ and has vanishing effect on the variance share. This proves Theorem 1. \hfill$\square$
+
+\lead{Numerical values of the two endpoints.} The following numbers use the closed formula following Theorem 1. They describe limits under any of the stated weight sequences and multiplicity bounds.
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Observed variance share $\rho$ & $D$ & $F_1(\rho)$ & $F_D(\rho)$\\
+\midrule
+$1/3$ & 1 & 0.097776 & 0.097776\\
+$1/2$ & 2 & 0.166064 & 0.533231\\
+$2/3$ & 3 & 0.259359 & 0.706896\\
+$3/4$ & 4 & 0.322675 & 0.791226\\
+$4/5$ & 5 & 0.369793 & 0.840360\\
+$9/10$ & 10 & 0.503283 & 0.932500\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+At $\rho=1/2$, take $J$ to consist of all even indices and then add the index one. Its contribution to the variance fraction tends to zero. In the unrestricted uniform model, $X_1$ has parameter $e^{-1/N}$ and its parity tends to uniformity. Hence the limiting error drops from $F_2(1/2)$ to $F_1(1/2)$. This follows from the residue criterion because the even block already damps all grid frequencies other than zero and $\pi$. In the distinct uniform model the same change occurs, now because $X_1$ tends to an unbiased Bernoulli variable. Thus changing a single observed coordinate can alter the limit by more than $0.36$.
+\newpage
+\heading{7\quad Reproducing the comparison}
+For the uniform unrestricted example write $p_U(k)$ for the number of partitions of $k$ using indices in $U$, and let $p(n)$ be the ordinary partition number. With $\mathcal Z_I=\prod_{j\in I}(1-e^{-j/N})^{-1}$, the overlap form of \eqref{var:tv} gives
+\[
+  \Delta_n=1-\sum_{k=0}^n
+         \min\left\{\frac{p_I(k)p_J(n-k)}{p(n)},
+                     \frac{p_I(k)e^{-k/N}}{\mathcal Z_I}\right\}.
+\]
+Only the normalizing product in this formula needs indices above $n$. For the finite examples below, $J$ is either the set of even indices, the multiples of three, or the initial block $1,\ldots,m$ selected to give $B_J/B$ close to $1/2$. The variance column is for the \emph{unobserved} set $J$.
+
+\begin{center}
+\begin{tabular}{@{}rlrrr@{}}
+\toprule
+$n$ & Unobserved set & $B_J/B$ & $\Delta_n$ & Limit\\
+\midrule
+100 & Even & 0.490254 & 0.540403 & 0.533231\\
+1000 & Even & 0.496918 & 0.535004 & 0.533231\\
+5000 & Even & 0.498622 & 0.533985 & 0.533231\\[2pt]
+100 & Multiples of three & 0.320338 & 0.729855 & 0.706896\\
+1000 & Multiples of three & 0.329224 & 0.710773 & 0.706896\\
+5000 & Multiples of three & 0.331496 & 0.708507 & 0.706896\\[2pt]
+100 & $1,\ldots,14$ & 0.498356 & 0.173878 & 0.166064\\
+1000 & $1,\ldots,44$ & 0.497745 & 0.168251 & 0.166064\\
+5000 & $1,\ldots,99$ & 0.500850 & 0.166142 & 0.166064\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The table uses the \texttt{--illustrate} option of \texttt{check\_variation.py}. The partition coefficients and convolution identity at $n$ use integers. The saddle, variance shares and distances in the table use floating point. A separate exact check at rational tilts compares the distance on full observed vectors with the distance on their weighted sums, including every choice of observed set on small finite models. The limit statements follow from the preceding proofs.
+\newpage
+\heading{How to recognize a negligible observed set}
+A useful form of part (i) of Theorem 1 needs no computation of variances. For the given $N=N_n$,
+\[
+     \Delta_n\longrightarrow0
+      \quad\Longleftrightarrow\quad
+     \#(I_n\cap[aN,b'N])=o(N)
+                        \quad\text{for every }0<a<b'<\infty .
+\]
+Indeed on each such block the variance per index is comparable to $A N$, and the total is comparable to $A N^2$. Necessity follows directly. For sufficiency choose the block so that the limiting fraction of variance outside it is arbitrarily small, then apply the assumed count bound inside. The same criterion for $J_n$ gives $\Delta_n\to1$. Thus any sparse selection in each fixed block on the relevant scale gives vanishing error, even if many much smaller and larger indices are observed together.
+
+\heading{References}
+{\small
+\begin{enumerate}[label={[\arabic*]},itemsep=7pt]
+\item B. Fristedt, \href{https://doi.org/10.1090/S0002-9947-1993-1094553-1}{\emph{The structure of random partitions of large integers}}, Trans. Amer. Math. Soc. \textbf{337} (1993), 703--735.
+\item R. Arratia and S. Tavar\'e, \href{https://arxiv.org/abs/1308.3279}{\emph{Independent process approximations for random combinatorial structures}}, Adv. Math. \textbf{104} (1994).
+\item B. Pittel, \href{https://doi.org/10.1006/aama.1996.0523}{\emph{On a likely shape of the random Ferrers diagram}}, Adv. Appl. Math. \textbf{18} (1997), 432--488.
+\item S. DeSalvo and G. Menz, \href{https://arxiv.org/abs/1610.07664v1}{\emph{A robust quantitative local central limit theorem with applications to enumerative combinatorics and random combinatorial structures}}, 2016. Numbering follows the linked version.
+\item D. Dolgopyat and Y. Hafouta, \href{https://arxiv.org/abs/2011.14852}{\emph{Edgeworth expansions for independent bounded integer valued random variables}}, Stochastic Process. Appl. (2022).
+\item J. C. Lagarias and C. Sun, \href{https://doi.org/10.1007/s11139-024-00893-8}{\emph{Asymptotics of reciprocal supernorm partition statistics}}, Ramanujan J. \textbf{65} (2024), 487--520.
+\item \emph{Partition statistics and short intervals between primes}, companion paper supplied as \texttt{Fractional.pdf}, Sections 7--8.
+\end{enumerate}}
+\end{document}

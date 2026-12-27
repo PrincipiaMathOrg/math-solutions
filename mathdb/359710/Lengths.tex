@@ -1,0 +1,433 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=26mm,headheight=15pt,headsep=9mm,footskip=13mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=0.95]{sourcesanspro}
+\usepackage{microtype,enumitem,booktabs,fancyhdr,xcolor}
+\definecolor{navy}{HTML}{142E49}
+\definecolor{teal}{HTML}{006B68}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\small\color{teal}\project}
+\fancyhead[R]{\sffamily\small\color{navy}Research note\enspace / \enspace December 2026}
+\fancyfoot[L]{\sffamily\small\color{navy}\shortname}
+\fancyfoot[R]{\sffamily\bfseries\small\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlist{leftmargin=*,itemsep=4pt,topsep=3pt,parsep=0pt}
+\newcommand{\heading}[1]{\par\addvspace{8pt}{\color{navy}\sffamily\bfseries\Large #1\par}\nopagebreak}
+\newcommand{\topline}[1]{{\color{navy}\sffamily\bfseries\fontsize{23}{25}\selectfont #1\par}\vspace{3pt}}
+\newcommand{\lead}[1]{\textcolor{teal}{\sffamily\bfseries #1}\enspace}
+\newcommand{\source}[2]{\href{#1}{#2}}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\fr}[1]{\{#1\}}
+\newcommand{\cl}[1]{\lceil #1\rceil}
+\newcommand{\ds}{\displaystyle}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\project}{MATHDB 359710 \& 359712\enspace / \enspace FIXED LENGTH}
+\newcommand{\shortname}{Reciprocal supernorms at every length}
+\hypersetup{pdftitle={Reciprocal supernorms at every length},pdfsubject={Uniform local estimates, the number of ones, and strict comparison at fixed length}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\M}{\widehat N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\mathrm d}
+\begin{document}
+\topline{Reciprocal supernorms\\at every length}
+Write $p_j$ for the $j$th prime. For a nonempty partition $\lambda$ with largest part $\lambda_1$ and length $\ell$, let $S$ denote its size, $P=\lambda_1+\ell-1$ its perimeter, and $\M=\prod_i p_{\lambda_i}$ its supernorm. Define
+\[
+ A_X(n,\ell)=\sum_{\substack{X=n\\\text{length}=\ell}}\frac1{\M}
+             \qquad(X=S,P).
+\]
+We compare the two sums for \emph{every} length, including those with very small probability. Put
+\[
+ m=n-\ell,\qquad r=\ell-1,\qquad L=\log m,\qquad
+                         \mu=2\log\log p_{m+1}.
+\]
+Our asymptotics are for $m\to\infty$, uniformly over all integers $r\ge0$. We give exact formulas also for bounded $m$.
+
+\lead{Theorem 1.} Let $Y$ be Poisson of mean $\mu$, put $s=\min(r/\mu,1)$, and define for $|u|<3/2$
+\[
+       \Psi(u)=e^{2\gamma u}2^{-2u}
+             \prod_{p\ge3\ \mathrm{prime}}\frac{(1-1/p)^{2u}}{1-2u/p}.
+\]
+For both $X=S,P$ we have
+\[
+ \boxed{\displaystyle
+ A_X(n,\ell)=\frac{2^{1-\ell}}{p_{m+1}}e^\mu\Psi(s)\PP(Y\le r)
+                            \big(1+O(\mu^{-1/2})\big).}
+\]
+If $V$ is the number of ones under the normalized weights at $(X,\ell)=(n,\ell)$, then $r-V$ has total variation distance $O(\mu^{-1/2})$ from the conditional law of $Y$ given $Y\le r$. Thus the same relative estimate covers the full transition from few ones to a growing number of ones.
+\newpage
+\heading{The sign and size of the difference}
+For $m\ge1$ let
+\[
+ q_j=\frac{2}{p_{j+1}},\quad
+ H(u)=\prod_{j=1}^m(1-uq_j)^{-1}=\sum_{j\ge0}h_j u^j,\qquad
+ C_j=\sum_{i=0}^j h_i .
+\]
+Set $C_j=h_j=0$ for $j<0$. These quantities depend on $m$.
+
+\lead{Theorem 2.} Uniformly for $r\ge1$,
+\begin{equation}
+ \boxed{\displaystyle
+ \frac{A_S(n,\ell)}{A_P(n,\ell)}-1
+  \ \sim\
+     \frac{2\zeta(2)}{L^2}\frac{h_{r-1}}{C_r}
+       +\frac{2\zeta(2)+2\zeta(3)/3}{L^3}\frac{C_{r-1}}{C_r}.}
+ \label{len:sign}
+\end{equation}
+In particular there exists $m_0$ such that for all $\ell\ge2$ and $n-\ell\ge m_0$, the size sum is strictly larger than the perimeter sum. At $\ell=1$ the two sums are identical. The two contributions in \eqref{len:sign} exchange dominance on a scale of bounded width around $r-1=2\log L/\log(3/2)$. Section 6 quantifies this change.
+
+\lead{Theorem 3.} Subtract one from every part, discard zeros and delete one largest remaining part. Denote the law of the resulting partition by $\nu_X$ for the corresponding normalized weights. Uniformly for $r\ge1$,
+\[
+             d_{\TV}(\nu_S,\nu_P)
+                 \sim\frac{2\log 2}{L}\frac{C_{r-1}}{C_r}.
+\]
+Here $d_{\TV}$ is the supremum of differences in event probabilities. Under $\nu_P$ the counts are independent geometric variables of parameters $q_j$ conditioned to have sum at most $r$, with the convention $\PP(Y_j=k)=(1-q_j)q_j^k$ for $k\ge0$.
+
+The reference problems [1,2] concern unconditional sums and the length law. The companion paper [3] treats those problems and the comparison without fixing the length. Its Sections 2--4 supply the prime estimates used here. The extra control over coefficients in Section 4 below is needed for the relative error and the strict sign.
+\newpage
+\heading{1\quad Deleting the ones}
+Only $1\le\ell\le n$ is possible. At $m=0$ both ensembles consist of $n$ ones with mass $2^{-n}$. Suppose $m\ge1$. Subtract one from each part of $\lambda$ and discard zeros. The result $\rho$ has at most $\ell$ parts. It has size $m$ when $S(\lambda)=n$ and maximum $m$ when $P(\lambda)=n$. Conversely, add one to every part of $\rho$ and pad with enough ones to reach length $\ell$. This bijection gives
+\[
+                  1/\M(\lambda)=2^{-\ell}\prod_{i}q_{\rho_i}.
+\]
+Remove one largest part of $\rho$. The residual count vector $y=(y_1,\ldots,y_m)$ has length $J=\sum y_j\le r$, size $R=\sum j y_j$ and maximum $M=\max(\{j:y_j>0\}\cup\{0\})$. In both problems the number of original ones is $V=r-J$.
+
+For perimeter the removed part is $m$. For size it is $m-R$, so it must satisfy $m-R\ge1$ and $m-R\ge M$. Ties cost no extra multiplicity. Define
+\[
+       F=\{R+M>m\},\qquad
+       D(y)=
+       \begin{cases}0& y\in F,\\ q_{m-R}/q_m&y\notin F.\end{cases}
+\]
+On $F^c$ the index is positive, including for $y=0$. Thus $D\ge1$ there. Under weights $\prod_j q_j^{y_j}/C_r$ on $J\le r$, write $\EE_r,\PP_r$ for expectation and probability. This is exactly $\nu_P$. We have
+\begin{equation}
+  A_P=2^{-\ell}q_m C_r,\qquad
+  A_S/A_P=\EE_r D,\qquad
+  \frac{\dd\nu_S}{\dd\nu_P}=\frac{D}{\EE_r D}.
+  \label{len:bijection}
+\end{equation}
+These formulas handle fixed $m$ with no limiting assumptions. For example once $r\ge m-1$ the unscaled size sum $2^\ell A_S$ is constant in $r$, since a partition of size $m$ has at most $m$ parts. The unscaled perimeter sum tends to $q_m H(1)$.
+\newpage
+\heading{2\quad Coefficients near and below the mean}
+For every $R_0<3/2$ and every fixed $A>0$,
+\begin{equation}
+       e^{-\mu u}H(u)=\Psi(u)+O_{A,R_0}(L^{-A})
+                            \qquad (|u|\le R_0).
+            \label{len:analytic}
+\end{equation}
+Indeed the nonlinear remainder in each log factor after multiplying by $(1-1/p)^{2u}$ is $O_{R_0}(p^{-2})$, summable with a tail $O_{R_0}(1/p_{m+1})$. The factor for $p=2$ is omitted, giving $2^{-2u}$. For the linear normalization use
+\[
+       \sum_{p\le x}-\log(1-1/p)
+                       =\log\log x+\gamma+O_A((\log x)^{-A}).
+\]
+This refinement of Mertens' product follows by partial summation from the prime number theorem with remainder $O_B(x/\log^B x)$ for every $B$, and absolute convergence of the prime powers of order at least two. The constant is fixed by Mertens' theorem.
+
+Fix $1<c<R_0<3/2$. Uniformly for integers $0\le j\le c\mu$,
+\begin{equation}
+           h_j=\frac{\mu^j}{j!}\left(\Psi(j/\mu)+O(1/\mu)\right).
+               \label{len:local}
+\end{equation}
+To see this write $e^{-\mu u}H(u)=\sum d_i u^i$. We have $|d_i|\le C R_0^{-i}$ by Cauchy's estimate. Multiplication by the exponential gives
+\[
+       \frac{j!h_j}{\mu^j}
+       =\sum_{i\ge0}d_i\frac{(j)_i}{\mu^i},
+ \qquad (j)_i=j(j-1)\cdots(j-i+1),
+\]
+where $(j)_0=1$ and $(j)_i=0$ for $i>j$. For $i\ge2$, $0\le j^i-(j)_i\le\binom i2 j^{i-1}$ by counting tuples with repeated entries. Hence replacing $(j)_i$ by $j^i$ costs $O(1/\mu)$. Apply \eqref{len:analytic}. This also proves the claim at $j=0$, where equality with $\Psi(0)=1$ is exact.
+\newpage
+\heading{Conditioning on a short lower tail}
+Let $Y$ be as in Theorem 1. We shall use
+\[
+           \EE[|Y-\min(r,\mu)|\mid Y\le r]=O(\sqrt\mu).
+\]
+For $r\ge\mu$, the conditioning probability is bounded below by a positive constant for large $\mu$, and Cauchy--Schwarz suffices. For $r<\mu$ and integer $a\ge1$,
+\[
+     \frac{\PP(Y\le r-a)}{\PP(Y\le r)}
+       \le\frac{(r)_a}{\mu^a}\le
+                      \exp\left(-\frac{a(a-1)}{2\mu}\right).
+\]
+Compare the probability at $j-a$ with that at $j$ for each $j\le r$. Sum the bounds over $a$.
+
+Both $\sum_{j>c\mu}h_j/e^\mu$ and $\PP(Y>c\mu)$ are exponentially small in $\mu$. For the former use $H(b)b^{-c\mu}$ at $1<b<c$ sufficiently close to one so that $b-1-c\log b<0$. These tails need only be discarded when $r>c\mu$, in which case $\PP(Y\le r)$ is bounded below. Now $\Psi$ is Lipschitz and positive on $[0,c]$. Using \eqref{len:local} and the preceding expectation estimate gives, with $s=\min(r/\mu,1)$,
+\begin{equation}
+ \sum_{j=0}^r\left|h_j-\Psi(s)\frac{\mu^j}{j!}\right|
+   = O\big(\mu^{-1/2} e^\mu\PP(Y\le r)\big). \label{len:cond}
+\end{equation}
+This proves Theorem 1 for perimeter, including total variation after normalizing. The size result follows from Theorems 2 and 3, proved below.
+
+For coefficient extraction we record a lower bound. Uniformly for $r\ge1$,
+\begin{equation}
+             C_r\gg \frac{s^{-r}H(s)}{\sqrt\mu}.
+                  \label{len:lower}
+\end{equation}
+For $r\le\mu$ retain $h_r$ and use \eqref{len:local}, Stirling's bounds and $H(s)\asymp e^r$. For $r\ge\mu$ use \eqref{len:cond} and $s=1$. The same arguments show why no lower bound on the original, unconditioned probability of the short tail is required.
+\newpage
+\heading{How the ones enter}
+Here are four consequences of Theorem 1 for the number $V$ of ones, valid in either ensemble. Write $\varphi,\Phi$ for the density and distribution function of a standard normal $Z$.
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=6pt]
+\item If $r/\mu\to c<1$, then $\PP(V=j)\to(1-c)c^j$ for $j\ge0$, with the point mass at zero for $c=0$.
+\item If $r/\mu\to1$ from below and $(\mu-r)/\sqrt\mu\to+\infty$, then $(1-r/\mu)V$ tends in law to a mean-one exponential.
+\item If $(r-\mu)/\sqrt\mu\to a\in\RR$, then $V/\sqrt\mu$ tends in law to $a-Z$ conditioned on $Z\le a$. Its limiting density on $x\ge0$ is $\varphi(a-x)/\Phi(a)$.
+\item If $(r-\mu)/\sqrt\mu\to+\infty$, then $(V-r+\mu)/\sqrt\mu$ tends in law to a standard normal.
+\end{enumerate}
+Indeed, under the approximating law the mass of $V=j$ divided by the mass of $V=0$ equals $(r)_j/\mu^j$. For (i) this tends to $c^j$ and is dominated by a summable geometric sequence. For (ii) put $\delta=1-r/\mu$. For bounded $x\ge0$ and $j=\fl{x/\delta}$,
+\[
+       \log\frac{(r)_j}{\mu^j}
+        =j\log(1-\delta)+O(j^2/r)=-x+o(1),
+\]
+uniformly, since $\delta^2 r\to\infty$. The upper bound $e^{-\delta j}$ controls the tails, and Riemann sums give the exponential law. The last two cases follow from the Poisson central limit theorem, conditioning on an event of limiting probability $\Phi(a)>0$ or one. Total variation transfers all four limits.
+
+The transition in the number of ones is thus centered at $r=\mu$. A second, later transition affects the difference between the two sums. We first isolate how the largest-part constraint changes the whole residual law.
+\newpage
+\heading{3\quad The residual law at every length}
+Write $\rho_r=C_{r-1}/C_r$ for $r\ge1$. For any vector $a$ of nonnegative integers of total $d$,
+\begin{equation}
+       \PP_r(y_j\ge a_j\ \text{for all }j)
+                        =\frac{C_{r-d}}{C_r}\prod_j q_j^{a_j}.
+              \label{len:factor}
+\end{equation}
+This follows by subtracting the compulsory copies in the unnormalized sum. In particular every nonempty prescribed pattern carries a factor at most $\rho_r$ before its product weight.
+
+For fixed $0<c<1$, the chance of at least one part above $cm$ is
+\[
+       \PP_r(M>cm)
+       =\rho_r\sum_{cm<j\le m} q_j+O_c(\rho_r/L^2)
+       =\frac{\rho_r}L\big(2\log(1/c)+o(1)\big)
+\]
+by the first two inclusion-exclusion bounds, \eqref{len:factor} and the prime number theorem. The same reasoning bounds the probability of at least two such parts, counting repetitions, by $O_c(\rho_r/L^2)$.
+
+Now $M>m/2$ implies $F$. Fix $\eps,\delta\in(0,1/4)$. If $M\le(1/2-\eps)m$ and $F$ occurs, the size remaining after removing one largest part exceeds $2\eps m$. Unless two parts exceed $\delta m$, this much size comes from indices at most $\delta m$. By \eqref{len:factor},
+\[
+        \EE_r\sum_{j\le\delta m} j y_j
+             \le \rho_r\sum_{j\le\delta m}\frac{j q_j}{1-q_j}
+             \le C\rho_r\delta m/L
+\]
+for large $m$ depending on $\delta$, with absolute $C$. For the last step use $p_{j+1}\gg j\log(j+1)$ and split at $\sqrt m$. Markov's inequality gives
+\[
+  2\log2+o(1)\le \frac{L}{\rho_r}\PP_r(F)
+     \le 2\log\frac1{1/2-\eps}+C\delta/\eps+o_{\eps,\delta}(1).
+\]
+Let $\delta$ and then $\eps$ decrease to zero. All estimates are uniform in $r$.
+\newpage
+\heading{From missing mass to total variation}
+Since $D=0$ on $F$ and $D\ge1$ on its complement, \eqref{len:bijection} gives
+\[
+   \PP_r(F)\le d_{\TV}(\nu_S,\nu_P)
+          \le\PP_r(F)+|1-A_P/A_S|.
+\]
+Here the upper bound integrates the positive part of $1-D/\EE_r D$. By \eqref{len:sign}, $|1-A_P/A_S|=O(\rho_r/L^2)$ because $h_{r-1}\le C_{r-1}$. This proves Theorem 3 once Theorem 2 has been established. The proof of Theorem 2 below is independent of the residual-law comparison.
+
+\heading{4\quad Keeping the length variable in the size expansion}
+Let
+\[
+        B(u)=\frac1{q_m}\sum_{\rho:\, S(\rho)=m}
+                             u^{\ell(\rho)-1}\prod_i q_{\rho_i}.
+\]
+Thus $A_S/(2^{-\ell}q_m)=\sum_{j=0}^r [u^j]B(u)$. Define $b=m q_m$. Let $v(y)$ be the large solution to $\int_2^{v(y)} \dd x/\log x=e^y$. Put
+\[
+        d=(\log v)'(L)-1,\qquad e=-(\log v)''(L).
+\]
+Define the cubic polynomial
+\begin{align*}
+ T(u)={}&\zeta(2)bu(d-bu/2)\\
+       &+\zeta(3)bu\big(2d^2+e-2bud+b^2u^2/3\big).
+\end{align*}
+For a power series $f=\sum f_i u^i$ write $\|f\|_s=\sum |f_i|s^i$.
+
+\lead{Coefficient estimate.} Uniformly for $0<s\le1$,
+\begin{equation}
+          \|B-H-HT\|_s\le C H(s)L^{-4},
+            \label{len:norm}
+\end{equation}
+where $HT$ denotes the product $H(u)T(u)$. An error estimate only for real values $u=s$ would not suffice. We supply the argument in this norm, using the scalar prime estimates and logarithmic integrals proved in [3, Sections 2--4].
+\newpage
+\heading{A common normalization for the coefficient estimates}
+Write $f=O_H(a)$ when $\|H f\|_s\le C H(s)a$ for the indicated parameters. We can multiply such an estimate by a series $g$ of bounded $\|g\|_s$, at cost $\|g\|_s$, by submultiplicativity. We will never multiply two $O_H$ errors.
+
+Use either of the following product laws on $1,\ldots,m$, interpreted as power series in $u$.
+\begin{itemize}
+\item The geometric counts with parameters $u q_i$.
+\item Independent Poisson counts of means $u\lambda_i(t)$, where
+\[
+           \lambda_i(t)=(1-t)b/i+tq_i,\qquad 0\le t\le1.
+\]
+\end{itemize}
+For either law, if $E_0$ is any event in the counts, then
+\begin{equation}
+          \|H\,\PP_u(E_0)\|_s=H(s)\PP_s(E_0).
+              \label{len:dom}
+\end{equation}
+Indeed in the geometric case the normalization cancels, leaving nonnegative coefficients. In the Poisson case write $\Lambda_t=\sum_i\lambda_i(t)$. We have $\Lambda_t\le \sum_i q_i$ for large $m$ since $b\sum_{i\le m}1/i=O(1)$ and $\sum_i q_i\to\infty$. Thus $H(u)\exp(-u\Lambda_t)$ has nonnegative log coefficients and hence nonnegative coefficients. The unnormalized event sum also has nonnegative coefficients. All sums converge absolutely at $s\le1$. The same argument applies to expectations of nonnegative functions of the counts.
+
+Let $p(j)$ be the series for the probability of total size $j$. We use $p_t(j)$ for the Poisson case when needed. With $b_i=i q_i$, write $a_i^*=b_i$ or $a_i^*=(1-t)b+t b_i$. For $1\le j\le m$,
+\[
+  j p(j)=\sum_{i=1}^j (u a_i^*+e_i(u))p(j-i),
+ \quad
+ e_i(u)=\sum_{\substack{kv=i\\v\ge2}} k(uq_k)^v
+\]
+in the geometric case, and $e_i=0$ for the Poisson laws. Here $\|e_i\|_s\le C s^2/i$ and $\sum_{i\ge1}\|e_i\|_s\le Cs^2$ with $k\le m$ understood in the sum, as in [3].
+\newpage
+\heading{Local estimates in the length variable}
+The recurrence with real $u=s$ gives $jp_s(j)\le C/\log(j+1)$ for $1\le j\le m$ as in [3]. First use bounded coefficients to get $jp_s(j)\le C$, then split the kernel at $j/2$. All constants can be taken at $s=1$ in the upper kernel bounds. By \eqref{len:dom} this gives $jp(j)=O_H(1/\log(j+1))$.
+
+For $\sqrt m\le j\le m$ put $w_j=\log(m/j)$. The total size $R$ under either law satisfies
+\[
+        \PP_u(R<j)=1-u b w_j+O_H((1+w_j)^2/L^2).
+\]
+To see this first require all indices $i\ge j$ to be empty. The probability of this event is $\prod_{i\ge j}(1-uq_i)$ or $\exp(-u\sum_{i\ge j}\lambda_i(t))$. In the ordinary norm $\|\cdot\|_s$ the linear expansion has error $O((1+w_j)^2/L^2)$ since $\sum_{i\ge j} q_i$ and $\sum_{i\ge j}\lambda_i(t)$ are $O((1+w_j)/L)=O(1)$. Each sum is $b w_j+O((1+w_j)^2/L^2)$ by the prime-ratio estimate of [3, Section 2]. The difference from the required event is a single joint event whose norm after multiplication by $H$ is controlled by \eqref{len:dom}.
+
+For that difference it suffices to bound by $O(1/L^2)$ the probability at $s=1$ that the indices below $j$ alone have size at least $j$. This is the truncated estimate of [3, Section 2]. It follows also by summing the truncated recurrence divided by the size. At truncated size $v<j$ the last $v$ leading coefficients below $j$ cost $O(v/(jL))$ after division. At $v\ge j$ all leading coefficients cost $O(1/L)$. The higher powers cost $O(1/j)$ throughout. Use $\EE v=O(j/L)$ on the first range and absorb $O(1/L)$ times the unknown tail on the second. The estimate for smaller $s$ follows by stochastic domination.
+\newpage
+\heading{The local expansion and logarithmic moments}
+We claim that for $\sqrt m\le j\le m$,
+\begin{align*}
+  j p(j)&=u b+u b(d-u b)w_j+O_H((1+w_j)^2/L^3)
+                          &&\text{(geometric)},\\
+  j p_t(j)&=u b+O_H((1+w_j)/L^2)
+                          &&\text{(Poisson)}.
+\end{align*}
+Indeed the $e_i$ terms of the recurrence cost $O_H(s^2/j)$ by splitting at $j/2$. Replacing $a_i^*$ by $a_j^*$ for $i<\sqrt j$ costs $O_H(j^{-1/2})$ by the local bound. For $i\ge\sqrt j$, [3, Section 2] gives
+\[
+       |a_i^*-a_j^*|\le C L^{-2}\log(j/i)+O(L^{-5}).
+\]
+The sum of $\log(j/i)p_s(j-i)$ over $1\le i\le j$ is $O(1/L)$ by the same local bound, using $\log(j/i)\le 2(j-i)/j$ on $i\ge j/2$ and summing logarithms on the other half. Thus by \eqref{len:dom} the recurrence is $u a_j^*\PP_u(R<j)+O_H(L^{-3})$. The preceding page and $b_j/b=1+d w_j+O((1+w_j)^2/L^2)$ give both expansions.
+
+For $0\le j<m$ set $g_j=-\log(1-j/m)$. It follows for the geometric law that
+\begin{align*}
+ \sum_{j<m}g_jp(j)&=\zeta(2)u b+\zeta(3)u b(d-u b)+O_H(L^{-3}),\\
+ \sum_{j<m}g_j^2p(j)&=2\zeta(3)u b+O_H(L^{-2}),\qquad
+ \sum_{j<m}g_j^3p(j)=O_H(L^{-1}).
+\end{align*}
+Indeed $j<\sqrt m$ costs $O_H(m^{-1/2})$. Otherwise divide the local expansion by $j$ and use the logarithmic integrals and Riemann sum estimates in [3, Section 2]. The sums for $g_j/j$, $g_j w_j/j$ and $g_j^2/j$ give respectively $\zeta(2)$, $\zeta(3)$ and $2\zeta(3)$ up to errors smaller than every fixed inverse power of $L$. All remaining products of the indicated logarithms are integrable against $\dd x/x$ because of their positive power of $-\log(1-x)$.
+\newpage
+\heading{Retaining the cubic loss}
+For the geometric law we need
+\begin{equation}
+ \PP_u(R\ge m)=\zeta(2)(u b)^2/2+
+              \zeta(3)\big((u b)^2d-(u b)^3/3\big)+O_H(L^{-4}).
+ \label{len:loss}
+\end{equation}
+First remove the higher powers as in [3, Section 3]. The multiplier from the Poisson size series at $t=1$ to the geometric one is
+\[
+    \exp\left(\sum_{i\ge1}\frac{e_i(u)}{i}(x^i-1)\right)
+       =\sum_{l\ge0}c_l(u)x^l.
+\]
+We have $\sum c_l=1$ and $\sum (1+l)\|c_l\|_s=O(1)$ by majorizing the exponential and its first derivative with respect to $x$ at one, using $\sum_i\|e_i\|_s=O(1)$. Convolving changes the loss by $O_H(1/m)$. Indeed the change for a shift $l<m/2$ is the probability of $l$ final sites, of order $O_H(l/m)$ by \eqref{len:dom}. For the larger shifts use the first moment of the multiplier.
+
+For $t=0$ the probability below $m$ is
+\[
+    \exp\Big(-ub\sum_{i\le m}1/i\Big)
+             \prod_{i<m}(1+u b/i).
+\]
+This follows by summing through degree $m-1$ the coefficients of $(1-x)^{-u b}$. The log expansion in $\|\cdot\|_s$ gives the loss $\zeta(2)(u b)^2/2-\zeta(3)(u b)^3/3+O_H(L^{-4})$. The linear term in the logarithm is $-u b/m$.
+
+To pass from $t=0$ to $t=1$, differentiate the Poisson loss. Writing $\PP_{u,t}$ for this law, the derivative is
+\[
+          \sum_{k=1}^m \frac{u(b_k-b)}k
+                         \PP_{u,t}(m-k\le R<m).
+\]
+This is the difference of two shifted probabilities obtained by differentiating the Poisson generating function. All series estimates are uniform in $t$.
+\newpage
+\heading{Completion of the coefficient estimate}
+For $k<\sqrt m$ the local bound on the last $k$ sites gives a total cost $O_H(m^{-1/2})$ in the derivative. For $k>m-\sqrt m$ use \eqref{len:dom} directly for the same bound. In the middle range,
+\begin{align*}
+    b_k-b &= b d w_k+O(w_k^2/L^3+L^{-6}),\\
+    \PP_{u,t}(m-k\le R<m)
+       &= u b g_k+O_H((g_k+g_k^2)/L^2+m^{-1/2}).
+\end{align*}
+The second estimate follows by summing the local Poisson expansion, comparing the decreasing functions $1/x$ and $\log(m/x)/x$ with their integrals. The derivative therefore equals $\zeta(3)(u b)^2d+O_H(L^{-4})$, by the sum for $w_k g_k/k$. All remaining products are bounded by the same integrable logarithmic moments or by a fixed power of $L$ times $m^{-1/2}$. Integrating and restoring the higher powers gives \eqref{len:loss}.
+
+Finally, for the geometric series $p(m)=u q_m B(u)/H(u)$. In its recurrence divide by $u b$. The terms from $e_i$ cost $O_H(s L/m)$, since all are divisible by $u^2$ and the estimate before division was $O_H(s^2/m)$. Thus
+\[
+        B(u)/H(u)=\sum_{j<m}\frac{b_{m-j}}b\,p(j)+O_H(L/m).
+\]
+For $m-j<\sqrt m$ the contribution is $O_H(m^{-1/2})$ by the local bound. On the remaining range use [3, Section 2],
+\[
+     \frac{b_{m-j}}b
+        =1+d g_j+\frac{d^2+e}{2}g_j^2
+              +O(g_j^3/L^3+L^{-5}).
+\]
+Restoring the discarded sites in the moment sums costs at most a fixed power of $L$ times $m^{-1/2}$ in the same normalized estimate. The constant term sums to $1-\PP_u(R\ge m)$. Inserting the three logarithmic moments and \eqref{len:loss} gives exactly $1+T(u)+O_H(L^{-4})$, proving \eqref{len:norm}. \hfill$\square$
+\newpage
+\heading{5\quad Strict comparison at every nontrivial length}
+Write $T(u)=\alpha_1 u+\alpha_2 u^2+\alpha_3 u^3$. For $r\ge1$, take $s=\min(r/\mu,1)$ in \eqref{len:norm}. Summing through degree $r$ and using \eqref{len:lower} gives
+\begin{align}
+ C_r\left(\frac{A_S}{A_P}-1\right)
+  &=\sum_{i=1}^3\alpha_i C_{r-i}+O(C_r\sqrt\mu/L^4)\notag\\
+  &=T(1)C_{r-1}-(\alpha_2+\alpha_3)h_{r-1}
+            -\alpha_3h_{r-2}+O(C_r\sqrt\mu/L^4).
+ \label{len:partial}
+\end{align}
+Indeed the absolute sum of the errors through degree $r$ is at most $s^{-r}$ times their norm. By [3, Section 2] with the index shift one,
+\begin{align*}
+   b&=\frac2L+\frac{2(1-\log L)}{L^2}
+                   +O((\log L)^2/L^3),\\
+   d&=\frac1L+\frac{2-\log L}{L^2}
+                   +O((\log L)^2/L^3),\qquad
+   e=\frac1{L^2}+O((\log L)/L^3).
+\end{align*}
+In particular $d-b/2=L^{-2}+O((\log L)^2/L^3)$. Hence
+\[
+ T(1)=\frac{2\zeta(2)+2\zeta(3)/3}{L^3}
+             +O\left(\frac{(\log L)^2}{L^4}\right),\quad
+ -\alpha_2-\alpha_3\sim\frac{2\zeta(2)}{L^2},\quad
+ \alpha_3=O(L^{-3}).
+\]
+The cancellation at order $L^{-2}$ in $T(1)$ makes the cubic term necessary.
+
+Adding an index one shows $h_{r-1}\ge(2/3)h_{r-2}$. Moreover $h_r\le h_1 h_{r-1}$, since the right side marks a possible index of a part. We have $h_1=\mu+O(1)$ by \eqref{len:analytic}. Thus $C_r/C_{r-1}=O(\mu)$ and the error in \eqref{len:partial} divided by $C_{r-1}/L^3$ is $O(\mu^{3/2}/L)=o(1)$. The $h_{r-2}$ term is $o(h_{r-1}/L^2)$. This proves \eqref{len:sign}, and finishes all three theorems. \hfill$\square$
+\newpage
+\heading{6\quad A second transition at a longer length}
+Let $k=r-1$, $a=3/2$, $\Psi_*(u)=(1-u/a)\Psi(u)$ and $c_*=\Psi_*(a)/\Psi(1)>0$. Removing the factor at $p=3$ continues $\Psi_*$ analytically to $|u|<5/2$. Set
+\[
+          x=k-\frac{2\log L}{\log a}.
+\]
+For bounded $x$ we have the more explicit version of Theorem 2,
+\begin{equation}
+  L^3\left(\frac{A_S}{A_P}-1\right)
+       =2\zeta(2)+2\zeta(3)/3+2\zeta(2)c_*\,a^{-x}+o(1).
+              \label{len:pole}
+\end{equation}
+The dependence on $x$ retains the lattice displacement. If $x\to+\infty$ the last term vanishes, whereas if $x\to-\infty$ the term involving $h_{r-1}$ in \eqref{len:sign} dominates the other term.
+
+\lead{Proof.} Put $H_*(u)=(1-u/a)H(u)$. Exactly as in \eqref{len:analytic}, $e^{-\mu u}H_*(u)$ converges to $\Psi_*(u)$ on compact subsets of $|u|<5/2$. For independent counts on $2,\ldots,m$ with geometric parameters $a q_j$, let $J_*$ be their sum. Expanding the missing factor gives
+\[
+             h_k=a^{-k}H_*(a)\PP(J_*\le k).
+\]
+The mean and variance of $J_*$ are $a\mu+O(1)$ by summation or by differentiating the normalized product. Thus for $k\ge(a+\eps)\mu$ and fixed $\eps>0$, the probability tends uniformly to one. Also $C_k/H(1)\to1$ uniformly there by the corresponding moment estimates at one. Consequently
+\[
+          \frac{h_k}{C_k}\sim c_*\,a^{-k}e^{(a-1)\mu}
+                      \sim c_*\,a^{-k}L .
+\]
+In the bounded window $k/\mu\to1/\log a>a$, so the right side is asymptotic to $c_*a^{-x}/L$. Since also $C_k/C_{k+1}\to1$, \eqref{len:sign} implies \eqref{len:pole}. This proof gives the same formula with a vanishing last term when $x\to+\infty$.
+\newpage
+\heading{The other side of the transition}
+For completeness $h_k/C_k$ is nonincreasing in $k$. To see this, start with the log-concave sequence $q_1^k$ and convolve successively with each remaining geometric sequence, then with the all-ones sequence to obtain $C_k$. If $u_k>0$ has nonincreasing ratios and $v_k=\sum_{i=0}^k b^i u_{k-i}$ for $b\ge0$, then $u_{k+1} v_{k-1}\le u_k v_k$ by comparing terms, for $k\ge1$. Since $v_{k+1}=b v_k+u_{k+1}$, its ratios are nonincreasing as well. Therefore $1-C_{k-1}/C_k=h_k/C_k$ is nonincreasing.
+
+When $x\to-\infty$, take any fixed $B>0$ and compare $k$ with $\fl{2\log L/\log a-B}$. At this larger index the estimate on the preceding page gives $\liminf L h_k/C_k\ge c_*a^B$ by monotonicity. Let $B\to\infty$. This proves the dominance assertion. \hfill$\square$
+
+\lead{Two shorter-length examples.} For fixed $r\ge1$, equations \eqref{len:local} and \eqref{len:sign} give
+\[
+         A_S/A_P-1\sim \frac{2\zeta(2)r}{\mu L^2}.
+\]
+If $r/\mu\to c\in(0,1)$, the limit of $h_{r-1}/C_r$ is $(1-c)c$ by the conditional geometric law in Section 2. The difference is then asymptotic to $2\zeta(2)(1-c)c/L^2$. Thus the large-length constant alone would give an incorrect estimate in both ranges.
+
+\heading{Sources}
+{\small
+\begin{enumerate}[label={[\arabic*]},itemsep=5pt]
+\item Principia Math In Progress, \href{https://github.com/PrincipiaMathOrg/math-solutions/blob/a1b33719539381f690f2658716ce496d796bd7c9/site-backup/mathdb-359710/mathdb-359710-solution.tex}{\emph{The reciprocal supernorm perimeter asymptotic}}, MathDB 359710, 2026. See Task 5.
+\item Principia Math In Progress, \href{https://github.com/PrincipiaMathOrg/math-solutions/blob/a1b33719539381f690f2658716ce496d796bd7c9/site-backup/mathdb-359712/mathdb-359712-solution.tex}{\emph{The norm--supernorm relation for the size ensemble}}, MathDB 359712, 2026.
+\item \emph{The first differences between three reciprocal supernorm statistics}, companion paper supplied as \texttt{Ensembles.pdf}, Sections 2--4.
+\item J. C. Lagarias and C. Sun, \href{https://doi.org/10.1007/s11139-024-00893-8}{\emph{Asymptotics of reciprocal supernorm partition statistics}}, Ramanujan J. \textbf{65} (2024), 487--520.
+\end{enumerate}}
+\end{document}
