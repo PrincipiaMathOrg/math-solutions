@@ -1,0 +1,525 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=26mm,headheight=15pt,headsep=9mm,footskip=13mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=0.95]{sourcesanspro}
+\usepackage{microtype,enumitem,booktabs,fancyhdr,xcolor}
+\definecolor{navy}{HTML}{142E49}
+\definecolor{teal}{HTML}{006B68}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\small\color{teal}\project}
+\fancyhead[R]{\sffamily\small\color{navy}Research note\enspace / \enspace December 2026}
+\fancyfoot[L]{\sffamily\small\color{navy}\shortname}
+\fancyfoot[R]{\sffamily\bfseries\small\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlist{leftmargin=*,itemsep=4pt,topsep=3pt,parsep=0pt}
+\newcommand{\heading}[1]{\par\addvspace{8pt}{\color{navy}\sffamily\bfseries\Large #1\par}\nopagebreak}
+\newcommand{\topline}[1]{{\color{navy}\sffamily\bfseries\fontsize{23}{25}\selectfont #1\par}\vspace{3pt}}
+\newcommand{\lead}[1]{\textcolor{teal}{\sffamily\bfseries #1}\enspace}
+\newcommand{\source}[2]{\href{#1}{#2}}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\fr}[1]{\{#1\}}
+\newcommand{\cl}[1]{\lceil #1\rceil}
+\newcommand{\ds}{\displaystyle}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\project}{MATHDB 359710 \& 359712\enspace / \enspace FRACTIONAL POWERS}
+\newcommand{\shortname}{Partition statistics and short intervals between primes}
+\hypersetup{pdftitle={Partition statistics and short intervals between primes},pdfsubject={Fractional powers of the supernorm at fixed perimeter and size}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\M}{\widehat N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ph}{\varphi}
+\newcommand{\al}{\alpha}
+\begin{document}
+\topline{Partition statistics and short\\intervals between primes}
+Let $p_j$ be the $j$th prime. We consider partitions weighted by
+\[
+       \M(\lambda)^{-\beta}=\prod_{i=1}^{\ell}q_{\lambda_i},
+       \qquad q_j=p_j^{-\beta},\qquad 0<\beta<1 .
+\]
+For nonempty partitions with largest part $M=\lambda_1$ and length $\ell$, let $P=M+\ell-1$ be the perimeter and $S=\sum_i\lambda_i$ the size. Write $W_X(n)$ for the sum of weights at $X=n$ and use the normalized weights as probabilities at that constraint. We allow unrestricted multiplicities or require distinct parts throughout. Fix either convention.
+
+\lead{Theorem 1.} The following three assertions are equivalent.
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item For every fixed $1/2<\beta<1$, we have $W_P(n)<W_M(n)$ for all sufficiently large $n$.
+\item For every fixed $1/2<\beta<1$,
+\[
+                 1-\frac{W_P(n)}{W_M(n)}
+                       \sim\frac{n p_n^{-2\beta}}{1-\beta}.
+\]
+\item For every $\eta>0$, $p_{j+1}-p_j=O_\eta(p_j^\eta)$.
+\end{enumerate}
+Thus even the eventual \emph{sign} for every exponent in this range entails a prime-gap bound. The size of the gap allowed in (iii) is subpolynomial. We establish the equivalence without assuming (iii). For each individual exponent there is a more precise criterion, and the formula in (ii) holds off a set of density zero.
+\newpage
+\heading{A different condition for a normal limit}
+At perimeter $n$ let $K$ denote the largest part under the weighted law. Section 3 defines a center $h=h(n,\beta)$ and a scale $\sigma$, using finite products and a scalar monotone equation. They satisfy
+\[
+          n-h\sim \sigma^2\sim\frac{n q_n}{1-\beta}.
+\]
+The centering uses the actual weights. An equivalent for $n-h$ alone need not center fluctuations on the smaller scale $\sigma$.
+
+\lead{Theorem 2.} The following statements are equivalent for either fixed convention on multiplicities.
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item For every fixed $0<\beta<1$, $(K-h)/\sigma$ converges in law to a standard normal as $n\to\infty$.
+\item For each $\eta>0$ and every sufficiently large real $x$ the interval
+\[
+                     [x,x+x^{1/2+\eta}]
+\]
+contains at least $x^{1/2-\eta}$ primes.
+\end{enumerate}
+We also give a multiplicative estimate and a discrete probability profile for every $0<\beta<1$, with no short-interval hypothesis. For a given exponent, normality is equivalent to dropping one factor from this estimate. The standard normal limit holds for each exponent along a set of integers of density one.
+
+\lead{Ranges from short-interval theorems.} The exponent $0.525$ of Baker, Harman and Pintz [3,4] gives the difference in Theorem 1(ii) for $1/2<\beta<59/80$, and the normal limit for $1/60\le\beta<1$. Section 6 gives the conversion for any suitable prime count. We separate the additional ranges obtained by using the $0.52$ estimate stated in Li's preprint [5].
+
+\lead{Size instead of perimeter.} At fixed size the global prime number theorem suffices for the saddle estimate in Section 7 and the local length and maximum laws in Section 8. The log of the sum is smaller in order than for either of the other two constraints. These results complement the original reciprocal statistics [1] and the exponents greater than or equal to one in [2]. A different connection of supernorms to prime gaps, through the integer values of the supernorm lying between successive primes, is studied in [6].
+\newpage
+\heading{1\quad Comparing perimeter with the maximum}
+Let $\delta=0$ for unrestricted multiplicities and $\delta=1$ for distinct parts. Set
+\[
+ F(v)=\begin{cases}(1-v)^{-1}&\delta=0,\\1+v&\delta=1,\end{cases}
+ \qquad H_k(t)=\prod_{j=1}^k F(tq_j),\qquad H_0(t)=1 .
+\]
+For $0<t\le1$ take independent counts $X_j$ with generating functions $F(tq_j z)/F(tq_j)$. With $\epsilon=1-2\delta$, a count at parameter $v=tq_j$ has mean and variance
+\[
+             a(v)=\frac v{1-\epsilon v},\qquad
+             b(v)=\frac v{(1-\epsilon v)^2}.
+\]
+Write $T_k=\sum_{j=1}^k X_j$ and $M_k=\max(\{j\le k:X_j>0\}\cup\{0\})$. Subscripts on probabilities denote the common parameter $t$.
+
+Delete one largest part. For maximum $n$ it is $n$ and the remaining parts have indices at most $n-\delta$. For perimeter $n$ the deleted part is $n-T$ where $T$ counts the remaining parts. Consequently
+\begin{align}
+ W_M(n)&=q_n H_{n-\delta}(1),\notag\\
+ \frac{W_P(n)}{W_M(n)}
+   &=\EE_1\left[\frac{q_{n-T}}{q_n}\mathbf 1_{\mathcal A}\right],
+ \qquad \mathcal A=\{M_{n-\delta}+T\le n-\delta\},\quad T=T_{n-\delta}.
+         \label{fra:delete}
+\end{align}
+The integrand is zero off $\mathcal A$, so $q_0$ and negative indices are never needed. We take $n\ge2$.
+
+Unless an exponent is explicitly fixed, estimates as $n\to\infty$ below are uniform on compact subintervals of $0<\beta<1$. Set
+\[
+       m_n=\EE_1 T,\qquad
+       m_n\sim\Var_1 T\sim \frac{n q_n}{1-\beta},\qquad
+       \lambda_n=\frac{n q_n^2}{1-\beta}.
+\]
+Indeed $\sum_{j\le n}q_j\sim n q_n/(1-\beta)$ by the prime number theorem and integral comparison. The sum of $q_j^2$ is relatively negligible by splitting off a fixed initial segment and then taking its length to infinity.
+\newpage
+\heading{The cost of the restriction and the change of weight}
+Define the nonnegative quantity
+\[
+       D_n=\EE_1\left[\frac{q_{\max(1,n-T)}}{q_n}-1\right].
+\]
+Then
+\begin{equation}
+ \boxed{\displaystyle
+       \log\frac{W_P(n)}{W_M(n)}
+             =-\lambda_n+\log(1+D_n)+o(\lambda_n),\qquad D_n=o(1).}
+                  \label{fra:cost}
+\end{equation}
+We prove the two estimates needed for this decomposition.
+
+First, $-\log\PP_1(\mathcal A)\sim\lambda_n$. For $0<d\le1/2$,
+\[
+       \PP_1(|T-m_n|>d m_n)\le 2e^{-c d^2m_n}.
+\]
+This follows by exponential Markov bounds since the second derivative of the log moment generating function is $O(m_n)$ on a common neighborhood of zero. Use $d=q_n^{1/4}+m_n^{-1/4}$. The tail is $o(n^{-A}e^{-2\lambda_n})$ for each fixed $A$, since $d^2 m_n$ dominates both $\log n$ and $\lambda_n$. Up to this additive tail the probability lies between the probabilities of no occupied indices in the last $\cl{(1+d)m_n}$ and the last $\fl{(1-d)m_n}$ sites of $1,\ldots,n-\delta$. Both negative logs are sums of $\log F(q_j)\sim q_n$ on $(1+o(1))m_n$ final sites. This proves the first estimate including when $\lambda_n\to0$.
+
+Second, write $U=q_{\max(1,n-T)}/q_n-1$. On $T\le2m_n$ the prime number theorem gives $\sup U=o(1)$ since $m_n=o(n)$. The complementary probability is exponentially small in $m_n$ and $0\le U\le1/q_n$, so $D_n=o(1)$. The contribution from $T>2m_n$ remains smaller than any inverse power of $n$ even after conditioning on $\mathcal A$, since $\lambda_n=o(m_n)$. For the truncated variable the change of expectation after conditioning is at most its supremum times $\PP_1(\mathcal A^c)=O(\min(1,\lambda_n))$. Thus
+\[
+             \EE_1[U\mid\mathcal A]=D_n+o(\lambda_n).
+\]
+Taking logs in \eqref{fra:delete} proves \eqref{fra:cost}.
+\newpage
+\heading{2\quad A criterion at one exponent}
+For fixed $0<\beta<1$ we have the equivalence
+\begin{align}
+ -\log(W_P(n)/W_M(n))&\sim \lambda_n\notag\\[-2pt]
+ &\Longleftrightarrow\
+ p_n-p_{n-\fl{C n q_n}}=o(p_n\lambda_n)
+                          \quad\text{for every fixed } C>0 .
+                  \label{fra:prime}
+\end{align}
+For the forward direction \eqref{fra:cost} gives $D_n=o(\lambda_n)$. The probability of $T\ge m_n/2$ tends to one. By monotonicity and the mean value theorem, with $c=1/(3(1-\beta))$,
+\[
+    D_n\ \ge\ (1-o(1))\left[
+       \left(\frac{p_n}{p_{n-\fl{c n q_n}}}\right)^\beta-1\right]
+    \ \ge\ (1-o(1))\beta\frac{p_n-p_{n-\fl{c n q_n}}}{p_n}.
+\]
+A bound for this single $c$ at all large indices gives the one for any $C$ by covering the longer range with a fixed number of such blocks. Indeed $j q_j\sim n q_n$ and $p_j\lambda_j\sim p_n\lambda_n$ uniformly for $j=n-O(n q_n)$. Conversely, use $C>2/(1-\beta)$ and $T\le2m_n$ in the upper bound for $D_n$, the mean value theorem at ratios tending to one, and the exponential tail on the remainder.
+
+For $0<\beta<1/2$, $\lambda_n\to\infty$ and \eqref{fra:cost} already gives the equivalent. For $1/2\le\beta<1$, $\lambda_n\to0$ and the left side of \eqref{fra:prime} is equivalent to $1-W_P(n)/W_M(n)\sim\lambda_n$ as an assertion about the sequence.
+
+\lead{A moving exponent.} If
+\[
+       \beta=\frac{\log n}{2\log p_n}
+                       +\frac{\tau}{\log p_n},\qquad |\tau|\le C,
+\]
+then $n q_n^2=e^{-2\tau}$, and \eqref{fra:cost} yields
+\[
+                 W_P(n)/W_M(n)=\exp(-2e^{-2\tau})+o(1).
+\]
+The $\log p_n$ in the centering matters. At fixed $\beta=1/2$ the ratio tends instead to one.
+\newpage
+\heading{Proof of Theorem 1}
+Condition (ii) gives (i). If (i) holds for a fixed exponent, \eqref{fra:cost} implies $D_n\le(1+o(1))\lambda_n$. Restricting to $T\ge1$ gives
+\[
+    p_n-p_{n-1}=O_\beta(p_n\lambda_n)
+              =O_\beta\left(\frac{p_n^{2-2\beta}}{\log p_n}\right).
+\]
+Here $\PP_1(T\ge1)\to1$ and $n\sim p_n/\log p_n$. Given $\eta>0$, choose $\beta<1$ with $2-2\beta<\eta$ and use $p_{n-1}\sim p_n$. This proves (iii).
+
+Conversely assume (iii), fix $1/2<\beta<1$ and take $0<\eta<1-\beta$. A block of $\fl{C n q_n}$ gaps ending at $p_n$ has total length
+\[
+            O_{\beta,C,\eta}(n q_n p_n^\eta)
+                  =o(p_n\lambda_n).
+\]
+Apply \eqref{fra:prime}. In both implications it suffices to have the partition assertions for exponents in a sequence tending to one from below. In particular (i) for such a sequence implies (ii) for the full interval. \hfill$\square$
+
+\heading{An unconditional average estimate}
+Fix $0<\beta<1$. On $X\le n\le2X$ put $Q=p_{\fl X}^{-\beta}$, so that $m_n\asymp XQ$ and $\lambda_n\asymp XQ^2$. For a sufficiently large constant $C_\beta$, the preceding upper bound on $D_n$ gives
+\[
+       \sum_{X\le n\le2X}D_n
+          \ll \frac1{p_{\fl X}}\sum_{X\le n\le2X}
+                     (p_n-p_{n-\cl{C_\beta XQ}})+o(1)
+          \ll X Q .
+\]
+Each prime gap occurs at most $\cl{C_\beta XQ}$ times. It follows from \eqref{fra:cost} that
+\[
+ \frac1X\sum_{X\le n\le2X}
+     \left|1+\frac{\log(W_P(n)/W_M(n))}{\lambda_n}\right|=o(1).
+\]
+In particular the relative log estimate holds in natural density. For each fixed tolerance, the dyadic exceptional count is $O_\beta(1/Q)$ with the implied constant also depending on the tolerance.
+\newpage
+\heading{3\quad A probability profile for every exponent}
+For $j\ge1$ let $t_j$ be the positive solution of $t_j F(t_j q_j)=1$. Thus
+\[
+      t_j=\begin{cases}
+          1/(1+q_j)&\delta=0,\\
+          2/(1+\sqrt{1+4q_j})&\delta=1.
+      \end{cases}
+\]
+These numbers increase to one. Put $t_0=t_1$. For $k\ge1$ let
+\[
+ g_k(t)=k+\EE_t T_{k-\delta},\qquad
+ h=\max\{k\ge1:g_k(t_{k-\delta})\le n\}.
+\]
+For sufficiently large $n$ the set is nonempty. The successive thresholds $g_k(t_{k-\delta})$ differ by at least one, and $g_k(t_{k-\delta})=k+o(k)$, so $h\sim n$. Choose $t\in[t_{h-\delta},t_{h+1-\delta}]$ solving $g_h(t)=n$ if possible. Otherwise use the upper endpoint. Since $g_{h+1}(t)-g_h(t)=1+a(t q_{h+1-\delta})$, in either case $0\le n-g_h(t)=O(1)$. This choice works even when the prime gap at the center is unusually large.
+
+Write
+\[
+ \sigma^2=\Var_t T_{h-\delta},\quad
+ R_k=t^{k-h}\frac{H_{k-\delta}(t)}{H_{h-\delta}(t)},\quad
+ Z_n=\sum_{k=1}^n R_k\,\frac1\sigma\ph\left(\frac{k-h}{\sigma}\right),
+\]
+where $\ph$ is the standard normal density. Since $t\to1$,
+\[
+             n-h\sim\sigma^2\sim \frac{n q_n}{1-\beta}
+\]
+by the sums of Section 1. The ratios $R_k/R_{k-1}=tF(tq_{k-\delta})$, $k\ge2$, are decreasing. Our choice of $t$ gives a mode at $h$, with $R_h=1$. In particular
+\begin{equation}
+            \frac1{\sqrt{2\pi}\sigma}\le Z_n\le1+o(1).
+              \label{fra:bounds}
+\end{equation}
+The upper bound is a Gaussian Riemann sum and the lower bound uses only the central term.
+\newpage
+\heading{A multiplicative estimate}
+\lead{Theorem 3.} Uniformly for $\beta$ in compact subintervals of $(0,1)$, in either multiplicity convention,
+\begin{align}
+ W_P(n)&\sim q_h H_{h-\delta}(t)t^{h-n}Z_n, \label{fra:mass}\\
+ d_{\TV}\big(\mathcal L(K),\Pi_n\big)&\to0,\qquad
+ \Pi_n(k)=\frac{R_k}{\sigma Z_n}\ph\left(\frac{k-h}{\sigma}\right)
+                              \quad(1\le k\le n).
+                     \label{fra:law}
+\end{align}
+Here $d_{\TV}$ is the supremum over event probabilities of the absolute difference. For each fixed $C$, the ratio $\PP(K=k)/\Pi_n(k)$ tends uniformly to one on $|k-h|\le C\sigma$. Retaining $Z_n$ permits a relative estimate without any estimate for primes in short intervals.
+
+\lead{Proof.} Delete a largest part $k$. The residual has maximum at most $k-\delta$ and exactly $n-k$ parts. The weight of this slice divided by $q_h H_{h-\delta}(t)t^{h-n}$ is exactly
+\begin{equation}
+       w_k=\frac{q_k}{q_h}\,R_k\,
+                         \PP_t(T_{k-\delta}=n-k).
+              \label{fra:atoms}
+\end{equation}
+On $|k-h|\le C\sigma$ we have $q_k/q_h\to1$ uniformly and
+\[
+ \Var_t T_{k-\delta}\sim\sigma^2,\qquad
+        n-k-\EE_t T_{k-\delta}=h-k+O(1+q_h|k-h|).
+\]
+Indeed the means and variances at the intervening sites are $O(q_h)$. A local central limit estimate yields
+\[
+                w_k=(1+o(1)) R_k\,\ph((k-h)/\sigma)/\sigma .
+\]
+For the local estimate each summand's third absolute centered moment is bounded by a constant times its variance since $t q_j\le2^{-\beta}$. The centered sum divided by its standard deviation converges to a standard normal by Lyapunov's theorem. Moreover the modulus of a count characteristic function on $[-\pi,\pi]$ is bounded by $\exp(-c\, b(tq_j)\theta^2)$ by the geometric or Bernoulli formula. Fourier inversion and dominated convergence after rescaling give the local estimate uniformly along every sequence of central indices.
+\newpage
+\heading{Why the estimate remains relative}
+All variables $T_{k-\delta}$ can be coupled by using the same infinite sequence. The quantities $k+T_{k-\delta}$ increase by at least one at each step, so the events in \eqref{fra:atoms} are disjoint. Any hit with $|k-h|>C\sigma$ implies
+\[
+             |h+T_{h-\delta}-n|>C\sigma .
+\]
+Their probabilities sum to $O(1/C^2)$ for $C\ge2$ by the variance bound. On the part $k<h/2$ we have an even stronger estimate. A hit there requires $T_{h-\delta}\ge n-h/2\ge n/2$. A fixed small positive exponential moment is $\exp(O(n q_n))$ by the product, so this costs $O(e^{-c n})$ even after multiplying by $1/q_h$.
+
+For $k\ge h/2$ the ratios $q_k/q_h$ are bounded. Let $R_*$ be the largest $R_k$ on either one of the two tails $|k-h|>C\sigma$, taking zero for an empty tail and treating the sides separately. On the same side between $h$ and distance $\sigma$, all $R_k\ge R_*$ by monotonicity. Both such intervals fit inside $[1,n]$ for large $n$ since $n-h\sim\sigma^2$. Thus $Z_n\ge cR_*$, with $c>0$ independent of $C$. It follows that the total contribution of the tail to $\sum w_k$ is $O(Z_n/C^2)+o(Z_n)$ by \eqref{fra:bounds}. The analogous Gaussian tail in $Z_n$ has the same bound by the same monotonicity.
+
+Compare on the central block, let $n\to\infty$ and then $C\to\infty$. The sum over all $k$ of absolute differences between $w_k$ and $R_k\ph((k-h)/\sigma)/\sigma$ is $o(Z_n)$. This proves \eqref{fra:mass}, \eqref{fra:law} and the central pointwise assertion. \hfill$\square$
+
+\lead{Logarithmic scale.} For both conventions, \eqref{fra:cost} or \eqref{fra:mass} gives
+\[
+        \log W_P(n)\sim \log W_M(n)
+           \sim \log H_n(1)\sim\frac{n q_n}{1-\beta}.
+\]
+In fact $\lambda_n=o(n q_n)$, $|\log q_n|=o(n q_n)$ and $\log F(v)=v+O(v^2)$ as $v\to0$.
+\newpage
+\heading{4\quad When can the profile factor be omitted?}
+For a fixed $0<\beta<1$, along any sequence of $n\to\infty$ the following are equivalent.
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item $(K-h)/\sigma$ converges in law to a standard normal.
+\item $W_P(n)\sim q_h H_{h-\delta}(t)t^{h-n}$, or equivalently $Z_n\to1$.
+\item For each $C>0$, $R_k\to1$ uniformly on $|k-h|\le C\sigma$.
+\item For each $C>0$, with $l=\fl{C\sigma}$,
+\begin{equation}
+                       \sigma(q_{h-l}-q_{h+l})\to0.
+                       \label{fra:flat}
+\end{equation}
+\end{enumerate}
+The convergence in (c) implies (b) by summing in the bounded windows and using \eqref{fra:bounds}. Conversely, if some $R_k$ in such a window is at most $1-\eps$, then an entire interval of length $\sigma$ farther out on the same side has this bound. That interval has Gaussian mass bounded below, contradicting $Z_n\to1$. Thus (b) and (c) are equivalent, and together they imply (a) by \eqref{fra:law}.
+
+Assume (a). For each fixed positive $C$, on any interval of positive length in the standardized coordinate the $\Pi_n$ mass and the unweighted Gaussian Riemann sum both tend to the normal mass of that interval. Hence the Gaussian weighted average of $R_k/Z_n$ tends to one on that interval. Taking one such interval strictly to the left of $C$ in $(0,C)$ and one to its right, monotonicity gives
+\[
+             R_{h+l}/Z_n\to1,\qquad R_{h+2l}/Z_n\to1 .
+\]
+For the second limit apply the same argument at $2C$. By log-concavity, $R_{h+2l}\le R_{h+l}^2$, since $R_h=1$. Divide by $Z_n$ and use both limits to deduce $\liminf Z_n\ge1$. This proves (b).
+\newpage
+\heading{The variation of the weights}
+There is a number $\xi$ between $q_{h+1-\delta}$ and $q_{h-\delta}$ with $tF(t\xi)=1$. For indices $j$ within $O(\sigma)$ of $h$ put
+\[
+          d_j=\log(R_j/R_{j-1})
+                    =\log F(t q_{j-\delta})-\log F(t\xi).
+\]
+The function $v\mapsto\log F(tv)$ has derivative bounded above and bounded away from zero in this range. Therefore $d_j$ has the sign of $q_{j-\delta}-\xi$ and its absolute value is comparable to the absolute difference. If (d) holds, use a slightly larger $C$ to cover rounding and the shift. The sum of the absolute slopes on $|j-h|\le C\sigma$ tends to zero, which gives (c).
+
+Conversely, assume (c) and sum slopes to distances $2l+3$ on either side. To the left all slopes through $h$ are nonnegative. At least $l$ of them involve indices $j-\delta\le h-l$. To the right all slopes are nonpositive and at least $l$ involve indices $j-\delta\ge h+l$. The absolute log changes therefore dominate respectively
+\[
+                c l(q_{h-l}-\xi),\qquad
+                c l(\xi-q_{h+l}).
+\]
+Both changes are $o(1)$ by (c), proving (d). This finishes the equivalence of (a)--(d).
+
+\heading{5\quad Translation into prime counts}
+The center visits every sufficiently large integer. Indeed for a prescribed $h$ choose $n=\cl{g_h(t_{h-\delta})}$. The next threshold exceeds $n$, since consecutive thresholds differ by at least one. As $h\to\infty$, put $x=p_h$. The prime number theorem gives
+\[
+ \sigma\sim \frac{x^{(1-\beta)/2}}{\sqrt{(1-\beta)\log x}},\qquad
+ q_{h-l}-q_{h+l}\sim
+       \beta\,x^{-1-\beta}(p_{h+l}-p_{h-l})
+\]
+for $l=\fl{C\sigma}$ with fixed $C>0$. The latter follows by the mean value theorem since $l=o(h)$. Hence the full-sequence normal limit at this exponent is equivalent to
+\begin{equation}
+ p_{h+l}-p_{h-l}=o\left(x^{(1+3\beta)/2}\sqrt{\log x}\right),
+ \qquad l=\fl{C x^{(1-\beta)/2}/\sqrt{\log x}}
+               \label{fra:span}
+\end{equation}
+for every $C>0$ and all $h\to\infty$. Changing the constant $C$ absorbs all equivalent scales.
+\newpage
+\heading{Proof of Theorem 2}
+Suppose the normal limit holds at every fixed exponent. Given $0<\eta<1/2$, take $0<\beta<2\eta/3$. For a large real $y$ choose $h$ with $p_h\le y<p_{h+1}$. Then $x=p_h\sim y$. The forward span in \eqref{fra:span} with $C=1$ is $o(y^{1/2+\eta})$, and $l/y^{1/2-\eta}\to\infty$. Thus $p_{h+1},\ldots,p_{h+l}$ lie in $[y,y+y^{1/2+\eta}]$ and supply the required count. Larger $\eta$ follow by inclusion.
+
+Conversely assume the stated prime count and fix $0<\beta<1$. Choose $0<\eta<\beta/2$. With $x=p_h$ and $w=x^{1/2+\eta}$, apply the count at $x$ and at $x-w$. The backward interval ends at or before $x$. Each side contains more than $l+1$ primes for large $x$, since $x^{1/2-\eta}/l\to\infty$ for every fixed $C$ in \eqref{fra:span}. Therefore $p_{h+l}-p_{h-l}\le2w$, which implies \eqref{fra:span}. This proves Theorem 2. For the forward implication any sequence of fixed exponents tending to zero suffices. \hfill$\square$
+
+\heading{Normality in density}
+Fix $\beta$ and take $Q=p_{\fl X}^{-\beta}$ on a dyadic interval $X\le n\le2X$. There $h\asymp X$, $\sigma\asymp\sqrt{XQ}$. For $l_*=\cl{C'\sqrt{XQ}}$, summation over distinct centers gives
+\[
+ \sum_{X/2\le h\le 2X}
+       \sqrt{XQ}\,(q_{h-l_*}-q_{h+l_*})=O_{C'}(XQ^2).
+\]
+Indeed the difference telescopes except for at most $2l_*$ boundary terms at either end. Consecutive centers increase by zero or one and $n-h=O(XQ)$, so only $O(XQ)$ indices in the interval repeat a center. For every fixed $C$ and positive tolerance, \eqref{fra:flat} thus fails the tolerance at $O_{\beta,C,\mathrm{tol}}(XQ)$ indices. These counts are summable as proportions over dyadic intervals.
+\newpage
+\heading{6\quad Consequences of prime counts}
+To complete the density assertion, take integer $C$ and reciprocals of positive integers as tolerances. For each finite initial list of these tests the exceptional proportions tend to zero in dyadic blocks. In block $[2^j,2^{j+1})$ impose the first $k_j$ tests with $k_j\to\infty$ slowly enough that the discarded proportion still tends to zero. The retained integers form a set of natural density one on which \eqref{fra:flat} holds for every fixed $C$. Apply Section 4 on this set. The same argument applies to the log estimate of Section 2.
+
+\lead{A conversion rule.} Suppose that for some $1/2<\theta<1$ and fixed $A>0$, for all large $x$,
+\[
+             \pi(x)-\pi(x-x^\theta)\gg x^\theta/(\log x)^A ,
+\]
+where $\pi(x)$ counts primes up to $x$. For both conventions this implies
+\begin{align*}
+  -\log(W_P/W_M)&\sim\lambda_n
+                         &&(0<\beta<1-\theta/2),\\
+  (K-h)/\sigma&\ \Longrightarrow\ \mathcal N(0,1)
+                         &&((2\theta-1)/3\le\beta<1).
+\end{align*}
+For the first assertion only $\beta\ge1/2$ needs proof. With $x=p_n$ the number of indices in \eqref{fra:prime} is $O(x^{1-\beta}/\log x)$, smaller than the prime count above. The span is at most $x^\theta=o(x^{2-2\beta}/\log x)=o(p_n\lambda_n)$. For the second, use the count at $x=p_h$ and at $x+2x^\theta$ to bound the span in \eqref{fra:span} by $3x^\theta$. The extra factor $\sqrt{\log x}$ in \eqref{fra:span} allows equality at the lower endpoint.
+
+\lead{Two inputs.} Use $\theta=0.525$ from [3], in the count form recorded in [4, (1.3) and the following paragraph]. This yields the ranges on page 2, including normality at $1/60$. If one uses [5, Theorem 2], the count is available with $\theta=0.52+\eps$ for arbitrarily small fixed $\eps>0$. This gives the log comparison for $\beta<37/50$ and normality for $\beta>1/75$. We retain the strict inequality at $1/75$ because that count includes $\eps$ in the exponent.
+\newpage
+\heading{7\quad Fixed size and the saddle equation}
+We now use a tilt in the size. For $s>0$ put
+\[
+ v_j=q_j e^{-sj},\qquad
+ \mathcal Z(s)=\prod_{j\ge1}F(v_j),\qquad
+ A=s^{\beta-1}(\log(1/s))^{-\beta}\quad(0<s<1).
+\]
+Use the count laws of Section 1 at the individual parameters $v_j$. In this section and the next let $\mathbb P_s$ refer to this new product. Denote by $S=\sum jX_j$ and $N=\sum X_j$ its size and length. With all sums over $j\ge1$ define
+\[
+   m=\sum j a(v_j),\qquad B=\sum j^2 b(v_j),\qquad
+   \Lambda=\sum a(v_j),\quad V=\sum b(v_j),\quad C=\sum j b(v_j).
+\]
+Thus $B,V,C$ are the two variances and the covariance. All series converge absolutely for $s>0$. Since $m'=-B<0$ and $m$ runs from infinity to zero, there is a unique $s=s_n>0$ with $m=n$. We always evaluate the following estimates at this exact solution.
+
+\lead{Theorem 4.} Uniformly for $\beta$ in compact subintervals of $(0,1)$,
+\begin{align}
+ W_S(n)&\sim\frac{e^{n s}\mathcal Z(s)}{\sqrt{2\pi B}}, \label{fra:size}\\
+ s&\sim \big(\Gamma(2-\beta)(2-\beta)^\beta\big)^{1/(2-\beta)}
+         n^{-1/(2-\beta)}(\log n)^{-\beta/(2-\beta)}, \notag\\
+ \log W_S(n)&\sim(2-\beta)\Gamma(1-\beta) A
+              =o(\log W_P(n)).\notag
+\end{align}
+The relative estimate \eqref{fra:size} uses the full product and variance. Substitution of leading equivalents in the exponent would require finer error bounds.
+
+\lead{Proof.} For each fixed nonnegative integer $r$, uniformly in the same range as $s\downarrow0$,
+\begin{equation}
+        \sum_{j\ge1}j^r v_j
+              \sim \Gamma(r+1-\beta) A s^{-r}.
+                     \label{fra:laplace}
+\end{equation}
+On $a_0\le sj\le b_0$ with $0<a_0<b_0$ fixed, this follows by the prime number theorem and Riemann summation of $y^{r-\beta}e^{-y}$.
+\newpage
+\heading{The moments and the frequency bounds}
+For the lower tail in \eqref{fra:laplace} use $p_j\gg j\log(j+1)$. Up to $s^{-1/2}$ the bound $O(s^{-(r+1-\beta)/2})$ suffices. From there to $a_0/s$ the normalized cost is $O(a_0^{r+1-\beta})$. The upper tail vanishes with $b_0\to\infty$ by the exponential. Replacing $v_j$ by $v_j^2$ makes the sum relatively negligible, by first dropping finitely many indices and then making the supremum of $q_j$ on the remaining indices small. Consequently
+\begin{align}
+ \log\mathcal Z(s)&\sim\Lambda\sim V\sim\Gamma(1-\beta)A,\notag\\
+ m&\sim C\sim\Gamma(2-\beta)A/s,\qquad
+ B\sim\Gamma(3-\beta)A/s^2 . \label{fra:moment}
+\end{align}
+Inverting $m=n$ gives the estimate for $s$ in Theorem 4 since $\log(1/s)\sim\log n/(2-\beta)$. Also $\log B=O(\log n)=o(A)$. Thus \eqref{fra:size} implies the logarithmic equivalent and comparison by Section 3.
+
+Under the tilted law the identity
+\[
+              \PP_s(S=n)=e^{-ns}W_S(n)/\mathcal Z(s)
+\]
+reduces the remaining claim to a local central limit estimate. We prove bounds also for the joint characteristic function $\psi(\theta,u)=\EE_s\exp(\ii\theta S+\ii uN)$. The formulas for the two count laws imply
+\[
+       |\psi(\theta,u)|
+         \le\exp\left(-c\sum_{j\ge1}v_j(1-\cos(j\theta+u))\right).
+\]
+Indeed the squared moduli are respectively $(1+2v(1-\cos x)/(1-v)^2)^{-1}$ and $1-2v(1-\cos x)/(1+v)^2$. The parameters $v_j$ are uniformly bounded away from one.
+
+On the block $1\le sj\le2$ every $v_j\asymp s A$. For some fixed $d>0$ and $|\theta|\le d s$, $|u|\le d$, the sum in the exponential is at least
+\[
+                         c' A\big((\theta/s)^2+u^2\big).
+\]
+Use $1-\cos x\gg x^2$ near zero. The Riemann sums of the quadratic form $(y\theta/s+u)^2$ on $1\le y\le2$ have eigenvalues bounded below after normalization.
+\newpage
+\heading{Local estimates in one and two dimensions}
+On the rest of $[-\pi,\pi]^2$ the same block gives a lower bound $c_d A$. For $|\theta|\le D s$, use compactness of $(\theta/s,u)$ away from $(0,0)$ and uniform Riemann summation of $1-\cos(y\theta/s+u)$. The integral on $[1,2]$ vanishes only at the origin in this range of $u$. For $|\theta|\ge D s$ the geometric sum of $e^{\ii(j\theta+u)}$ over the block has modulus at most $1/|\sin(\theta/2)|$, less than half the block length for sufficiently large fixed $D$.
+
+Near the origin,
+\begin{align*}
+  \log\psi(\theta,u)
+     ={}&\ii(m\theta+\Lambda u)
+       -\tfrac12(B\theta^2+2C\theta u+V u^2)\\
+       &+O\big(A(|\theta|/s+|u|)^3\big).
+\end{align*}
+This follows by expanding each $\log F(v_j e^{\ii x})$ in $x$ at zero. Its third derivative along the real axis is bounded by $C_0 v_j$ from the absolutely convergent log series, so \eqref{fra:laplace} controls the remainder even at large $j$. The bounds are uniform in the exponent.
+
+Set
+\[
+             \omega^2=V-C^2/B\sim\frac{\Gamma(1-\beta)}{2-\beta}A.
+\]
+The variance is positive since the indices with positive variance are not all equal. Completing the square gives $B(\theta+Cu/B)^2+\omega^2u^2$. After rescaling by $\theta=x/\sqrt B$ and $u=y/\omega$, the remainder tends to zero on compact sets and the small-frequency bound is Gaussian in $(x,y)$. The rest of the torus costs $O(e^{-c_d A})$ before scaling. Fourier inversion in $\theta$ at $u=0$ gives $\PP_s(S=n)\sim1/\sqrt{2\pi B}$, completing the proof of Theorem 4. Inverting in both variables gives, uniformly in integer $l$,
+\begin{equation}
+  \sqrt{2\pi B}\,\omega\,\PP_s(S=n,N=l)
+       =\ph\big((l-\Lambda)/\omega\big)+o(1).
+                \label{fra:joint}
+\end{equation}
+For uniformity in $l$, integrate the absolute difference of the centered characteristic function and its Gaussian approximation. The phase containing $l$ has modulus one. The Gaussian forms can depend on $\beta$ throughout because their rescaled eigenvalues stay in a common positive compact interval. \hfill$\square$
+\newpage
+\heading{8\quad Length and largest part at fixed size}
+The independent product law of Section 7 conditioned on $S=n$ is exactly the required weighted law. Write $M$ for the largest occupied index, taking zero for an empty configuration. At $s=s_n$ put
+\[
+        a_n=\log A-\beta\log\log A,\qquad
+        L_n(x)=\fl{(a_n+x)/s}.
+\]
+\lead{Theorem 5.} At size $n$,
+\[
+       \left(\frac{N-\Lambda}{\omega},\ sM-a_n\right)
+                             \Longrightarrow (Z,G),
+\]
+where $Z$ is standard normal, $G$ has distribution function $\exp(-e^{-x})$, and the two are independent. More precisely, for bounded real $x$, uniformly in integers $l$,
+\begin{equation}
+   \omega\,\PP_s(N=l,M\le L_n(x)\mid S=n)
+     =\ph\left(\frac{l-\Lambda}{\omega}\right)\exp(-e^{-x})+o(1).
+           \label{fra:gumbel}
+\end{equation}
+Both statements hold for either multiplicity convention and uniformly in the exponent on the compact subintervals specified above.
+
+\lead{Proof.} Put $J=L_n(x)$. In the independent product, for $r=0,1,2$,
+\[
+       \sum_{j>J}j^r v_j
+        \sim A s^{-r}(sJ)^{r-\beta}e^{-sJ}
+        \sim J^r e^{-x}.
+\]
+Indeed $\log J/\log(1/s)\to1$, and on $J<j\le J+D/s$ one has $j/J\to1$ uniformly for fixed $D$. Factor out $J^r (J\log J)^{-\beta}e^{-sJ}$ and sum the remaining geometric weights. The omitted tail relative to this scale times $1/s$ is $O((1+D)^2e^{-D})$ by monotonicity of the prime weights and $sJ\to\infty$. Let $D\to\infty$ and use $(sJ)^{-\beta}A e^{-sJ}\to e^{-x}$.
+
+On these indices $\sup v_j=o(1)$, hence
+\[
+           \PP_s(M\le J)=\prod_{j>J}F(v_j)^{-1}
+                         \longrightarrow\exp(-e^{-x}).
+\]
+Conditioning on this event leaves the variables with $j\le J$ independent and unchanged.
+\newpage
+\heading{Conditioning on size and on the extremes}
+Removing the indices above $J$ changes $(m,\Lambda)$ by $(O(J),O(1))$ and $(B,C,V)$ by $(O(J^2),O(J),O(1))$. Here $J=o(\sqrt B)$ by \eqref{fra:moment}. The block $1\le sj\le2$ remains, so the local estimates of Section 7 apply to the truncated product. Its deviation in the size coordinate at $n$ is $o(\sqrt B)$, and the length centering changes by $o(\omega)$. The Gaussian shift induced by the size deviation is also $o(\omega)$ since $C/(\sqrt B\,\omega)=O(1)$. Multiply the truncated version of \eqref{fra:joint} by $\PP_s(M\le J)$ and divide by $\PP_s(S=n)$. This proves \eqref{fra:gumbel}. The one-dimensional estimate gives the asserted maximum marginal. Summing \eqref{fra:joint} on bounded standardized length intervals gives the normal limit and tightness. Summing \eqref{fra:gumbel} there gives joint convergence. \hfill$\square$
+
+\lead{An extension to the entire collection of extreme indices.} Let $a(s)\to0$ and $b(s)\to\infty$ be positive, and put
+\[
+           I=\{j:sj\le a(s)\ \text{or}\ sj\ge b(s)\}.
+\]
+The joint law of all counts on $I$ changes by $o(1)$ in total variation on conditioning on $S=n$. Indeed the size contribution $S_I$ has variance $o(B)$ by the tail bounds of \eqref{fra:laplace}. The remaining product still contains the full block used in the Fourier proof and has variance asymptotic to $B$. With $S_0=S-S_I$, the density of the conditional law relative to the independent law on $I$ is
+\[
+                       \frac{\PP_s(S_0=n-v)}{\PP_s(S=n)}
+                    \qquad\text{at } S_I=v .
+\]
+By Chebyshev, $S_I-\EE_s S_I=o_{\PP}(\sqrt B)$. The same one-dimensional inversion as in Section 7 gives convergence of this density to one in probability, with a uniform bound by the integral of the modulus of the characteristic function divided by $2\pi\PP_s(S=n)$. Hence the convergence holds in mean absolute difference as well. This proves the total variation claim, including when the number of extreme counts retained grows with $n$.
+\newpage
+\heading{Finite checks and sources}
+The accompanying \texttt{check\_fractional.py} verifies the exact deletion identities, the weights by maximum and length, and the size tilt on complete finite examples with rational weights. It handles both conventions. The general arguments use the identities with the actual prime weights.
+
+For an illustration, the following values are ordinary floating-point computations at $\beta=1/2$. The final column is the perimeter coefficient computed by multiplication of polynomials, divided by the right side of \eqref{fra:mass}. The two conventions can have different centers. These values are included to make the definitions reproducible.
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Multiplicity & $n$ & $h$ & $\sigma$ & $Z_n$ & Ratio\\
+\midrule
+Unrestricted & 100 & 87 & 4.545 & 0.995576 & 0.955412\\
+             & 400 & 378 & 5.559 & 0.999425 & 0.979789\\
+             & 1000 & 969 & 6.348 & 0.999866 & 0.988706\\[2pt]
+Distinct & 100 & 92 & 2.617 & 0.998368 & 0.960502\\
+         & 400 & 384 & 3.806 & 0.999785 & 0.983093\\
+         & 1000 & 975 & 4.775 & 0.999937 & 0.988774\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\heading{References}
+{\small
+\begin{enumerate}[label={[\arabic*]},itemsep=4pt]
+\item J. C. Lagarias and C. Sun, \href{https://doi.org/10.1007/s11139-024-00893-8}{\emph{Asymptotics of reciprocal supernorm partition statistics}}, Ramanujan J. \textbf{65} (2024), 487--520.
+\item \emph{The first differences between three reciprocal supernorm statistics}, companion paper supplied as \texttt{Ensembles.pdf}, MathDB 359710 and 359712.
+\item R. C. Baker, G. Harman and J. Pintz, \href{https://doi.org/10.1112/plms/83.3.532}{\emph{The difference between consecutive primes, II}}, Proc. London Math. Soc. \textbf{83} (2001), 532--562.
+\item R. Alweiss and S. Luo, \href{https://arxiv.org/abs/1707.05437}{\emph{Bounded gaps between primes in short intervals}}. See (1.3) and the paragraph that follows it.
+\item R. Li, \href{https://arxiv.org/abs/2308.04458v8}{\emph{The number of primes in short intervals and numerical calculations for Harman's sieve}}, preprint, version 8, Theorem 2.
+\item A. Botkin, M. L. Dawsey, D. J. Hemmer, M. R. Just and R. Schneider, \href{https://pages.mtu.edu/~djhemmer/papers/partitiontheoretic.pdf}{\emph{Partition-theoretic model of prime distribution}}, J. Number Theory \textbf{284} (2026), 104--130.
+\item R. Arratia and S. Tavar\'e, \href{https://www.columbia.edu/cu/simontavare/STpapers-pdf/AT94.pdf}{\emph{Independent process approximations for random combinatorial structures}}, Adv. Math. \textbf{104} (1994). Background on the conditioning method of Sections 7--8.
+\end{enumerate}}
+\end{document}
