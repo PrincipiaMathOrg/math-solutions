@@ -1,0 +1,389 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=26mm,headheight=15pt,headsep=9mm,footskip=13mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=0.95]{sourcesanspro}
+\usepackage{microtype,enumitem,booktabs,fancyhdr,xcolor}
+\definecolor{navy}{HTML}{142E49}
+\definecolor{teal}{HTML}{006B68}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\small\color{teal}\project}
+\fancyhead[R]{\sffamily\small\color{navy}Research note\enspace / \enspace December 2026}
+\fancyfoot[L]{\sffamily\small\color{navy}\shortname}
+\fancyfoot[R]{\sffamily\bfseries\small\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlist{leftmargin=*,itemsep=4pt,topsep=3pt,parsep=0pt}
+\newcommand{\heading}[1]{\par\addvspace{8pt}{\color{navy}\sffamily\bfseries\Large #1\par}\nopagebreak}
+\newcommand{\topline}[1]{{\color{navy}\sffamily\bfseries\fontsize{23}{25}\selectfont #1\par}\vspace{3pt}}
+\newcommand{\lead}[1]{\textcolor{teal}{\sffamily\bfseries #1}\enspace}
+\newcommand{\source}[2]{\href{#1}{#2}}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\fr}[1]{\{#1\}}
+\newcommand{\cl}[1]{\lceil #1\rceil}
+\newcommand{\ds}{\displaystyle}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\project}{MATHDB 359743\enspace / \enspace BALANCED PRODUCTS}
+\newcommand{\shortname}{Positive mixtures and scaled differences of minuscule polynomials}
+\hypersetup{pdftitle={Positive mixtures and scaled differences of minuscule polynomials}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\eps}{\varepsilon}
+\begin{document}
+\topline{Positive mixtures and scaled differences\\of minuscule polynomials}
+Let $N_m$ be the type-A minuscule polynomials of Ding and Zeng [1],
+\[
+ N_m(x)=\frac{1}{4m+2}\sum_{j=1}^{m-1}
+                   j(m-j)\binom{2m+2}{2j+1}x^j,\qquad m\ge1 .
+\]
+In particular $N_1=0$, $N_2=2x$. Call a nonzero polynomial weakly Hurwitz stable if all its zeros have nonpositive real part, and strictly stable if all real parts are negative.
+
+\lead{Theorem 1.} Fix integers $r\ge1$ and $d\ge0$. The polynomials
+\[
+       N_mN_{m+d}-cN_{m-r}N_{m+d+r},\qquad m\ge r+1,
+\]
+are weakly Hurwitz stable for every such $m$ exactly for the real parameters
+\[
+ \boxed{\qquad c\le1\qquad\text{or}\qquad
+         c\ge\prod_{j=1}^3\frac{(r+j)(r+d+j)}{j(2r+d+j)}.\qquad}
+\]
+The upper ray includes the point at which the degree drops in the first nontrivial comparison. For $r=1,d=0$ the answer is $(-\infty,1]\cup[8/5,\infty)$.
+
+\lead{Positive mixtures.} Consider products of $k$ nonzero minuscule polynomials having the same sum of indices. For $k=2,3$ every nontrivial nonnegative linear combination of such products has strictly stable quotient after removal of $x^k$. This fails for every $k\ge4$. We give sharp bounds on the allowed sector of complex coefficients in Theorem 2.
+
+\lead{Prior results.} Ding, Newton and Zeng [2, Corollary 1.6] already prove strict stability after removing $x^2$ for the differences at $c=1$, including every offset $r$. Their Proposition 11.3 also gives a coefficient bound in a dominance comparison. Here we address the full real parameter line, including unbounded coefficients and the necessity of excluding a precise open interval. The mixtures use a separate argument about complex phases.
+\newpage
+\heading{1\quad The change of variables}
+Write $C_j=C_j^{(2)}$ for the standard Gegenbauer polynomials with
+\[
+ \sum_{j\ge0} C_j(w)t^j=(1-2wt+t^2)^{-2}.
+\]
+The transformation [2, (1.10)] is
+\begin{equation}
+ N_m(x)=2x(1-x)^{m-2} C_{m-2}(w),\qquad
+             w=\frac{1+x}{1-x},\qquad m\ge2.          \label{b:map}
+\end{equation}
+For clarity, $C_j=U'_{j+1}/2$ by differentiation of the generating function of Chebyshev polynomials of the second kind. Thus $C_j$ has $j$ simple roots in $(-1,1)$ by Rolle's theorem, and is even or odd according to its index. Its leading coefficient and endpoint value are
+\[
+                 L_j=2^j(j+1),\qquad C_j(1)=\binom{j+3}{3}.
+\]
+Both follow directly from the generating function.
+
+For $x\ne1$, the open right half-plane corresponds to $|w|>1$ since $|1+x|^2-|1-x|^2=4\Re x$. For products of $k$ factors with common index sum $s$, the factor $(2x)^k(1-x)^{s-2k}$ is common. At $x=1$ the value of the remaining polynomial after multiplication by $(1-x)^{s-2k}$ is $2^{s-2k}$ times the coefficient of $w^{s-2k}$. In any quotient of such products we use $w=\infty$ to denote this leading coefficient comparison.
+
+\heading{Two different uses of this change}
+For nonnegative sums we control the arguments of the factors, with no restriction on the magnitudes of the coefficients. The proof occupies Sections 2 and 3. For differences with a positive real coefficient we use upper and lower bounds on the modulus of a quotient. Section 4 gives these bounds. Section 5 proves that the intervening values actually occur, allowing the degree to vary.
+
+The case $m=r+1$ in Theorem 1 has vanishing outer product and follows at once from \eqref{b:map}. In all quotient arguments below $m\ge r+2$.
+\newpage
+\heading{2\quad A decreasing sequence of arguments}
+The key to positive sums is to remove the phase common to every balanced product. Write $w=\cosh(a+\ii\theta/2)$ with $a>0$ and $0<\theta<\pi$. This covers the open first quadrant outside and on the unit circle, since the exterior condition is
+\[
+                  \sinh a\ge\sin(\theta/2).
+\]
+Indeed the inverse uses the root $\xi$ of $\xi+\xi^{-1}=2w$ outside the unit circle. Set $\xi=e^{a+\ii\theta/2}$, $u=\xi^{-2}=r e^{-\ii\theta}$ and $c_0=(1+u)/(1-u)$. For $n\ge2$ put
+\begin{align*}
+ A_n&=n-c_0+(n+c_0)u^n=(1-u)^2 B_n(u),\\
+ B_n(u)&=\sum_{j=0}^{n-2}(j+1)(n-1-j)u^j.
+\end{align*}
+Expanding $(1-\xi t)^{-2}(1-t/\xi)^{-2}$ gives
+\[
+                    C_{n-2}(w)=\xi^{n-2} B_n(u).
+\]
+The displayed factorization of $A_n$ follows by multiplying by $(1-u)^2$ and summing the resulting geometric progression.
+
+\lead{Lemma 1.} In this region the principal arguments $\phi_n=\arg A_n$ satisfy
+\[
+             \frac{\pi}{2}>\phi_2>\phi_3>\cdots>0,\qquad
+                            \lim_n\phi_n=0 .
+\]
+\lead{Reduction.} It suffices to show
+\begin{equation}
+                 D_n=\Im(A_n\overline{A_{n+1}})>0 .
+                              \label{b:phase}
+\end{equation}
+Fix $a$ and increase the angle from zero to $\theta$, staying in the stated region. Each argument starts at zero and can be lifted continuously since all Gegenbauer roots are in $(-1,1)$. By \eqref{b:phase} the successive differences are in $(0,\pi)$. The lifted arguments tend to zero since $A_n/n\to1$ uniformly on this path. Finally $A_2=(1-u)^2$, and $r^{-1}=e^{2a}>1+2\sinh a\ge\cos\theta+\sin\theta$, so $0<2\arg(1-u)<\pi/2$. These lifts are therefore the principal arguments.
+\newpage
+\heading{Short arcs and an exact identity}
+The expression for $B_n$ gives directly
+\[
+ \frac{D_n}{|1-u|^4}=
+ \sum_{0\le k<l\le n-1}
+     (l-k)(k+1)(l+1)r^{k+l}\sin((l-k)\theta).
+\]
+This is positive if $(n-1)\theta\le\pi$. For $n=3$ it reduces to
+\[
+      2r\sin\theta(1+3r^2+6r\cos\theta)>0,
+\]
+since $r+r^{-1}\ge4-2\cos\theta$ and
+$r^{-1}+3r+6\cos\theta\ge4+4\cos\theta+2r$. This proves \eqref{b:phase} for $n=2,3$.
+
+Henceforth $n\ge4$. Use the real quantities
+\[
+ h=1-r\cos\theta,\quad y=r\sin\theta,\quad H=h^2+y^2,\quad
+ B=2y/H,\quad T=n(1-r),\quad z=-n\log r=2na.
+\]
+In particular $c_0=2h/H-1-\ii B$. We have
+\[
+ H=(1-r)^2+4r\sin^2(\theta/2)\le 2(1-r)^2,\qquad
+               h\le\sqrt2(1-r),\qquad y^2\le r(1-r)^2.
+\]
+Using $A_{n+1}-A_n=1-(1+n(1-u))u^n$ in $D_n$ gives the exact identity
+\begin{align}
+  D_n/B&=1+r^{2n}Q-r^n(P\cos(n\theta)+K\sin(n\theta)/B),\label{b:exact}\\
+  P&=2+2nh-n(n+1)H/2,\notag\\
+  Q&=1+2nh+n(n-1)H/2,\qquad K=n((n+1)h+4y^2/H).\notag
+\end{align}
+Here $Q,K>0$, and
+\begin{align}
+ |P|&\le\max\{2+2\sqrt2 T,\tfrac54 T^2\},\notag\\
+ \frac{K\sin(n\theta)}B
+ &\le \frac{|\sin(n\theta)|}{n\sin\theta}
+          \left(\frac{5\sqrt2}{4r}T^3+2T^2\right).\label{b:sin}
+\end{align}
+For the second line, multiply $K$ by $nH/(2r)$ and apply the three inequalities just above \eqref{b:exact}.
+\newpage
+\heading{Longer arcs}
+When $(n-1)\theta>\pi$ we have $z>5/2$. Indeed
+\[
+  na\ \ge\ n\operatorname{arsinh}(\sin(\pi/(2n)))
+          \ \ge\ 4\operatorname{arsinh}(\sin(\pi/8))>5/4.
+\]
+The middle inequality follows from concavity of $\operatorname{arsinh}(\sin t)$ on $[0,\pi/2]$. Since $T\le z$ and $\max(2+2\sqrt2 z,5z^2/4)<e^z$ for $z\ge5/2$, \eqref{b:exact} proves the claim whenever $\sin(n\theta)\le0$.
+
+\lead{The remaining positive lobes.} We now have $n\theta>2\pi$. If $\theta\le\pi/2$ then $\sin\theta\ge2\theta/\pi$ so the first factor of \eqref{b:sin} is at most $1/4$. Also
+\[
+ z\ge2n\operatorname{arsinh}(\sin(\pi/n))
+          \ge8\operatorname{arsinh}(1/\sqrt2)>5.
+\]
+For fixed $n$ the functions $r^n$, $r^nT$, $r^nT^2$, $r^{n-1}T^3$ are decreasing in $z$ for $z\ge5$. For the last one this follows from $(n-1)(e^{z/n}-1)>3$. Thus evaluate the bounds for $r^n(|P|+K\sin(n\theta)/B)$ at $z=5$. There
+\[
+ \frac{T^2}{r}=25\left(\frac{\sinh(5/(2n))}{5/(2n)}\right)^2
+               \le 25\cdot\frac43,\qquad T\le 5 .
+\]
+Here $\sinh t/t\le1/(1-t^2/6)$ for $0\le t\le5/8$, by the power series. The resulting upper bound is
+\[
+ e^{-5}\left[\frac{125}4+\frac14
+       \left(\frac{5\sqrt2}4\frac43\,125+50\right)\right]<1 .
+\]
+
+If $\theta>\pi/2$ then $r\le2-\sqrt3<0.27$. In \eqref{b:sin} the first factor is at most one. For $n=4$ it is at most $1/2$, since a positive sine forces $\theta<3\pi/4$. Write $b_4=1/2$ and $b_n=1$ for $n\ge5$. Each product $r^n T^j$ for $0\le j\le2$, and $r^{n-1}T^3$, increases up to $r=0.27$. With $s=0.73 n$ the bound becomes
+\[
+  (0.27)^n\left[\max(2+2\sqrt2 s,5s^2/4)+
+       b_n\left(\frac{5\sqrt2}{4(0.27)}s^3+2s^2\right)\right] <1 .
+\]
+It is below $0.70$ at $n=4,5$. From $n=5$ onward each term decreases since $0.27(6/5)^3<1$. This completes the proof of Lemma 1. \hfill$\square$
+\newpage
+\heading{3\quad How many factors can be mixed?}
+For $\ell\ge2$ take products
+\[
+      P_{\nu}(x)=\prod_{j=1}^{\ell}N_{\nu_j}(x),\qquad
+              \nu_j\ge2,\qquad \sum_j\nu_j=s,
+\]
+of one fixed length and index sum. A combination has finitely many coefficients, at least one nonzero. By a sector of width $\omega$ we mean all complex numbers whose arguments, modulo $2\pi$, lie in a fixed closed interval of length $\omega$, together with zero.
+
+\lead{Theorem 2.} For $\ell=2$, any combination with coefficients in a sector of width $\pi/2$ is strictly Hurwitz stable after division by $x^\ell$. For $\ell=3$ the conclusion holds for coefficients on a common ray. Both sector widths are best possible uniformly in $s$. For $\ell\ge4$ even two terms with strictly positive real coefficients can have a zero in $\Re x>0$.
+
+\lead{Proof of sufficiency.} After removing the common factors of the transformation in Section 1, the argument of any product in the open first quadrant of $w$, $|w|\ge1$, is, up to a common phase,
+\[
+                          \Phi_\nu=\sum_{j=1}^\ell\phi_{\nu_j}.
+\]
+For any two tuples $\nu,\mu$, the largest index in $\nu$ is at least the smallest in $\mu$. By Lemma 1 the corresponding difference of arguments is nonpositive. The remaining $\ell-1$ differences are each less than $\pi/2$. Thus
+\[
+                   \max_\nu\Phi_\nu-\min_\nu\Phi_\nu
+                               <(\ell-1)\pi/2 .
+\]
+After adding the allowed coefficient arguments, the nonzero terms all lie in an open half-plane through zero. Their sum cannot vanish.
+
+Parity of Gegenbauer polynomials and conjugation give the same bound on the width of product arguments in the other quadrants. On the real and imaginary axes the product phases coincide, by pairing opposite roots. This also holds for the leading coefficients at $w=\infty$, corresponding to $x=1$. At $w=\pm1$ the endpoint values are nonzero, proving both the exact multiplicity $\ell$ at $x=0$ and the full degree after its removal. \hfill$\square$
+\newpage
+\heading{Sharp sector widths}
+Fix the following two tuples, of sum $\ell M$:
+\[
+ \nu=(2,\ldots,2,\ell M-2(\ell-1)),\qquad
+ \mu=(M,\ldots,M).
+\]
+Choose $a=(1+\varepsilon)\theta/2$ for a fixed small $\varepsilon>0$. We are strictly outside the unit circle in $w$ since $\sinh a>\sin(\theta/2)$. As $\theta\downarrow0$,
+\[
+            \phi_2=2\arg(1-e^{-2a-\ii\theta})
+                       \longrightarrow 2\arctan\frac1{1+\varepsilon}.
+\]
+For each fixed positive $\theta$ on this path, as $M\to\infty$ we have
+\[
+                    \Phi_\nu-\Phi_\mu\longrightarrow(\ell-1)\phi_2 .
+\]
+Thus first choosing $\varepsilon$, then $\theta$, then $M$, we can make the argument difference as close as desired to $(\ell-1)\pi/2$.
+
+For $\ell=2,3$, enlarge the respective sector width by any positive amount. Take a difference so close to $(\ell-1)\pi/2$ that the angle $\pi-(\Phi_\nu-\Phi_\mu)$ is within that enlarged width. The coefficients $1$ and $-P_\nu(x)/P_\mu(x)$ now fit in the sector up to a common rotation, and yield a zero at the chosen $x$.
+
+For $\ell=4$, choose $\Phi_\nu-\Phi_\mu>\pi$. At fixed $a$ and $M$, reducing the angle continuously to zero preserves $|w|>1$ and the difference varies continuously to zero at the endpoint. When the difference equals $\pi$ the two coefficients above are positive and the resulting zero has positive real part. Additional factors $N_2$ give the same failure for every $\ell>4$. \hfill$\square$
+
+\lead{A consequence for real parameters.} With two factors, the theorem handles every negative real coefficient $c$ in the subtraction of the outer product from the inner one, irrespective of $|c|$. The width statement also covers complex $c$ with $\Re c\le0$. The positive real axis requires a different comparison, to which we now turn.
+\newpage
+\heading{4\quad The two modulus bounds}
+For the rest of the proof let $r,d$ be the offsets in Theorem 1. Write
+\[
+ R_m(w)=
+ \frac{C_{m-r-2}(w)C_{m+d+r-2}(w)}
+      {C_{m-2}(w)C_{m+d-2}(w)},\qquad
+ a=r(r+d),\qquad A_m=1-\frac{a}{(m-1)(m+d-1)} .
+\]
+From Section 1,
+\[
+ R_m(\infty)=A_m,\qquad R_m(1)=V(m):=A_m A_{m+1} A_{m+2}.
+\]
+Both sequences increase strictly to one. In particular $0<V(m)<A_m<1$.
+
+\lead{Lemma 2.} Throughout $|w|>1$, including $\infty$, we have
+\[
+                         V(m)<|R_m(w)|<1 .
+\]
+\lead{Upper bound.} Theorem 1.1 of Ding, Newton and Zeng [2] at parameter $2$ gives
+\[
+              |C_{j-1}(w) C_{j+1}(w)|<|C_j(w)|^2,\qquad j\ge1 ,
+                                \quad 1\le |w|<\infty .
+\]
+Hence the ratios $|C_{j+1}/C_j|$ decrease strictly in $j$. Apply this to the $r$ successive ratios from the lower index $m-r-2$ to $m-2$ and to the $r$ ratios from $m+d-2$ to $m+d+r-2$. This proves the upper bound at finite $w$. At infinity use $A_m$.
+
+\lead{Lower bound.} The opposite inequality for polynomials normalized at $1$ is related to the normalized comparisons of Gao and Liu [3]. We include a short power series proof. For the monic $P_j=C_j/L_j$, the generating function gives
+\[
+ P_0=1,\quad P_1=w,\qquad P_{j+1}=wP_j-\beta_j P_{j-1},\quad
+                  \beta_j=\frac{j(j+3)}{4(j+1)(j+2)}.
+\]
+In the variable $v=w^{-2}$ put $E_j=1-P_{j+1}/(wP_j)$. Then
+\[
+           E_0=0,\qquad E_j=\frac{\beta_j v}{1-E_{j-1}}.
+\]
+\newpage
+\heading{Comparison after normalization}
+Since $\beta_j$ increases strictly, $E_j$ is nondecreasing coefficient by coefficient in $j$, starting with the zero series. This follows by induction on $j$, expanding $(1-E_{j-1})^{-1}$ in nonnegative powers of $E_{j-1}$. The coefficient of $v$ increases strictly. In particular, for $0\le i<j$ the ratio of consecutive monic quotients is
+\[
+ \frac{P_{i+1}/P_i}{P_{j+1}/P_j}
+      =\frac{1-E_i}{1-E_j}
+      =1+\frac{E_j-E_i}{1-E_j}.
+\]
+All coefficients are nonnegative and the linear one is positive. The series converges beyond the closed unit disk in $v$ because the possible finite poles come from nonzero roots of the $P_k$, all of absolute value less than one in $w$. Parity makes these quotients rational in $v$.
+
+Now $1/R_m$ is a positive constant times a product of $r$ such ratios. Therefore
+\[
+       |1/R_m(w)|\le (1/R_m)(|w|)<(1/R_m)(1)
+                                         \qquad (|w|>1),
+\]
+including the value at infinity. This proves the lemma. \hfill$\square$
+
+\heading{The allowed rays}
+For $c\le0$ apply Theorem 2. For $0<c\le1$, the upper bound in Lemma 2 excludes $cR_m=1$ in the whole exterior. For $c\ge1/V(r+2)$ we have $c|R_m|>cV(m)\ge1$ there. None of the factors in the denominator vanishes in this region. Since $w=\infty$ is included, $x=1$ is also covered.
+
+For $m=r+2$ the three factors of $V(r+2)$ are
+\[
+           1-\frac{r(r+d)}{(r+j)(r+d+j)}
+                =\frac{j(2r+d+j)}{(r+j)(r+d+j)},\qquad j=1,2,3 .
+\]
+Thus the second ray starts at the stated value. At its endpoint the degree of the difference for this $m$ drops because the comparison at $w=-1$ agrees with that at $w=1$. The polynomial is nonzero since $R_m(\infty)>V(m)$. Stability in Theorem 1 is weak, so the extra zero at $x=0$ is harmless. For example, $N_3^2-(8/5)N_2N_4=-(256/5)x^3$.
+\newpage
+\heading{5\quad Why every intervening parameter fails}
+Let $1<c<1/V(r+2)$. We must realize $1/c$ as a value of $R_m$ for some $m$ and $|w|>1$, allowing $w=\infty$. On the positive real axis the quotient is positive and continuous for $w\ge1$, with values $V(m)$ at $1$ and $A_m$ at infinity. Consequently it realizes
+\[
+                          (V(m),A_m]\qquad (1<w\le\infty).
+\]
+We compare successive intervals. Set $t=m-r-2,\ u=r-1$ and
+\[
+             D_j=(m+j-1)(m+j+d-1).
+\]
+Clearing denominators gives
+\begin{align*}
+ (A_m-V(m+1))D_0D_1D_2D_3&=aQ,\\
+ Q&=D_0(D_2D_3+D_1D_3+D_1D_2)-D_1D_2D_3\\
+     &\qquad -aD_0(D_1+D_2+D_3)+a^2D_0.
+\end{align*}
+The following small coefficient certificate uses $m=t+u+3$ and $a=(u+1)(u+d+1)$. All unshifted variables and new capital letters in the table range over nonnegative integers.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Substitution in $Q$ & Nonzero terms & Least coefficient$^*$ & Constant\\
+\midrule
+$t=1+T$ &70&1&1800\\
+$u=2+U$ &70&1&3580\\
+$u=1+U,\ d=1+D$ &70&1&1008\\
+$d=4+D$ &70&1&864\\
+\bottomrule
+\multicolumn{4}{@{}l}{\footnotesize $^*$Among the nonzero coefficients, including signs.}
+\end{tabular}
+\end{center}
+Each row follows by direct expansion. A reproducible algorithm starts with the coefficient arrays of $t,u,d$ and $1$, applies the indicated translations, and forms the displayed polynomial by addition and convolution of the three indices of the arrays. The script \texttt{check\_balanced.py} carries out this certificate in integer arithmetic and verifies the cleared identity.
+
+The four rows prove $A_m>V(m+1)$ for all triples except $m=r+2$ with $(r,d)$ one of $(1,0)$, $(1,1)$, $(1,2)$, $(1,3)$ or $(2,0)$.
+\newpage
+\heading{Closing the five gaps}
+For $y\ge1$, $C_j(\ii y)=\ii^j H_j(y)$ with $H_j(y)>0$, by the real paired roots. Hence $R_m(\ii y)$ is positive real and continuous, with limit $A_m$. At $y=1$ the exact endpoint values in the five remaining cases are as follows.
+\begin{center}
+\begin{tabular}{@{}ccrrrr@{}}
+\toprule
+$r$ & $d$ & $A_m$ & $V(m+1)$ & $R_m(\ii)$ & $R_m(\ii)-V(m+1)$\\
+\midrule
+1&0&$3/4$&$4/5$&$7/8$&$3/40$\\
+1&1&$2/3$&$7/10$&$11/14$&$3/35$\\
+1&2&$5/8$&$16/25$&$131/176$&$459/4400$\\
+1&3&$3/5$&$3/5$&$94/131$&$77/655$\\
+2&0&$5/9$&$14/25$&$131/196$&$531/4900$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In each case $A_m\le V(m+1)<R_m(\ii)<A_{m+1}$. The open imaginary ray $w=\ii y$, $y>1$, now supplies every missing value above $A_m$ up to and including $V(m+1)$. Equality at $A_m$ is realized at $x=1$.
+
+The intervals cover $(V(r+2),1)$ since $A_m$ increases to one. In particular, the parameter $1/c$ chosen at the start of this section is realized with $|w|>1$ or at infinity, which supplies the required zero in the open right half-plane. This proves Theorem 1. \hfill$\square$
+
+\heading{Consequences for the source questions}
+Task 4 of [4] asks for the adjacent case. Its two rays follow from Theorem 1 with $r=1,d=0$. Task 5 asks about $c=1$, $d=0$ and $r\ge2$. Every such $r$ works by [2, Corollary 1.6], which also deals with more general balanced differences. The earlier source problem at $c=r=1$, $d=0$, is already resolved in [2,4].
+
+The proof of the allowed upper ray uses only the elementary monic comparison. The phase lemma for mixtures is likewise independent of the modulus estimate in [2].
+\newpage
+\heading{6\quad An explicit four-factor failure}
+The continuity argument proves sharpness with no index estimates. Here is one concrete polynomial with integer coefficients and a zero of positive real part:
+\[
+               \boxed{3^{6}2^{22}\, N_2(x)^3 N_{1018}(x)+N_{256}(x)^4.}
+\]
+We verify it by enclosing the zero. Keep the variables of Section 2, set $M=256$, $\tau=1/3$, and let $u_*=1-\tau e^{\ii\pi/6}$. On the disk $|u-u_*|\le1/72$ we have
+\[
+ |u|\le\sqrt{1-\sqrt3/3+1/9}+1/72<3/4,
+ \qquad |1-u|\le 25/72.
+\]
+It follows that $|1-u|<\sqrt2(1-|u|)$, equivalently $|1+u|^2>4|u|$. The disk avoids $0$ and $1$, so we may take an analytic square root of $u$ there. Either choice $w=(1+u)/(2\sqrt u)$ therefore has $|w|>1$.
+
+Since $A_2=(1-u)^2$, removing common nonzero factors leaves
+\[
+    H(u)=(1-u)^6\frac{A_{4M-6}}{4M}
+                      +\tau^6\left(\frac{A_M}{M}\right)^4 .
+\]
+Indeed the coefficient ratio in the example is $4\tau^6/M^3$. On our disk $|c_0|\le7$ in the formula $A_n=n-c_0+(n+c_0)u^n$. Consequently
+\[
+       \left|\frac{A_{4M-6}}{4M}-1\right|<1/64,\qquad
+       \left|\frac{A_M}{M}-1\right|<1/32.
+\]
+Compare with $Z(u)=(1-u)^6+\tau^6$. On the boundary,
+\begin{align*}
+  |H-Z|/\tau^6&\le (25/24)^6/64+(33/32)^4-1<1/6,\\
+  |Z|/\tau^6&\ge 6/24-\sum_{j=2}^6\binom6j24^{-j}>1/5 .
+\end{align*}
+The second bound uses the linear term about $u_*$. Exactly one zero of $Z$ lies in this disk, since its other zeros have distance at least $\tau$ from $u_*$. Rouch\'e's theorem gives a zero of $H$ there, and \eqref{b:map} takes it to the claimed open half-plane.
+\newpage
+\heading{Verification and references}
+The script \texttt{check\_balanced.py} expands the four translated polynomials of Section 5 and covers the five remaining triples by rational calculations. It compares the definition of $N_m$ with \eqref{b:map} in small degrees, and compares the two expressions for the quotient at 240 rational test points. The translated coefficient tests prove the stated algebraic overlap for arbitrarily large indices. The finite evaluations are cross-checks.
+
+The script \texttt{check\_phases.py} checks auxiliary inequalities used on long arcs and the rational bounds in Section 6. It also compares the two expressions for $D_n$ at exact complex rational points. The proof of the phase lemma for all angles is in Section 2.
+
+\raggedright\begin{enumerate}[label={[\arabic*]},itemsep=8pt]
+\item M.-J. Ding and J. Zeng, \href{https://cs.uwaterloo.ca/journals/JIS/VOL28/Zeng/zeng26.pdf}{\emph{Some new results on the minuscule polynomials of type A}}, J. Integer Seq. \textbf{28} (2025), Article 25.1.2.
+\item M.-J. Ding, T. Newton and J. Zeng, \href{https://arxiv.org/abs/2612.09362v1}{\emph{Schur stability of Gegenbauer Tur\'an expressions}}, arXiv:2612.09362v1 (2026). See Theorem 1.1, Corollary 1.6, (1.10) and Proposition 11.3.
+\item H. Gao and X.-B. Liu, \href{https://arxiv.org/abs/2610.04150v1}{\emph{Hurwitz stability of generalized Tur\'an expressions of polynomial sequences}}, arXiv:2610.04150v1 (2026). See Theorem 1.4 and Section 4.
+\item Principia Math, \href{https://github.com/PrincipiaMathOrg/math-solutions/blob/a1b33719539381f690f2658716ce496d796bd7c9/site-backup/mathdb-359743/mathdb-359743-solution.tex}{\emph{Hurwitz stability of the type A minuscule Tur\'an polynomials}}, MathDB 359743. The closing questions 4 and 5 concern the parameter and spacing in Theorem 1.
+\end{enumerate}
+
+\heading{Related work on the adjacent difference}
+The companion paper \emph{The zeros of a minuscule Tur\'an polynomial} addresses Questions 2 and 3 of [4]. It analyzes the adjacent difference at $c=1$ using a Chebyshev level curve. Neither its asymptotic estimates nor the eigenvalue interpretation of that curve are needed here.
+\end{document}

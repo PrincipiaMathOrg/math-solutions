@@ -1,0 +1,709 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=26mm,headheight=15pt,headsep=9mm,footskip=13mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=0.95]{sourcesanspro}
+\usepackage{microtype,enumitem,booktabs,fancyhdr,xcolor}
+\definecolor{navy}{HTML}{142E49}
+\definecolor{teal}{HTML}{006B68}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\small\color{teal}\project}
+\fancyhead[R]{\sffamily\small\color{navy}Research note\enspace / \enspace December 2026}
+\fancyfoot[L]{\sffamily\small\color{navy}\shortname}
+\fancyfoot[R]{\sffamily\bfseries\small\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlist{leftmargin=*,itemsep=4pt,topsep=3pt,parsep=0pt}
+\newcommand{\heading}[1]{\par\addvspace{8pt}{\color{navy}\sffamily\bfseries\Large #1\par}\nopagebreak}
+\newcommand{\topline}[1]{{\color{navy}\sffamily\bfseries\fontsize{23}{25}\selectfont #1\par}\vspace{3pt}}
+\newcommand{\lead}[1]{\textcolor{teal}{\sffamily\bfseries #1}\enspace}
+\newcommand{\source}[2]{\href{#1}{#2}}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\fr}[1]{\{#1\}}
+\newcommand{\cl}[1]{\lceil #1\rceil}
+\newcommand{\ds}{\displaystyle}
+\allowdisplaybreaks[1]
+\raggedbottom
+\usepackage{tikz}
+\newcommand{\project}{MATHDB 359743\enspace / \enspace ZERO DISTRIBUTION}
+\newcommand{\shortname}{The zeros of a minuscule Tur\'an polynomial}
+\hypersetup{pdftitle={The zeros of a minuscule Turan polynomial},pdfsubject={Spectral abscissa, moments and chordal transport of the zero measures}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\mean}[1]{\left\langle #1\right\rangle}
+\begin{document}
+\topline{The zeros of a minuscule\\Tur\'an polynomial}
+Take the type-A minuscule polynomials of Ding and Zeng [1] and their adjacent differences,
+\[
+ N_m(x)=\frac1{4m+2}\sum_{j=1}^{m-1}
+ j(m-j)\binom{2m+2}{2j+1}x^j,\qquad D_m=N_m^2-N_{m+1}N_{m-1}.
+\]
+For $m\ge3$, $D_m$ has a double zero at zero and $2m-4$ other zeros, all simple, nonreal and in the open left half-plane [2, Theorem 1.7]. We ask which pair comes closest to the imaginary axis, how the zeros are distributed and how quickly the distribution converges.
+
+\lead{Theorem 1.} Exactly one conjugate pair realizes the largest real part among the nonzero zeros. Its real part satisfies
+\[
+ \boxed{\quad\max_{D_m(x)=0,\,x\ne0}\Re x
+             =-\frac{C}{m^2}+O(m^{-4}),\qquad
+          3.169617255103<C<3.169617255104.\quad}
+\]
+Here $C=\Re(t_1^2)/4$, where $\sin t_1=-t_1$, $\pi<\Re t_1<3\pi/2$ and $\Im t_1>0$. The pair can be selected by a single angular interval at every $m$. Each fixed pair from this end has a convergent expansion in $m^{-2}$.
+
+\lead{Theorem 2.} The uniform probability measure $\mu_m$ on the nonzero zeros converges weakly, with no rescaling, to the law $\mu$ of $-\tan^2(U/2)$ for $U$ uniform on $(0,\pi)$. In particular
+\[
+             \dd\mu(-r)=\frac{\dd r}{\pi\sqrt r(1+r)},\qquad r>0 .
+\]
+The same limit holds separately in either half-plane above or below the real axis. Theorem 3 describes the change in behavior of absolute moments at order $1/2$. Theorem 4 gives three terms for the Wasserstein distances in the chordal metric.
+% zero diagram
+\medskip
+\begin{center}
+\begin{tikzpicture}[x=6.75cm,y=6.75cm,font=\sffamily\small]
+\definecolor{rust}{HTML}{9C411C}
+\foreach \x/\xt in {-1/{-1},-0.5/{-1/2},0/0,0.5/{1/2},1/1}{
+  \draw[navy!12] (\x,-0.37) -- (\x,0.37);
+  \node[anchor=north,text=navy] at (\x,-0.38) {$\xt$};
+}
+\draw[navy!38] (-1.04,0) -- (1.04,0);
+\fill[rust] (-0.43,0.435) circle[radius=2.25pt];
+\node[anchor=west,text=rust] at (-0.40,0.435) {$m=8$};
+\fill[rust] (0.894113,-0.143352) circle[radius=2.25pt];
+\fill[rust] (0.894113,0.143352) circle[radius=2.25pt];
+\fill[rust] (0.610562,-0.274328) circle[radius=2.25pt];
+\fill[rust] (0.610562,0.274328) circle[radius=2.25pt];
+\fill[rust] (0.216449,-0.351097) circle[radius=2.25pt];
+\fill[rust] (0.216449,0.351097) circle[radius=2.25pt];
+\fill[rust] (-0.216449,-0.351097) circle[radius=2.25pt];
+\fill[rust] (-0.216449,0.351097) circle[radius=2.25pt];
+\fill[rust] (-0.610562,-0.274328) circle[radius=2.25pt];
+\fill[rust] (-0.610562,0.274328) circle[radius=2.25pt];
+\fill[rust] (-0.894113,-0.143352) circle[radius=2.25pt];
+\fill[rust] (-0.894113,0.143352) circle[radius=2.25pt];
+\fill[navy] (0.00,0.435) circle[radius=1.5pt];
+\node[anchor=west,text=navy] at (0.03,0.435) {$m=20$};
+\fill[navy] (0.983975,-0.023587) circle[radius=1.5pt];
+\fill[navy] (0.983975,0.023587) circle[radius=1.5pt];
+\fill[navy] (0.938978,-0.050631) circle[radius=1.5pt];
+\fill[navy] (0.938978,0.050631) circle[radius=1.5pt];
+\fill[navy] (0.869197,-0.078613) circle[radius=1.5pt];
+\fill[navy] (0.869197,0.078613) circle[radius=1.5pt];
+\fill[navy] (0.776915,-0.105662) circle[radius=1.5pt];
+\fill[navy] (0.776915,0.105662) circle[radius=1.5pt];
+\fill[navy] (0.664678,-0.130344) circle[radius=1.5pt];
+\fill[navy] (0.664678,0.130344) circle[radius=1.5pt];
+\fill[navy] (0.535432,-0.151495) circle[radius=1.5pt];
+\fill[navy] (0.535432,0.151495) circle[radius=1.5pt];
+\fill[navy] (0.392513,-0.168184) circle[radius=1.5pt];
+\fill[navy] (0.392513,0.168184) circle[radius=1.5pt];
+\fill[navy] (0.239583,-0.179707) circle[radius=1.5pt];
+\fill[navy] (0.239583,0.179707) circle[radius=1.5pt];
+\fill[navy] (0.080545,-0.185588) circle[radius=1.5pt];
+\fill[navy] (0.080545,0.185588) circle[radius=1.5pt];
+\fill[navy] (-0.080545,-0.185588) circle[radius=1.5pt];
+\fill[navy] (-0.080545,0.185588) circle[radius=1.5pt];
+\fill[navy] (-0.239583,-0.179707) circle[radius=1.5pt];
+\fill[navy] (-0.239583,0.179707) circle[radius=1.5pt];
+\fill[navy] (-0.392513,-0.168184) circle[radius=1.5pt];
+\fill[navy] (-0.392513,0.168184) circle[radius=1.5pt];
+\fill[navy] (-0.535432,-0.151495) circle[radius=1.5pt];
+\fill[navy] (-0.535432,0.151495) circle[radius=1.5pt];
+\fill[navy] (-0.664678,-0.130344) circle[radius=1.5pt];
+\fill[navy] (-0.664678,0.130344) circle[radius=1.5pt];
+\fill[navy] (-0.776915,-0.105662) circle[radius=1.5pt];
+\fill[navy] (-0.776915,0.105662) circle[radius=1.5pt];
+\fill[navy] (-0.869197,-0.078613) circle[radius=1.5pt];
+\fill[navy] (-0.869197,0.078613) circle[radius=1.5pt];
+\fill[navy] (-0.938978,-0.050631) circle[radius=1.5pt];
+\fill[navy] (-0.938978,0.050631) circle[radius=1.5pt];
+\fill[navy] (-0.983975,-0.023587) circle[radius=1.5pt];
+\fill[navy] (-0.983975,0.023587) circle[radius=1.5pt];
+\fill[teal] (0.43,0.435) circle[radius=1pt];
+\node[anchor=west,text=teal] at (0.46,0.435) {$m=60$};
+\fill[teal] (0.998237,-0.002632) circle[radius=1pt];
+\fill[teal] (0.998237,0.002632) circle[radius=1pt];
+\fill[teal] (0.993253,-0.005751) circle[radius=1pt];
+\fill[teal] (0.993253,0.005751) circle[radius=1pt];
+\fill[teal] (0.985405,-0.009178) circle[radius=1pt];
+\fill[teal] (0.985405,0.009178) circle[radius=1pt];
+\fill[teal] (0.974778,-0.012807) circle[radius=1pt];
+\fill[teal] (0.974778,0.012807) circle[radius=1pt];
+\fill[teal] (0.961426,-0.016571) circle[radius=1pt];
+\fill[teal] (0.961426,0.016571) circle[radius=1pt];
+\fill[teal] (0.945398,-0.020421) circle[radius=1pt];
+\fill[teal] (0.945398,0.020421) circle[radius=1pt];
+\fill[teal] (0.926748,-0.024320) circle[radius=1pt];
+\fill[teal] (0.926748,0.024320) circle[radius=1pt];
+\fill[teal] (0.905532,-0.028234) circle[radius=1pt];
+\fill[teal] (0.905532,0.028234) circle[radius=1pt];
+\fill[teal] (0.881812,-0.032137) circle[radius=1pt];
+\fill[teal] (0.881812,0.032137) circle[radius=1pt];
+\fill[teal] (0.855656,-0.036003) circle[radius=1pt];
+\fill[teal] (0.855656,0.036003) circle[radius=1pt];
+\fill[teal] (0.827137,-0.039810) circle[radius=1pt];
+\fill[teal] (0.827137,0.039810) circle[radius=1pt];
+\fill[teal] (0.796335,-0.043535) circle[radius=1pt];
+\fill[teal] (0.796335,0.043535) circle[radius=1pt];
+\fill[teal] (0.763337,-0.047160) circle[radius=1pt];
+\fill[teal] (0.763337,0.047160) circle[radius=1pt];
+\fill[teal] (0.728233,-0.050665) circle[radius=1pt];
+\fill[teal] (0.728233,0.050665) circle[radius=1pt];
+\fill[teal] (0.691122,-0.054035) circle[radius=1pt];
+\fill[teal] (0.691122,0.054035) circle[radius=1pt];
+\fill[teal] (0.652106,-0.057253) circle[radius=1pt];
+\fill[teal] (0.652106,0.057253) circle[radius=1pt];
+\fill[teal] (0.611293,-0.060304) circle[radius=1pt];
+\fill[teal] (0.611293,0.060304) circle[radius=1pt];
+\fill[teal] (0.568795,-0.063175) circle[radius=1pt];
+\fill[teal] (0.568795,0.063175) circle[radius=1pt];
+\fill[teal] (0.524730,-0.065852) circle[radius=1pt];
+\fill[teal] (0.524730,0.065852) circle[radius=1pt];
+\fill[teal] (0.479219,-0.068323) circle[radius=1pt];
+\fill[teal] (0.479219,0.068323) circle[radius=1pt];
+\fill[teal] (0.432388,-0.070578) circle[radius=1pt];
+\fill[teal] (0.432388,0.070578) circle[radius=1pt];
+\fill[teal] (0.384366,-0.072608) circle[radius=1pt];
+\fill[teal] (0.384366,0.072608) circle[radius=1pt];
+\fill[teal] (0.335285,-0.074403) circle[radius=1pt];
+\fill[teal] (0.335285,0.074403) circle[radius=1pt];
+\fill[teal] (0.285281,-0.075955) circle[radius=1pt];
+\fill[teal] (0.285281,0.075955) circle[radius=1pt];
+\fill[teal] (0.234491,-0.077260) circle[radius=1pt];
+\fill[teal] (0.234491,0.077260) circle[radius=1pt];
+\fill[teal] (0.183055,-0.078309) circle[radius=1pt];
+\fill[teal] (0.183055,0.078309) circle[radius=1pt];
+\fill[teal] (0.131115,-0.079101) circle[radius=1pt];
+\fill[teal] (0.131115,0.079101) circle[radius=1pt];
+\fill[teal] (0.078814,-0.079630) circle[radius=1pt];
+\fill[teal] (0.078814,0.079630) circle[radius=1pt];
+\fill[teal] (0.026295,-0.079895) circle[radius=1pt];
+\fill[teal] (0.026295,0.079895) circle[radius=1pt];
+\fill[teal] (-0.026295,-0.079895) circle[radius=1pt];
+\fill[teal] (-0.026295,0.079895) circle[radius=1pt];
+\fill[teal] (-0.078814,-0.079630) circle[radius=1pt];
+\fill[teal] (-0.078814,0.079630) circle[radius=1pt];
+\fill[teal] (-0.131115,-0.079101) circle[radius=1pt];
+\fill[teal] (-0.131115,0.079101) circle[radius=1pt];
+\fill[teal] (-0.183055,-0.078309) circle[radius=1pt];
+\fill[teal] (-0.183055,0.078309) circle[radius=1pt];
+\fill[teal] (-0.234491,-0.077260) circle[radius=1pt];
+\fill[teal] (-0.234491,0.077260) circle[radius=1pt];
+\fill[teal] (-0.285281,-0.075955) circle[radius=1pt];
+\fill[teal] (-0.285281,0.075955) circle[radius=1pt];
+\fill[teal] (-0.335285,-0.074403) circle[radius=1pt];
+\fill[teal] (-0.335285,0.074403) circle[radius=1pt];
+\fill[teal] (-0.384366,-0.072608) circle[radius=1pt];
+\fill[teal] (-0.384366,0.072608) circle[radius=1pt];
+\fill[teal] (-0.432388,-0.070578) circle[radius=1pt];
+\fill[teal] (-0.432388,0.070578) circle[radius=1pt];
+\fill[teal] (-0.479219,-0.068323) circle[radius=1pt];
+\fill[teal] (-0.479219,0.068323) circle[radius=1pt];
+\fill[teal] (-0.524730,-0.065852) circle[radius=1pt];
+\fill[teal] (-0.524730,0.065852) circle[radius=1pt];
+\fill[teal] (-0.568795,-0.063175) circle[radius=1pt];
+\fill[teal] (-0.568795,0.063175) circle[radius=1pt];
+\fill[teal] (-0.611293,-0.060304) circle[radius=1pt];
+\fill[teal] (-0.611293,0.060304) circle[radius=1pt];
+\fill[teal] (-0.652106,-0.057253) circle[radius=1pt];
+\fill[teal] (-0.652106,0.057253) circle[radius=1pt];
+\fill[teal] (-0.691122,-0.054035) circle[radius=1pt];
+\fill[teal] (-0.691122,0.054035) circle[radius=1pt];
+\fill[teal] (-0.728233,-0.050665) circle[radius=1pt];
+\fill[teal] (-0.728233,0.050665) circle[radius=1pt];
+\fill[teal] (-0.763337,-0.047160) circle[radius=1pt];
+\fill[teal] (-0.763337,0.047160) circle[radius=1pt];
+\fill[teal] (-0.796335,-0.043535) circle[radius=1pt];
+\fill[teal] (-0.796335,0.043535) circle[radius=1pt];
+\fill[teal] (-0.827137,-0.039810) circle[radius=1pt];
+\fill[teal] (-0.827137,0.039810) circle[radius=1pt];
+\fill[teal] (-0.855656,-0.036003) circle[radius=1pt];
+\fill[teal] (-0.855656,0.036003) circle[radius=1pt];
+\fill[teal] (-0.881812,-0.032137) circle[radius=1pt];
+\fill[teal] (-0.881812,0.032137) circle[radius=1pt];
+\fill[teal] (-0.905532,-0.028234) circle[radius=1pt];
+\fill[teal] (-0.905532,0.028234) circle[radius=1pt];
+\fill[teal] (-0.926748,-0.024320) circle[radius=1pt];
+\fill[teal] (-0.926748,0.024320) circle[radius=1pt];
+\fill[teal] (-0.945398,-0.020421) circle[radius=1pt];
+\fill[teal] (-0.945398,0.020421) circle[radius=1pt];
+\fill[teal] (-0.961426,-0.016571) circle[radius=1pt];
+\fill[teal] (-0.961426,0.016571) circle[radius=1pt];
+\fill[teal] (-0.974778,-0.012807) circle[radius=1pt];
+\fill[teal] (-0.974778,0.012807) circle[radius=1pt];
+\fill[teal] (-0.985405,-0.009178) circle[radius=1pt];
+\fill[teal] (-0.985405,0.009178) circle[radius=1pt];
+\fill[teal] (-0.993253,-0.005751) circle[radius=1pt];
+\fill[teal] (-0.993253,0.005751) circle[radius=1pt];
+\fill[teal] (-0.998237,-0.002632) circle[radius=1pt];
+\fill[teal] (-0.998237,0.002632) circle[radius=1pt];
+\end{tikzpicture}
+\end{center}
+{\small Each dot represents a nonzero zero in the coordinate $w=(1+x)/(1-x)$. Increasing $m$ brings the points closer to the real segment $[-1,1]$. Its right endpoint corresponds to $x=0$.}
+\newpage
+\heading{1\quad A Chebyshev level curve}
+Write $T_m(\cos z)=\cos(mz)$ and $U_{m-1}(\cos z)=\sin(mz)/\sin z$. With $w=(1+x)/(1-x)$ the factorization from the solution of MathDB 359743 [3] is
+\begin{equation}
+   D_m(x)=\frac{x(1-x)^{2m-2}}4
+                           \big(U_{m-1}(w)^2-m^2\big).      \label{z:main}
+\end{equation}
+It follows from the identity in [1, proof of Theorem 14] and $T_m^2-1=(w^2-1)U_{m-1}^2$. The two endpoints $w=\pm1$ are the real roots of the bracket. There are no others, by the strict bound on the sine quotient on $(-1,1)$ and its growth on the two exterior rays. Also $x=1$ is not a zero, by the leading term of $U_{m-1}$.
+
+Thus for one zero from each pair take
+\[
+            w=\cos z,\qquad z=a+\ii b,\quad 0<a<\pi,\ b>0,
+       \qquad x=\frac{w-1}{w+1}=-\tan^2(z/2).
+\]
+These $w,x$ lie below the real axis. We find the points on the level
+\[
+        |f(z)|=1,\qquad f(z)=\frac{\sin(mz)}{m\sin z}
+\]
+at which the phase is a multiple of $\pi$. This level also occurs in work on Kac--Murdock--Szeg\H o matrices [4,5]. The companion paper \emph{When are eigenvalue contours of Kac--Murdock--Szeg\H o matrices simple?} identifies the points with the critical inputs of two rational maps and studies their images. Here we work in the polynomial coordinate $x$.
+
+\lead{The height.} The modulus condition is
+\begin{equation}
+      \sinh^2(mb)-m^2\sinh^2 b=m^2\sin^2 a-\sin^2(ma).       \label{z:height}
+\end{equation}
+The right side is positive for $0<a<\pi$ by the strict triangle inequality for $\sin(ma)/\sin a$ written as a sum of unit exponentials. The left side is strictly increasing from zero to infinity for $b>0$, by its power series. This yields a unique height $b=b(a)>0$, smooth away from the endpoints and vanishing continuously at them. By symmetry $b(\pi-a)=b(a)$.
+\newpage
+\heading{A strict derivative comparison}
+Put $u=\sin^2a$, $v=\sinh^2b$, so that $G(v)=H(u)$ with
+\begin{align*}
+  G(v)&=\tfrac12(T_m(1+2v)-1)-m^2v,\\
+  H(u)&=m^2u-\tfrac12(1-T_m(1-2u)).
+\end{align*}
+Then $H'(u)>0$ on $(0,1)$ by $T'_m=mU_{m-1}$ and the strict interior bound. Also $G'(v)>0$ for $v>0$.
+
+\lead{Lemma 1.} For $m\ge3$ and $0<u<1$ we have
+\[
+                          0<v'(u)<1,\qquad 0<v(u)<u .
+\]
+\lead{Proof.} We have $|T''_m(t)|\le T''_m(1)$ on $[-1,1]$. Indeed, expand $U_{m-1}(\cos\theta)$ by pairing the opposite exponentials. This expresses $U_{m-1}$ as a nonnegative sum of $T_j$, and $|T'_j(t)|\le j^2=T'_j(1)$ by the sine quotient. For $t>1$, $T''_m(t)>T''_m(1)$ by the same expansion and the hyperbolic sine quotient, with strictness from a term $j\ge2$. It follows that
+\[
+                G''(v)=2T''_m(1+2v)>2T''_m(1-2u)=H''(u).
+\]
+Using $G'(v)v'=H'(u)$ gives
+\[
+   \frac{\dd}{\dd u}\big(G'(v(u))^2-H'(u)^2\big)
+                 =2H'(u)\big(G''(v(u))-H''(u)\big)>0 .
+\]
+Both squares vanish at $u=0$. Hence $v'=H'/G'<1$. Since $v(0)=0$ the second assertion follows, with $v(1)<1$ as well. \hfill$\square$
+
+In particular $|w|^2=1-u+v<1$. Under the inverse change of variables, the two useful formulas are
+\begin{equation}
+            -\Re x=\frac{u-v}{(\cosh b+\cos a)^2},\qquad
+            |x|=\frac{\cosh b-\cos a}{\cosh b+\cos a}.      \label{z:geom}
+\end{equation}
+\newpage
+\heading{2\quad One solution in each angular interval}
+Choose the continuous argument of $f$ along the level, starting at zero. Since $U_{m-1}$ factors over the $m-1$ points $\cos(j\pi/m)$, each factor in the lower half-plane of $w$ contributes a change of $-\pi$ from one endpoint to the other. The final argument is $-(m-1)\pi$.
+
+For $g=\log|f|$ we have $g_b>0$ on the level by differentiating \eqref{z:height} in the expression for $|f|^2-1$. The Cauchy--Riemann equations now give
+\[
+             \frac{\dd}{\dd a}\arg f(a+\ii b(a))
+                        =-\frac{g_b^2+g_a^2}{g_b}<0.
+\]
+Thus there is exactly one point $z_j=a_j+\ii b_j$ of argument $-j\pi$ for $1\le j\le m-2$. In particular the solutions are simple. We use the abbreviations $w_j=\cos z_j$ and $x_j=-\tan^2(z_j/2)$, suppressing $m$.
+
+For the chosen argument one has
+\begin{equation}
+      \arg f=\frac\pi2-ma+\arg(1-e^{2\ii mz})-\arg\sin z ,    \label{z:arg}
+\end{equation}
+where the last two arguments are principal, in $(-\pi/2,\pi/2)$. This follows by factoring the numerator sine. At the left endpoint the expression tends to zero, since $(1-e^{2\ii mz})/\sin z\to-2\ii m$. At $a=k\pi/m$ the middle argument $\arg(1-e^{2\ii mz})$ vanishes. Hence
+\begin{equation}
+        \boxed{\quad j\pi/m<a_j<(j+1)\pi/m,\qquad
+                    \sin(mz_j)=(-1)^j m\sin z_j .\quad}       \label{z:cells}
+\end{equation}
+Reflection gives $x_{m-1-j}=1/\overline{x_j}$.
+
+\lead{The closest pair.} On $(0,\pi/2)$ the numerator of $-\Re x$ in \eqref{z:geom} increases strictly by Lemma 1. Its denominator decreases because
+\[
+       \frac{\dd}{\dd a}(\cosh b+\cos a)
+          =\sin a\left(\frac{v'(u)\cos a}{\sqrt{1+v}}-1\right)<0 .
+\]
+The reflected point lies strictly further to the left since $|x|<1$ on this half. Thus $x_1,\overline{x_1}$ are the unique rightmost pair. When $m=3$ there is only this pair at $a_1=\pi/2$.
+\newpage
+\heading{3\quad Heights at the two scales}
+Write $L=\log m$. From the modulus equation we have $\sinh(mb)\le m\cosh b$, using $\sin^2 a\le1$. Hence
+\begin{equation}
+        b\le\frac{\log(2m+1)}{m-1}=O(L/m).                  \label{z:global}
+\end{equation}
+In particular $b\to0$ uniformly. For $1\le j\le(m-1)/2$, \eqref{z:cells} and the same equation yield
+\[
+       \sinh(mb_j)\le m(\sin a_j+\sinh b_j)
+                        \le (j+1)\pi+2m b_j
+\]
+for all sufficiently large $m$. Since $\sinh t-2t\gg e^t$ for large $t$, we obtain the more precise edge bound
+\begin{equation}
+                m b_j=O(\log(j+1))\qquad(j\le(m-1)/2).
+                                                               \label{z:edge}
+\end{equation}
+The other end is covered by reflection.
+
+\lead{Interior angles.} We will need estimates on a growing interval. Uniformly for $a_j\in[L^{-3},\pi-L^{-3}]$,
+\begin{align}
+ m b_j&=L+\log(2\sin a_j)+O(L^8/m^2),\label{z:bulk}\\
+ m a_j&=(j+1/2)\pi+O(L^4/m).                   \label{z:lattice}
+\end{align}
+Indeed \eqref{z:height} gives $\sinh^2(mb_j)=m^2\sin^2 a_j+O(L^2)$ by \eqref{z:global}. Taking the inverse hyperbolic sine gives the first estimate. In \eqref{z:arg} we then have $e^{-2mb_j}=O(L^6/m^2)$ and $|\arg\sin z_j|\le|\cot a_j|\tanh b_j=O(L^4/m)$, which gives the second one.
+
+\lead{Proof of Theorem 2.} By \eqref{z:cells} the $a_j$ are uniformly distributed in the limit and the angular mesh is $O(1/m)$. The points $w_j$ differ uniformly from $\cos a_j$ by $o(1)$. Passing through $(w-1)/(w+1)$ gives the asserted image measure on the sphere. It has no mass at infinity, so convergence also holds weakly on the plane. Differentiating $2\arctan\sqrt r$ gives the displayed density. Conjugation preserves this limit. \hfill$\square$
+\newpage
+\heading{Fixed indices and the extreme constant}
+For each fixed $j\ge1$, the sequence $m z_j$ is bounded by \eqref{z:edge}. Every limit point $t$ satisfies
+\[
+    \sin t=(-1)^j t,\qquad j\pi\le\Re t\le(j+1)\pi,\qquad \Im t\ge0 .
+\]
+It cannot be real since $\Re t\ge\pi$, and the sine equation excludes the endpoints of the strip. Write $t=j\pi+\theta+\ii B$. The real and imaginary parts give
+\[
+             \cos\theta=\frac B{\sinh B},\qquad
+             \sin\theta\cosh B=j\pi+\theta .
+\]
+In particular $0<\theta<\pi/2$. Set $\theta(B)=\arccos(B/\sinh B)$ and $h(B)=\cosh B\sin\theta(B)-\theta(B)$. This function increases strictly from zero to infinity since
+\[
+       h'(B)=\sinh B\sin\theta+(B\coth B-1)\theta'(B)>0.
+\]
+There is a unique solution $t_j$, obtained by solving $h(B)=j\pi$. In particular $mz_j\to t_j$ and $\Im t_j=O(\log(j+1))$. The roots at the far end follow by reciprocity.
+
+\lead{An expansion to every order.} For $\delta=m^{-2}$, the equation for $t=m z_j$ is
+\[
+       \sin t=(-1)^j\sum_{k\ge0}\frac{(-\delta)^k t^{2k+1}}{(2k+1)!}.
+\]
+At $\delta=0$ the difference has derivative $\cos t_j-(-1)^j\ne0$. The analytic implicit function theorem gives a convergent series for $t$ at zero, selecting our root for all sufficiently large $m$. Writing
+\[
+       b_j^*=-\frac{(-1)^j t_j^3}{6(\cos t_j-(-1)^j)}
+\]
+for the linear coefficient gives
+\begin{equation}
+       x_j=-\frac{t_j^2}{4m^2}
+             -\frac{t_j b_j^*/2+t_j^4/24}{m^4}
+             +O_j(m^{-6}).                                    \label{z:fixed}
+\end{equation}
+For $j=1$ this proves the expansion in Theorem 1. We certify its numerical constant on the next page.
+\newpage
+\heading{A rational certificate for the first pair}
+For $j=1$ let $B_- = 2.2507286116018$ and $B_+=2.2507286116019$. The exact inequalities used by \texttt{check\_minuscule\_zeros.py} are
+\[
+                           h(B_-)<\pi<h(B_+).
+\]
+Here are details for reproducing the certificate without complex root solvers.
+\begin{enumerate}
+\item Use $\pi=16\arctan(1/5)-4\arctan(1/239)$, enclosing the arctangents by their alternating series with respectively 25 and 10 terms and the first omitted term.
+\item At each endpoint enclose $\sinh B,\cosh B$ with the first 38 terms of their Taylor series. For a series in $x$ whose first omitted power is $p$, bound the omitted absolute sum by
+\[
+          \frac{x^p}{p!}\left(1-\frac{x^2}{(p+1)(p+2)}\right)^{-1}.
+\]
+All arguments here have absolute value below three. The same estimate works for $\sin$ and $\cos$.
+\item Bisect $\cos\theta=B/\sinh B$ on a rational grid of step $10^{-22}$ in $[0,2]$. Verify strict opposite signs at the two bounding grid points and check that both lie in $(0,\pi/2)$. Bound $\sin\theta$ by monotonicity on that interval.
+\item These intervals in $\cosh B\sin\theta-\theta-\pi$ have opposite strict signs. Since $\theta$ is increasing, bound $\Re t_1$ by $\pi+\theta(B_-)$ and $\pi+\theta(B_+)$. Combining the squared bounds with those of $B$ gives
+\[
+        3.169617255103<\frac{\Re(t_1^2)}4<3.169617255104 .
+\]
+\end{enumerate}
+This completes Theorem 1. \hfill$\square$
+
+\lead{Two scales.} The rightmost pair also has smallest modulus, by \eqref{z:geom} on the first half and reflection. The leading constant for that modulus is $|t_1|^2/4$, which differs from the real-part constant. The largest modulus grows as $4m^2/|t_1|^2$. The edge contribution explains why weak convergence alone does not give the asymptotics of the moments.
+\newpage
+\heading{4\quad Moments and the critical window}
+For real $s$, let $M_m(s)$ be the average of $|x|^s$ over the $2m-4$ nonzero zeros. By conjugation one can equally take the $m-2$ points in the lower half-plane. By reciprocity $M_m(-s)=M_m(s)$. Write $c=2/\pi$ and define, for $\alpha>0$,
+\[
+      E(\alpha)=\sum_{j=1}^\infty
+           \left[\left(\frac2{|t_j|}\right)^\alpha
+                          -\left(\frac{c}{j}\right)^\alpha\right].
+\]
+The summands are $O_\alpha(j^{-1-\alpha})$ because $|t_j|=\pi j+O(1)$ by Section 3, so the series converges locally uniformly.
+
+\lead{Theorem 3.} The following three regimes hold.
+\begin{enumerate}[label=(\roman*)]
+\item For $0<\alpha<1$,
+\[
+ M_m(\alpha/2)=\sec(\pi\alpha/2)
+       +\big(c^\alpha\zeta(\alpha)+E(\alpha)\big)m^{\alpha-1}
+       +o(m^{\alpha-1}).
+\]
+Here $\zeta$ denotes the Riemann zeta function. At order zero the moment equals one.
+\item For $\alpha=1+\lambda/L$, uniformly for $\lambda$ in a fixed compact interval of $\RR$,
+\[
+ M_m(\alpha/2)=cL\frac{e^\lambda-1}{\lambda}
+            +e^\lambda\big[c(\gamma+\log c)+E(1)\big]+o(1),
+\]
+where the quotient takes value one at zero and $\gamma$ is Euler's constant.
+\item For $\alpha>1$ fixed,
+\[
+        M_m(\alpha/2)\sim m^{\alpha-1}
+                            \sum_{j=1}^\infty(2/|t_j|)^\alpha .
+\]
+\end{enumerate}
+
+The transition thus depends on the actual first zeros as well as on the limiting density. The exponent $1/2$ concerns the power of $|x|$, half of the parameter $\alpha$ used in the estimates.
+\newpage
+\heading{Subtracting a reference grid}
+Put $v_j=\pi j/m$, $r_j=|x_j|^{-1/2}$ and $q_j=\cot(v_j/2)$. We claim that, locally uniformly for $\alpha>0$,
+\begin{equation}
+        m^{-\alpha}\sum_{j=1}^{m-2}(r_j^\alpha-q_j^\alpha)
+                                      =E(\alpha)+o(1).        \label{z:sub}
+\end{equation}
+For each fixed $j$ the summand with its scaling has the desired limit by \eqref{z:fixed}. For $j\le(m-1)/2$, \eqref{z:geom} and \eqref{z:edge} show
+\[
+     \frac{r_j}{\cot(a_j/2)}=1+O\left(\frac{\log^2(j+1)}{j^2}\right),
+               \qquad
+     \frac{\cot(a_j/2)}{q_j}=1+O(1/j).
+\]
+For the first estimate, in the two factors $\cosh b_j\pm\cos a_j$ the additive change from $b_j=0$ is $O(b_j^2)$ and the smaller unperturbed factor is $\gg a_j^2$. Both ratios are bounded above and away from zero. For the second, $|a_j-v_j|\le\pi/m$ and the logarithmic derivative of $\cot(a/2)$ is $-1/\sin a$. Thus the absolute scaled differences in this half are bounded by $C j^{-1-\alpha}$ uniformly on compact exponent intervals.
+
+On the other half put $k=m-1-j$. Then $r_j=1/r_k$ and $q_j=\tan(\pi(k+1)/(2m))$. The same estimates, now with $k$ in place of $j$, imply
+\[
+          |r_j^\alpha-q_j^\alpha|\le C(k/m)^\alpha/k .
+\]
+Their sum is $O(1)$ before scaling. This proves \eqref{z:sub} by truncation and the summable bound for the first half.
+
+\lead{Large exponents.} If $\alpha>1$ then $q_j/m\le c/j$, with convergence to this upper bound for every fixed $j$. Dominated convergence for the grid sum and \eqref{z:sub} give part (iii) since $M_m(\alpha/2)=\sum r_j^\alpha/(m-2)$.
+\newpage
+\heading{The grid sum across the transition}
+For $0<\alpha<2$, set
+\[
+ f_\alpha(v)=\cot^\alpha(\pi v/2)-(c/v)^\alpha,\qquad
+           I(\alpha)=\int_0^1 f_\alpha(v)\,\dd v .
+\]
+On compact exponent intervals in this range, $f_\alpha$ has uniformly bounded variation after extension at zero. Indeed its derivative is $O(v^{1-\alpha})$ there by Taylor expansion, and $O(1+(1-v)^{\alpha-1})$ near one. Taking the grid sum and using \eqref{z:sub} gives
+\begin{align}
+ \frac1m\sum_{j=1}^{m-2}r_j^\alpha
+    =I(\alpha)+O(1/m)
+      +m^{\alpha-1}\left[c^\alpha\sum_{j=1}^{m-2}j^{-\alpha}
+                                +E(\alpha)+o(1)\right].       \label{z:sum}
+\end{align}
+For fixed $\alpha<1$, subtract $\int_0^m t^{-\alpha}\dd t$ from the power sum. The difference tends to $\zeta(\alpha)$ by the usual continuation from $\Re\alpha>1$, or by subtracting the integral on each unit interval. The main term in \eqref{z:sum} is
+\[
+ I(\alpha)+\frac{c^\alpha}{1-\alpha}
+  =\int_0^1\cot^\alpha(\pi v/2)\,\dd v
+  =\sec(\pi\alpha/2)
+\]
+by the beta integral. This proves part (i) after multiplication by $m/(m-2)$.
+
+For $\alpha=1+\lambda/L$, subtract instead $\int_1^m t^{-\alpha}\dd t$. The difference tends to $\gamma$ uniformly for bounded $\lambda$, since the cell differences are bounded by $C j^{-3/2}$ for $\alpha$ near one and the discarded endpoint tends to zero. Hence
+\[
+    \sum_{j=1}^{m-2}j^{-\alpha}
+         = L(1-e^{-\lambda})/\lambda+\gamma+o(1).
+\]
+Now $I(1)=c\log c$ by integrating from a positive cutoff and passing to zero. Substitute $c^\alpha=c(1+\lambda\log c/L+O(L^{-2}))$ in \eqref{z:sum}, and use continuity of $I,E$ at one. Since $m/(m-2)=1+O(1/m)$, this proves (ii). \hfill$\square$
+\newpage
+\heading{5\quad Transport on the sphere}
+The limit law has heavy tails and the largest zeros have size comparable to $m^2$. To keep both ends in view we use the chordal distance on the Riemann sphere,
+\[
+      \chi(x,y)=\frac{|x-y|}{\sqrt{1+|x|^2}\sqrt{1+|y|^2}}
+\]
+extended by continuity at infinity. Let $W_p$ be the infimum of the $L^p$ norm of $\chi$ over couplings of $\mu_m$ and $\mu$, using essential supremum when $p=\infty$. Write $\mean{f}=\pi^{-1}\int_0^\pi f(a)\,\dd a$ and put
+\[
+  g(a)=\frac{\sin a}{1+\cos^2 a},\quad h(a)=\log(2\sin a),\quad
+  \eta(a)=2a-\pi .
+\]
+For fixed $1\le p<\infty$ define $C_p=\mean{g^p}^{1/p}$,
+$\mathbb E_p f=\mean{g^p f}/C_p^p$, and $\operatorname{Var}_p h=\mathbb E_p h^2-(\mathbb E_p h)^2$.
+
+\lead{Theorem 4.} For $1\le p<\infty$ fixed, as $m\to\infty$,
+\begin{align}
+ mW_p=C_p\left[L+\mathbb E_p h+
+ \frac{(p-1)\operatorname{Var}_p h+\mathbb E_p\eta^2+\pi^2/12}{2L}
+                       +o(L^{-1})\right].                   \label{z:wp}
+\end{align}
+In particular $C_1=1/2$, and
+\[
+       mW_1=\frac{\log m}{2}+\frac34\log2
+                      -\frac{\mathcal G}{\pi}+O(1/\log m),
+      \qquad \mathcal G=\sum_{j\ge0}\frac{(-1)^j}{(2j+1)^2}.
+\]
+At the other endpoint,
+\begin{equation}
+         mW_\infty=L+\log2+\frac{\pi^2}{8L}+o(L^{-1}).       \label{z:winf}
+\end{equation}
+
+The terms in $\eta^2$ and $\pi^2/12$ in \eqref{z:wp} have distinct origins. The former comes from the shift of each atom from its equal-mass cell midpoint. The latter comes from the width of those cells. To see these terms one needs a lower bound valid for arbitrary couplings.
+\newpage
+\heading{A distance identity}
+The map $w\mapsto(w-1)/(w+1)$ preserves $\chi$ by direct substitution. In the $w$ coordinate our targets are $\cos t$ for $t$ uniform on $(0,\pi)$. Each conjugate pair of atoms has the same distance to each target. We can therefore work with the uniform index $j\in\{1,\ldots,m-2\}$ and $w_j$ in the lower half-plane. A coupling lifts to both halves by splitting the mass equally, and conversely projects without changing the cost.
+
+Let $\theta(t)=\arctan(\cos t)$, so $\theta'=-g$. For $w=u+\ii v$ near $[-1,1]$, the squared chordal distance to a real point $\tan\theta$ is the quadratic form
+\[
+             \frac1{1+|w|^2}
+            \begin{pmatrix}|w|^2&-u\\-u&1\end{pmatrix}
+\]
+evaluated on $(\cos\theta,\sin\theta)$. Its minimum eigenvalue $\ell$ satisfies $\ell(1-\ell)=v^2/(1+|w|^2)^2$. The associated direction $\theta_*$ differs from $\arctan u$ by $O(v^2)$ uniformly. Indeed at $v=0$ the eigenvalues are zero and one, and the change in the matrix is $O(v^2)$. Projecting the perturbed unit eigenvector on the old complementary direction gives the stated estimate.
+
+Use the subscript $j$ for $w=w_j$. Put $d_j=m\sqrt{\ell_j}$ and $r_j(t)=m\chi(w_j,\cos t)$, using new notation for this section. Then
+\begin{equation}
+       r_j(t)^2=d_j^2+(1-2\ell_j)m^2
+                               \sin^2(\theta(t)-\theta_{*,j}).  \label{z:projection}
+\end{equation}
+Uniformly by \eqref{z:global},
+\begin{align}
+          \theta_{*,j}&=\theta(a_j)+O(L^2/m^2),\notag\\
+          d_j&=g(a_j)\,m b_j+O(L^3/m^2).                     \label{z:vert}
+\end{align}
+Here $\Re w_j=\cos a_j\cosh b_j$, $\Im w_j=-\sin a_j\sinh b_j$, and $\sqrt{\ell_j}=|\Im w_j|/(1+|w_j|^2)+O(|\Im w_j|^3)$.
+\newpage
+\heading{The contribution of the minimum distances}
+For this section fix $1\le p<\infty$. Let $\mathbb E$ refer to any coupling of $j,t$, or to their fixed marginal laws. Write $g_j=g(a_j)$ and $h_j=h(a_j)$. On the interior range $L^{-3}\le a_j\le\pi-L^{-3}$ we have
+\[
+              d_j=g_j(L+h_j)+O(L^8/m^2),\qquad
+              |h_j|=O(\log L)
+\]
+by \eqref{z:bulk} and \eqref{z:vert}. The complementary indices have mass $O(L^{-3})$ by \eqref{z:cells} and $d_j=O(L)$ everywhere. Taylor expansion gives
+\begin{align}
+ \mathbb E d_j^p
+  &=C_p^p\big[L^p+pL^{p-1}\mathbb E_p h
+               +\tfrac12p(p-1)L^{p-2}\mathbb E_p h^2\big]
+                        +o(L^{p-2}).                         \label{z:minimum}
+\end{align}
+Indeed the third-order remainder on the interior is $O(L^{p-3}(1+\log^3 L))$. The functions $g^p h^k$ for $k=0,1,2$ extend by zero to bounded functions of bounded variation, as follows by differentiation near the endpoints. Their empirical averages differ from their integrals by $O(1/m)$ by \eqref{z:cells}, using intervals of equal mass. Removing the endpoint range contributes at most $O(L^{p-3})$ to the expansion.
+
+\heading{6\quad The excess cost of a coupling}
+Define a nonnegative rescaled cost and its local displacement by
+\[
+  Q_j(t)=\frac{2}{pL^{p-2}}\big(r_j(t)^p-d_j^p\big),\qquad
+                         D=m(t-a_j).
+\]
+On the same interior range, uniformly when $|D|$ stays bounded, we have
+\begin{equation}
+                         Q_j(t)=g_j^p D^2+o(1).                \label{z:local}
+\end{equation}
+Indeed $m\sin(\theta(t)-\theta_{*,j})=-g_jD+O(L^2/m)$ by Taylor expansion. Since $g_j\gg L^{-3}$ on this range and $d_j/g_j=L+O(\log L)$, the second term in \eqref{z:projection} is $O(d_j^2/L^2)$. Expanding the $p/2$ power gives \eqref{z:local}, including for $p=1$.
+\newpage
+\heading{The upper bound and the cost of long moves}
+Couple atom $j$ to the uniform law on
+\[
+                I_j=[(j-1)\pi/(m-2),\,j\pi/(m-2)] .
+\]
+This gives the required continuous marginal. Here $D$ is uniformly bounded by \eqref{z:cells}. Its conditional mean on the interior range satisfies
+\begin{align*}
+   \frac{m(j-1/2)\pi}{m-2}-ma_j
+       &=\frac{2(j-1/2)\pi}{m-2}-\pi+O(L^4/m)\\
+       &=\eta(a_j)+o(1)
+\end{align*}
+by \eqref{z:lattice}. Its conditional variance is $(m\pi/(m-2))^2/12$. Elsewhere \eqref{z:projection} gives the crude $Q_j(t)=O(L^2)$ on $I_j$, sufficient because the complementary mass is $O(L^{-3})$. Hence
+\begin{equation}
+             \limsup_m \inf\mathbb E Q_j(t)
+                      \le\mean{g^p(\eta^2+\pi^2/12)} .          \label{z:upper}
+\end{equation}
+The infimum is over all couplings.
+
+\lead{A localization bound.} If $a_j$ stays in a fixed compact subinterval of $(0,\pi)$ and $|D|\to\infty$, then $Q_j(t)/|D|\to\infty$ uniformly. In fact, $d_j\asymp L$ there and the second term in \eqref{z:projection} is $\gg D^2$. To see the latter, $|\theta(t)-\theta(a_j)|/|t-a_j|$ has a positive lower bound by compactness and strict monotonicity, extending on the diagonal by $g_j$. The angle difference is at most $\pi/2$ before the perturbation $O(L^2/m^2)$. It follows that
+\[
+ Q_j(t)\gg
+     \begin{cases}
+       D^2, & |D|\le L,\\
+       L^{2-p}|D|^p, & |D|\ge L,
+     \end{cases}
+\]
+along such sequences. This uses $(1+x^2)^{p/2}-1\gg x^2$ for $0\le x\le1$ and $\gg x^p$ for $x\ge1$. The second bound divided by $|D|$ is at least a constant times $L$ for all $p\ge1$.
+\newpage
+\heading{A lower bound independent of the coupling}
+Take a smooth cutoff $0\le\psi\le1$ supported in $(0,\pi)$. Put $b=\psi\eta$, and take a primitive $\Phi$ of $2g^p b$. We claim the uniform inequality
+\begin{align}
+ Q_j(t)\ \ge\ &m(\Phi(t)-\Phi(a_j))-g_j^p b(a_j)^2 \notag\\
+   &+\psi(t)g(t)^p\,\dist(mt-\pi/2-b(t),\pi\ZZ)^2-o(1).       \label{z:dual}
+\end{align}
+For $a_j$ in a fixed compact interior interval and bounded $D$, subtract the first term on the right from \eqref{z:local}. Completing the square leaves
+\[
+            g_j^p[(D-b(a_j))^2-b(a_j)^2]+o(1).
+\]
+By \eqref{z:lattice}, $D-b(a_j)=mt-(j+1/2)\pi-b(t)+o(1)$. Replacing the square by the squared distance to the nearest permitted lattice point can only decrease it, as can multiplication of that square by $\psi(t)$. The other factors change by $o(1)$.
+
+For $|D|\to\infty$ with $a_j$ in a compact interior interval, the localization bound applies since the first term on the right of \eqref{z:dual} is $O(|D|)$ and the rest is bounded. Finally, if $a_j$ tends to an endpoint, $b(a_j)$ vanishes eventually. For $t$ near the same endpoint the right side vanishes apart from the error, by the cutoff. If $t$ stays away from that endpoint, $r_j(t)\gg m$, so $Q_j(t)\gg L^{2-p}m^p$, which dominates $m$ even for $p=1$. These cases, applied to any sequence on which a fixed positive violation might occur, prove the uniform claim.
+
+\lead{Why keep the first term?} Its expectation is fixed by the marginals. Although the difference of angles in an equal-mass cell is $O(1/m)$, multiplying by $m$ retains a contribution of constant order. Omitting this contribution would miss the squared shift of the cell centers.
+\newpage
+\heading{Averaging the bound}
+Use the equal-mass cell coupling just to evaluate the expectation of the potential difference. By Taylor expansion, the mean displacement of the cell and \eqref{z:lattice},
+\[
+   m\mathbb E(\Phi(t)-\Phi(a_j))
+         \ \longrightarrow\ \mean{\Phi'\eta}
+         = 2\mean{g^p b\eta}.
+\]
+This limit holds for every coupling. The mean of $g_j^p b(a_j)^2$ tends to $\mean{g^p b^2}$. The last nonconstant term of \eqref{z:dual} averages to
+\[
+                      \frac{\pi^2}{12}\mean{\psi g^p}.
+\]
+Indeed the squared distance to $\pi\ZZ$ is periodic and Lipschitz with mean $\pi^2/12$. On each interval of length $\pi/m$, freeze the smooth shift $b(t)$ and the continuous multiplier at one endpoint. The uniform error goes to zero and a whole period is integrated exactly.
+
+Combining the two potential terms gives $2b\eta-b^2=(2\psi-\psi^2)\eta^2$. Taking expectations and then letting the cutoffs tend pointwise to one on $(0,\pi)$ gives, by dominated convergence,
+\[
+          \liminf_m \inf\mathbb E Q_j(t)
+                     \ge\mean{g^p(\eta^2+\pi^2/12)} .
+\]
+Together with \eqref{z:upper} this proves the sharp excess cost. Add \eqref{z:minimum} and take the $p$th root. The term in $(\mathbb E_p h)^2$ from this last operation combines with the second moment to give the variance in \eqref{z:wp}.
+
+\lead{The constant for $p=1$.} With $s=\cos a$ we have $\mean{g}=1/2$. Also
+\begin{align*}
+ \mean{gh}
+    &=\tfrac12\log 2+\frac1\pi\int_0^1\frac{\log(1-s^2)}{1+s^2}\,\dd s\\
+    &=\tfrac12\log 2+\frac1\pi\int_0^{\pi/4}
+                      (\log\cos(2t)-2\log\cos t)\,\dd t\\
+    &=\tfrac34\log 2-\mathcal G/\pi .
+\end{align*}
+For the last integral use $\log(2\cos t)=\sum_{k\ge1}(-1)^{k-1}\cos(2kt)/k$ on $(0,\pi/2)$, integrating first on compact subintervals and then using absolute convergence of the integrated series.
+\newpage
+\heading{7\quad The largest transport distance}
+We prove \eqref{z:winf}. For bounded $D=m(t-a_j)$ and $a_j$ in any fixed compact interior interval, the same Taylor estimates as in Section 6 give, uniformly,
+\begin{equation}
+        r_j(t)=g_j\left(L+h_j+\frac{D^2}{2L}\right)+o(L^{-1}).
+                                                            \label{z:bottleneck}
+\end{equation}
+In the cell coupling a maximizing sequence must have $a_j\to\pi/2$. Indeed \eqref{z:global} gives $m b_j\le L+\log2+o(1)$ and the second term in \eqref{z:projection} stays bounded. The function $g$ has its unique maximum one at $\pi/2$, and the cells nearest this point give $r_j/L\to1$. Thus a maximizing sequence satisfies $|D|\le\pi/2+o(1)$ because $\eta(a_j)\to0$. As $h_j\le\log2$, \eqref{z:bottleneck} gives the required upper bound.
+
+For the lower bound take $t_m$ to be the nearest multiple of $\pi/m$ to $\pi/2$, choosing either in case of a tie. Every coupling has essential supremum of the scaled distance at least
+\[
+                         \min_j r_j(t_m).
+\]
+In fact the continuous function $\min_j r_j(t)$ is a lower bound pointwise and the target measure has full support in angle. At a minimizing index $r_j(t_m)=O(L)$ by the upper bound. By \eqref{z:projection} we then have $a_j=\pi/2+O(L/m)$. Thus $d_j=L+\log2+o(L^{-1})$ and \eqref{z:lattice} gives
+\[
+                   |m(t_m-a_j)|\ge\pi/2-o(1).
+\]
+This uses only the separation of an integer from a half-integer after scaling by $m/\pi$, for either parity of $m$. The angular derivative of $\theta$ tends to $-1$ in this neighborhood, so the second term in \eqref{z:projection} is at least $\pi^2/4-o(1)$. Taking the square root gives the matching lower bound. This finishes Theorem 4. \hfill$\square$
+
+\lead{Comparison of the metrics.} The constants above use the displayed chordal distance, with diameter one. The unbounded Euclidean distance gives a different question. In that metric all transport distances of orders $p\ge1$ from the finite zero measures to $\mu$ are infinite by the tail in Theorem 2.
+\newpage
+\heading{8\quad Finite examples}
+The table compares two quantities for $p=1$. The projection column is $\mathbb E d_j$ from \eqref{z:projection}, a lower bound for $mW_1$. The trial column is the cost of the equal-mass cell coupling multiplied by $m$. Its exact value is an upper bound. These numerical evaluations are approximations.
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$m$ & $-m^2\Re x_1$ & $M_m(1/2)$ & Projection & Trial & $L$ times gap\\
+\midrule
+10 & 3.185379773 & 1.428341 & 1.635818 & 1.742466 & 0.245565\\
+30 & 3.171505901 & 1.969725 & 2.046899 & 2.142355 & 0.324664\\
+100 & 3.169788556 & 2.655525 & 2.578957 & 2.670054 & 0.419518\\
+300 & 3.169636301 & 3.323400 & 3.100178 & 3.184674 & 0.481947\\
+1000 & 3.169618969 & 4.075744 & 3.689454 & 3.765039 & 0.522123\\
+3000 & 3.169617446 & 4.770152 & 4.234289 & 4.301930 & 0.541561\\
+10000 & 3.169617272 & 5.534548 & 4.834434 & 4.894438 & 0.552651\\
+\bottomrule
+\end{tabular}
+\end{center}
+By Section 6 the last column for the exact cell integrals tends to
+\[
+                     \tfrac12\mean{g(\eta^2+\pi^2/12)}
+                         \ \simeq\ 0.576383.
+\]
+The positive limit means that projection onto the real circle alone misses a term in the optimal distance.
+
+\lead{Programs.} The script \texttt{illustrate\_zeros.py} solves the equations \eqref{z:cells} by Newton iteration in $m z$, with reflection on the second half. It checks each strip and residual. It uses 64 midpoint samples per cell and floating-point arithmetic. The exact proof of the lower bound for all couplings is independent of that computation.
+
+The separate program \texttt{check\_minuscule\_zeros.py} implements the rational certificate on page 7. It also compares the defining binomial polynomials, the identity of [1] and the cleared form of \eqref{z:main} coefficient by coefficient for $m=2,\ldots,18$. This makes it possible to check the indexing of the transformations independently of the approximations.
+\newpage
+\heading{References and scope}
+\raggedright\begin{enumerate}[label={[\arabic*]},itemsep=8pt]
+\item M.-J. Ding and J. Zeng, \href{https://cs.uwaterloo.ca/journals/JIS/VOL28/Zeng/zeng26.pdf}{\emph{Some new results on the minuscule polynomials of type A}}, J. Integer Seq. \textbf{28} (2025), Article 25.1.2. The original stability question is Conjecture 15.
+\item M.-J. Ding, T. Newton and J. Zeng, \href{https://arxiv.org/abs/2612.09362v1}{\emph{Schur stability of Gegenbauer Tur\'an expressions}}, arXiv:2612.09362v1 (2026). See Corollary 1.6 and Theorem 1.7.
+\item Principia Math, \href{https://github.com/PrincipiaMathOrg/math-solutions/blob/a1b33719539381f690f2658716ce496d796bd7c9/site-backup/mathdb-359743/mathdb-359743-solution.tex}{\emph{Hurwitz stability of the type A minuscule Tur\'an polynomials}}, MathDB 359743. The factorization and prior stability result are in the solution to Task 1.
+\item G. Fikioris and T. K. Mavrogordatos, \href{https://arxiv.org/abs/1812.06437v3}{\emph{Double, borderline, and extraordinary eigenvalues of Kac--Murdock--Szeg\H o matrices with a complex parameter}}, Linear Algebra Appl. \textbf{575} (2019), 314--333.
+\item G. Fikioris and C. Papapanos, \href{https://arxiv.org/abs/2104.11527v2}{\emph{Eigenvalue contour lines of Kac--Murdock--Szeg\H o matrices with a complex parameter}}, arXiv:2104.11527v2 (2021), in particular Theorem 4.1.
+\end{enumerate}
+
+\heading{Which questions are addressed?}
+Theorem 1 answers Question 2 in [3], and Theorem 2 answers Question 3. The last two theorems give the moment transition and the speed of convergence in a bounded metric. Only the adjacent difference has the specific level equation used here.
+
+For the parameter and spacing questions 4 and 5 see the companion paper \emph{Positive mixtures and scaled differences of minuscule polynomials}. The general result of [2, Corollary 1.6] already includes Question 5. For the relation with the matrix level curves in [4,5], see Section 10 of the companion paper on eigenvalue contours.
+\end{document}
