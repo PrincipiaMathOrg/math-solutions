@@ -1,0 +1,1266 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=26mm,headheight=15pt,headsep=9mm,footskip=13mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=0.95]{sourcesanspro}
+\usepackage{microtype,enumitem,booktabs,fancyhdr,xcolor}
+\definecolor{navy}{HTML}{142E49}
+\definecolor{teal}{HTML}{006B68}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\small\color{teal}\project}
+\fancyhead[R]{\sffamily\small\color{navy}Research note\enspace / \enspace December 2026}
+\fancyfoot[L]{\sffamily\small\color{navy}\shortname}
+\fancyfoot[R]{\sffamily\bfseries\small\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlist{leftmargin=*,itemsep=4pt,topsep=3pt,parsep=0pt}
+\newcommand{\heading}[1]{\par\addvspace{8pt}{\color{navy}\sffamily\bfseries\Large #1\par}\nopagebreak}
+\newcommand{\topline}[1]{{\color{navy}\sffamily\bfseries\fontsize{23}{25}\selectfont #1\par}\vspace{3pt}}
+\newcommand{\lead}[1]{\textcolor{teal}{\sffamily\bfseries #1}\enspace}
+\newcommand{\source}[2]{\href{#1}{#2}}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\fr}[1]{\{#1\}}
+\newcommand{\cl}[1]{\lceil #1\rceil}
+\newcommand{\ds}{\displaystyle}
+\allowdisplaybreaks[1]
+\raggedbottom
+\usepackage{tikz}
+\newcommand{\project}{QUADRATIC RESIDUES\enspace / \enspace MATHDB 370786}
+\newcommand{\shortname}{Extremes and smooth laws for quadratic Bernoulli sums}
+\hypersetup{pdftitle={Extremes and smooth laws for quadratic Bernoulli sums},pdfsubject={Moments of square residues and divisors of near-extremal moduli}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\zh}{\widehat{\mathbb Z}}
+\newcommand{\sq}{\operatorname{sq}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\sg}{\operatorname{sgn}}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\wt}{\widetilde}
+\newcommand{\ph}{\varphi}
+\newcommand{\hg}{\mathfrak g}
+\newcommand{\Zz}{Z}
+\linespread{1.20}
+\setlength{\parskip}{7pt plus 1pt minus 1pt}
+\begin{document}
+\pdfbookmark[1]{Quadratic Bernoulli sums}{bmm.1}
+\topline{Extremes and smooth laws for\\quadratic Bernoulli sums}
+For $B_2(x)=x^2-x+1/6$, consider
+\[
+         F_2(N)=\frac{\pi^2}{\sqrt N}
+                      \sum_{k=0}^{N-1}B_2\big(\fr{k^2/N}\big).
+\]
+Its supremum is $\zeta(3/2)$. No integer attains it. A sequence approaches it exactly when every fixed positive integer eventually divides every term.
+
+\lead{Which moduli come close?} Write $I(y)=\int_y^\infty t^{-3/2}\dd t/\log t$, $b=y/\log^2 y$ and $C=\pi^2/9$. Suppose $\log X=y+\tau b+o(b)$ for fixed $\tau>0$. Choose $N$ uniformly among the positive integers up to $X$. Then
+\[
+ \log\Prob\{F_2(N)\ge\zeta(3/2)(1-I(y))\}
+      =-y+b\Lambda(\tau)+o(b),
+\quad
+ \Lambda(\tau)=\begin{cases}
+   2\sqrt{C\tau}-\tau & \tau<C,\\
+   C & \tau\ge C .
+ \end{cases}
+\]
+The break at $C$ also appears in the proportion of nearby primes dividing these exceptional integers.
+
+\begin{center}
+\begin{tikzpicture}[font=\sffamily\small]
+\begin{scope}[x=2.95cm,y=3.65cm]
+\node[anchor=west,text=navy,font=\sffamily\bfseries\small] at (0,1.22) {Logarithmic count};
+\foreach \y in {0,0.5,1}{
+ \draw[navy!18] (0,\y)--(2,\y);
+ \node[left,navy] at (0,\y) {$\y$};
+}
+\foreach \x in {0,0.5,1,1.5,2}{
+ \node[below,navy] at (\x,0) {$\x$};
+}
+\draw[navy!55,dashed] (1,0)--(1,1);
+\node[below,text=navy] at (1,-.135) {$\tau/C$};
+\draw[teal,line width=1.15pt] plot coordinates {
+(0.000000,0.000000) (0.000109,0.020725) (0.000434,0.041233) (0.000977,0.061523)
+(0.001736,0.081597) (0.002713,0.101454) (0.003906,0.121094) (0.005317,0.140516)
+(0.006944,0.159722) (0.008789,0.178711) (0.010851,0.197483) (0.013129,0.216037)
+(0.015625,0.234375) (0.018338,0.252496) (0.021267,0.270399) (0.024414,0.288086)
+(0.027778,0.305556) (0.031359,0.322808) (0.035156,0.339844) (0.039171,0.356662)
+(0.043403,0.373264) (0.047852,0.389648) (0.052517,0.405816) (0.057400,0.421766)
+(0.062500,0.437500) (0.067817,0.453016) (0.073351,0.468316) (0.079102,0.483398)
+(0.085069,0.498264) (0.091254,0.512912) (0.097656,0.527344) (0.104275,0.541558)
+(0.111111,0.555556) (0.118164,0.569336) (0.125434,0.582899) (0.132921,0.596246)
+(0.140625,0.609375) (0.148546,0.622287) (0.156684,0.634983) (0.165039,0.647461)
+(0.173611,0.659722) (0.182400,0.671766) (0.191406,0.683594) (0.200629,0.695204)
+(0.210069,0.706597) (0.219727,0.717773) (0.229601,0.728733) (0.239692,0.739475)
+(0.250000,0.750000) (0.260525,0.760308) (0.271267,0.770399) (0.282227,0.780273)
+(0.293403,0.789931) (0.304796,0.799371) (0.316406,0.808594) (0.328234,0.817600)
+(0.340278,0.826389) (0.352539,0.834961) (0.365017,0.843316) (0.377713,0.851454)
+(0.390625,0.859375) (0.403754,0.867079) (0.417101,0.874566) (0.430664,0.881836)
+(0.444444,0.888889) (0.458442,0.895725) (0.472656,0.902344) (0.487088,0.908746)
+(0.501736,0.914931) (0.516602,0.920898) (0.531684,0.926649) (0.546984,0.932183)
+(0.562500,0.937500) (0.578234,0.942600) (0.594184,0.947483) (0.610352,0.952148)
+(0.626736,0.956597) (0.643338,0.960829) (0.660156,0.964844) (0.677192,0.968641)
+(0.694444,0.972222) (0.711914,0.975586) (0.729601,0.978733) (0.747504,0.981662)
+(0.765625,0.984375) (0.783963,0.986871) (0.802517,0.989149) (0.821289,0.991211)
+(0.840278,0.993056) (0.859484,0.994683) (0.878906,0.996094) (0.898546,0.997287)
+(0.918403,0.998264) (0.938477,0.999023) (0.958767,0.999566) (0.979275,0.999891)
+(1.000000,1.000000) (2.000000,1.000000)
+};
+\fill[teal] (1,1) circle (2pt);
+\node[below right,text=teal] at (1.11,.97) {$\Lambda(\tau)/C$};
+\end{scope}
+\begin{scope}[xshift=8cm,x=0.99cm,y=3.65cm]
+\node[anchor=west,text=navy,font=\sffamily\bfseries\small] at (0,1.22) {Prime inclusion};
+\foreach \y in {0,0.5,1}{
+ \draw[navy!18] (0,\y)--(6,\y);
+ \node[left,navy] at (0,\y) {$\y$};
+}
+\foreach \x/\m in {0/-3,1/-2,2/-1,3/0,4/1,5/2,6/3}{
+ \node[below,navy] at (\x,0) {$\m$};
+}
+\draw[navy!30,dashed] (3,0)--(3,1);
+\node[below,text=navy] at (3,-.135) {$t=(p/y-1)\log y$};
+\draw[teal,line width=1.08pt] plot coordinates {
+(0.000000,0.989013) (0.041667,0.988313) (0.083333,0.987568) (0.125000,0.986777)
+(0.166667,0.985936) (0.208333,0.985043) (0.250000,0.984094) (0.291667,0.983085)
+(0.333333,0.982014) (0.375000,0.980876) (0.416667,0.979668) (0.458333,0.978385)
+(0.500000,0.977023) (0.541667,0.975577) (0.583333,0.974043) (0.625000,0.972415)
+(0.666667,0.970688) (0.708333,0.968856) (0.750000,0.966914) (0.791667,0.964855)
+(0.833333,0.962673) (0.875000,0.960361) (0.916667,0.957912) (0.958333,0.955319)
+(1.000000,0.952574) (1.041667,0.949669) (1.083333,0.946597) (1.125000,0.943348)
+(1.166667,0.939913) (1.208333,0.936285) (1.250000,0.932453) (1.291667,0.928409)
+(1.333333,0.924142) (1.375000,0.919643) (1.416667,0.914901) (1.458333,0.909907)
+(1.500000,0.904651) (1.541667,0.899121) (1.583333,0.893309) (1.625000,0.887205)
+(1.666667,0.880797) (1.708333,0.874077) (1.750000,0.867036) (1.791667,0.859664)
+(1.833333,0.851953) (1.875000,0.843895) (1.916667,0.835484) (1.958333,0.826712)
+(2.000000,0.817574) (2.041667,0.808067) (2.083333,0.798187) (2.125000,0.787931)
+(2.166667,0.777300) (2.208333,0.766294) (2.250000,0.754915) (2.291667,0.743168)
+(2.333333,0.731059) (2.375000,0.718594) (2.416667,0.705785) (2.458333,0.692642)
+(2.500000,0.679179) (2.541667,0.665411) (2.583333,0.651355) (2.625000,0.637031)
+(2.666667,0.622459) (2.708333,0.607663) (2.750000,0.592667) (2.791667,0.577495)
+(2.833333,0.562177) (2.875000,0.546738) (2.916667,0.531209) (2.958333,0.515620)
+(3.000000,0.500000) (3.041667,0.484380) (3.083333,0.468791) (3.125000,0.453262)
+(3.166667,0.437823) (3.208333,0.422505) (3.250000,0.407333) (3.291667,0.392337)
+(3.333333,0.377541) (3.375000,0.362969) (3.416667,0.348645) (3.458333,0.334589)
+(3.500000,0.320821) (3.541667,0.307358) (3.583333,0.294215) (3.625000,0.281406)
+(3.666667,0.268941) (3.708333,0.256832) (3.750000,0.245085) (3.791667,0.233706)
+(3.833333,0.222700) (3.875000,0.212069) (3.916667,0.201813) (3.958333,0.191933)
+(4.000000,0.182426) (4.041667,0.173288) (4.083333,0.164516) (4.125000,0.156105)
+(4.166667,0.148047) (4.208333,0.140336) (4.250000,0.132964) (4.291667,0.125923)
+(4.333333,0.119203) (4.375000,0.112795) (4.416667,0.106691) (4.458333,0.100879)
+(4.500000,0.095349) (4.541667,0.090093) (4.583333,0.085099) (4.625000,0.080357)
+(4.666667,0.075858) (4.708333,0.071591) (4.750000,0.067547) (4.791667,0.063715)
+(4.833333,0.060087) (4.875000,0.056652) (4.916667,0.053403) (4.958333,0.050331)
+(5.000000,0.047426) (5.041667,0.044681) (5.083333,0.042088) (5.125000,0.039639)
+(5.166667,0.037327) (5.208333,0.035145) (5.250000,0.033086) (5.291667,0.031144)
+(5.333333,0.029312) (5.375000,0.027585) (5.416667,0.025957) (5.458333,0.024423)
+(5.500000,0.022977) (5.541667,0.021615) (5.583333,0.020332) (5.625000,0.019124)
+(5.666667,0.017986) (5.708333,0.016915) (5.750000,0.015906) (5.791667,0.014957)
+(5.833333,0.014064) (5.875000,0.013223) (5.916667,0.012432) (5.958333,0.011687)
+(6.000000,0.010987)
+};
+\draw[navy,line width=.95pt,dashed] plot coordinates {
+(0.000000,0.999877) (0.041667,0.999860) (0.083333,0.999842) (0.125000,0.999820)
+(0.166667,0.999797) (0.208333,0.999769) (0.250000,0.999739) (0.291667,0.999704)
+(0.333333,0.999665) (0.375000,0.999620) (0.416667,0.999569) (0.458333,0.999512)
+(0.500000,0.999447) (0.541667,0.999374) (0.583333,0.999290) (0.625000,0.999196)
+(0.666667,0.999089) (0.708333,0.998968) (0.750000,0.998830) (0.791667,0.998675)
+(0.833333,0.998499) (0.875000,0.998299) (0.916667,0.998073) (0.958333,0.997817)
+(1.000000,0.997527) (1.041667,0.997199) (1.083333,0.996827) (1.125000,0.996406)
+(1.166667,0.995930) (1.208333,0.995390) (1.250000,0.994780) (1.291667,0.994089)
+(1.333333,0.993307) (1.375000,0.992423) (1.416667,0.991423) (1.458333,0.990292)
+(1.500000,0.989013) (1.541667,0.987568) (1.583333,0.985936) (1.625000,0.984094)
+(1.666667,0.982014) (1.708333,0.979668) (1.750000,0.977023) (1.791667,0.974043)
+(1.833333,0.970688) (1.875000,0.966914) (1.916667,0.962673) (1.958333,0.957912)
+(2.000000,0.952574) (2.041667,0.946597) (2.083333,0.939913) (2.125000,0.932453)
+(2.166667,0.924142) (2.208333,0.914901) (2.250000,0.904651) (2.291667,0.893309)
+(2.333333,0.880797) (2.375000,0.867036) (2.416667,0.851953) (2.458333,0.835484)
+(2.500000,0.817574) (2.541667,0.798187) (2.583333,0.777300) (2.625000,0.754915)
+(2.666667,0.731059) (2.708333,0.705785) (2.750000,0.679179) (2.791667,0.651355)
+(2.833333,0.622459) (2.875000,0.592667) (2.916667,0.562177) (2.958333,0.531209)
+(3.000000,0.500000) (3.041667,0.468791) (3.083333,0.437823) (3.125000,0.407333)
+(3.166667,0.377541) (3.208333,0.348645) (3.250000,0.320821) (3.291667,0.294215)
+(3.333333,0.268941) (3.375000,0.245085) (3.416667,0.222700) (3.458333,0.201813)
+(3.500000,0.182426) (3.541667,0.164516) (3.583333,0.148047) (3.625000,0.132964)
+(3.666667,0.119203) (3.708333,0.106691) (3.750000,0.095349) (3.791667,0.085099)
+(3.833333,0.075858) (3.875000,0.067547) (3.916667,0.060087) (3.958333,0.053403)
+(4.000000,0.047426) (4.041667,0.042088) (4.083333,0.037327) (4.125000,0.033086)
+(4.166667,0.029312) (4.208333,0.025957) (4.250000,0.022977) (4.291667,0.020332)
+(4.333333,0.017986) (4.375000,0.015906) (4.416667,0.014064) (4.458333,0.012432)
+(4.500000,0.010987) (4.541667,0.009708) (4.583333,0.008577) (4.625000,0.007577)
+(4.666667,0.006693) (4.708333,0.005911) (4.750000,0.005220) (4.791667,0.004610)
+(4.833333,0.004070) (4.875000,0.003594) (4.916667,0.003173) (4.958333,0.002801)
+(5.000000,0.002473) (5.041667,0.002183) (5.083333,0.001927) (5.125000,0.001701)
+(5.166667,0.001501) (5.208333,0.001325) (5.250000,0.001170) (5.291667,0.001032)
+(5.333333,0.000911) (5.375000,0.000804) (5.416667,0.000710) (5.458333,0.000626)
+(5.500000,0.000553) (5.541667,0.000488) (5.583333,0.000431) (5.625000,0.000380)
+(5.666667,0.000335) (5.708333,0.000296) (5.750000,0.000261) (5.791667,0.000231)
+(5.833333,0.000203) (5.875000,0.000180) (5.916667,0.000158) (5.958333,0.000140)
+(6.000000,0.000123)
+};
+\node[teal] at (4.8,.67) {$\tau\ge C$};
+\node[navy] at (1.26,.36) {$\tau=C/4$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+{\small\color{navy}The left panel shows the second term after division by $C$. The right panel shows the limiting proportion of primes near $y$ dividing a typical qualifying modulus. The transition steepens as the size allowance $\tau$ decreases.}
+
+\lead{Other orders.} Every integer order $r\ge2$ has analogous laws. For any finite list of distinct orders the limiting distribution has a smooth density throughout the positive orthant. Its one-dimensional marginals have very different behavior at their two ends.
+\newpage
+\pdfbookmark[1]{1. Moments of square residues}{bmm.2}
+\heading{1\quad Moments of square residues}
+We start with the higher powers of the normalized remainders in [1, Task 5] and [2, Task 4]. The question concerns all $N$ square residues with multiplicity, including zero. The appropriate coordinates for the answer are the Bernoulli polynomials, with $B_1(x)=x-1/2$. Put
+\[
+ M_r(N)=\sum_{0\le k<N}B_r\big(\fr{k^2/N}\big),\qquad M_0(N)=N.
+\]
+For each integer $j\ge1$, the ordinary power sum is exactly
+\begin{equation}
+ \sum_{k=0}^{N-1}\fr{k^2/N}^{\,j}
+       =\frac{1}{j+1}\sum_{r=0}^j\binom{j+1}r M_r(N).        \label{bm:power}
+\end{equation}
+Indeed $B_{j+1}(x+1)-B_{j+1}(x)=(j+1)x^j$ and the translation law give this triangular change of coordinates.
+
+For $r\ge2$ write
+\[
+ a=r-\tfrac12,\quad s=(-1)^r,\quad
+ \kappa_r=(-1)^{\fl{r/2}+1}\frac{2r!}{(2\pi)^r},\quad
+ F_r(N)=\frac{M_r(N)}{\kappa_r\sqrt N}.
+\]
+For any nonzero discriminant $D\equiv0,1\bmod4$ let $\chi_D(m)=(D/m)$ be the Kronecker character. We include the character of conductor one and imprimitive characters.
+
+\lead{Theorem 1.} For every integer $N\ge1$ and every integer $r\ge2$,
+\begin{equation}
+ \boxed{\displaystyle F_r(N)=
+       \sum_{\substack{tc=N\\ sc\equiv0,1\ (4)}}t^{-a}L(r,\chi_{sc}).}
+                                                               \label{bm:L}
+\end{equation}
+In particular, $0\le F_r(N)<\zeta(a)$, with sharp upper endpoint. For even $r$ the lower inequality is strict. For odd $r$ equality at zero occurs precisely when $4\nmid N$ and every odd prime dividing $N$ is $1\bmod4$.
+
+The exact identity is a consequence of classical Fourier and Gauss sum formulas. Our focus is the dependence of all these sums on a common modulus, the sharp uniform range and the distribution of their extremes.
+\newpage
+\heading{Two components of a complete Gauss sum}
+Put $e(x)=\exp(2\pi\ii x)$ and let $C_r$ denote the real part for even $r$, the imaginary part for odd $r$. Write
+\[
+   G_N(h)=\sum_{k\bmod N}e(hk^2/N),\qquad
+   g_h(N)=\frac{C_r(G_N(h))}{\sqrt{hN}}\quad(h\ge1).
+\]
+The dependence of $g_h$ on the parity of $r$ is understood. The absolutely convergent Fourier expansion [3] of $B_r$, with the terms $h$ and $-h$ paired, gives
+\begin{equation}
+                  F_r(N)=\sum_{h\ge1} h^{-a} g_h(N).          \label{bm:fourier}
+\end{equation}
+
+\lead{The Gauss factors.} Write $d=(h,N)$, $c=N/d$ and $u=h/d$. Splitting $k$ into lifts modulo $c$ gives $G_N(h)=dG_c(u)$. The classical evaluation for $(c,u)=1$ reads
+\begin{equation}
+ \frac{G_c(u)}{\sqrt c}=
+  \begin{cases}
+    \chi_c(u)+\ii\chi_{-c}(u)&c\equiv0\bmod4,\\
+    \chi_c(u)&c\equiv1\bmod4,\\
+    0&c\equiv2\bmod4,\\
+    \ii\chi_{-c}(u)&c\equiv3\bmod4.
+  \end{cases}                                               \label{bm:gauss}
+\end{equation}
+For odd $c$ this is the usual evaluation [4, Lemma 3.4] followed by reciprocity. For $c\equiv2\bmod4$, shifting by $c/2$ reverses each summand. When $4\mid c$, reciprocity for Gauss sums [4, Lemma 3.2] gives $(1+\ii)G_u(-c/4)/\sqrt u$ on the right. Applying the odd formula with $u\equiv1,3\bmod4$ gives the two required components.
+
+Thus $g_h(N)$ equals $\chi_{sc}(u)/\sqrt u$ if $sc\equiv0,1\bmod4$ and zero otherwise. As $d$ ranges over the divisors of $N$, the possible $u$ are exactly the positive integers coprime to $c=N/d$. In \eqref{bm:fourier} their contribution is
+\[
+       d^{-a}\sum_{(u,c)=1}\frac{\chi_{sc}(u)}{u^r}
+              =d^{-a}L(r,\chi_{sc})
+\]
+for an eligible $c$. This proves \eqref{bm:L}, including $c=1$.
+\newpage
+\heading{The sign and the best uniform bound}
+\lead{Completion of Theorem 1.} Absolute convergence gives, for all $r\ge2$,
+\begin{equation}
+       0<\frac{\zeta(2r)}{\zeta(r)}
+         \le L(r,\chi_D)\le \zeta(r).                     \label{bm:euler}
+\end{equation}
+These inequalities follow by bounding each Euler factor separately. For even $r$ the divisor $c=1$ contributes. For odd $r$ one needs a multiple of four or a divisor congruent to three modulo four. The latter exists exactly when some prime divisor is three modulo four.
+
+Write $Z=\zeta(a)$ and $D_r(N)=Z-F_r(N)$. Despite the possible signs of the individual Gauss sums, each term in
+\begin{equation}
+ D_r(N)=\sum_{h\ge1} h^{-a}(1-g_h(N))                     \label{bm:defect}
+\end{equation}
+is nonnegative. Indeed \eqref{bm:gauss} gives
+\[
+       |g_h(N)|\le\sqrt{(N,h)/h},\qquad
+                    g_h(N)=1\quad\text{if }4h\mid N.
+\]
+Put $e_p=v_p(N)$ and $U_a(N)=\sum_p p^{-a(e_p+1)}$. We have
+\begin{equation}
+ (1-2^{-1/2})U_a(N)\le D_r(N)\le 2\cdot4^a Z U_a(N).       \label{bm:two}
+\end{equation}
+
+For the lower bound retain the distinct indices $h=p^{e_p+1}$. For the upper bound, $4h\nmid N$ forces $p^{e_p+1}\mid h$ for some odd $p$, or $2^{\max(e_2-1,0)}\mid h$. The sum of $h^{-a}$ on multiples of $m$ is $Zm^{-a}$. This proves both inequalities and strict positivity of $D_r(N)$.
+
+By dominated convergence, $U_a(N_j)\to0$ exactly when $v_p(N_j)\to\infty$ for each fixed prime $p$. This happens, for instance, at $N_j=j!$. Thus $Z$ is sharp and the same sequences approach the supremum for all fixed orders. \hfill$\square$
+
+In particular the absolute error of the unnormalized Bernoulli sum never reaches $|\kappa_r|\zeta(r-1/2)\sqrt N$, and no smaller coefficient works.
+\newpage
+\heading{A rational formula with conductors}
+The special values in \eqref{bm:L} can be evaluated without numerical $L$-functions. Write $D=df^2$ with $d$ a fundamental discriminant of sign $s$, allowing $d=1$, and $f>0$. Put
+\[
+ A_r(d)=\sum_{j=1}^{|d|}\chi_d(j)B_r(j/|d|),\qquad
+ W_r(D)= f A_r(d)\prod_{p\mid f}(1-\chi_d(p)p^{-r}).
+\]
+For $r\ge2$ we have the exact rational identity
+\begin{equation}
+ M_r(N)=\sum_{\substack{tc=N\\sc\equiv0,1\ (4)}}
+                           t^{1-r}W_r(sc).                 \label{bm:rational}
+\end{equation}
+Thus the primitive special values used here are the generalized Bernoulli numbers $|d|^{r-1}A_r(d)$, equivalently $-rL(1-r,\chi_d)$ by splitting the Dirichlet series into residue classes and using [5].
+
+\lead{Proof.} The primitive character sum satisfies
+\[
+ \sum_{j=1}^{|d|}\chi_d(j)e(hj/|d|)=
+      \chi_d(h)\begin{cases}\sqrt d&d>0,\\
+                              \ii\sqrt{|d|}&d<0 .
+                    \end{cases}
+\]
+For clarity, factor $d$ into coprime prime discriminants. At an odd prime $p$ the symbol for $(-1)^{(p-1)/2}p$ is the Legendre symbol modulo $p$. The sum follows from counting square roots and \eqref{bm:gauss}. The three even prime discriminants $-4,8,-8$ give the displayed values by summing the two or four odd classes, including zero for even $h$. In combining two factors $d_1,d_2$, the Chinese remainder theorem introduces $\chi_{d_1}(|d_2|)\chi_{d_2}(|d_1|)$. By reciprocity this is $-1$ exactly when both are negative, as required for the product of the two imaginary factors. The case $d=1$ is immediate.
+
+Now [3] gives $A_r(d)=\kappa_r\sqrt{|d|}L(r,\chi_d)$. Removing Euler factors at the primes of $f$ gives $W_r(D)=\kappa_r\sqrt{|D|}L(r,\chi_D)$. Multiplying \eqref{bm:L} by $\kappa_r\sqrt N$ proves \eqref{bm:rational}. \hfill$\square$
+\newpage
+\heading{First moments and the endpoint at zero}
+The transformation \eqref{bm:power} also requires $M_1$. The Fourier series of $B_1$ takes the midpoint value zero at the integers. In our convention $B_1(0)=-1/2$. There are exactly
+\[
+   \sq(N)=\prod_{p^e\parallel N}p^{\fl{e/2}}
+\]
+zero residues since $N\mid k^2$ is equivalent to $N/\sq(N)\mid k$. The first moment therefore satisfies
+\begin{equation}
+ M_1(N)=-\frac{\sq(N)}2-
+   \sum_{\substack{c\mid N\\c\equiv0,3\ (4)}}h^*(-c),
+ \qquad h^*(D)=2h(D)/w(D).                                 \label{bm:first}
+\end{equation}
+Here $h$ counts proper primitive form classes and $w$ counts units of the order. Formula \eqref{bm:first} is Sil's complete-residue identity [6].
+
+One can see the link with \eqref{bm:rational} directly. Apply the symmetric Fourier partial sums of $B_1$ at the finitely many grid points. For each of the finitely many divisors $c$ the resulting character is odd and nonprincipal whenever it occurs. Its partial sums are bounded, so its series at one converges. The same grouping as on page 3 gives
+\[
+    M_1(N)+\frac{\sq(N)}2
+       =-\frac1\pi\sum_{\substack{c\mid N\\c\equiv0,3\ (4)}}
+                       \sqrt c\, L(1,\chi_{-c}).
+\]
+Comparing with \eqref{bm:first} for all $N$ and applying M\"obius inversion identifies each $\sqrt c\,L(1,\chi_{-c})/\pi$ with $h^*(-c)$. The Fourier argument on page 5 likewise applies to $A_1(d)$ for $d<0$, since $\chi_d(|d|)=0$. Hence $W_1(-c)=-h^*(-c)$. This proves the exact recipe used for all the raw powers on page 2.
+
+\lead{Where the higher orders differ.} The bounded sum of the Fourier majorants in \eqref{bm:defect} requires $a>1$. The arguments for a common finite supremum and the extreme-value laws below start at $r=2$. The first moment retains a separate square-divisibility term.
+\newpage
+\pdfbookmark[1]{2. A common probability space}{bmm.7}
+\heading{2\quad A common probability space}
+Choose $N$ uniformly from $1,\ldots,\fl X$. Each finite list of the variables $F_r(N)$ has a limiting distribution as $X\to\infty$. An explicit common model is the ring $\zh=\prod_p\mathbb Z_p$ with uniform probability measure, also called Haar probability. An element $z$ gives compatible residues modulo every positive integer. These are uniform, and residues at coprime moduli are independent.
+
+\lead{Theorem 2.} Fix distinct integers $r_1,\ldots,r_m\ge2$. The limiting distribution of $(F_{r_1},\ldots,F_{r_m})$ is absolutely continuous on $\RR^m$, and has a $C^\infty$ density on $(0,\infty)^m$. The same conclusions hold on any fixed arithmetic progression. Its model is Haar measure conditioned on that progression.
+
+For unrestricted moduli its individual means are
+\begin{equation}
+                 \E F_r=\frac{\zeta(a+1)\zeta(2a+1)}
+                                    {2\zeta(2a+2)}.         \label{bm:expect}
+\end{equation}
+For any fixed order the lower tail satisfies, as $x\downarrow0$,
+\begin{equation}
+ \Prob(F_r\le x)\sim \frac38\,C_{4,3}
+                         \sqrt{\frac{a}{\log(1/x)}},\qquad
+ C_{4,3}=\lim_{u\to\infty}\sqrt{\log u}
+          \prod_{\substack{p\le u\\p\equiv3\ (4)}}(1-1/p).   \label{bm:small}
+\end{equation}
+Thus the density need not be bounded at the boundary. The constants and tails here refer to the unrestricted law.
+
+\lead{Existence.} Gauss reciprocity [4, Lemma 3.2] gives for every $h,N\ge1$
+\begin{equation}
+      \frac{G_N(h)}{\sqrt{hN}}
+          =\frac{1+\ii}{2h}\sum_{j\bmod 2h} e(-Nj^2/(4h)).
+                                                                 \label{bm:dual}
+\end{equation}
+Each $g_h$ therefore has period dividing $4h$. The series \eqref{bm:fourier} converges uniformly on $\zh$. Truncate it, use uniform counting of finitely many residue classes, then remove the truncation. This proves weak convergence, also on any fixed progression.
+\newpage
+\heading{The mean and the small values}
+Averaging \eqref{bm:dual} over $N\bmod4h$ retains the $\sq(h)$ values of $j\bmod2h$ with $4h\mid j^2$. Indeed there are $\sq(4h)=2\sq(h)$ solutions modulo $4h$ and the condition has period $2h$. Thus
+\[
+       \E F_r=\frac12\sum_{h\ge1}\frac{\sq(h)}{h^{a+1}}.
+\]
+At a prime $p$, the generating series of $p^{\fl{e/2}}$ is $(1+x)/(1-px^2)$. This proves \eqref{bm:expect}.
+
+For $z\in\zh$ write $t\mid z$ when $z\equiv0\bmod t$. The quotient $z/t$ is then unique in $\zh$. The model admits an absolutely convergent form
+\begin{equation}
+      F_r(z)=\sum_{\substack{t\mid z\\ sz/t\equiv0,1\ (4)}}
+                          t^{-a}L(r,\chi_{sz/t}).            \label{bm:haar}
+\end{equation}
+For a profinite numerator $D$, the symbol $(D/u)$ is read modulo $4u$. Each entry is locally constant for fixed $t,u$, including the test $t\mid z$. Uniform convergence of the two sums and density of the positive integers extend \eqref{bm:L}. Each Euler product still satisfies \eqref{bm:euler}.
+
+\lead{The exceptional 2-adic cases.} Write $z=2^b m$ with $m$ odd, ignoring the null set $z_2=0$. For $b\ge2$ the term $t=1$ works in \eqref{bm:haar}. For $b=0,1$ and $m\equiv s\bmod4$ the term $t=2^b$ works. In each case this gives a fixed positive lower bound for $F_r$.
+
+It remains to consider $b=0,1$ and $m\equiv-s\bmod4$. This event has probability $3/8$, independently of the odd prime components. Each eligible $t$ then equals $2^b d$ for an odd $d\equiv3\bmod4$ dividing $m$. Such $d$ contains a prime $p\equiv3\bmod4$, and any such prime dividing $m$ can itself serve as $d$.
+\newpage
+\heading{From rare divisors to a joint density}
+Let $\mathcal P$ denote the primes congruent to three modulo four. In the exceptional cases on page 8, \eqref{bm:euler} gives positive constants $c_1,c_2$ depending only on $r$ such that
+\begin{equation}
+ c_1 p^{-a}\le F_r(z)\le
+           c_2\sum_{\substack{q\mid z\\ q\in\mathcal P}}q^{-a}
+ \qquad(p\in\mathcal P,\ p\mid z).                         \label{bm:low}
+\end{equation}
+For the upper inequality, sum $t^{-a}$ over multiples of each possible $q$. It holds also for the empty set, with value zero.
+
+Take $Y=x^{-1/a}$. The event $F_r\le x$ excludes every $p\in\mathcal P$ below $c_1^{1/a}Y$ from the divisors of $z$. Conversely, conditional on excluding all such primes through $Y$, the expected right side in \eqref{bm:low} is
+\[
+          \ll_r\sum_{p>Y}p^{-1-a}\ll_r \frac{x}{\log Y}
+\]
+by independence and the prime number theorem. Markov's inequality gives $F_r\le x$ with conditional probability $1-O_r(1/\log Y)$. Applying the Mertens product theorem in the progression $3\bmod4$ [7] to both cutoffs proves \eqref{bm:small}. In particular $\Prob(F_r=0)=0$.
+
+\lead{Conditioning for the density.} For each $r_j$ fix the least eligible $t_j$ in \eqref{bm:haar}. Almost surely it exists. Each fixed tuple of positive probability is determined as an event by finitely many congruences. We may also condition on a fixed progression of positive probability. The zero sets still have measure zero.
+
+We prove rapid decay of the characteristic function for each such conditional law. These countably many laws give an absolutely continuous mixture. On a compact subset of the positive orthant only finitely many terms can contribute, because
+\[
+       F_{r_j}\le\zeta(r_j)\sum_{t\ge t_j}t^{-(r_j-1/2)} .
+\]
+A locally finite mixture of smooth densities is smooth there.
+\newpage
+\heading{Independent signs shared by all orders}
+Use the convention $\E\exp(\ii\xi\cdot F)$ for the characteristic function of $F=(F_{r_j})_{j=1}^m$. For $\xi\in\RR^m$ put
+\[
+       P=\max_j|\xi_j|^{1/r_j},\qquad v_j=\xi_j/P^{r_j}.
+\]
+We consider $P\to\infty$, so $\|v\|_\infty=1$. Constants below may depend on the fixed tuple, orders and progression.
+
+\lead{Euler factors at free primes.} Fix a finite set $\mathcal S$ of large odd primes not dividing $z$. Conditional on all valuations, the 2-adic component and all local data away from $\mathcal S$, the signs $X_p=(z/p)$ for $p\in\mathcal S$ are independent and uniform on $\{-1,1\}$. We use primes outside the fixed congruence moduli. The set may be chosen using only valuations, by first making those valuations known. No unit at a selected prime is then revealed.
+
+Every eligible $t$ is coprime to $\prod_{p\in\mathcal S}p$. Writing $a_j=r_j-1/2$ and $s_j=(-1)^{r_j}$, expansion of the Euler factors gives
+\begin{equation}
+ F_{r_j}=\sum_{t\ {\rm eligible}} w_{j,t}
+   \prod_{p\in\mathcal S}
+      \left(1+X_p\left(\frac{s_jt}p\right)p^{-r_j}\right).  \label{bm:expand}
+\end{equation}
+Indeed the Legendre symbol of $t^{-1}$ equals that of $t$. The weights are $t^{-a_j}$ times the Euler product outside $\mathcal S$, divided by $\prod_{p\in\mathcal S}(1-p^{-2r_j})$. These weights are fixed under the conditioning. In particular
+\[
+ \frac{\zeta(2r_j)}{\zeta(r_j)}t^{-a_j}
+       \le w_{j,t}\le \zeta(r_j)\zeta(2r_j)t^{-a_j}.
+\]
+It follows that $C_j=\sum_t w_{j,t}$ lies in a fixed compact interval $[c_j,B_j]\subset(0,\infty)$. For the lower bound use the single term $t=t_j$. These estimates hold for every choice of the selected primes.
+\newpage
+\heading{Preventing cancellation between coordinates}
+Choose $A$ sufficiently large that $\sum_j B_j A^{-r_j}<1$. There are disjoint closed subintervals $J_1,\ldots,J_m$ of $(A,2A)$, each of positive length, and a constant $\eta>0$ with the following property. For every allowed vector $(C_j)$ and every $\|v\|_\infty=1$, the function
+\[
+                   q(x)=\sum_{j=1}^m v_j C_j x^{-r_j}
+\]
+satisfies $|q(x)|\ge 2\eta$ throughout at least one $J_i$.
+
+Indeed, at any $m$ distinct positive points the evaluation matrix of the powers $x^{-r_j}$ is nonsingular. A nonzero combination has at most $m-1$ positive roots by Descartes' rule of signs applied in $1/x$. Compactness gives a uniform positive lower bound on the largest absolute evaluation. The derivatives are uniformly bounded on $[A,2A]$, so sufficiently small intervals around the chosen points work.
+
+\lead{Choosing primes.} Choose an integer $K>\max t_j$ so large that
+\[
+   2\sum_j A^{-r_j}\zeta(r_j)\zeta(2r_j)
+                   \sum_{t>K}t^{-a_j}<\min(\eta,1/10).
+\]
+In each dilate $P J_i$ choose $2l$ primes congruent to one modulo $8K!$, where $l=\lceil B\log P\rceil$ for a fixed constant $B>0$. They exist for all sufficiently large $P$ by the prime number theorem in a fixed progression [8]. For each interval, the probability that fewer than $l$ are units of $z$ is at most $4^l(AP)^{-l}$. This bound holds after the fixed initial conditioning because the chosen primes avoid its moduli.
+
+Outside this exceptional event, take $l$ unit primes per interval, using their valuations alone. For these primes $(s_jt/p)=1$ for all $t\le K$, by reciprocity. Hence the coefficient of $X_p$ in $\xi\cdot F$ differs from $q(p/P)$ by at most $\min(\eta,1/10)$. At least $l$ coefficients have absolute value between $\eta$ and $1.1$. The absolute value of their cosine is bounded by a constant $\rho<1$.
+\newpage
+\heading{Fourier decay after conditioning}
+The products in \eqref{bm:expand} contain interactions among the selected signs. Write the phase $\xi\cdot F$ as a constant, a linear form and a polynomial $R$ of degrees at least two. For each $k\ge2$, the sum of the absolute values of its coefficients at degree $k$ is bounded by
+\[
+              \sum_j B_j P^{r_j}\binom{ml}k(AP)^{-kr_j}.
+\]
+In particular the full coefficient norm of $R$ is $O(l^2/P^2)$. For fixed $J\ge2$, discarding degrees above $J$ costs $O_J(l^{J+1}P^{-2J})$ in that norm, by summing the binomial tail. Write $R_J$ for the retained polynomial.
+
+Replace $\exp(\ii R_J)$ by the first $J+1$ terms of its Taylor series. The uniform error on the sign cube is $O_J((l^2/P^2)^{J+1})$. The resulting polynomial has degree at most $J^2$ and bounded coefficient norm, by submultiplicativity of that norm. In averaging any one of its monomials times the exponential of the linear form, independence leaves at least $l-J^2$ of the controlled cosine factors from page 11. The other factors have modulus at most one.
+
+After removing the additional conditioning, the characteristic function is therefore bounded in modulus by a constant times
+\[
+      m4^l(AP)^{-l}+\rho^{\,l-J^2}
+       +l^{J+1}P^{-2J}+(l^2/P^2)^{J+1}.
+\]
+For any desired power $P^{-M}$ first choose $2J>M$, then take $B$ sufficiently large in $l=\lceil B\log P\rceil$. Since $\|\xi\|_\infty\le P^{\max_j r_j}$, this yields arbitrary polynomial decay in the ordinary frequency norm.
+
+The characteristic function and all its polynomial multiples are integrable. Fourier inversion for finite measures [10] gives a density, and differentiation of the absolutely convergent inversion integral gives continuous derivatives of every order. The locally finite mixture on page 9 concludes the proof of Theorem 2. \hfill$\square$
+
+Distinct orders are essential. Repeating a coordinate would give a measure supported on a diagonal.
+\newpage
+\pdfbookmark[1]{3. How close can a modulus come?}{bmm.13}
+\heading{3\quad How close can a modulus come?}
+Fix $r\ge2$ throughout the remaining sections. Write $a=r-1/2$, $Z=\zeta(a)$ and $D=D_r$. For $y>1$ use the decreasing function
+\begin{equation}
+ I(y)=\int_y^\infty\frac{\dd t}{t^a\log t}
+       \sim\frac{y^{1-a}}{(a-1)\log y}.                     \label{bm:I}
+\end{equation}
+All logarithms are natural. We use the classical prime number theorem with error $O_A(x/\log^A x)$ for every fixed $A>0$, also in fixed reduced progressions [8]. With $\theta(x)=\sum_{p\le x}\log p$ and $\psi(x)=\sum_{p^j\le x}\log p$ for $j\ge1$, this gives
+\begin{equation}
+ \theta(x),\ \psi(x)=x+O_A(x/\log^A x),\quad
+ T(x):=\sum_{p>x}p^{-a}=I(x)+O_{A,a}(x^{1-a}/\log^A x).
+                                                               \label{bm:pnt}
+\end{equation}
+The error estimate for $T$ follows by partial summation. In particular \eqref{bm:pnt} controls intervals of length of order $x/\log x$.
+
+\lead{Theorem 3.} For every $A>0$ we have
+\begin{equation}
+   \min_{1\le N\le X}D(N)
+     =Z I(\log X)\left(1+O_{A,a}((\log\log X)^{-A})\right).
+                                                               \label{bm:extreme}
+\end{equation}
+There is a necessary stability condition. Suppose $N=N(X)\le X$ and $D(N)\sim Z I(y)$ with $y=\log X$. Then
+\[
+  \sum_{\substack{p\le y\\p\nmid N}}\log p+
+  \sum_{\substack{p>y\\p\mid N}}\log p+
+  \log\frac{N}{\operatorname{rad}(N)}=o(y).
+\]
+Here $\operatorname{rad}(N)$ is the product of the distinct prime divisors of $N$. This condition by itself does not suffice. Losing the factor two costs only $\log 2$ in the first sum but forces a fixed positive deficit by \eqref{bm:two}.
+\newpage
+\heading{The cost of omitting a prime}
+For a cutoff $z>1$ and a positive integer $N$, put
+\[
+ W_z(N)=\sum_{\substack{p>z\\p\nmid N}}p^{-a},\qquad
+ Q_z=4\lcm(1,\ldots,\fl z).
+\]
+The same definitions apply to a profinite $N$. We distinguish the cutoff $z$ from the random element, denoted by $N$ in the remaining sections. For all $N$ we have
+\begin{equation}
+ \frac{D(N)}{Z}\ge
+        (1-O_a(z^{-1/2}+z^{1-a})) W_z(N).                  \label{bm:miss}
+\end{equation}
+Conversely, whenever $Q_z\mid N$,
+\begin{equation}
+ \frac{D(N)}{Z}\le(1+z^{-1/2})W_z(N)+O_a(z^{1/2-a}).        \label{bm:install}
+\end{equation}
+
+\lead{Proof.} On the multiples $h$ of any prime $p>z$ absent from $N$, the Gauss bound gives $|g_h(N)|\le p^{-1/2}$. The $h^{-a}$-weight of the union of all these multiples, divided by $Z$, is exactly
+\[
+  1-\prod_{\substack{p>z\\p\nmid N}}(1-p^{-a})
+       =W_z(N)+O(W_z(N)^2).
+\]
+This proves \eqref{bm:miss} since $W_z\ll_a z^{1-a}$. It also accounts for the first term of \eqref{bm:install}.
+
+Under the extra divisibility condition, any remaining $h$ with $4h\nmid N$ must either contain $p^{1+\fl{\log z/\log p}}$ for some $p\le z$ or contain $p^2$ for some $p>z$. Their normalized total weight is at most
+\[
+   \sum_{p\le\sqrt z} z^{-a}+\sum_{p>\sqrt z}p^{-2a}
+                      \ll_a z^{1/2-a}.
+\]
+Use $1-g_h\le2$ on these terms. This proves \eqref{bm:install}. All arguments extend to $\zh$ by the local divisibility tests or continuity. \hfill$\square$
+
+The local bound \eqref{bm:two} alone could lose a constant in the extreme-value estimate. Counting the union of the missing multiples gives the leading coefficient one in both comparisons.
+\newpage
+\heading{A sharp minimum and a necessary condition}
+\lead{Proof of Theorem 3.} Set $y=\log X$, $L=\log y$ and
+\[
+       \beta=1-\frac1{4a},\qquad z=y^\beta,\qquad w=I(y).
+\]
+Then $\log Q_z=\log4+\psi(z)=O(z)$, and
+\begin{equation}
+     z^{1/2-a}/w\ll_a L y^{-1/4-1/(8a)}.                    \label{bm:smallcost}
+\end{equation}
+These power savings dominate any fixed power of $1/L$ in the relative estimates below.
+
+Allow the entire budget $y$ for $\sum_{p\mid N,\,p>z}\log p$. The maximum weight $\sum_{p\mid N,\,p>z}p^{-a}$ comes from the longest affordable initial segment of primes above $z$. Replacing a larger prime by a smaller one both saves cost and gains weight. By \eqref{bm:pnt}, the cost up to $y(1\pm L^{-A-1})$ brackets $y$ for large $y$. Thus $W_z\ge T(y(1+L^{-A-1}))$ and \eqref{bm:miss} gives the required lower bound.
+
+Conversely take $m=y(1-L^{-A-1})$. Then $Q_m\le X$ by \eqref{bm:pnt}, and \eqref{bm:install} at $m$ gives the matching upper bound since $T(m)=w(1+O_{a,A}(L^{-A}))$.
+
+\lead{Stability.} Write $U=\{z<p\le y\}$, $V=\{p>z:p\mid N\}$, $q(S)=\sum_{p\in S}\log p$ and $\rho=y^{-a}/L$. Under the near-equality hypothesis, \eqref{bm:miss} implies
+\begin{align*}
+ o(w)\ \ge\ W_z-T(y)
+   &=\sum_{U\setminus V}(p^{-a}-\rho\log p)
+     +\sum_{V\setminus U}(\rho\log p-p^{-a})\\
+   &\quad+\rho(q(U)-q(V)).
+\end{align*}
+The last term is at least $-o(w)$ since $q(U)\sim y$ and $q(V)\le y$. Both sums are nonnegative. Outside $[(1-\delta)y,(1+\delta)y]$ each summand is at least a positive multiple of $\rho\log p$ for fixed $0<\delta<1$. Inside, the total cost is at most $(2\delta+o(1))y$. Let $\delta\downarrow0$ and include the primes up to $z$ at cost $o(y)$. The radical now costs $y+o(y)$, leaving $o(y)$ for higher powers. \hfill$\square$
+\newpage
+\pdfbookmark[1]{4. A transition in the count}{bmm.16}
+\heading{4\quad A transition in the count}
+Take $y\to\infty$ and keep $L,z,w$ as above. Put
+\[
+       b=\frac{y}{L^2},\qquad C=\frac{\pi^2}{6a},\qquad
+       \mathcal A_y=\{D(N)\le Zw\}.
+\]
+Use either Haar probability on $\zh$ or the uniform distribution on the positive integers at most $X$, where
+\begin{equation}
+          (\log X-y)/b\ \longrightarrow\ \tau\in(0,\infty].
+                                                               \label{bm:budget}
+\end{equation}
+For Haar measure set $\tau=\infty$. The same results hold throughout with the strict inequality in $\mathcal A_y$.
+
+\lead{Theorem 4.} In these two models,
+\begin{equation}
+ \boxed{\displaystyle
+    \log\Prob(\mathcal A_y)=-y+b\Lambda(\tau)+o(b),\qquad
+    \Lambda(\tau)=
+     \begin{cases}
+       2\sqrt{C\tau}-\tau & 0<\tau<C,\\
+       C & C\le\tau\le\infty.
+     \end{cases}}                                             \label{bm:tail}
+\end{equation}
+For example, if $0<\tau<C$ the count of qualifying integers has logarithm $(2\sqrt{C\tau}+o(1))b$. The upper bound on $N$ changes the second term even though $\log X/y\to1$ on both sides of $C$ for every fixed finite $\tau$.
+
+\lead{Scale.} In Haar measure, or for the natural density at a fixed threshold followed by its limit, this gives
+\[
+ \log\Prob\{D(N)\le\eps\}\sim
+       -\left(\frac{Z}{\eps\log(1/\eps)}\right)^{1/(a-1)}
+           \qquad(\eps\downarrow0).
+\]
+Indeed Theorem 2 gives convergence at every fixed threshold because the limiting law has no atoms. Set $\eps=ZI(y)$ and apply \eqref{bm:I}. To retain the second term one must use a sufficiently accurate inverse. The leading equivalent alone does not give that precision.
+
+The constant arises from summing over many patterns of prime divisibility. A related transition integral occurs in Weingartner's estimates for large values of $n/\varphi(n)$ and $\sigma(n)/n$ [9]. Here the reduction from quadratic sums and the upper limit on the size of a modulus both matter.
+\newpage
+\heading{The prime divisors of a typical exception}
+Put $B_p=\one_{\{p\mid N\}}$, $t_p=L(p/y-1)$ and
+\[
+        \mu_y=\frac1b\sum_p B_p\delta_{t_p},\qquad
+        H(t)=\one_{\{t\le0\}},\qquad
+        \lambda_c(t)=\frac1{1+\exp(cat)} .
+\]
+Write $\langle f,\mu\rangle=\int f\,\dd\mu$. We use real continuous functions of compact support on $\RR$, denoted by $C_c(\RR)$.
+
+\lead{Theorem 5.} Conditional on $\mathcal A_y$, the measures $\mu_y$ converge in probability, against each such test function, to
+\begin{equation}
+      \lambda_{c_*}(t)\,\dd t,\qquad
+      c_*=\max\{1,\sqrt{C/\tau}\},\quad C/\infty=0.           \label{bm:logistic}
+\end{equation}
+The probability of a deviation exceeding any fixed positive tolerance is exponentially small in $b$. For a fixed bounded interval $J$ of positive length the proportion of primes with $t_p\in J$ dividing $N$ therefore tends in probability to
+\[
+                    \frac1{|J|}\int_J \lambda_{c_*}(t)\,\dd t.
+\]
+Indeed the prime number theorem implies
+\begin{equation}
+             \frac1b\sum_p\delta_{t_p}\ \longrightarrow\ \dd t
+             \quad\text{against all } f\in C_c(\RR).         \label{bm:grid}
+\end{equation}
+For each fixed interval, \eqref{bm:pnt} counts the primes in a range of length $y|J|/L$ near $y$, with error $o(b)$. Approximation then gives \eqref{bm:grid}. This deterministic bound on the mass also permits passage from continuous functions to intervals.
+
+\lead{Interpretation.} For unrestricted size the slope at $t=0$ is $-a/4$. If the permitted excess of $\log X$ over $y$ is only $(C/4+o(1))b$, the slope doubles in magnitude. Theorem 5 concerns averages over many primes. It does not assert an asymptotic probability for any one prime.
+\newpage
+\pdfbookmark[1]{Weighted counts}{bmm.18}
+\heading{A weighted count and its two parameters}
+For $f\in C_c(\RR)$, $c\ge1$ and $v\in\RR$, put
+\begin{align}
+ \Phi_{f,c}(v)&=\int_\RR\big[\log(1+\exp(f(t)+v-cat))
+                                  -(v-cat)H(t)\big]\dd t,   \label{bm:phi}\\
+ \Lambda_f(\tau)&=\min_{c\ge1,\,v\in\RR}
+                          \big\{(c-1)\tau+\Phi_{f,c}(v)\big\}.
+                                                              \label{bm:Lambda}
+\end{align}
+For $\tau=\infty$ use only $c=1$, with penalty zero. Both tails of the integrand in \eqref{bm:phi} decay exponentially.
+
+\lead{Proposition 6.} In the models of Theorem 4,
+\begin{equation}
+   \log\E\!\left[\one_{\mathcal A_y}
+              \exp\big(b\langle f,\mu_y\rangle\big)\right]
+                   =-y+b\Lambda_f(\tau)+o(b).                \label{bm:Laplace}
+\end{equation}
+Here $v$ adjusts the total number of primes close to $y$. The parameter $c$ enforces the cost of their product when a size limit is present.
+
+\lead{Balance.} Write $g_{c,v}(t)=(1+\exp(cat-v-f(t)))^{-1}$. The derivative $\partial_v\Phi$ is $\int(g_{c,v}-H)$, and $\partial_v^2\Phi$ is $\int g_{c,v}(1-g_{c,v})>0$. Differentiation under the integral on compact parameter ranges follows by exponential domination. For $f=0$ we obtain
+\begin{equation}
+     \Phi_{0,c}(v)=\frac Cc+\frac{v^2}{2ac}.                 \label{bm:base}
+\end{equation}
+Indeed the first derivative is $v/(ac)$ by translation of the logistic curve and symmetry. The value at zero follows by integrating the power series for $\log(1+e^{-u})$, whose terms have summable absolute integrals,
+\[
+       \frac{2}{ac}\int_0^\infty \log(1+e^{-u})\,\dd u
+             =\frac{2}{ac}\sum_{j\ge1}\frac{(-1)^{j-1}}{j^2}
+             =\frac Cc .
+\]
+Comparing with $f=0$ at $v\pm\|f\|_\infty$ shows there is a unique minimizing $v_c$ with $|v_c|\le\|f\|_\infty$. In particular $g_c=g_{c,v_c}$ satisfies $\int(g_c-H)=0$.
+\newpage
+\heading{How the size bound changes the answer}
+For $0\le g\le1$ define the nonnegative integral
+\[
+      \mathcal E(g)=a\int_\RR t\big(g(t)-H(t)\big)\dd t.
+\]
+The function $c\mapsto\Phi_{f,c}(v_c)$ has derivative $-E_c$, where $E_c=\mathcal E(g_c)$. This follows by differentiating the integral and using balance. The function $v_c$ is differentiable by the implicit function theorem.
+
+To verify strict monotonicity of $E_c$, put $h_c=g_c(1-g_c)$ and $\bar t_c=\int t h_c/\int h_c$. Differentiate the balance identity. This yields $v'_c=a\bar t_c$, hence
+\[
+              E'_c=-a^2\int_\RR(t-\bar t_c)^2h_c(t)\,\dd t<0.
+\]
+Also $0<E_c\ll_f c^{-2}$ since $|g_c-H|\le\exp(2\|f\|_\infty-ca|t|)$ away from zero. Thus for finite $\tau>0$ the unique minimizing $c$ in \eqref{bm:Lambda} is one if $E_1\le\tau$, and otherwise solves $E_c=\tau$.
+
+\lead{The unweighted case.} When $f=0$, \eqref{bm:base} gives $v_c=0$, $E_c=C/c^2$ and the optimizer $c_*$ in \eqref{bm:logistic}. Minimizing $(c-1)\tau+C/c$ gives exactly $\Lambda_0(\tau)=\Lambda(\tau)$ of Theorem 4. Thus Proposition 6 implies that theorem.
+
+\lead{Dependence on the weights.} The map $\Lambda_f(\tau)$ is differentiable along every finite-dimensional family of test functions, with derivative in direction $u$ given by
+\begin{equation}
+                    \int_\RR u(t)g_c(t)\,\dd t              \label{bm:deriv}
+\end{equation}
+at the minimizing $c$. Indeed the minimizers vary continuously by uniqueness and local boundedness. For the latter use $|v_c|\le\|f\|_\infty$ and $\Phi_{f,c}(v)\ge-\int|f|$ in \eqref{bm:Lambda}. Evaluating the change first at the old minimizer and then at the new one bounds it from both sides by the same first variation. This includes $E_1=\tau$, where the optimizer first meets the constraint.
+\newpage
+\pdfbookmark[1]{5. Counting patterns of prime factors}{bmm.20}
+\heading{5\quad Counting patterns of prime factors}
+We prove Proposition 6. For a cutoff $U\ge2y$ set
+\[
+  W^{(U)}=T(U)+\sum_{z<p\le U}p^{-a}(1-B_p),\qquad
+  Q^{(U)}=\sum_{z<p\le U}B_p\log p,\quad
+  R=\sum_p f(t_p)B_p .
+\]
+The support in $R$ lies in $z<p\le 2y$ for large $y$. At $U=\infty$ use $W^{(\infty)}=W_z$ and only $c=1$, omitting the cost term below. Take $c\ge1$ fixed, $v$ in a fixed compact interval and
+\[
+    s=y^a(cL+v),\qquad
+    K_U=\log\E_{\rm Haar}
+          \exp\{ R-(c-1)Q^{(U)}-s W^{(U)}\}.
+\]
+Here $s$ is a positive real parameter for the rest of the proof. Haar measure makes the $B_p$ independent with probabilities $1/p$. Thus
+\begin{equation}
+ K_U=-sT(U)+\sum_{z<p\le U}
+    \log\big(p^{-c}\exp(f(t_p))+(1-1/p)\exp(-s/p^a)\big).
+                                                                 \label{bm:prod}
+\end{equation}
+We use $T(\infty)=0$. For $c=1$ the infinite product converges since the tail of the log sum is absolutely bounded by a constant times $s\sum p^{-a}$.
+
+\lead{The estimate needed.} Uniformly over the indicated $v$, we claim
+\begin{equation}
+          sw+K_U=-cy+b\Phi_{f,c}(v)+o(b)                    \label{bm:cumul}
+\end{equation}
+for $U=2y$, for $U=X$ when $\log X\sim y$, and for $U=\infty$ when $c=1$.
+
+To see the main term, subtract $-c\log p$ from each local log through $y$ and $-s/p^a$ thereafter. Including the deterministic tail, the part removed plus $sw$ is
+\[
+            -c(\theta(y)-\theta(z))+s(w-T(y))=-cy+o(b)
+\]
+by \eqref{bm:pnt}, since $s\ll y^a L$. It remains to sum the corrections.
+\newpage
+\heading{The primes that affect the second term}
+On $z<p\le 2y$ put $d_p=s/p^a-c\log p$ and $H_p=H(t_p)$. Replacing $1-1/p$ by one changes the total log sum by $O(\sum_{z<p\le2y}1/p)=O(1)$ by partial summation. The correction at $p$ then becomes
+\[
+              \log\big(1+\exp(f(t_p)+d_p)\big)-d_p H_p .
+\]
+For bounded $t_p$, expansion at $p=y$ gives $d_p=v-cat_p+o(1)$ uniformly. Consequently \eqref{bm:grid} gives precisely the integral in \eqref{bm:phi} on any fixed bounded interval after division by $b$.
+
+\lead{Uniform domination.} For $y/2\le p\le2y$ the derivative of $d_p$ as a function of $t_p$ is negative and bounded away from zero for large $y$. Also $d_y=v$ in the real-variable formula. Off a fixed interval the corrections are therefore $O(\exp(-\eta|t_p|))$ for some $\eta>0$. Each unit interval of $t_p$ contains $O(b)$ primes by \eqref{bm:pnt}. The argument still works with any fixed polynomial factor in $|t_p|$.
+
+For $z<p<y/2$ we have $d_p\gg_a L(y/p)^a$ for large $y$. The correction is $O(\exp(-d_p))$. Even multiplied by any fixed power of $L(y/p)^a$ these terms sum to $o(b)$, since there are at most $y$ terms and the exponential gives a power saving in $y$.
+
+\lead{Primes beyond $2y$.} Each correction is
+\[
+                \log(1-1/p+p^{-c}\exp(s/p^a)).
+\]
+The sum of absolute values is bounded by a constant times
+\[
+ \sum_{2y<p\le U}(p^{-1}-p^{-c})
+      +s\exp(s/(2y)^a)\sum_{n>2y}n^{-c-a}.
+\]
+The first term vanishes for $c=1$ and is $O(\log y)$ when $\log U\sim y$. The second is $y^{1-c+c/2^a+o(1)}=o(b)$. This proves \eqref{bm:cumul}, retaining the full tail when it is needed.
+\newpage
+\heading{Upper bounds with and without a size limit}
+By \eqref{bm:miss}, on $\mathcal A_y$ we have
+\[
+ W_z\le w/(1-\eta_y),\qquad
+ 0\le\eta_y\ll_a z^{-1/2}+z^{1-a},\qquad sw\eta_y=o(b).
+\]
+
+\lead{Finite $\tau$.} Take $U=X$. Then $W^{(X)}=W_z$ on the finite sample and $Q^{(X)}\le\log X$. Compare every pattern of divisibility on $z<p\le X$ with its Haar probability. If the product of selected primes is $P$, the probability of that pattern for integers is at most
+\[
+ \frac{\fl{\fl X/P}}{\fl X}\le \frac1P
+ \le \Prob_{\rm Haar}(\text{pattern})
+                  \prod_{z<p\le X}(1-1/p)^{-1}.
+\]
+The log of the last product is $O(\log y)$ by the prime number theorem and $\log X\sim y$. This comparison holds for arbitrary positive weights. In particular, using \eqref{bm:cumul},
+\begin{align*}
+ \log\E[\one_{\mathcal A_y}e^R]
+    &\le (c-1)\log X+sw+K_X+o(b)\\
+    &=-y+b\big((c-1)\tau+\Phi_{f,c}(v)\big)+o(b).
+\end{align*}
+Take the minimizing parameters. This comparison avoids any assumption of independence for a growing family of primes in a finite sample.
+
+\lead{Infinite $\tau$.} Set $c=1$. Haar probability gives the required upper bound directly with $K_\infty$. For integers one has
+\[
+  \exp(R-sW_z)=\exp(-sT(z))
+           \prod_{p>z}\big(1+(\exp(f(t_p)+s/p^a)-1)B_p\big).
+\]
+All the coefficients are nonnegative for large $y$, since $s/p^a\to\infty$ uniformly on the support of $f(t_p)$. Expand finite products, bound each joint divisibility probability by the reciprocal product and pass to the limit by monotone convergence. The expectation is at most $\exp K_\infty$. This works even when $\log X$ is arbitrarily large relative to $y$, and proves the remaining upper bound.
+\newpage
+\heading{Choosing patterns for the lower bound}
+Fix $c\ge1$ with $E_c<\tau$. Use the finite set of primes $z<p\le2y$. Mark $W^{(2y)},Q^{(2y)},K_{2y}$ by subscripts $*$, and multiply its Haar probability by
+\[
+              \exp\big(R-(c-1)Q_*-sW_*-K_*\big).
+\]
+This defines a probability $\wt\Prob$ depending on $v$. The indicators remain independent with success probabilities
+\[
+   \alpha_p=\frac1{1+(1-1/p)\exp(-f(t_p)-d_p)} .
+\]
+They approach $g_{c,v}(t_p)$ uniformly for bounded $t_p$. The same exponential bounds as on page 21 apply to $|\alpha_p-H_p|$ and to $\alpha_p(1-\alpha_p)$. For $p<y/2$ the small factor is $O(\exp(-d_p))$.
+
+In particular, uniformly for $v$ in compact sets,
+\begin{align}
+ \wt\E W_*&=w-by^{-a}
+            \left(\int_\RR (g_{c,v}-H)\,\dd t+o(1)\right),  \label{bm:meanW}\\
+ \widetilde{\Var}(W_*)&=O(by^{-2a}).                       \label{bm:varW}
+\end{align}
+Indeed $W_*=T(y)-\sum_{z<p\le2y}p^{-a}(B_p-H_p)$. Apply \eqref{bm:grid} with weight $(y/p)^a$ to the mean correction, and use \eqref{bm:pnt} for $T(y)-w$. The variance uses $(y/p)^{2a}\alpha_p(1-\alpha_p)$ in the same sum. The uniform bounds follow by first restricting to bounded $t_p$, then summing the tails.
+
+\lead{Centering.} The mean is continuous and strictly decreasing in $v$. As $wL^{-3}=o(by^{-a})$, the estimates at $v_c\pm\delta$ bracket $w(1-L^{-3})$ for each fixed $\delta>0$ and large $y$. Hence some $v_y\to v_c$ gives this mean exactly. Fix these parameters. Since $by^{-2a}=o(w^2L^{-6})$, Chebyshev's inequality gives, with probability tending to one,
+\begin{equation}
+            w(1-2L^{-3})\le W_*\le w(1-L^{-3}/2).           \label{bm:band}
+\end{equation}
+\newpage
+\heading{The cost of the selected primes}
+The precision of \eqref{bm:band} lets us evaluate $Q_*$ to order $b$, though its leading term has order $y$. Use the exact cancellation
+\begin{align*}
+ Q_*-\theta(y)+\theta(z)
+    &=\sum_{z<p\le2y}(B_p-H_p)
+                       \big(\log p-L(y/p)^a\big)\\
+    &\quad+Ly^a(T(y)-W_*).
+\end{align*}
+On \eqref{bm:band} the final term is $O(y/L^3)=o(b)$ by \eqref{bm:pnt}. For bounded $t_p$ the expression in parentheses is $at_p+o(1)$ uniformly. On $y/2\le p\le2y$ it is $O_a(|t_p|)$ by the mean value theorem, and for smaller primes it is $O_a(L(y/p)^a)$.
+
+The sum on the right therefore has tilted mean
+\[
+       b\left(a\int_\RR t(g_c(t)-H(t))\,\dd t+o(1)\right)
+                  =b(E_c+o(1)).
+\]
+Its variance is $O(b)$ by independence and the bounds on page 23 with the squared weight. Here $v_y\to v_c$ is used on every compact interval. Combining the estimates, there are sets $\mathcal G_y$ of patterns of tilted probability tending to one on which \eqref{bm:band} holds and, uniformly,
+\begin{equation}
+                         Q_*=y+b(E_c+o(1)).                  \label{bm:cost}
+\end{equation}
+For instance restrict the sum to within $b^{3/4}$ of its tilted mean.
+
+\lead{Returning to Haar probability.} On this set $sW_*=sw+o(b)$. Undoing the change of measure yields
+\begin{align}
+ \log\E_{\rm Haar}[\one_{\mathcal G_y} e^R]
+   &=K_*+sw+(c-1)(y+bE_c)+o(b) \notag\\
+   &=-y+b\big(\Phi_{f,c}(v_c)+(c-1)E_c\big)+o(b).           \label{bm:undo}
+\end{align}
+This calculation concerns only divisibility by primes in the indicated block. We still have to impose the conditions at small primes and check the count of actual integers.
+\newpage
+\heading{Realizing the patterns by integers}
+Impose $Q_z\mid N$, with $Q_z=4\lcm(1,\ldots,\fl z)$ as on page 14. For large $y$ this uses only primes up to $z$. On $\mathcal G_y$ we have $W_z\le W_*\le w(1-L^{-3}/2)$. Thus \eqref{bm:install} and \eqref{bm:smallcost} give $D(N)<Zw$ regardless of all untested primes. Under Haar measure the extra divisibility condition has probability $1/Q_z$, independently of the pattern, with $\log Q_z=O(z)=o(b)$.
+
+\lead{Counting in the finite interval.} Write $P=\exp Q_*$ for the product selected by a pattern in $\mathcal G_y$. By $E_c<\tau$, \eqref{bm:budget} and \eqref{bm:cost}, for some $\eta>0$ we have $M=X/(Q_zP)\ge\exp(\eta b)$ uniformly. Among the multiples of $Q_zP$, discard those divisible by any unselected prime in the block. At least
+\[
+      \fl M-\sum_{\substack{z<p\le 2y\\ B_p=0}}\fl{M/p}
+             \ \ge\ M\left(1-\sum_{z<p\le 2y}\frac1p\right)-1
+\]
+integers remain. Partial summation gives $\sum_{z<p\le2y}p^{-1}=\log(1/\beta)+o(1)<1$. Thus their probability is at least a fixed positive multiple of $1/(Q_zP)$. This dominates the same multiple of the Haar pattern probability divided by $Q_z$. The patterns are disjoint and $e^R$ is constant on each. Summing gives \eqref{bm:undo} as a lower bound up to $o(b)$ in the logarithm.
+
+Let $c$ approach the minimizer in \eqref{bm:Lambda} from above. If that minimizer is greater than one then $E_c\to\tau$. If it is one then $(c-1)E_c\to0$. Hence the lower bound matches the upper bound in every case. This proves Proposition 6 and Theorem 4. \hfill$\square$
+
+\lead{Theorem 5.} Under conditioning, the limiting log moment generating function divided by $b$ is $\Lambda_f(\tau)-\Lambda_0(\tau)$. Its derivative at zero along $f$ is $\int f\lambda_{c_*}$ by \eqref{bm:deriv}. Apply exponential Markov bounds with sufficiently small positive and negative multiples of $f$ to obtain the asserted exponential concentration. \hfill$\square$
+\newpage
+\pdfbookmark[1]{6. The probability of a different profile}{bmm.26}
+\heading{6\quad The probability of a different profile}
+Use the space of locally finite positive measures on $\RR$ with the vague topology. A neighborhood of a measure can be specified by finitely many integrals against $C_c(\RR)$, each allowed a positive tolerance.
+
+For $0\le x\le1$, $0<u<1$, let
+\[
+       k(x,u)=x\log\frac xu+(1-x)\log\frac{1-x}{1-u}
+\]
+with zero terms interpreted by continuity. Write $\lambda=\lambda_1$ and $J(g)=\int_\RR k(g(t),\lambda(t))\,\dd t$. Define
+\begin{equation}
+ \mathcal I_\tau(\mu)=J(g)+\Lambda(\tau)-C                 \label{bm:rate}
+\end{equation}
+when all the following conditions hold,
+\begin{itemize}
+  \item $\mu=g(t)\,\dd t$, with $0\le g\le1$ almost everywhere and $J(g)<\infty$,
+  \item $\int_\RR(g-H)\,\dd t=0$ and $\mathcal E(g)\le\tau$.
+\end{itemize}
+Otherwise put $\mathcal I_\tau(\mu)=+\infty$. Finiteness of $J$ ensures absolute convergence of the two signed expressions, as shown below.
+
+\lead{Theorem 7.} In either model, the conditional laws of $\mu_y$ given $\mathcal A_y$ satisfy a large deviation principle of speed $b$ with good rate function $\mathcal I_\tau$. Thus, writing $\Prob_y$ for conditional probability, we have for every closed $K$ and open $G$
+\begin{align*}
+ \limsup_{y\to\infty}\frac1b\log\Prob_y(\mu_y\in K)
+        &\le-\inf_K\mathcal I_\tau,\\
+ \liminf_{y\to\infty}\frac1b\log\Prob_y(\mu_y\in G)
+        &\ge-\inf_G\mathcal I_\tau .
+\end{align*}
+Goodness means that every finite sublevel set of the rate is compact. In particular, the step profile $g=H$ has cost $\Lambda(\tau)$ because $J(H)=C$. This quantifies the cost of removing the transition region at the level of empirical measures.
+\newpage
+\heading{Bounds from finitely many observables}
+By Proposition 6 the limit of $b^{-1}\log\E_y\exp(b\langle f,\mu_y\rangle)$ is $\Psi(f)=\Lambda_f(\tau)-\Lambda_0(\tau)$. First prove the bounds with
+\[
+      I(\mu)=\sup_{f\in C_c(\RR)}
+                 \{\langle f,\mu\rangle-\Psi(f)\}.
+\]
+This is lower semicontinuous as a supremum of continuous functions.
+
+\lead{Closed sets.} The possible measures for all sufficiently large $y$ lie in a common compact set. Indeed \eqref{bm:grid} bounds the mass on each compact interval uniformly. One can extract a subsequence converging against a countable dense family of continuous tests on each compact interval. The bounds give convergence on all tests, and the positive limiting functional is a locally finite measure by the Riesz representation theorem. On this bounded family the countable tests metrize vague convergence. Take the compact closure.
+
+For any real $u<\inf_K I$, each point of $K$ admits a test with $\langle f,\mu\rangle-\Psi(f)>u$ on a neighborhood. Cover the intersection with the common compact set by finitely many such neighborhoods. Exponential Markov bounds give at most $\exp(-bu+o(b))$ for their union. Let $u$ increase to the infimum.
+
+\lead{Open sets.} Fix $\mu\in G$ with $I(\mu)<\infty$, and choose tests $f_1,\ldots,f_m$ defining a neighborhood contained in $G$. Put
+\[
+   x_i=\langle f_i,\mu\rangle,\quad X_{y,i}=\langle f_i,\mu_y\rangle,\qquad
+   A(q)=\Psi\Big(\sum_i q_i f_i\Big),\quad q\in\RR^m.
+\]
+For each $\delta>0$, maximize $q\cdot x-A(q)-\delta|q|^2$ at $q_\delta$. The maximum exists since $q\cdot x-A(q)\le I(\mu)$. Comparing with zero gives $\delta|q_\delta|^2\le I(\mu)$. By \eqref{bm:deriv},
+\[
+               x_\delta=\nabla A(q_\delta)
+                       =x-2\delta q_\delta\longrightarrow x.
+\]
+Thus for small fixed $\delta$ a ball about $x_\delta$ still defines a subset of $G$.
+\newpage
+\heading{The lower bound and the entropy integral}
+Multiply the conditional law by $\exp(bq_\delta\cdot X_y)$ and normalize. Under this new probability the limiting scaled log moment generating function is $A(q_\delta+q)-A(q_\delta)$. Its gradient at zero is $x_\delta$. Exponential Markov bounds in both directions of each coordinate give concentration in any fixed ball about $x_\delta$.
+
+Returning to the original conditional probability and letting the ball radius decrease to zero gives
+\[
+ \liminf b^{-1}\log\Prob_y(\mu_y\in G)
+     \ge A(q_\delta)-q_\delta\cdot x_\delta
+     = A(q_\delta)-q_\delta\cdot x+2\delta|q_\delta|^2
+     \ge -I(\mu).
+\]
+Taking the best such $\mu$ proves the open bound.
+
+\lead{Identifying the rate.} Let $\ell_t(u)=\log(1-\lambda(t)+\lambda(t)e^u)$. At $c=1$, $v=0$ the dual defining $I$ yields the lower estimate
+\[
+ I(\mu)\ \ge\ \Lambda(\tau)-C+
+    \sup_{f\in C_c(\RR)}
+            \left(\langle f,\mu\rangle-\int_\RR\ell_t(f(t))\,\dd t\right).
+\]
+If $\mu$ is not dominated by Lebesgue measure, some nonnegative continuous compactly supported $f$ has $\langle f,\mu\rangle>\int f$. Scaling it makes the supremum infinite since $\ell_t(u)\le u$ for $u\ge0$.
+
+Otherwise $\mu=g\,\dd t$ with $0\le g\le1$. The supremum is $J(g)$. Indeed the pointwise maximum as a supremum over $u$ of $ug-\ell_t(u)$ is $k(g,\lambda(t))$ by elementary differentiation, also at $g=0,1$ by limits. On a compact interval first maximize over $|u|\le M$ using the truncated maximizing log odds. Extend the resulting measurable function by zero. Approximate in $L^1$ by continuous functions of compact support. The two integrals change by at most twice the approximation error because $|\ell'_t|\le1$. Then let the intervals and $M$ increase to infinity, using monotone convergence.
+\newpage
+\heading{Balance and energy in the rate function}
+Suppose $J(g)<\infty$. Test the pointwise inequality $k(g,\lambda)\ge ug-\ell_t(u)$ at $u=at/2$. Then
+\[
+   u(g-H)=\tfrac a2 |t||g-H|,\qquad
+   \ell_t(u)-uH=O(e^{-a|t|/2}).
+\]
+Thus $\int (1+|t|)|g-H|<\infty$. This justifies the balance and energy integrals and the changes of variables below.
+
+For fixed $c,v$ set $d(t)=v-(c-1)at$ and $u=f+d$. Direct subtraction from \eqref{bm:phi} gives
+\begin{align*}
+ \langle f,\mu\rangle-\Phi_{f,c}(v)
+   &=\int_\RR\big(ug-\ell_t(u)\big)\dd t-C\\
+   &\quad+v\int_\RR(H-g)\dd t+(c-1)\mathcal E(g).
+\end{align*}
+The supremum of the first integral over $f\in C_c(\RR)$ is again $J(g)$. Indeed $dg-\ell_t(d)=d(g-H)-(\ell_t(d)-dH)$ is integrable. The first term is integrable by the moment bound, the second decays exponentially because $c\ge1$. On a large compact interval choose the bounded near-optimizers from page 28 for $u$, and use $u=d$ outside. Approximate the resulting compactly supported $u-d$ in $L^1$. The cost of the discarded tails tends to zero.
+
+Finally take the supremum over $v$ and the allowed $c$ after adding $\Lambda(\tau)-(c-1)\tau$. The unrestricted $v$ forces balance. For finite $\tau$ the remaining supremum over $c\ge1$ forces $\mathcal E(g)\le\tau$. In the infinite case $c=1$ throughout. This gives \eqref{bm:rate}. Since finite-rate measures are dominated by Lebesgue measure, lower semicontinuity and the same local compactness argument as on page 27 give goodness. \hfill$\square$
+
+For a check, at $g=\lambda_c$ the entropy is $C-C/c-(c-1)C/c^2$. At $c=c_*$ the resulting rate is zero, in agreement with Theorem 5.
+\newpage
+\pdfbookmark[1]{7. Several thresholds at once}{bmm.30}
+\heading{7\quad Several thresholds at once}
+The proof depends on the arithmetic function only through the cost of missing primes. This permits exponents below one, where the uncentered prime sum diverges. It also gives simultaneous results for different arithmetic functions of the same integer.
+
+Fix any real $a>0$. Now put $\beta=\max(3/4,1-1/(4a))$, $z=y^\beta$ and use the same $L,b,t_p,B_p,H_p,Q_z$ as above. For $d>0$ and $2y\le U\le\infty$, define
+\begin{equation}
+             Y_d(U)=\sum_{z<p\le U}(y/p)^d(B_p-H_p).       \label{bm:score}
+\end{equation}
+The infinite sum exists for integers and almost surely for Haar measure, since $\sum_p p^{-1-d}<\infty$. Each summand is nonincreasing in $d$. Missing primes below $y$ contribute negatively, and primes present above $y$ contribute positively.
+
+\lead{Proposition 8.} Let $\mathcal B_y$ be measurable events such that for every fixed $M>0$ and all sufficiently large $y$,
+\begin{equation}
+ \{Q_z\mid N,\ Y_a(2y)>y/L^M\}\ \subseteq\ \mathcal B_y\
+        \subseteq\ \{Y_a(\infty)\ge -y/L^M\}.               \label{bm:sand}
+\end{equation}
+Then Theorems 4, 5 and 7 and Proposition 6 hold for $\mathcal B_y$ in place of $\mathcal A_y$, with this value of $a$. In each model inclusions up to null sets suffice.
+
+\lead{The reason for centering.} Return first to $a=r-1/2$ from the quadratic sums. We have $Y_a(U)=y^a(T(y)-W^{(U)})$. Thus \eqref{bm:miss}, \eqref{bm:install} and \eqref{bm:pnt} give \eqref{bm:sand} for either inequality at the threshold of Theorem 4. All the errors after multiplication by $y^a$ are smaller than $y/L^M$ for each fixed $M$. The score in \eqref{bm:score} retains this interpretation when $T(y)$ and $W^{(U)}$ separately diverge.
+\newpage
+\heading{The centered change of measure}
+\lead{Proof of Proposition 8.} Replace $K_U$ by the centered log moment
+\[
+  \mathcal K_U(c,v;f)=\log\E_{\rm Haar}
+    \exp\!\left(R-(c-1)Q^{(U)}+(cL+v)Y_a(U)\right).
+\]
+The same conventions apply at infinity. Subtracting $-c\log p$ for $p\le y$ and zero above leaves exactly the corrections on page 21, with
+\[
+                  d_p=(cL+v)(y/p)^a-c\log p.
+\]
+In particular $\mathcal K_U=-cy+b\Phi_{f,c}(v)+o(b)$. The tail bound uses only $a+c>1$ and $1-c+c/2^a<1$. It gives convergence of the exponential moment at $U=\infty$, $c=1$, also by monotone convergence in the positive tail. The upper inclusion in \eqref{bm:sand} costs $O(yL^{1-M})$ in the exponent for fixed parameters. Use $M>3$ and the comparisons on page 22.
+
+For the lower bound use $U=2y$ and multiply Haar probabilities by the integrand defining $\mathcal K_{2y}$ divided by its mean. The probabilities $\alpha_p$ on page 23 are unchanged. By the same prime estimates,
+\[
+  \wt\E Y_a(2y)=b\big(\partial_v\Phi_{f,c}(v)+o(1)\big),
+           \qquad \widetilde{\Var}(Y_a(2y))=O(b).
+\]
+Choose $v_y\to v_c$ so the mean is $b/L^2$. With probability tending to one the score lies between $b/(2L^2)$ and $2b/L^2$. This is sufficient for the lower inclusion with $M=5$, and undoing its tilt costs $o(b)$.
+
+The identity on page 24 now has last term $LY_a(2y)=o(b)$ on these patterns. Thus \eqref{bm:cost} and the lower count on page 25 still apply, since $\log(1/\beta)<1$. This proves the weighted count, from which all the stated consequences follow exactly as before. \hfill$\square$
+\newpage
+\heading{Divisor sums and Euler products}
+For each real $d>0$ put
+\[
+ P_d(y)=\prod_{p\le y}(1-p^{-d})^{-1},\quad
+ V_d(N)=\prod_{p\mid N}(1-p^{-d})^{-1},\quad
+ \sigma_{-d}(N)=\sum_{m\mid N}m^{-d}.
+\]
+In the Haar model these are finite almost surely, since $\sum_p p^{-d}\E B_p<\infty$ and $\sigma_{-d}\le V_d$. Use the corresponding Euler products at prime powers.
+
+\lead{Corollary 9.} Take any fixed nonempty finite list of the following conditions, allowing different exponents $d$ and replacing any weak inequality by a strict one if desired.
+\begin{align*}
+    \sum_{p\mid N}p^{-d}&\ge\sum_{p\le y}p^{-d},\\
+          V_d(N)&\ge P_d(y),\\
+          \sigma_{-d}(N)&\ge P_d(y),\\
+          F_r(N)&\ge\zeta(d)(1-I_d(y))
+               \qquad(d=r-1/2,\ r=2,3,\ldots).
+\end{align*}
+Here $I_d$ is \eqref{bm:I} with exponent $d$. Their intersection satisfies Proposition 8 with $a$ equal to the largest exponent in the list. The same holds after perturbing the first threshold, or the logarithms of the next two thresholds, by $O_M(y^{1-d}/L^M)$ for every fixed $M$.
+
+\lead{Upper inclusion.} It suffices to take one condition with exponent $a$. The prime sum follows directly by discarding losses at $p\le z$. For the two products put $w_d(x)=-\log(1-x^{-d})$. The ratio $w_d(x)/x^{-d}$ is decreasing in $x>1$ by its power series. Consequently
+\[
+ \log\frac{\sigma_{-d}(N)}{P_d(y)}
+     \le\log\frac{V_d(N)}{P_d(y)}
+     \le w_d(y)Y_d(\infty).
+\]
+Indeed small-prime losses can again be discarded, and the sign changes at $y$ give the stated comparison on both sides. Use $w_d(y)\sim y^{-d}$. The case of $F_r$ was checked on page 30.
+\newpage
+\heading{Why the largest exponent suffices}
+\lead{Lower inclusion.} Impose $Q_z\mid N$. For every exponent $d\le a$ in the list we have $Y_d(2y)\ge Y_a(2y)$. Thus the prime sum follows directly. For the divisor sum, the loss in its logarithm at primes up to $z$, relative to their full Euler factors, is at most a constant times
+\[
+ \sum_{p\le z}p^{-d(1+\fl{\log z/\log p})}
+       \ll_d\begin{cases} z^{1-d}&0<d<1,\\
+                      z^{1/2-d}&d\ge1.
+            \end{cases}
+\]
+Use the trivial bound $z^{-d}$ per term in the first case and split at $\sqrt z$ in the second. Both estimates are $O(y^{1-d-\eta})$ for some $\eta>0$. In the second case use $\beta\ge1-1/(4d)$.
+
+At $z<p\le2y$ the guaranteed factor when $B_p=1$ is at least $1+p^{-d}$. Approximating its logarithm and $w_d(p)$ by $p^{-d}$ costs $O_d(yz^{-2d})$, again a power saving since $\beta>1/2$. Higher primes can only help. We obtain, for some possibly smaller $\eta>0$,
+\[
+             \log\frac{\sigma_{-d}(N)}{P_d(y)}
+                \ge y^{-d}Y_d(2y)-O_d(y^{1-d-\eta}).
+\]
+This handles both products. For $F_r$ use \eqref{bm:install} with exponent $d$ at this same $z$. The errors are still power savings relative to $y^{1-d}$, except for the prime number theorem error which admits every logarithmic saving. Since the list is finite, these estimates imply the strict lower inclusion in \eqref{bm:sand} for each fixed $M$, including the stated perturbations. \hfill$\square$
+
+When $d>1$, the logarithm of the Euler product and \eqref{bm:pnt} give
+\[
+             P_d(y)=\zeta(d)\big(1-I_d(y)+O_{d,M}(y^{1-d}/L^M)\big).
+\]
+Thus all three sums $F_r,V_d,\sigma_{-d}$ at a common $d=r-1/2$ may be compared to the very same threshold.
+\newpage
+\heading{A comparison with the classical totient tail}
+For $d=1$, Mertens' product theorem and the prime number theorem give
+\[
+           P_1(y)=e^\gamma L\big(1+O_M(L^{-M})\big)
+\]
+for every fixed $M$, where $\gamma$ is Euler's constant. Indeed partial summation gives $\sum_{p\le y}1/p=\log\log y+c_0+O_M(L^{-M})$. The higher terms in the logarithm of the product have a convergent sum with tail $O(1/y)$. The usual Mertens theorem [7, (1.1)] identifies the constant.
+
+For integers $V_1(N)=N/\varphi(N)$ and $\sigma_{-1}(N)=\sigma(N)/N$, where $\sigma$ is the sum of positive divisors. In particular either condition
+\[
+       \frac{N}{\varphi(N)}\ge e^\gamma\log y,\qquad
+       \frac{\sigma(N)}{N}\ge e^\gamma\log y
+\]
+has the finite-sample transition \eqref{bm:tail} at $C=\pi^2/6$. The conditional profile of prime divisibility is \eqref{bm:logistic} with $a=1$, and its rate is \eqref{bm:rate}.
+
+\lead{Relation to earlier results.} For the limiting natural densities, Weingartner [9, Theorem 1] obtains an expansion of the log tail to arbitrary fixed logarithmic order. His parameter $t$ is $e^\gamma\log y$ here. His leading correction is $\pi^2 y/(6L^2)$. These densities agree with the Haar laws at a fixed threshold. Indeed the expected omitted part of either log product at primes above $u$ is $O(\sum_{p>u}p^{-2})$ uniformly for integer samples and for Haar measure. For finitely many primes truncate their valuations and use residue counting. Then use continuity of the limiting distribution functions recorded in [9].
+
+In this example the extra questions concern the finite size restriction on $N$, the conditional prime profile and simultaneous exceedances. In particular the second term falls below the unrestricted one throughout $0<\tau<\pi^2/6$. Taking a natural density first would miss this effect.
+\newpage
+\pdfbookmark[1]{8. Smaller windows and higher precision}{bmm.35}
+\heading{8\quad Smaller windows and higher precision}
+In this section $\tau$ is replaced by the actual size parameter
+\[
+         T=\frac{\log X-y}{b}\ge L^{-B}
+\]
+for any fixed $B>0$. For Haar probability put $T=\infty$. The scalar $T$ is distinct from the prime tail $T(x)$ on page 13. No upper bound on $T$ is required. We use events satisfying \eqref{bm:sand} with inclusions uniform over these samples, as in Corollary 9.
+
+For $-L/2\le t\le L$ define
+\begin{align*}
+  r_t&=1+t/L,&
+  q_t&=L/(L+\log r_t),&
+  h_t&=\log r_t+L(1-r_t^{-a}),\\
+  D_t&=v r_t^{-a}-c h_t,&
+  F_H(u)&=\log(1+e^u)-uH(t).
+\end{align*}
+The zero of $h_t$ is at $t=0$. Introduce the finite integral and its minimum
+\begin{align}
+  P_L(c,v)&=\int_{-L/2}^{L}q_t F_H(D_t)\,\dd t, \label{bm:RefPhi}\\
+  M_L(T)&=\min_{c\ge1,\,v\in\RR}\big\{(c-1)T+P_L(c,v)\big\}. \label{bm:RefMin}
+\end{align}
+At $T=\infty$ again use $c=1$ with penalty zero.
+
+\lead{Theorem 10.} For each fixed $A>0$,
+\begin{equation}
+          \boxed{\log\Prob(\mathcal B_y)=-y+bM_L(T)+O(y/L^A).}
+                                                             \label{bm:precision}
+\end{equation}
+The implied constants and the onset of the estimate may depend on $a,A,B$ and the event family. The result holds for each of the thresholds in Corollary 9, including intersections.
+
+Thus a two-variable minimum with an ordinary integral gives the log probability to every fixed logarithmic precision. In particular it remains useful when the coefficient of $b$ itself tends to zero. It does not give a relative error estimate for the probability.
+\newpage
+\heading{The first corrections and the moving threshold}
+Write
+\[
+ d_L=C\left(1-\frac1{aL}+\frac1{a^2L^2}\right),\qquad
+ R_a=\frac{\pi^4(14a^2+21a+2)}{360a^3},\qquad r_L=R_a/L^2 .
+\]
+\lead{Corollary 11.} With the parameters of Theorem 10,
+\begin{align}
+ \log\Prob(\mathcal B_y)
+    &=-y+b\left((c_L-1)T+\frac{d_L}{c_L}
+                +\frac{r_L}{c_L^3}
+          +O\left(\frac{\min(1,\sqrt T)}{L^3}\right)\right), \label{bm:higher}\\
+ c_L&=\max\left\{1,\sqrt{\frac{d_L+\sqrt{d_L^2+12r_LT}}{2T}}\right\}.
+                                                               \label{bm:higherc}
+\end{align}
+Use $c_L=1$ at infinity. The minimizer in \eqref{bm:RefMin} first reaches $c=1$, as $T$ increases, at
+\begin{equation}
+                  T=d_L+3r_L+O(L^{-3}).                     \label{bm:shift}
+\end{equation}
+This statement concerns the minimizing parameter of the integral formula.
+
+\lead{Two consequences.} When $T\to0$ with $T\ge L^{-B}$, the logarithm of the number of integers up to $X$ satisfying the condition is
+\[
+          2b\sqrt{CT}\left(1-\frac{1}{2aL}
+                             +O\big(L^{-2}\big)\right).
+\]
+Indeed the term $-T$ from the minimum cancels the $+T$ from $\log X$. The contribution from $r_L$ is $O(T^{3/2}/L^2)$ inside the coefficient of $b$.
+
+For $T=\infty$ and $a=1$ the coefficient of $y/L^4$ is $\pi^2/6+37\pi^4/360$. This agrees with [9, Theorem 1] after substituting $t=e^\gamma L$. The $L^{-1}$ correction to $C$ in \eqref{bm:higher} is negative. Retaining the variation of $\log p$ across the transition is necessary to get this sign.
+\newpage
+\heading{Convexity and the relevant parameter range}
+Write $\alpha_t=(1+\exp(-D_t))^{-1}$. Then
+\begin{align}
+ P_v&=\int q_t r_t^{-a}(\alpha_t-H(t))\,\dd t,\notag\\
+ -P_c&=\int q_t h_t(\alpha_t-H(t))\,\dd t.                 \label{bm:derivatives}
+\end{align}
+Subscripts on $P$ denote derivatives of $P_L$. Its Hessian is the integral of the outer product of $(r_t^{-a},-h_t)$ with itself times $q_t\alpha_t(1-\alpha_t)$. It is positive definite since $h_t r_t^a$ is not constant. For each $c$ the derivative $P_v$ changes sign from negative to positive as $v$ ranges over $\RR$.
+
+Write $v(c)$ for its unique zero, $m(c)=P_L(c,v(c))$ and $e(c)=-m'(c)$. By \eqref{bm:derivatives}, $e(c)=-P_c(c,v(c))>0$ and
+\[
+             m''(c)=P_{cc}-P_{cv}^2/P_{vv}>0.
+\]
+The following estimates are uniform over $c\ge1$, $|v|\le2$,
+\begin{align}
+ cP_L(c,v)&=C+v^2/(2a)+O_a(L^{-1}),\notag\\
+ cP_v(c,v)&=v/a+O_a(L^{-1}),\qquad
+ cP_{vv}(c,v)=1/a+O_a(L^{-1}).                             \label{bm:coarse}
+\end{align}
+They imply $v(c)=O_a(L^{-1})$. We will also obtain
+\begin{equation}
+         c^2 e(c)=C+O_a(L^{-1}).                            \label{bm:ecoarse}
+\end{equation}
+
+Consequently the unique minimizer has $c=1$ for $T\ge e(1)$ and otherwise solves $e(c)=T$. In all cases it is $O_a(1+L^{B/2})$. These bounds also apply if the finite lower bound on $T$ is halved. This control lets us change the size parameter slightly in the counting argument without losing the stated precision.
+\newpage
+\heading{Expanding the integral uniformly}
+Set $x=ct$, $A_2=a(a+1)/2$ and $A_3=a(a+1)(a+2)/6$. Taylor's theorem on $1/2\le r_t\le2$ gives, for $|v|\le2$,
+\begin{align*}
+ D_t&=v-ax+\frac{U_1(x,v)}{L}+\frac{U_2(x,v)}{L^2}
+                    +O_a((1+|x|)^4/L^3),\\
+ U_1(x,v)&=A_2 x^2/c-x-avx/c,\\
+ U_2(x,v)&=-A_3 x^3/c^2+x^2/(2c)+A_2 vx^2/c^2,\\
+ q_t&=1-\frac{x}{cL^2}+O((1+|x|)^2/L^3).
+\end{align*}
+In the integral for $cP_L$, $x$ ranges from $-cL/2$ to $cL$. The step $H(t)$ is $H(x)$. We describe why integration of these expansions, including differentiation of the result, is uniform even for large $c$.
+
+On this interval $h_t$ has the sign of $t$ and $|h_t|\asymp_a|t|$. Thus at every argument between $D_t$ and $v-ax$, the function $F_H$ and its first five derivatives are $O_a(\exp(-\eta |x|))$ for some $\eta>0$. Here and below this bound includes the fixed central interval by enlarging the constant. Since $D_t-(v-ax)=O_a((1+|x|)^2/L)$, Taylor expansion of $F_H$ to second order leaves an integrable polynomial times this exponential divided by $L^3$.
+
+These bounds hold after up to two $v$ derivatives, or one $c\partial_c$ derivative at fixed $x$, including one mixed $v$ derivative. Indeed $c\partial_c r_t=-(r_t-1)$, so the differentiated Taylor remainders above have the same orders. In the integral remainder for $F_H$, differentiating the cube of the increment keeps the factor $L^{-3}$, and differentiating the intermediate argument costs at most a polynomial in $|x|$. The moving endpoints contribute exponentially small terms. We may extend the coefficient integrals to $\RR$ at the same precision.
+
+The constant term is $\int_\RR F_H(v-ax)\,\dd x=C+v^2/(2a)$ by \eqref{bm:base}. This proves \eqref{bm:coarse}, and differentiation at fixed $v$ followed by $v=v(c)$ gives \eqref{bm:ecoarse}.
+\newpage
+\heading{The fourth logarithmic term}
+Put $G(x)=(1+\exp(ax))^{-1}-H(x)$, $K(x)=\exp(ax)/(1+\exp(ax))^2$ and $J_j=\int_\RR x^jG(x)\,\dd x$. By oddness, integration by parts on each half-line and summing exponentials there,
+\[
+ J_1=C/a,\quad J_2=0,\quad J_3=\frac{7\pi^4}{60a^4},\qquad
+ \int_\RR x^k K(x)\,\dd x=\frac{k}{a}J_{k-1}\quad(k\ge2).
+\]
+For instance $J_3=12a^{-4}(1-2^{-3})\zeta(4)$.
+
+At $v=0$, the first two derivatives of $F_H$ at $-ax$ are $G(x),K(x)$. The term from $-xF_H(-ax)/c$ in the second correction integrates to zero by oddness. Integrating $GU_1$ and $GU_2+KU_1^2/2$ gives
+\[
+ cP_L(c,0)=C-\frac{J_1}{L}
+  +\frac1{L^2}\left(\frac{J_1}a+
+                     \frac{(2A_2^2/a-A_3)J_3}{c^2}\right)+O_a(L^{-3}).
+\]
+In $cP_v(c,0)$ the coefficient of $1/L$ is $(2A_2/a-a)J_1/c=J_1/c$. By \eqref{bm:coarse}, $v(c)=-C/(cL)+O_a(L^{-2})$. Minimizing therefore subtracts $aJ_1^2/(2c^2 L^2)$ from the last display up to $O_a(L^{-3})$. Collecting terms gives
+\begin{equation}
+   m(c)=\frac{d_L}c+\frac{r_L}{c^3}+O_a(1/(cL^3)),\qquad
+   e(c)=\frac{d_L}{c^2}+\frac{3r_L}{c^4}+O_a(1/(c^2L^3)).
+                                                               \label{bm:expandm}
+\end{equation}
+The differentiated error is justified by page 38. Explicitly, differentiate the equation $cP_v(c,v(c))=0$ with $c\partial_c$. Its coefficient of $c v'(c)$ is $1/a+O_a(1/L)$, giving $cv'(c)=C/(cL)+O_a(L^{-2})$. Thus completing the square above preserves the stated differentiated precision.
+\newpage
+\heading{From the integral to the prime sums}
+We prove Theorem 10 using the centered log moment $\mathcal K_U$ on page 31 with $f=0$. Throughout, $1\le c\le C_0(1+L^{B/2})$ and $|v|\le2$, with fixed $C_0$ sufficiently large. For every fixed $M>0$,
+\begin{equation}
+       \mathcal K_U(c,v;0)=-cy+bP_L(c,v)+O_M(y/L^M) .        \label{bm:uniformK}
+\end{equation}
+Use $U=2y$, $U=X$ with $\log X\sim y$, or $U=\infty$ with $c=1$.
+
+\lead{Central interval.} After subtracting the baseline on page 31, replacing $1-1/p$ by one costs $O(1)$ in total for $z<p\le2y$. On $y/2\le p\le2y$ the correction is now exactly $F_H(D_{t_p})$. Replace the sum by integration in $u$ against $\dd u/\log u$. The error is $O_M(y/L^M)$ by partial summation on each side of $y$ with \eqref{bm:pnt}. Indeed both the supremum and total variation are bounded by a fixed power of $L$, since $D_t$ and its first $t$ derivative are so bounded and $|F'_H|\le1$ on each side. Any endpoint costs at most another power of $L$. The substitution $u=y(1+t/L)$ gives $\dd u/\log u=bq_t\,\dd t$.
+
+\lead{Tails and baseline.} At $p<y/2$ in the block, $d_p\gg_a cL(y/p)^a$. Exponential decay therefore gives a power saving uniformly. Beyond $2y$ the bound on page 21 is
+\[
+        O_a\big(\log y+(cL+1)y^{1-c+c/2^a}\big)=O_M(y/L^M).
+\]
+Here the exponent is at most $2^{-a}<1$. The baseline $-c(\theta(y)-\theta(z))$ is $-cy+O_M(y/L^M)$ by the prime number theorem. This proves \eqref{bm:uniformK}.
+
+Use the upper inclusion \eqref{bm:sand} and the finite-pattern or positive-coefficient comparison on page 22 at the minimizing parameters. For $c>1$ one necessarily has $T=O_a(1)$ and $\log X\sim y$. Choose $M$ larger than $A+B+4$ to absorb the threshold error. This gives the upper bound in \eqref{bm:precision}.
+\newpage
+\heading{A lower bound with room for the cofactor}
+Fix $D>A+B+10$ and put $T'=T-L^{-D}$, keeping infinity unchanged. Choose the minimizing $c$ for $M_L(T')$ and set $v=v(c)+\delta$, $\delta=L^{-2D}$. Tilt the prime block $z<p\le2y$ as on page 31. Write $Y=Y_a(2y)$. For any fixed $M$ the means are
+\begin{align}
+ \wt\E Y&=b\big(P_v(c,v)+O_M(L^{-M})\big),\notag\\
+ \wt\E Q_*&=y+b\big(-P_c(c,v)+L P_v(c,v)+O_M(L^{-M})\big).
+                                                               \label{bm:newmeans}
+\end{align}
+For the first formula sum $(y/p)^a(\alpha_p-H_p)$. For the second, subtract $\theta(y)-\theta(z)$ and use $\log p=h_{t_p}+Lr_{t_p}^{-a}$ on the central interval. Replacing $\alpha_p$ there by $\alpha_{t_p}$ from page 37 changes each probability by $O(1/p)$. The weights are $O_a(L)$ and the resulting errors are negligible. Apply the variation bounds of page 40 to these integrands. The smaller primes again have exponentially small errors in $cL(y/p)^a$. This proves \eqref{bm:newmeans} directly.
+
+The variances are $O_a(b)$ and $O_a(bL^2)$, respectively, using the bounds of page 23, now uniform since $c\ge1$ and $v$ is bounded. Choose $M>10D+10B$. By Chebyshev's inequality the probability that either variable differs from its mean by more than $bL^{-M}$ is $O_a(L^{2M+2}/b)=o(1)$. Thus \eqref{bm:newmeans} still holds on the remaining patterns with the random variables in place of their means.
+
+By \eqref{bm:coarse}, $P_v(c,v)\asymp_a\delta/c$. Also $-P_c(c,v)=e(c)+O_a(\delta)$ by \eqref{bm:derivatives} and exponential domination. On these patterns,
+\[
+           Y\asymp_a b\delta/c,\qquad
+           Q_*=y+b\big(e(c)+O_a(L\delta)\big).
+\]
+Thus $Y>y/L^M$ and for finite $T$ the remaining log budget is at least $bL^{-D}/2$ even after imposing $Q_z\mid N$, since $e(c)\le T'$ and $\log Q_z=O(z)$.
+\newpage
+\heading{Finishing the high-precision count}
+The remaining budget tends to infinity, so the multiples argument on page 25 still gives a positive constant times the Haar probability of each pattern after the factor $1/Q_z$. Use the lower inclusion of \eqref{bm:sand}. Returning from the tilted measure gives a log probability at least
+\begin{align*}
+ &\mathcal K_{2y}(c,v;0)+(c-1)(y+b e(c))
+                      -O_a(bcL\delta+\log Q_z+1)\\
+ &\hspace{16mm}=-y+b\big(m(c)+(c-1)e(c)\big)+O(y/L^A).
+\end{align*}
+Indeed the term $(cL+v)Y$ costs $O_a(bL\delta)$ on the chosen patterns, and $P_L(c,v)-m(c)=O_a(\delta^2/c)$ by \eqref{bm:coarse}. The tilted probability tends to one. For Haar measure the independence of the additional divisibility condition gives the same conclusion.
+
+If $c>1$, then $e(c)=T'$. For $c=1$ the cost multiplier is zero. Either way the expression in parentheses is $M_L(T')$. At finite $T$ we have
+\[
+                0\le M_L(T)-M_L(T')\le (c-1)L^{-D}
+\]
+by evaluating at the chosen $c$. This error is admissible by the bound on $c$ on page 37. Theorem 10 follows. \hfill$\square$
+
+\lead{Proof of Corollary 11.} By \eqref{bm:expandm}, minimizing the truncated expression reduces to
+\[
+               \min_{c\ge1}\left((c-1)T+d_L/c+r_L/c^3\right).
+\]
+Differentiation gives \eqref{bm:higherc}. Both this minimizer and the one for \eqref{bm:RefMin} are comparable to $\max(1,T^{-1/2})$ by \eqref{bm:ecoarse}. Evaluation at the two minimizers bounds the change in the minimum by $O_a(\min(1,\sqrt T)/L^3)$. In Theorem 10 take $A>5+B/2$. This proves \eqref{bm:higher}. Finally \eqref{bm:shift} follows from $T=e(1)$ and \eqref{bm:expandm}. \hfill$\square$
+\newpage
+\pdfbookmark[1]{Finite checks and numerical diagnostics}{bmm.43}
+\heading{Finite checks and numerical diagnostics}
+\lead{Exact arithmetic.} The program \texttt{check\_moments.py} uses integer arithmetic and rational fractions. For each $N\le768$ it enumerates the residues of $k^2$, including multiplicities at zero. A separate calculation counts roots locally at the prime powers as described in the companion note \emph{Fibres}. The $295\,296$ entries agree.
+
+The program evaluates the Bernoulli polynomials from their defining recurrence. It compares the direct sums to \eqref{bm:rational} and its first-order version, then checks \eqref{bm:power}. These are $6\,144$ tests of each identity for $1\le r\le8$. There are $5\,376$ sign tests for $r\ge2$, including $441$ vanishing sums. Selected outputs are
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$N$&$M_1$&$M_2$&$M_3$&$M_4$\\
+\midrule
+1&$-1/2$&$1/6$&$0$&$-1/30$\\
+3&$-5/6$&$1/18$&$2/27$&$-1/810$\\
+4&$-3/2$&$7/24$&$3/32$&$-121/1920$\\
+5&$-1/2$&$29/150$&$0$&$-241/3750$\\
+15&$-17/6$&$29/450$&$146/675$&$-241/101250$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The option \texttt{--figure} reproduces the curves on page 1 directly from the limiting formulas.
+
+\lead{Prime patterns.} The program \texttt{check\_transition.py} compares the ordering of three centered scores and the Euler product implication for all $2^{12}$ subsets of the first twelve primes at six cutoffs. It also checks the multiples and union bounds for all 64 patterns of six primes at three sample sizes.
+
+\lead{Numerical integration.} The second program then evaluates \eqref{bm:RefPhi} and \eqref{bm:derivatives} by quadrature at 64 parameter triples. It solves the balance equation and extrapolates the fourth coefficients of both expansions in \eqref{bm:expandm}. The quadrature uses floating point. Neither the finite checks nor this diagnostic proves an asymptotic assertion.
+\newpage
+\pdfbookmark[1]{References}{bmm.44}
+\heading{References}
+\begin{enumerate}[label={[\arabic*]},leftmargin=2.3em,itemsep=6pt]
+\item Principia Math In Progress, \source{https://github.com/PrincipiaMathOrg/math-solutions/blob/a1b33719539381f690f2658716ce496d796bd7c9/site-backup/mathdb-370786/mathdb-370786-solution.tex}{\emph{Quadratic remainder sums for two primes congruent to three modulo four}}, MathDB 370786 (2026), Task 5.
+\item Principia Math In Progress, \source{https://github.com/PrincipiaMathOrg/math-solutions/blob/a1b33719539381f690f2658716ce496d796bd7c9/site-backup/mathdb-370788/mathdb-370788-solution.tex}{\emph{A squarefree floor sum and its class-number inversion}}, MathDB 370787 and 370788 (2026), Task 4.
+\item NIST Digital Library of Mathematical Functions, \source{https://dlmf.nist.gov/24.8}{Section 24.8(i)}, Fourier series of Bernoulli polynomials, equations 24.8.1--3.
+\item Fredrik Str\"omberg, \source{https://doi.org/10.1007/s00209-013-1145-x}{\emph{Weil representations associated with finite quadratic modules}}, Mathematische Zeitschrift \textbf{275} (2013), 509--527, Lemmas 3.2 and 3.4. See also the \source{https://webhomes.maths.ed.ac.uk/~v1ranick/papers/stromberg.pdf}{full text}.
+\item NIST Digital Library of Mathematical Functions, \source{https://dlmf.nist.gov/25.11.E14}{equation 25.11.14}, Hurwitz zeta at nonpositive integers.
+\item Sil, \source{https://math.stackexchange.com/a/5141323}{answer to Math Stack Exchange question 4654032} (2026). See TheSil, \source{https://github.com/TheSil/mse_4654032/tree/53060445304b883229d9d3bf3dd05d8b14dfd972}{\emph{Sum of squares modulo n}}, especially the theorem \texttt{SquareResidue.closed\_formula}. For applications to the first moment see also \source{https://github.com/osvo/math-solutions/tree/70fcbe3e0b8006ab48adda10ca7cf115384e9687/mathdb/370785}{the companion work on MathDB 370785}.
+\item Kenneth S. Williams, \source{https://people.math.carleton.ca/~williams/papers/pdf/057.pdf}{\emph{Mertens' theorem for arithmetic progressions}}, Journal of Number Theory \textbf{6} (1974), 353--359, Theorem 1 and equation (1.1).
+\item Hugh L. Montgomery and Robert C. Vaughan, \emph{Multiplicative Number Theory I. Classical Theory}, Cambridge University Press (2007), \source{https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/15.0_pp_358_396_Primes_in_arithmetic_progressions_II.pdf}{Corollary 11.19}.
+\item Andreas Weingartner (2010), \emph{The distribution functions of $\sigma(n)/n$ and $n/\varphi(n)$, II}, \source{https://arxiv.org/abs/1011.4262v1}{arXiv:1011.4262v1}, Theorem 1 and the proof of Lemma 5.
+\item Emmanuel Breuillard, \source{https://www.dpmms.cam.ac.uk/study/II/Probability\%2BMeasure/2019-2020/lecture-notes-PM-1-21.pdf}{\emph{Probability and Measure}}, Michaelmas 2019--2020, Theorem 15.4, p.~59.
+\end{enumerate}
+
+\lead{Scope.} The first two sources prove the original conjectures. The questions used here concern higher moments. The accompanying computations and theorems on these moments are separate from the Lean results on first moments in [6].
+\end{document}
