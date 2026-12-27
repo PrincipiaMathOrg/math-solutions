@@ -1,0 +1,1097 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=26mm,headheight=15pt,headsep=9mm,footskip=13mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=0.95]{sourcesanspro}
+\usepackage{microtype,enumitem,booktabs,fancyhdr,xcolor}
+\definecolor{navy}{HTML}{142E49}
+\definecolor{teal}{HTML}{006B68}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\small\color{teal}\project}
+\fancyhead[R]{\sffamily\small\color{navy}Research note\enspace / \enspace December 2026}
+\fancyfoot[L]{\sffamily\small\color{navy}\shortname}
+\fancyfoot[R]{\sffamily\bfseries\small\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlist{leftmargin=*,itemsep=4pt,topsep=3pt,parsep=0pt}
+\newcommand{\heading}[1]{\par\addvspace{8pt}{\color{navy}\sffamily\bfseries\Large #1\par}\nopagebreak}
+\newcommand{\topline}[1]{{\color{navy}\sffamily\bfseries\fontsize{23}{25}\selectfont #1\par}\vspace{3pt}}
+\newcommand{\lead}[1]{\textcolor{teal}{\sffamily\bfseries #1}\enspace}
+\newcommand{\source}[2]{\href{#1}{#2}}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\fr}[1]{\{#1\}}
+\newcommand{\cl}[1]{\lceil #1\rceil}
+\newcommand{\ds}{\displaystyle}
+\allowdisplaybreaks[1]
+\raggedbottom
+\usepackage{tikz}
+\newcommand{\project}{QUADRATIC RESIDUES\enspace / \enspace MATHDB 357172}
+\newcommand{\shortname}{Three limit laws for Garcia's quadratic-residue jumps}
+\hypersetup{pdftitle={Three limit laws for Garcia's quadratic-residue jumps},pdfsubject={Smooth densities, arithmetic biases and large fluctuations}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\sq}{\operatorname{sq}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\sfq}{\mathrm{sf}}
+\newcommand{\prq}{\mathrm{pr}}
+\newcommand{\allq}{\mathrm{all}}
+\newcommand{\bs}{\boldsymbol}
+\newcommand{\primed}{\mathop{\sum}\nolimits^{\prime}}
+\begin{document}
+\pdfbookmark[1]{Three limit laws}{jumps.1}
+\topline{Three limit laws for Garcia's\\quadratic-residue jumps}
+
+Let $n\ge4$, $q=4n-1$ and let $r_q$ denote the least nonnegative residue. Extend Garcia's definition [1] from primes to all such moduli as in [2]. Count the carries
+\[
+ J_n=\#\{2\le k\le n+2:
+        r_q((k-1)^2)+r_q(k+1-3n)\ge q\}.
+\]
+His Conjecture 6.5 asks whether $J_n/n\to3/8$ for prime $q$. The solution in [2] proves this for every integer $n$ tending to infinity. We study the fluctuations
+\[
+                      Y_n=\frac{J_n-3n/8}{\sqrt{4n-1}} .
+\]
+\lead{Theorem 1.} Sample $n$ uniformly from $4\le n\le X$, either without restriction, with $q$ squarefree, or with $q$ prime. In each sample $Y_n$ converges in law and in all moments. Each of the three limits has a Schwartz density and support $\RR$. The limiting means satisfy
+\[
+            \boxed{\quad\mu_{\prq}<\mu_{\sfq}<\mu_{\allq}<0.\quad}
+\]
+In particular every nonempty open interval has a strictly positive limiting frequency in each sample. There are arbitrarily large positive and negative fluctuations in units of $\sqrt q$, even among primes. For all $n$ we have $|Y_n|\ll\log(2q)$.
+% empirical figure
+\begin{center}
+\begin{tikzpicture}[x=17.0cm,y=0.80cm,font=\sffamily\small,line join=round]
+\definecolor{rust}{HTML}{A94318}
+\foreach \x in {-0.6,-0.5,-0.4,-0.3,-0.2,-0.1,0,0.1,0.2}{
+  \draw[navy!13] (\x,0)--(\x,5);
+  \node[anchor=north,text=navy] at (\x,-0.04) {$\x$};}
+\foreach \y in {1,2,3,4,5}{
+  \draw[navy!13] (-0.62,\y)--(0.23,\y);
+  \node[anchor=east,text=navy] at (-0.62,\y) {$\y$};}
+\draw[navy!45] (-0.62,0)--(0.23,0);
+\draw[navy,line width=1.15pt,] plot coordinates {
+(-0.610,0.00000) (-0.590,0.00125) (-0.570,0.00150) (-0.550,0.00313) (-0.530,0.00775) (-0.510,0.01138) (-0.490,0.02388) (-0.470,0.04213) (-0.450,0.06500) (-0.430,0.11213) (-0.410,0.16775) (-0.390,0.26825) (-0.370,0.41250) (-0.350,0.59750) (-0.330,0.83838) (-0.310,1.17701) (-0.290,1.57689) (-0.270,2.00264) (-0.250,2.44614) (-0.230,2.86365) (-0.210,3.18877) (-0.190,3.52990) (-0.170,3.67740) (-0.150,3.69353) (-0.130,3.53665) (-0.110,3.33953) (-0.090,2.96915) (-0.070,2.64802) (-0.050,2.24814) (-0.030,1.96451) (-0.010,1.73314) (0.010,1.45401) (0.030,1.16613) (0.050,0.88863) (0.070,0.60800) (0.090,0.36213) (0.110,0.21050) (0.130,0.09913) (0.150,0.04563) (0.170,0.01500) (0.190,0.00300) (0.210,0.00025) (0.230,0.00000) };
+\draw[navy,line width=1.15pt,] (-0.510,5.67) -- (-0.458,5.67);
+\node[text=navy,anchor=west] at (-0.454,5.67) {All};
+\draw[teal,line width=1.15pt,dashed,] plot coordinates {
+(-0.610,0.00000) (-0.590,0.00154) (-0.570,0.00170) (-0.550,0.00370) (-0.530,0.00910) (-0.510,0.01388) (-0.490,0.02822) (-0.470,0.05074) (-0.450,0.07726) (-0.430,0.13185) (-0.410,0.19832) (-0.390,0.31367) (-0.370,0.47853) (-0.350,0.68687) (-0.330,0.96183) (-0.310,1.34721) (-0.290,1.78796) (-0.270,2.24983) (-0.250,2.70938) (-0.230,3.16910) (-0.210,3.48724) (-0.190,3.80831) (-0.170,3.88141) (-0.150,3.82358) (-0.130,3.57715) (-0.110,3.26856) (-0.090,2.78264) (-0.070,2.37937) (-0.050,1.91364) (-0.030,1.60953) (-0.010,1.38469) (0.010,1.14951) (0.030,0.90786) (0.050,0.70214) (0.070,0.48454) (0.090,0.30272) (0.110,0.17395) (0.130,0.08513) (0.150,0.04056) (0.170,0.01373) (0.190,0.00293) (0.210,0.00015) (0.230,0.00000) };
+\draw[teal,line width=1.15pt,dashed,] (-0.355,5.67) -- (-0.303,5.67);
+\node[text=teal,anchor=west] at (-0.299,5.67) {Squarefree};
+\draw[rust,line width=1.15pt,dotted,] plot coordinates {
+(-0.610,0.00000) (-0.590,0.00330) (-0.570,0.00413) (-0.550,0.00990) (-0.530,0.01980) (-0.510,0.02888) (-0.490,0.04950) (-0.470,0.08168) (-0.450,0.14356) (-0.430,0.23762) (-0.410,0.38118) (-0.390,0.51567) (-0.370,0.76071) (-0.350,1.10889) (-0.330,1.47357) (-0.310,1.98842) (-0.290,2.57752) (-0.270,3.11381) (-0.250,3.68063) (-0.230,4.06264) (-0.210,4.37039) (-0.190,4.65751) (-0.170,4.45867) (-0.150,4.18805) (-0.130,3.62700) (-0.110,2.96035) (-0.090,2.15591) (-0.070,1.51730) (-0.050,0.91005) (-0.030,0.49092) (-0.010,0.26155) (0.010,0.10726) (0.030,0.04125) (0.050,0.01073) (0.070,0.00083) (0.090,0.00083) (0.110,0.00000) (0.130,0.00000) (0.150,0.00000) (0.170,0.00000) (0.190,0.00000) (0.210,0.00000) (0.230,0.00000) };
+\draw[rust,line width=1.15pt,dotted,] (-0.113,5.67) -- (-0.061,5.67);
+\node[text=rust,anchor=west] at (-0.057,5.67) {Prime};
+\end{tikzpicture}
+\end{center}
+{\small Observed densities of $Y_n$ through $n=400{,}000$. Each line joins the bin centers at spacing $0.02$. The inclusion conditions apply to $q=4n-1$. The curves represent finite counts.}
+\newpage
+\pdfbookmark[1]{1. Size and extreme values}{jumps.2}
+\heading{1\quad The size of the fluctuations}
+Write $F$ for a random variable with any of the three limiting laws. By a Schwartz density we mean a smooth density all of whose derivatives, including order zero, decrease faster than every negative power of $|x|$.
+
+\lead{Theorem 2.} There are absolute constants $C>c>0$ such that for each law and all sufficiently large $x$, separately for each sign,
+\begin{equation}
+ \exp(-\exp(Cx))\ \le\ \PP(\pm F>x)\ \le\ \exp(-\exp(cx)).
+ \label{j:tails}
+\end{equation}
+The mean of the absolute error to a high power thus has a simple scale. For $r\ge3$,
+\[
+                  \|F_+\|_r\asymp \|F_-\|_r\asymp\log(2r),
+ \qquad F_\pm=\max(\pm F,0).
+\]
+Indeed, take $x=(\log r)/(2C)$ in the lower bound. For the upper bound integrate the tail, splitting at $(2/c)\log r$. On the remaining range, $\exp(cx)$ dominates $2r\log x$ for large $r$.
+
+\lead{Theorem 3.} For each sample and separately for each sign, at least $X^{1-o(1)}$ indices in $X<n\le 2X$ satisfy
+\begin{equation}
+ \pm Y_n \ \ge\ (a_\pm-o(1))\log\log X,\qquad
+       a_-=\frac{e^\gamma}{2\pi},\qquad a_+=\frac{e^\gamma}{7\pi},
+ \label{j:extremes}
+\end{equation}
+where $\gamma$ is Euler's constant. These are lower bounds for extremes. We make no claim of optimality.
+
+\lead{Prescribing residues.} In any one sample we may further require $n$ to lie in any fixed arithmetic progression of positive limiting relative frequency. The limit law in that progression still has a Schwartz density with support $\RR$ and satisfies \eqref{j:tails} and \eqref{j:extremes}, with positive constants that may depend on the progression in place of $c,C,a_+,a_-$. In particular, for unrestricted $n$ one may prescribe any fixed odd square divisor of $q$ or any finite list of exact valuations at odd primes. The moduli of the imposed conditions are held fixed in these statements.
+
+\heading{How the three laws arise}
+The same series describes them all. Its $h$th term is periodic in $n$ with period dividing $h$. To sample a limit, specify the residues of $4n-1$ modulo each prime power using the appropriate local distribution. The different primes are independent in the model. Frequencies with a common denominator in the series can be highly dependent.
+
+A quadratic transformation gives the series. Grouping terms by their reduced rational frequencies bounds its tails in every fixed moment. To prove smoothness we isolate individual prime coordinates. To reach both tails we instead prescribe many small prime coordinates at once.
+\newpage
+\pdfbookmark[2]{Mean values}{jumps.3}
+\heading{The means and the effect of an odd prime}
+For each odd prime $\ell$ put $x_\ell=\ell^{-3/2}$, $\chi=\chi_4$ the nonprincipal character modulo four, and
+\[
+ c_\ell=\frac{\ell-\chi(\ell)}{\ell-1},\qquad
+ B_\ell(z)=\frac{1+c_\ell z}{1-\chi(\ell)z^2}.
+\]
+Use the following three local functions:
+\begin{align*}
+ B_{\prq,\ell}(z)&=B_\ell(z),\\
+ B_{\sfq,\ell}(z)&=\frac{\ell B_\ell(z)+1+\chi(\ell)z B_\ell(z)}{\ell+1},\\
+ B_{\allq,\ell}(z)&=\frac{1+z}{1-\chi(\ell)z^2}.
+\end{align*}
+For a sample $s$ write $U_s=\prod_{\ell>2}B_{s,\ell}(x_\ell)$ and $V_s=\prod_{\ell>2}B_{s,\ell}(\chi(\ell)x_\ell)$, both products over primes. They converge absolutely.
+
+\lead{Theorem 4.} The means in Theorem 1 are
+\begin{equation}
+    \mu_s=-\frac{(1/2+2^{-3/2})U_s-V_s/2}{2\pi}.
+    \label{j:means}
+\end{equation}
+In the unrestricted model one can prescribe the exact valuations $v_\ell(q)=f$ at any fixed finite set of odd primes. At each prescribed prime replace its local function by
+\begin{equation}
+ B_{\ell,f}(z)=\sum_{a=0}^{f-1}(\chi(\ell)z)^a+
+                          (\chi(\ell)z)^f B_\ell(z).
+ \label{j:local}
+\end{equation}
+The resulting expression gives the conditional limiting mean.
+
+In particular valuations at primes $\ell\equiv1\bmod4$ have no effect on the mean. At a single prime $\ell\equiv3\bmod4$, the means for $f=0,2,4,\ldots$ increase strictly to a limit, and those for $f=1,3,5,\ldots$ decrease strictly to the same limit. These statements take the limit in sample size with $f$ fixed first.
+
+\lead{Unrestricted first moment.} In this case there is also a power saving. For every $\eps>0$,
+\begin{equation}
+ \sum_{4\le n\le X}\left(J_n-\frac{3n}8\right)
+ =-\frac{\pi^2}{48}
+   \sum_{\substack{s\ \mathrm{squarefree}\\s\equiv2,3\ (4)}}s^{-3/2}\,
+    X^{3/2}+O_\eps(X^{1+\eps}).
+ \label{j:mainsum}
+\end{equation}
+We prove these assertions in Section 6.
+\newpage
+\pdfbookmark[1]{2. Exact identity}{jumps.4}
+\heading{2\quad Two quarter intervals}
+Set $\psi(x)=\fr{x}-1/2$ off the integers and $\psi(x)=0$ at integers. Write $W(x)=\sgn(\cos(2\pi x))$ and $\sq(b)=\max\{d:d^2\mid b\}$ for $b\ge1$. In particular $d=\sq(q)$ is odd. Put $\delta=[d\equiv3\bmod4]$, using brackets for indicators.
+
+\lead{Lemma 1.} We have
+\begin{equation}
+ J_n-\frac{3n}8=\frac{1+\delta}2-\frac n{8q}
+         +\sum_{0<j<q/2} W(j/q)\,\psi(j^2/q).
+ \label{j:exact}
+\end{equation}
+
+\lead{Proof.} Put $j=k-1$. Since $r_q(k+1-3n)=j+n+1$, the carry equals
+\[
+ \fl{(j^2+j+n+1)/q}-\fl{j^2/q},\qquad 1\le j\le n+1 .
+\]
+We may remove the $1$ in the first numerator. A change would imply $(2j+1)^2\equiv-4\bmod q$, impossible since some prime divisor of $q$ is $3\bmod4$. Add the zero term at $j=0$. The two terms at $n,n+1$ sum to one. To check this, write $n=4M+r$, $0\le r<4$. Then $n^2=Mq+rn+M$. Both $n^2+2n$ and $n^2+2n+1$ have quotient $M+[r\ge2]$ on division by $q$, and $n^2+4n+2$ has quotient $M+1$.
+
+For $0\le j<n$, the identity
+\[
+             (2n-1-j)^2=j^2+j+n+q(n-1-j)
+\]
+pairs the two quarter intervals. The sum of the linear terms $(j+n)/q$ is $n(3n-1)/(2q)$. On subtracting $3n/8$ this leaves $-n/(8q)$.
+
+In $\fl{x}=x-\psi(x)-1/2+[x\in\ZZ]/2$, the two sawtooth contributions give the sum in \eqref{j:exact}. Zero residues occur at multiples of $q/d$. Their counts for $0\le j<n$ and $n\le j<2n$ are $1+\fl{d/4}$ and $(d-1)/2-\fl{d/4}$, since the cutoffs are $q/4$ and $q/2$. Half the second count minus half the first, plus the one from the last two terms, gives $(1+\delta)/2$. \hfill$\square$
+
+\lead{Paired sums.} With $M=\fl{n/4}$ define
+\[
+ B=\sum_{m=1}^M\fl{\sqrt{mq}},\qquad
+ T=\sum_{m=0}^{M-1}\fl{(1+\sqrt{4mq+3q-4})/2}.
+\]
+The same count gives $J_n=1+M+B-T-\fl{d/4}$.
+Indeed $B+M$ counts $j^2\le(m+1)q$ and $T$ counts $j^2+j+n<(m+1)q$ in $0\le j<n$, $0\le m<M$. The first comparison includes the positive square endpoints. This extends [1, Corollary 5.8] to composite moduli.
+\newpage
+\pdfbookmark[1]{3. Short quadratic sums}{jumps.5}
+\heading{3\quad Short quadratic sums}
+Write $e(x)=\exp(2\pi\ii x)$, $e_m(x)=e(x/m)$ and $\|x\|$ for distance to the nearest integer. Endpoint primes on summation signs give weight $1/2$ at an included endpoint, with the convention $0$ for a sign at its discontinuity.
+
+We give details of the classical quadratic estimates to specify the uniform errors needed here. See [3] on incomplete Gaussian sums and [4] for a different limit problem in which the quadratic numerator varies.
+
+\lead{Lemma 2.} Let $f(x)=\alpha x^2/2+\beta x$, $\alpha>0$, and let $u<v$, $A=f'(u)$, $B=f'(v)$. If each of $A,B$ is either integral or at distance at least $\eta>0$ from the integers, then
+\begin{align}
+ \primed_{u\le j\le v} e(f(j)) &=
+ \frac{e(1/8)}{\sqrt\alpha}
+      \primed_{A\le a\le B} e\left(-\frac{(a-\beta)^2}{2\alpha}\right)
+             + O_\eta(\log(2+B-A)).                         \label{j:poisson}
+\end{align}
+Without the separation hypothesis one can use $O(\alpha^{-1/2}+\log(2+B-A))$.
+
+\lead{Proof.} Subtract an integer multiple of $x$ from $f$ to arrange $0\le A<1$. Symmetric Poisson summation gives the sum over integral $a$ of
+\[
+                      I_a=\int_u^v e(f(x)-ax)\,\dd x .
+\]
+For this version, periodize the function restricted to $[u,v]$, take its symmetric Fourier series at zero and use the midpoint values at jumps.
+
+Let $R=\lceil 2(B-A)+4\rceil$. First consider $|a|\le R$. For $A\le a\le B$ complete the square and extend to the full line, or just the appropriate half-line when $a=A$ or $B$. The Fresnel integral gives the term in \eqref{j:poisson}. Each omitted tail is $O(1/|a-E|)$ at the corresponding endpoint derivative $E$, by integration by parts. A zero distance needs no tail there. For nonstationary $a$, use the reciprocal distance to $[A,B]$ by the same calculation.
+
+The sum of these bounds is $O_\eta(\log(2+B-A))$. If a nonzero distance is smaller than $1/2$, instead use $O(1/\sqrt\alpha)$ for each such integral or tail, by scaling to the bounded Fresnel primitive. There are at most two exceptional frequencies.
+\newpage
+\heading{The tail and a uniform incomplete sum bound}
+For $|a|>R$, integration by parts gives
+\[
+ I_a=\left[\frac{e(f(x)-ax)}{2\pi\ii(f'(x)-a)}\right]_u^v
+                         +O((B-A)/a^2).
+\]
+Replacing the boundary denominators $f'(x)-a$ by $-a$ costs $O((1+B-A)/a^2)$. The symmetric sums of $e(-ax)/a$ are uniformly bounded. For example split the sine sum at $1/\|x\|$ and use partial summation beyond that point. All these tails together give $O(1)$, completing Lemma 2. \hfill$\square$
+
+\lead{Lemma 3.} If $\alpha$ has reduced denominator $c$, $\beta$ is real and $I$ contains at most $c$ consecutive integers, then
+\[
+                 \left|\sum_{k\in I}e(\alpha k^2/2+\beta k)\right|\ll\sqrt c .
+\]
+Here and below the sum on an interval ranges over all its integers.
+
+\lead{Proof.} Denote the supremum after normalization by $\sqrt c$ by $B(c)$. We have $B(1)=1$. Since $k^2-k$ is even, we may change $\alpha$ by an integer and adjust $\beta$. By conjugation take $\alpha=a/c$ with $1\le a\le c/2$. Translate to an interval $[0,N]$, $N\le c$, changing endpoint weights at a cost $O(1)$. The dual interval in Lemma 2 has length at most $a$. The dual quadratic parameter $-c/a$ has reduced denominator $a$. Removing at most one term and adjusting endpoints gives
+\[
+                 B(c)\le B(a)+O\left(\frac1{\sqrt a}
+                          +\frac{\log(2a)}{\sqrt c}\right)
+\]
+for a maximizing choice of the numerator, or with a maximum on the right. Along any chain of denominators each step reduces the denominator by at least a factor two. The errors are summable in reverse order, for instance by bounding the second error by $O(c^{-1/4})$. \hfill$\square$
+
+\lead{Signed intervals.} For the pure phase $e(Ak^2/D)$ write $D'=D/(A,D)$. The difference of two interval sums of equal length, even if longer than $D'$, is $O(\sqrt{D'})$. Remove equal numbers of full periods on both sides. Each remaining interval takes at most two applications of Lemma 3, up to a bounded endpoint error. A difference of at most two in the number of summands is harmless. We use the same observation for a segment split at its midpoint.
+\newpage
+\heading{The uniform bound and the rational series}
+The coefficients in the finite Fourier expansion of $\psi(k/q)$ are zero at frequency zero and bounded by $1/(2\pi |h|)$ for $0<|h|\le(q-1)/2$. Indeed, for positive $h$ the coefficient is $\ii\cot(\pi h/q)/(2q)$ by the geometric sum. By the signed interval observation, for $g=(h,q)$,
+\[
+ S_h(q):=\sum_{0<j<q/2}W(j/q)e(hj^2/q)\ll\sqrt{q/g}.
+\]
+Summing the Fourier bound proves the pointwise estimate in Theorem 1. In particular for $q=\ell^k$ the frequencies divisible by $\ell^b$, $1\le b<k$, contribute in total
+\[
+                O\big(\ell^{-3b/2}\log(2q/\ell^b)\big)
+\]
+to $Y_n$. This follows by writing $h=\ell^b u$. The same estimate holds with any divisor in place of $\ell^b$.
+
+Apply Lemma 2 to $[0,q/4]$ and $[q/4,q/2]$ with $\alpha=2h/q$, $h\ge1$. The endpoints have derivatives $0,h/2,h$. The two half contributions at $h/2$ cancel when it is integral. The extra half at $j=0$ costs $O(1)$. Consequently
+\begin{equation}
+ S_h(q)=e(1/8)\sqrt{\frac q{2h}}\,
+       \primed_{0\le a\le h}\sgn(h-2a)e(-qa^2/(4h))
+              +O(\log(2h)).
+ \label{j:transform}
+\end{equation}
+
+\lead{The functions used in the limit law.} For $q=4n-1$ define
+\begin{align}
+ T_h(q)&=-\frac{1}{\pi\sqrt2\,h^{3/2}}
+        \Im\left(e(1/8)\primed_{0\le a\le h}\sgn(h-2a)e(-qa^2/(4h))\right),
+                                                               \label{j:Th}\\
+ F_H(q)&=\sum_{h\le H} T_h(q).                                 \label{j:F}
+\end{align}
+Each $T_h$ is periodic of period dividing $h$ in $n$, since the phase is $e(a^2/(4h))e(-na^2/h)$. Lemma 3 and period cancellation give
+\begin{equation}
+            |T_h(q)|\ll \frac1{h\sqrt{(q,h)}}\le \frac1h .
+                                                               \label{j:Thsup}
+\end{equation}
+The bound is uniform over all odd $q$, including those sharing many factors with $h$.
+\newpage
+\pdfbookmark[1]{4. Three probability spaces}{jumps.8}
+\heading{4\quad Three probability spaces}
+For $X<n\le2X$ and $H\ge2$ we claim
+\begin{equation}
+ Y_n=F_H(q)+O_\eps\left(X^{1/2+\eps}/H+
+                                 X^{-1/2}\log^2(2H)\right).
+ \label{j:approx}
+\end{equation}
+Indeed the Fourier expansion of $\psi(x)$ truncated at $H$ is
+$-\sum_{h\le H}\sin(2\pi h x)/(\pi h)$, with error zero at the integers and $O(1/(H\|x\|))$ elsewhere by partial summation. For each modulus $b$ and integer $r$ put
+\[
+ N_b(r)=\#\{j\bmod b:j^2\equiv r\bmod b\}.
+\]
+The elementary bound we will use is
+\begin{equation}
+       N_b(r)\le 4^{\omega(b)}\sq((b,r))\ll_\eps b^\eps\sqrt{(b,r)},
+ \label{j:roots}
+\end{equation}
+where $\omega(b)$ counts distinct prime factors. At a prime power $\ell^a$, zero has $\ell^{\fl{a/2}}$ roots. A nonzero residue with valuation $2u<a$ has at most $4\ell^u$ roots by removing $\ell^{2u}$ and counting the unit roots. The latter count is at most two for odd $\ell$ and four for $\ell=2$, by factoring the difference of two squares. Odd valuations below $a$ give none. Multiply by the Chinese remainder theorem.
+
+Writing $\tau$ for the divisor count, we have
+\[
+ \sum_{1\le r\le b/2}\frac{\sqrt{(b,r)}}r
+ \le\sum_{s\mid b}s^{-1/2}(1+\log b)\le\tau(b)(1+\log b).
+\]
+Use \eqref{j:roots} with $b=q$ and the elementary divisor bound $\tau(b)\ll_\eps b^\eps$. After division by $\sqrt q$, all the truncation errors give the first term of \eqref{j:approx}. Equation \eqref{j:transform} gives the second, absorbing the bounded correction of Lemma 1.
+
+\lead{Local sampling.} A random integer in what follows means compatible random residues modulo all positive integers. Specify $q$ independently at different primes. At 2 it is uniform subject to $q\equiv3\bmod4$. At each odd prime $\ell$ start with uniform residues modulo all powers and choose one of the following rules:
+\begin{itemize}
+\item For the unrestricted law make no change.
+\item For the squarefree law condition on $\ell^2\nmid q$.
+\item For the prime law condition on $\ell\nmid q$.
+\end{itemize}
+The prime rule is a product of local uniform measures on units. Each model determines $n=(q+1)/4$ as compatible residues.
+\newpage
+\heading{Fourier estimates for the infinite series}
+For all three models, and $(a,D)=1$, we have
+\begin{equation}
+                      |\EE e(an/D)|\le 1/\varphi(D).
+ \label{j:character}
+\end{equation}
+At 2 the $n$ coordinate is uniform. At $\ell>2$ it is an invertible affine function of $q$. For primitive local frequencies at $\ell^k$, the prime model gives absolute value $1/(\ell-1)$ for $k=1$ and zero for $k>1$. The squarefree model gives $1/(\ell^2-1)$ for $k=1,2$ and zero for $k>2$. These follow by subtracting the forbidden multiples from a complete sum. Multiplying proves \eqref{j:character}.
+
+\lead{Lemma 4.} In each model, for any finite $r\ge1$ and any subset $\mathcal A$ of the integers in $[K,2K)$,
+\begin{equation}
+        \left\|\sum_{h\in\mathcal A} T_h\right\|_r
+                             \ll_{r,\eps} K^{-1/2+\eps}.
+ \label{j:dyadic}
+\end{equation}
+Thus $F_H$ converges in every finite $L^r$ to a common series $F$ evaluated with the chosen local measure. The tail obeys the same bound with $K=H$.
+
+\lead{Proof.} Denote the coefficients of the block, as a Fourier polynomial in $n$, by $b_{u/d}$, with fractions in $[0,1)$ reduced and zero represented by $0/1$. Then
+\begin{equation}
+ d\le2K,\qquad |b_{u/d}|\ll_\eps K^{-1/2+\eps}/d .             \label{j:coef}
+\end{equation}
+Indeed $h=dv$ and $a^2\equiv\pm u v\bmod h$. Since $(dv,uv)=v$, the first bound in \eqref{j:roots} gives at most $O_\eps(K^\eps\sq(v))$ terms, including both orientations and endpoints. Also
+\[
+        \sum_{v\le R}\sq(v)\le\sum_{b\le\sqrt R} b\fl{R/b^2}
+                                     \ll R\log(2R).
+\]
+Multiply by $O(K^{-3/2})$ and sum over $v\le2K/d$ to get \eqref{j:coef}, adjusting $\eps$. The use of the square part in this step saves a power compared with the bound by $\sqrt v$.
+\newpage
+\pdfbookmark[1]{5. Finite samples}{jumps.10}
+\heading{Counting rational frequencies in moments}
+Take $r$ even and expand the $r$th moment. For each choice of denominators $d_1,\ldots,d_r$, let $L=\lcm(d_1,\ldots,d_r)$. Enlarge the sum of absolute character averages to all numerators, including imprimitive ones. The sum of the fractions, taken modulo one, runs uniformly over the grid with denominator $L$. Its multiplicity is $\prod d_j/L$, by surjectivity of the addition map. Either sign for any summand gives the same count.
+
+There are $\varphi(D)$ grid points of reduced denominator $D$ for every $D\mid L$. By \eqref{j:character}, the sum of the absolute averages is at most
+\[
+                         \frac{\prod d_j}{L}\tau(L).
+\]
+Using \eqref{j:coef} cancels the numerator. For any fixed $L$ each $d_j$ is a divisor, so the moment is bounded by
+\[
+         \ll_{r,\eta} K^{-r/2+r\eta}
+                    \sum_{L\le(2K)^r}\frac{\tau(L)^{r+1}}{L}
+         \ll_{r,\eps} K^{-r/2+r\eps}
+\]
+on choosing $\eta$ sufficiently small. This proves \eqref{j:dyadic} for even moments. Monotonicity of the norms gives the rest, and summing over dyadic intervals gives the tail. \hfill$\square$
+
+\heading{5\quad Passing to finite samples}
+Let $\EE_X$ be the unconditioned average on the integers $X<n\le2X$. For a block $P_K$ as in Lemma 4, \eqref{j:coef} gives
+\begin{equation}
+    \EE_X |P_K|^2\ll_\eps K^{-1+\eps}
+                \left(1+\frac{K^2\log(2K)}X\right).           \label{j:sieve}
+\end{equation}
+Indeed $\sum|b_{u/d}|^2\ll_\eps K^{-1+\eps}$. Distinct reduced frequencies are separated on the circle by at least $1/(4K^2)$. The geometric sum for their difference $\theta$ is bounded after normalization by $O(1/(X\|\theta\|))$. Each off-diagonal row therefore has absolute sum $O(K^2\log(2K)/X)$. Apply $2|uv|\le |u|^2+|v|^2$.
+
+This estimate works before imposing any sample restriction. Passing to a subset of relative size $\rho$ costs at most $1/\rho$ in the second moment.
+\newpage
+\heading{Approximating the three samples}
+For the squarefree sample the relative size tends to $\prod_{\ell>2}(1-\ell^{-2})>0$. Every fixed set of congruences has the predicted limiting frequency by the Chinese remainder theorem. Indeed, first exclude squares of primes $\ell\le R$. The proportion discarded by the remaining squares is $O(1/R+X^{-1/2})$ by counting at most $O(X/\ell^2+1)$ terms for each $\ell\le\sqrt{8X}$.
+
+For the prime sample the relative size is asymptotic to $2/\log X$ by the prime number theorem in progressions. Consider a rational frequency with denominator $d\le(\log X)^B$. To sample $e(an/d)$ it suffices to count $q$ modulo $4d$. The reduced classes congruent to $3\bmod4$ have equal mass in the prime model, and are equidistributed in the prime sample up to $O_{A,B}((\log X)^{-A})$ in the character average for every fixed $A,B>0$. This follows from Siegel--Walfisz [5] with a larger saving to cover the summation over classes and the normalization. For large $X$ no sampled prime divides $4d$.
+
+\lead{Large heights.} Set $H=\fl{X^{2/3}}$ and $Z=(\log X)^B$. Equation \eqref{j:approx} gives $Y_n-F_H=O_\eps(X^{-1/6+\eps})$ uniformly. From \eqref{j:sieve} and the cost of sample restriction, in any sample the empirical norm satisfies
+\[
+       \|F_H-F_Z\|_2\ll_\eps \sqrt{\log X}
+                 \left(Z^{-1/2+\eps}+ X^{-1/6+\eps}\right).
+\]
+Here one sums the square roots of \eqref{j:sieve} over dyadic blocks up to $H$. By \eqref{j:Thsup} the supremum is $O(\log X)$. For a fixed even $r\ge2$, take $B$ sufficiently large in terms of $r$ to make the empirical $r$th moment of the difference tend to zero. In the unrestricted and squarefree cases the factor $\sqrt{\log X}$ is unnecessary.
+
+\lead{Small heights for primes.} Let $K$ be fixed. For $F_Z-F_K$ expand the empirical $r$th moment, where $r$ is even. Each denominator divides a product of $r$ integers at most $Z$, and the sum of absolute Fourier coefficients in the expansion is $O_r(Z^{r/2})$, by \eqref{j:Th}. Use Siegel--Walfisz with the denominator exponent $Br$ and choose the saving greater than $Br/2+1$. Thus the empirical moment differs by $o(1)$ from the moment in the prime model. By Lemma 4 the latter is $O_{r,\eps}(K^{-r/2+\eps})$.
+\newpage
+\heading{Convergence without a moment determinacy assumption}
+For unrestricted integers the same small-height argument uses the elementary bound $O(d/X)$ for the difference between a character average and its complete-period average. For the squarefree sample bound the nonnegative even power on this range by its unrestricted average divided by the squarefree proportion.
+
+Consequently for every fixed positive integer $r$, in each sample,
+\[
+          \lim_{K\to\infty}\limsup_{X\to\infty}
+                      \|Y_n-F_K(q)\|_{r,\mathrm{sample}}=0.
+\]
+Every fixed $F_K$ is a periodic function. Its empirical law and all its moments converge to those of the same function under the corresponding model by the congruence counts above. Apply these facts to bounded Lipschitz functions, then let $K\to\infty$ and use Lemma 4. This proves weak convergence to $F$. The empirical moments of every fixed order are uniformly bounded, so uniform integrability gives convergence of all moments, including all positive absolute moments.
+
+These arguments used $X<n\le2X$. For the range through $X$ split into dyadic intervals. All intervals with left endpoint above a fixed threshold have their test averages within the chosen tolerance once that threshold is large. The finitely many small terms have vanishing relative weight. The same reasoning works under any fixed compatible congruence condition of positive model probability, by multiplying the tail bounds by the reciprocal of that probability up to a bounded factor.
+
+\heading{Relation to other distribution questions}
+The weights in \eqref{j:exact} are discontinuous at a quarter-period. In the rational series each height is a signed incomplete quadratic sum. The scaling in [4] studies a family of incomplete sums with varying numerator. Here we need a simultaneous average of all heights as the original modulus changes.
+
+Lemke Oliver and Soundararajan [6] study limiting distributions and rare large values for other sums of sawtooth functions. A feature of the present series is that frequencies at height $h$ have numerators given by squares. In Lemma 4, their multiplicity is important for moment estimates. In Section 7 this arithmetic also gives a lower bound for the variation in a single prime coordinate. That lower bound is what lets us prove smoothness.
+\newpage
+\pdfbookmark[1]{6. Arithmetic bias}{jumps.13}
+\heading{6\quad Computing the arithmetic bias}
+For odd $m$, define $C_m(a)=\EE e_m(bqa^2)$ with any unit $b\bmod m$. It is independent of $b$ by unit invariance and factors over the prime powers. In particular
+\[
+ C_m(a)=
+ \begin{cases}
+ [m\mid a^2],&\text{unrestricted},\\
+ c_m(a^2)/\varphi(m),&\text{prime model},
+ \end{cases}
+ \quad
+ c_m(u)=\sum_{d\mid(m,u)}d\,\mu(m/d).
+\]
+Here $c_m(u)$ is the Ramanujan sum and $\mu(\cdot)$ the M\"obius function. To avoid confusion, $c_\ell$ without an argument denotes the factor of Theorem 4. The formula for $c_m(u)$ follows by excluding the nonunits using M\"obius inversion.
+
+\lead{The odd part.} Write
+\[
+ C_m(a)=\sum_{d\mid m} b_m(d)[d\mid a^2],\quad
+ l(d)=d/\sq(d),\qquad
+ T(m)=\sum_{d\mid m} b_m(d)\,\chi(m/l(d)).
+\]
+Indeed $d\mid a^2$ exactly when $l(d)\mid a$. The coefficients are products of the corresponding local coefficients. For a prime power $\ell^k$ and uniform units one uses
+\[
+ \frac{\ell[\ell^k\mid a^2]-[\ell^{k-1}\mid a^2]}{\ell-1}
+ \qquad(k\ge1).
+\]
+Under a prescribed valuation $f$, use 1 when $k\le f$ and replace $k$ by $k-f$ in this display otherwise. In the squarefree model use the mixture of $f=0$ and $f=1$ with weights $\ell/(\ell+1)$ and $1/(\ell+1)$. In every case $|T(m)|\le\prod_{\ell\mid m}(\ell+1)/(\ell-1)\ll_\eps m^\eps$.
+
+For odd $M$ the signed alternating sum with half endpoints satisfies
+\[
+       \primed_{0\le j\le M}\sgn(M-2j)(-1)^j
+       =1+2\sum_{j=1}^{(M-1)/2}(-1)^j=\chi(M).
+\]
+Restricting $a$ to multiples of $l(d)$ in the corresponding sum of length $m$ gives $\chi(m/l(d))$. Therefore
+\begin{equation}
+       \primed_{0\le a\le m}\sgn(m-2a)(-1)^a C_m(a)=T(m).
+ \label{j:odd}
+\end{equation}
+\newpage
+\heading{The factor at two and the Euler products}
+Write $h=2^t m$ with $m$ odd. By the Chinese remainder theorem and the uniform $2$-adic choice $q\equiv3\bmod4$,
+\[
+ \EE e(-qa^2/(4h))
+   =[2^t\mid a^2]\, e\left(-\frac{3\bar m a^2}{2^{t+2}}\right)C_m(a),
+\]
+where $\bar m$ denotes the inverse modulo $2^{t+2}$. The following cases exhaust \eqref{j:Th}.
+\begin{itemize}
+\item For $t\ge2$ all contributing $a$ are even. Reflection $a\mapsto h-a$ preserves the phase since $h-2a$ is divisible by four, and reverses the sign weight.
+\item For $t=1$ put $a=2j$. The imaginary part after multiplication by $e(1/8)$ is $(-1)^j C_m(j)/\sqrt2$. Thus the signed sum gives $T(m)/\sqrt2$ by \eqref{j:odd}.
+\item For $t=0$ the multiplier of $C_m(a)/\sqrt2$ in the imaginary part is 1 for even $a$ and $\chi(m)$ for odd $a$. Reflection cancels the contribution for $m\equiv1\bmod4$. For $m\equiv3\bmod4$, \eqref{j:odd} again gives $T(m)/\sqrt2$.
+\end{itemize}
+It follows that
+\[
+ \EE F=-\frac1{2\pi}\sum_{m\ {\rm odd}}
+       \frac{T(m)}{m^{3/2}}\left(2^{-3/2}+\frac{1-\chi(m)}2\right).
+\]
+The averaged terms form an absolutely convergent series, and $L^1$ convergence justifies the identification with the mean. Multiplicativity of $T$ now gives \eqref{j:means} once we compute the local factors.
+
+\lead{Local calculation.} In the unrestricted case $T(\ell^k)=\chi(\ell)^{\fl{k/2}}$. Under uniform units
+\[
+             T(\ell^{2a})=\chi(\ell)^a,\qquad
+             T(\ell^{2a+1})=\chi(\ell)^a c_\ell .
+\]
+These expressions follow from $l(\ell^j)=\ell^{\cl{j/2}}$ in the preceding page. Summing the geometric series gives $B_{\allq,\ell}$ and $B_{\prq,\ell}$. Prescribing $f$ multiplies the unit coefficients beyond degree $f$ by $\chi(\ell)^f$ after the shift, and gives $\chi(\ell)^k$ through degree $f$. This proves \eqref{j:local} and the formula for $B_{\sfq,\ell}$.
+\newpage
+\heading{Comparing the three means}
+If $\chi(\ell)=1$, all local factors, including those in \eqref{j:local}, equal $1/(1-z)$. For $\chi(\ell)=-1$ write $x=x_\ell$ and
+\[
+ D(z)=B_\ell(z)-\frac1{1+z}
+    =\frac{(1+c_\ell)z+(c_\ell-1)z^2}{(1+z)(1+z^2)}.
+\]
+The local function at valuation $f$ is $1/(1+z)+(-z)^f D(z)$. The multipliers of $D(z)$ in the three samples, in the order prime, squarefree and unrestricted, are
+\[
+               1,\qquad \frac{\ell-z}{\ell+1},\qquad
+                          \frac{\ell-1}{\ell+z}.
+\]
+For $z=\pm x$ they decrease strictly in that order since $x^2<1$. Also $D(x)>0>D(-x)$. All Euler factors are positive at both arguments, and the factor at $x$ exceeds the factor at $-x$ in each of the three models. For the squarefree case this last comparison follows directly from
+\[
+ B_{\sfq,\ell}(z)=
+     \frac{(\ell+1)+(\ell c_\ell-1)z+(1-c_\ell)z^2}
+          {(\ell+1)(1+z^2)} .
+\]
+Thus $U_s$ decreases, $V_s$ increases, and $U_s>V_s$ in all three cases. This proves the strict ordering in Theorem 1.
+
+\lead{One prescribed prime.} Keep the other primes unrestricted. Write $U',V'$ for their products, $a=1/2+2^{-3/2}$, and let $\mu_\infty$ denote the limiting mean as $f\to\infty$. By \eqref{j:local},
+\[
+ -2\pi(\mu_f-\mu_\infty)
+        =x^f\big((-1)^f aU'D(x)+V'|D(-x)|/2\big).
+\]
+We have $U'\ge V'>0$, and
+\[
+          \frac{|D(-x)|}{D(x)}
+              \le\frac{1+x}{1-x}< 2a,\qquad x\le3^{-3/2}.
+\]
+The sign thus alternates strictly and, within each parity, the absolute difference decreases geometrically. This proves the last assertion of Theorem 4 concerning exact valuations.
+\newpage
+\heading{A power saving in the first moment}
+In the unrestricted case write $m=s b^2$ uniquely with $s,b$ odd and $s$ squarefree. Then $T(m)=\chi(b)$. Since $\sum_{b\ge1}\chi(b)b^{-3}=\pi^3/32$, by the Fourier series of the third Bernoulli polynomial at $1/4$, we obtain
+\[
+ \mu_{\allq}=-\frac{\pi^2}{64}
+          \sum_{\substack{s\ \mathrm{squarefree}\\s\equiv2,3\ (4)}}
+                     s^{-3/2}.
+\]
+Indeed the term with $2^{-3/2}$ corresponds to twice an odd squarefree integer and the other to an odd squarefree integer congruent to three.
+
+For an averaging interval $X<n\le Y\le2X$ use \eqref{j:approx} with $H=\fl X$, multiply by $\sqrt q$ and sum. The total error is $O_\eps(X^{1+\eps})$. The constant frequencies of $F_H$ contribute
+\[
+            \mu_{\allq}\sum_{X<n\le Y}\sqrt{4n-1}
+                   +O_\eps(X^{1+\eps}),
+\]
+by Lemma 4. For the other frequencies partial summation of a geometric progression costs $O(\sqrt X/\|\theta\|)$ at frequency $\theta$. In a dyadic block, \eqref{j:coef} gives the total bound
+\[
+ \ll_\eps\sqrt X K^{-1/2+\eps}
+                \sum_{2\le d\le2K}\frac1d
+                  \sum_{u=1}^{d-1}\frac1{\|u/d\|}
+ \ll_\eps\sqrt X K^{1/2+\eps},
+\]
+where we absorbed a logarithm by adjusting $\eps$. Sum over $K\le X$ and then over dyadic averaging intervals. Finally $\sum_{4\le n\le X}\sqrt{4n-1}=(4/3)X^{3/2}+O(\sqrt X)$, proving \eqref{j:mainsum}.
+
+\lead{Scale of the bias.} The coefficient of $-X^{3/2}$ in \eqref{j:mainsum} is about $0.19729$. In the three samples the means of $Y_n$ approach approximately $-0.14797$, $-0.16010$ and $-0.20485$, respectively, in the order unrestricted, squarefree and prime. Section 12 compares the formulas with finite counts. The empirical limit on primes follows from Section 5. The geometric-sum proof of the power saving here uses the unrestricted average.
+\newpage
+\pdfbookmark[1]{7. Smoothness of the densities}{jumps.17}
+\heading{7\quad A local test for smoothness}
+We now prove that all three laws have Schwartz densities. The key is to find variation in the short sum, uniformly in the small prime coordinates. We use standard Gaussian sums as test functions.
+
+Let $T>1$ tend to infinity, and put
+\[
+       P=T^{3/2},\qquad H=\fl{T^{5/2}},\qquad G=F_H.
+\]
+Select all primes $\ell\in[P,2P]$ with $\ell\equiv3\bmod4$. No $h\le H$ contains two selected primes or the square of one. Write $\EE_\ell$ for averaging the $\ell$ coordinate with everything else fixed. Put $y=q/4\bmod\ell$, using modular division, and define
+\[
+ Z_\ell(y)=\frac1{\sqrt\ell}\sum_{t\bmod\ell}
+                          e_\ell(yt^2-2^{-1}t),\qquad
+ Z_\ell^0= Z_\ell-\EE_\ell Z_\ell .
+\]
+Then $Z_\ell(0)=0$ and $|Z_\ell(y)|=1$ otherwise. Indeed in the squared sum, summing the linear phase at each fixed difference of the two indices leaves only difference zero.
+
+\lead{Lemma 5.} In each model and uniformly in the other coordinates, for all sufficiently large $T$,
+\begin{equation}
+  \Re\{\ell\EE_\ell(G Z_\ell^0)\}<-1/(2\pi^2),
+ \qquad \Var_\ell G\gg \ell^{-2}.                              \label{j:variance}
+\end{equation}
+The second assertion follows from the first by Cauchy--Schwarz, since $\EE_\ell|Z_\ell^0|^2\le1$.
+
+\lead{Proof.} Only $h=\ell m$, $1\le m\le H/\ell\le T$, contribute. In the positive orientation of the imaginary part in \eqref{j:Th}, the phase factors as
+\[
+ e(-q a^2/(4\ell m))=
+ e_{4m}(-q\bar\ell a^2)\,e_\ell(-y\bar m a^2).
+\]
+Bars denote inverses in the indicated moduli. In the conjugate orientation both signs reverse. We denote these orientations by $s=1$ and $s=-1$, respectively. The test $Z_\ell$ itself is never conjugated.
+\newpage
+\heading{Separating the short linear phases}
+For $\ell\nmid a$ we have, with $s=\pm1$,
+\begin{equation}
+ \sqrt\ell\,\EE_\ell\big(e_\ell(-s y\bar m a^2) Z_\ell^0\big)
+       =\sum_{t^2\equiv s\bar m a^2\ (\ell)}e_\ell(-2^{-1}t)
+          +O(1/\ell).                                      \label{j:test}
+\end{equation}
+With uniform $y$, orthogonality gives the sum exactly. With uniform nonzero $y$ multiply the uncentered average by $\ell/(\ell-1)$ since $Z_\ell(0)=0$. The squarefree distribution gives the zero class mass $1/(\ell+1)$ and is otherwise uniform on the units. Thus in all three cases $\EE_\ell Z_\ell=O(\ell^{-1/2})$ and the average of the nonconstant linear phase is $O(1/\ell)$. This proves \eqref{j:test}. If $\ell\mid a$ the centered average vanishes.
+
+Let $A_s(m)$ denote the signed, endpoint-weighted sum over $0\le a\le\ell m$ of
+\[
+ e_{4m}(-s q\bar\ell a^2)\sum_{4m r^2\equiv s\ (\ell)} e_\ell(r a),
+\]
+divided by $\ell m$, with sign $\sgn(\ell m-2a)$. This gives the right side of \eqref{j:test} after setting $t=-2ra$ for $\ell\nmid a$. Including the multiples of $\ell$ costs $O(1/\ell)$ in the average. Hence
+\begin{equation}
+ \ell\EE_\ell(G Z_\ell^0)=
+ -\sum_{m\le H/\ell}
+  \frac{ e(1/8)A_+(m)-e(-1/8)A_-(m)}{2\pi\sqrt2\,\ii\sqrt m}
+     +O(\sqrt T/\ell).                                      \label{j:orient}
+\end{equation}
+
+Fix a root $r$ and let $d$ be the least absolute representative of $4mr\bmod\ell$. Then $d^2\equiv4sm\bmod\ell$. Unless $s=1$ and $m$ is an integer square, $|d|\ge\sqrt{\ell-4m}$. Fixing $a\bmod4m$ leaves geometric sums of ratio $e_\ell(d)$ on the two halves. Each costs $O(\ell/|d|)$. Thus these nonexceptional averages are $O(\ell^{-1/2})$, and altogether contribute $O(\sqrt{T/\ell})$ to \eqref{j:orient}.
+\newpage
+\heading{The square terms and their signs}
+Suppose $s=1$ and $m=b^2$. For large $T$, $4m<\ell$ and the two roots give $d=\pm2b$. In the root with $d=2b$, write $4mr=2b+\ell c$ and set $x=a/(\ell m)$. The two phases then read
+\[
+                 e_{4m}(\pm ca)\, e(\pm b x/2).
+\]
+On each residue class of $a$ modulo $4m$ the $x$ grid has spacing $4/\ell$. For either sign replace the normalized sum on the grid by its integral, with error $O((1+b)/\ell)$ after summing the classes. This follows from the total variation bound for $\sgn(1-2x)e(\pm bx/2)$, allowing for the endpoints.
+
+The two class averages of $e_{4m}(-q\bar\ell a^2\pm ca)$ are equal by $a\mapsto-a$. Denote their common value by $C_b$, so $|C_b|\le1$. Therefore
+\begin{align*}
+ A_+(b^2)&=2C_b\int_0^1\sgn(1-2x)\cos(\pi b x)\,\dd x
+                                      +O((1+b)/\ell)\\
+         &=\frac{4 C_b}{\pi b}\sin(\pi b/2)+O((1+b)/\ell).
+\end{align*}
+The weighted errors in \eqref{j:orient} total $O(\sqrt T/\ell)$.
+
+For $b=1$, $c\equiv2\bmod4$ and $q\bar\ell\equiv1\bmod4$. The class factor is $1$ for $a$ even and $\ii$ for $a$ odd. Thus $C_1=(1+\ii)/2$. The contribution for $m=1$ in the positive orientation has main term
+\[
+              -\frac{e(1/8)}{2\pi\sqrt2\,\ii}\,
+                                 \frac4\pi\,\frac{1+\ii}2=-\frac1{\pi^2}.
+\]
+The other square main terms in absolute value total at most
+\[
+      \frac{\sqrt2}{\pi^2}
+            \sum_{\substack{b\ge3\\ b\ \mathrm{odd}}}\frac1{b^2}
+       =\frac{\sqrt2}{\pi^2}\left(\frac{\pi^2}{8}-1\right)
+       <\frac{0.34}{\pi^2}.
+\]
+Since $\sqrt{T/\ell}=o(1)$, this proves Lemma 5. \hfill$\square$
+\newpage
+\heading{Decay at high frequencies}
+Condition on all unselected primes. Now $G$ is a constant plus independent random variables $G_\ell=\sum_{\ell\mid h,\ h\le H}T_h$, one for each selected $\ell$. By \eqref{j:Thsup} we have $\|G_\ell\|_\infty\ll\log(2T)/\ell$, so $T\|G_\ell\|_\infty=o(1)$. For a conditionally independent copy $G_\ell'$,
+\[
+  1-\big|\EE_\ell\exp(\ii T G_\ell)\big|^2
+  =\EE_\ell\big[1-\cos(T(G_\ell-G_\ell'))\big]
+  \gg T^2\Var_\ell G\gg T^2/\ell^2 ,
+\]
+where the expectation on the right includes the copy. The prime number theorem modulo four supplies $\gg P/\log P$ selected primes. Even conditioning on any bounded number of additional selected primes leaves
+\begin{equation}
+       |\EE(\exp(\ii TG)\mid\text{fixed coordinates})|
+             \le\exp(-c T^{1/2}/\log T).                      \label{j:shortchar}
+\end{equation}
+
+Let $\Phi(T)=\EE\exp(\ii TF)$. All derivatives exist by Lemma 4. Fix $j\ge0$ and a desired saving $A>0$. In $\Phi^{(j)}(T)=\EE[(\ii F)^j\exp(\ii TF)]$, write $R=F-G$ and expand $\exp(\ii TR)$ through degree $r-1$. The integral remainder and Cauchy--Schwarz bound the error by
+\[
+        \ll_{j,r} T^r\|R\|_{2r}^r\ll_{j,r,\eps} T^{-r/4+\eps}.
+\]
+Choose $r>4(A+1)$. With $M=\fl{T^B}$, replace every $F^j R^k$ in the polynomial by $F_M^j(F_M-G)^k$. Telescoping each product, using H\"older and Lemma 4, costs $O_{j,r,\eps}(T^r M^{-1/2+\eps})$ in all. Take $B$ sufficiently large.
+
+Each resulting monomial contains at most $j+r$ factors $T_h$ with $h\le M$, hence involves only $O_{B,j,r}(1)$ selected primes. Fix these too and use \eqref{j:shortchar}. Summing absolute bounds costs at most $O_{B,j,r}(T^r(1+\log T)^{j+r})$ by \eqref{j:Thsup}. We obtain $\Phi^{(j)}(T)\ll_{A,j}T^{-A}$, also for negative arguments by reflection with $|T|$ in the bound. Fourier inversion yields a Schwartz density.
+\newpage
+\pdfbookmark[1]{8. Concentration and support}{jumps.21}
+\heading{8\quad Concentration in a residue class}
+For an integer $Y\ge3$ let $L=L_Y=\lcm(1,\ldots,Y)$. Put
+\[
+        D_L(q)=\sum_{h\mid L}T_h(q),\qquad S_L=\sum_{h\mid L}1/h.
+\]
+We have $S_L\sim e^\gamma\log Y$ by Mertens' product theorem. Indeed, if $\ell^{f_\ell}$ is the exact power in $L$, the correction to the Mertens product is $\prod_{\ell\le Y}(1-\ell^{-f_\ell-1})$, tending to 1 by comparison with $\sum_\ell\ell^{-2}$. Also $\log L\sim Y$ by the prime number theorem. In particular $D_L$ is always $O(\log Y)$.
+
+\lead{Lemma 6.} Fix a bound $g_0$ and suppose $q_0\equiv3\bmod4$ and $(q_0,L)\le g_0$. In each model in which the condition $q\equiv q_0\bmod 4L$ is possible, for $Y$ sufficiently large in terms of $g_0$ and $1\le r<\infty$,
+\begin{equation}
+  \|F-D_L(q_0)\|_{r\,\mid\,q\equiv q_0\ (4L)}
+                \ll_{r,\eps,g_0}Y^{-1/4+\eps}.                \label{j:cyl}
+\end{equation}
+The probability of the condition is at least $1/L$.
+
+\lead{Proof.} In the unrestricted model the probability is $1/L$. In the prime model it is $2/\varphi(4L)$ on a compatible class. In the squarefree model, if $\ell\mid(q_0,L)$ then $\ell\le g_0$ and $\ell^2\mid L$ for $Y\ge g_0^2$. Thus the class settles all square exclusions at primes up to $Y$. Its probability is
+\[
+                   \frac1L\prod_{2<\ell\le Y}(1-\ell^{-2})^{-1}.
+\]
+
+Write $q=q_0+4Lz$. The residues of $z$ at all primes up to $Y$ are uniform, even in the two restricted models. Beyond $Y$, the local rules for $q$ only undergo invertible affine changes. Hence the character estimate \eqref{j:character} holds with $z$ in place of $n$. For the terms with $h\mid L$ the value is fixed. We bound the rest first in a finite truncation $F_H$, $H\ge L$.
+\newpage
+\heading{Fourier coefficients after conditioning}
+For $h\nmid L$ write
+\[
+             v=(h,L),\qquad h=vt,\qquad t>1,\quad (t,L/v)=1 .
+\]
+Fix $a=k\bmod t$ in \eqref{j:Th}. Its frequency in $z$ is $-(L/v)k^2/t$ or its opposite. The residual phase, up to conjugation, is
+\[
+                    e\big(-q_0(k+tj)^2/(4vt)\big).
+\]
+Its quadratic parameter has denominator $2v/(q_0 t,2v)$. On each signed half there are $O(v)$ terms. Dividing into intervals of at most this denominator and applying Lemma 3 gives the bound
+\[
+                   \ll_{g_0}\sqrt{v(t,v)}.
+\]
+Here $(q_0,2v)\le g_0$. This use of Lemma 3 allows a nonzero linear coefficient in $j$.
+
+For a reduced frequency $u/d$, we need $d\mid t$. By \eqref{j:roots} at most $O_\eta(t^\eta\sq(t/d))$ classes $k$ contribute. Write
+\[
+     B(t)=\prod_{\substack{\ell\mid t\\\ell\le Y}}\ell^{f_\ell}.
+\]
+Since $(t,L/v)=1$, $B(t)\mid v$ and $(t,v)\le B(t)$. Thus at fixed $t$ the sum of absolute coefficient bounds over allowable $v$ is
+\[
+ \ll_{\eta,g_0} t^{-3/2+\eta}\sq(t/d)\sqrt{B(t)}
+         \sum_{\substack{v\mid L\\ B(t)\mid v}}\frac1v
+ \ll_{\eta,g_0}\frac{t^{-3/2+\eta}\sq(t/d)\log Y}{\sqrt{B(t)}}.
+\]
+For $1<t\le Y$ a prime divisor supplies $B(t)\ge\sqrt Y$ since its maximal power in $L$ is at least $\sqrt Y$.
+
+Group $K\le t<2K$. Summing $\sq(t/d)$ as on page 9 and using the moment argument of Lemma 4 gives a conditional $L^r$ bound
+\[
+   \ll_{r,\eta,g_0}(\log Y)K^{-1/2+\eta}
+       \begin{cases}Y^{-1/4},&2K\le Y,\\1,&2K>Y.\end{cases}
+\]
+Sum over dyadic $K$. The bounds are uniform in $H$ and valid for partial blocks. At fixed $Y$ the class has positive probability, so convergence in Lemma 4 implies conditional convergence as $H\to\infty$. This proves \eqref{j:cyl}. \hfill$\square$
+\newpage
+\pdfbookmark[2]{Large values of either sign}{jumps.23}
+\heading{Residues producing large values of either sign}
+We will allow an arbitrary fixed progression $n\equiv n_0\bmod m_0$. Positive limiting probability means precisely that $q\equiv4n_0-1\bmod 4m_0$ is locally possible in the model of interest. At odd primes in $m_0$ choose compatible residues $Q_p$ modulo all powers with finite valuations. For primes require units, and for squarefree moduli require valuations at most one. At 2 choose $Q_2$ satisfying the progression, in particular $Q_2\equiv3\bmod4$. Each choice can be represented by an ordinary nonzero integer at that prime.
+
+Let $\mathcal S_0$ consist of the primes dividing $2m_0$. We use two constructions.
+\begin{itemize}
+\item To get negative values take $\mathcal S=\mathcal S_0$ and $A=1$.
+\item For positive values choose a fixed prime $\ell\equiv3\bmod4$ outside $\mathcal S_0$, take $\mathcal S=\mathcal S_0\cup\{\ell\}$ and $A=\ell^2$. Choose $Q_\ell$ a unit.
+\end{itemize}
+Let $B$ be the part of $L$ prime to $\mathcal S$. Define $q_Y$ modulo $4L$ by the Chinese remainder theorem, using
+\begin{equation}
+ q_Y\equiv -A\bmod B,\qquad
+ q_Y\equiv Q_p\bmod p^{\ord_p(4L)}
+                      \quad(p\in\mathcal S).                \label{j:center}
+\end{equation}
+Here $\ord_p$ is the $p$-adic valuation. For all large $Y$ the condition implies the prescribed progression and $g=(q_Y,L)$ is bounded independently of $Y$. Also
+\[
+           S_B:=\sum_{v\mid B}v^{-1}
+          \sim e^\gamma\log Y\prod_{p\in\mathcal S}(1-1/p).
+\]
+
+\lead{Lemma 7.} For some constant $a>0$ depending on these fixed choices,
+\[
+ \frac{D_L(q_Y)}{\log Y}\longrightarrow
+ \begin{cases} -a,& A=1,\\ a,& A=\ell^2.\end{cases}
+\]
+Without a prescribed progression, we can take $Q_2=-A$ in each case, and $\ell=3$, $Q_3=1$ for the positive sign. The resulting $a$ are $a_-$ and $a_+$ of Theorem 3.
+\newpage
+\heading{A second quadratic transformation}
+\lead{Proof of Lemma 7.} Write each $h\mid L$ as $tv$ with $v\mid B$ and all prime factors of $t$ in $\mathcal S$. Fix $t$. For large $Y$, $t\mid L$. Let $Q$ agree with the $Q_p$ modulo the corresponding prime powers in $4t$. Set
+\[
+               C=(Q+A)/4,\qquad K=A C .
+\]
+The phase in \eqref{j:Th} can be written as
+\[
+       e(A a^2/(4vt))\, e_t(-C\bar v a^2),
+\]
+since $q_Y=-A+4vc$ with $c\equiv C\bar v\bmod t$. Expand the second factor as $\sum_{r\bmod t} b_r e(-ra/t)$, where
+\[
+           b_r=\frac1t\sum_{b\bmod t} e_t(-C\bar v b^2+rb).
+\]
+For $t=1$ the single coefficient is 1.
+
+Apply Lemma 2 to each summand on the two halves of $[0,vt]$. With dual integer $j$, put $u=tj+r$. The endpoint and midpoint derivatives translate into $u=0,At/4,At/2$, respectively. Nonintegral derivative distances from the integers are at least $1/(4t)$ before this change of variable. The transformed phase is $e(-v u^2/(At))$, with multiplier $e(1/8)\sqrt{2vt/A}$. Thus, writing $b=vx\bmod t$, we obtain
+\begin{align}
+ T_{tv}(q_Y)
+   &=-\frac1{\pi \sqrt A\,vt}
+       \primed_{0\le u\le At/2}\sgn(At-4u)\Re H_v(u)
+                                     +O_{A,t}(v^{-3/2}), \label{j:second}\\
+ H_v(u)&=\frac1t\sum_{x\bmod t}
+       e_{At}\big(-v(Kx^2-Axu+u^2)\big).                     \notag
+\end{align}
+Indeed the two factors $e(1/8)$ give $\ii$, explaining the real part. When a dual integer is at the midpoint, the two half weights cancel. At $At/2$ a half weight occurs only when that number is an integer.
+
+For each fixed $t$ the total transformation error over $v\mid B$ is $O_{A,t}(1)$. After division by $S_B$ it tends to zero. We take the limit for each $t$ first.
+\newpage
+\heading{A product formula for the large values}
+On divisors $v\mid B$ put mass $1/(v S_B)$. Modulo the fixed integer $At$ this measure tends to the uniform law on units. Indeed for each nonprincipal character $\xi$ the expectation of $\xi(v)$ has absolute value at most
+\[
+    O_{A,t,\mathcal S}(1)
+    \exp\left(-\sum_{\substack{p\le Y\\p\notin\mathcal S}}
+                                      (1-\Re\xi(p))/p\right).
+\]
+Expand the logarithms of the local factors through order $1/p$, with summable errors. The sum diverges by the prime number theorem in fixed progressions. Character orthogonality proves the claim.
+
+Write $R_m(z)=c_m(z)/\varphi(m)$ and $R_1=1$. In \eqref{j:second} the weighted limit replaces $H_v(u)$ by the real product $\prod_{p\in\mathcal S}H_{p,a}(u)$, with $a=\ord_p(t)$, $\alpha=\ord_p(A)$ and
+\[
+ H_{p,a}(u)=\frac1{p^a}\sum_{x\bmod p^a}
+            R_{p^{a+\alpha}}(Kx^2-Axu+u^2).
+\]
+This follows by the Chinese remainder theorem. The local polynomial is well defined since $p^\alpha\mid K,A$. We may use the fixed $Q_p$ to define $K$ locally.
+
+By scaling $x$ by units, $H_{p,a}(u)$ depends only on $(u,p^{a+\alpha})$. Put $G_b=H_{p,a}(p^b)$ for $0\le b\le a+\alpha$, $G_{-1}=0$, and
+\[
+   W_{p,a}=\sum_{b=0}^{a+\alpha}(G_b-G_{b-1})\chi(p^{a+\alpha-b}).
+\]
+Indeed $H_{p,a}(u)=\sum_b(G_b-G_{b-1})[p^b\mid u]$. For every positive integer $M$,
+\[
+      \primed_{0\le u\le M/2}\sgn(M-4u)=\chi(M)/2 ,
+\]
+by reflection for even $M$ and counting for odd $M$. Expand the product of the divisibility indicators and apply this identity with $M=At/d$ for each resulting divisor $d$. The signed sum of the limiting product is $\frac12\prod_{p\in\mathcal S}W_{p,a}$.
+\newpage
+\heading{Why the signs do not cancel}
+The bound \eqref{j:Thsup} dominates $\sum_{v\mid B}T_{tv}/S_B$ by $O(1/t)$ uniformly. This is summable over $t$ supported on the fixed set $\mathcal S$. Taking limits, then factoring, gives
+\begin{equation}
+ \lim_{Y\to\infty}\frac{D_L(q_Y)}{S_B}
+  =-\frac1{2\pi\sqrt A}\prod_{p\in\mathcal S}V_p,\qquad
+        V_p=\sum_{a\ge0}\frac{W_{p,a}}{p^a}.                  \label{j:product}
+\end{equation}
+Absolute convergence also follows directly from $|W_{p,a}|\le2(a+\alpha)+1$.
+
+\lead{At two.} Here $\alpha=0$, $W_{2,0}=1$ and for $a\ge1$ only the last difference $G_a-G_{a-1}$ occurs. At $a=1$, $H_{2,1}(0)=[K\text{ even}]$ and $H_{2,1}(1)=-[K\text{ odd}]$, so $W_{2,1}=1$. Since $|W_{2,a}|\le2$, we have $V_2\ge1+1/2-2\sum_{a\ge2}2^{-a}=1/2$. If $Q_2=-A$ then $K=0$ locally, $H_{2,a}(u)=[2^a\mid u]$ and $V_2=2$.
+
+\lead{Odd $p\nmid A$.} Put $g=\ord_p(K)$, allowing $g=\infty$ if $K=0$ locally. Write $R_{p^a}$ as a mean over units of additive characters. For $a\le g$ the sum over $x$ is linear, so $H_{p,a}(u)=[p^a\mid u]$ and $W_{p,a}=1$. For $a>g$ split the $x$ sum over lifts modulo $p^{a-g}$. The linear term forces $p^g\mid u$. On that support the quadratic coefficient after reduction is a unit, and
+\[
+           |H_{p,a}(u)|\le p^{-(a-g)/2}.
+\]
+For this complete quadratic bound, square the norm and sum at fixed differences as in Section 7. Since $p$ is odd only the zero difference survives.
+
+Consequently $|W_{p,g+j}|\le(2j+1)p^{-j/2}$ for $j\ge1$. The absolute tail after $g$ is at most $p^{-g}\sum_{j\ge1}(2j+1)3^{-3j/2}<0.84p^{-g}$ for finite $g$. Hence $V_p>0$ in every case.
+\newpage
+\heading{The sign-changing prime}
+Suppose $A=\ell^2$. Here $R_{\ell^{a+2}}$ vanishes unless its argument is divisible by $\ell^{a+1}$. Hence $H_{\ell,a}(u)=0$ unless $\ell\mid u$. For $u=\ell y$,
+\[
+ H_{\ell,a}(\ell y)=\frac1{\ell^a}\sum_{x\bmod \ell^a}
+ R_{\ell^a}\left(\frac{Q_\ell+\ell^2}4x^2-\ell xy+y^2\right),
+\]
+where division by four is local. This gives $W_{\ell,0}=\chi(\ell)=-1$. For $a\ge1$ the quadratic coefficient is a unit, giving the bound $\ell^{-a/2}$ as before. The last difference at $b=a+2$ vanishes since the right side depends on $y$ modulo $\ell^a$. Thus $|W_{\ell,a}|\le(2a+1)\ell^{-a/2}$, and $V_\ell<0$ by the same geometric bound. This proves both signs in \eqref{j:product}.
+
+\lead{An exact factor.} Write $\lambda=(\frac{-Q_\ell}{\ell})$, using the Legendre symbol. Completing the square above gives $D x^2+E y^2$ after translation, with $D=(Q_\ell+\ell^2)/4$ and $E=Q_\ell/(Q_\ell+\ell^2)$ both units. We claim
+\begin{align*}
+ H_{\ell,2k}(\ell y)&=\ell^{-k}[\ell^k\mid y],\\
+ H_{\ell,2k+1}(\ell y)&=\ell^{-k}\frac{\lambda}{\ell-1}
+                                          [\ord_\ell(y)=k].
+\end{align*}
+For a unit $z$ the normalized sum of $e_{\ell^a}(zD x^2)$ reduces by a factor $\ell^{-1}$ when the exponent is lowered by two, by summing the lifts of $x$ modulo $\ell^{a-1}$ first. In the even case average the remaining constant phase over $z$ to get $R_{\ell^{2k}}(Ey^2)=[\ell^k\mid y]$.
+
+In the odd case the remaining quadratic sum depends on $z$ only modulo $\ell$. Averaging its lifts forces $\ell^k\mid y$. With $y=\ell^k w$, the last average is $\ell^{-1}\sum_{x\bmod\ell}R_\ell(Dx^2+Ew^2)$. For $w=0$ it vanishes. Otherwise there are $1+\lambda$ zero arguments since $-DE=-Q_\ell/4$, giving the claimed factor.
+\newpage
+\heading{The constants and the whole support}
+The preceding indicators give, with $\eta=\chi(\ell)=-1$,
+\[
+ W_{\ell,2k}=\eta^{k+1}\ell^{-k},\qquad
+ W_{\ell,2k+1}=\eta^{k+1}\ell^{-k}\frac{(\eta-1)\lambda}{\ell-1}.
+\]
+Indeed the even case starts at $b=k+1$ and the odd case is a difference of two successive divisibility conditions. Thus
+\[
+            V_\ell=\eta\,
+         \frac{1+(\eta-1)\lambda/(\ell(\ell-1))}{1-\eta/\ell^3}.
+\]
+For $\ell=3$, $Q_3=1$, this gives $V_3=-9/7$. Without a prescribed progression take $V_2=2$. In \eqref{j:product} the factors at 2 cancel the omission of 2 in $S_B$. For the negative sign this gives $-e^\gamma/(2\pi)$ as the coefficient of $\log Y$. For the positive sign the extra multiplier is $(1-1/3)(-9/7)/3=-2/7$. This proves Lemma 7. \hfill$\square$
+
+\lead{Connecting the two signs.} Fix a target $x\in\RR$ and radius $\delta>0$, with any compatible progression. Choose a large initial level $Y_0$ at which the negative construction lies below $x-\delta$. By Dirichlet's theorem choose a prime $\ell\equiv-1\bmod 4L_{Y_0}$. Use this fixed $\ell$ in the positive construction, keeping all $Q_p$ at $\mathcal S_0$ unchanged. Since $\ell^2\equiv1\bmod4L_{Y_0}$, the new class agrees with the old at level $Y_0$. At a sufficiently large level it lies above $x$ by Lemma 7.
+
+Follow its residues through the intermediate levels. Only a prime power $k$ introduces new divisors, all of the form $kv$ with $v\mid L_{k-1}$. The change of $D$ is $O((\log k)/k)$ by \eqref{j:Thsup}. The gcd bound in Lemma 6 is fixed before selecting $\ell$, since the new coordinate is a unit. Choose $Y_0$ large enough for every step and every later conditional $L^2$ error to be less than $\delta/3$. At the first crossing the center is within $\delta/3$ of $x$. By Chebyshev the interval has positive conditional probability and hence positive probability in the progression.
+\newpage
+\pdfbookmark[1]{9. Tail bounds}{jumps.29}
+\heading{9\quad Both tails of the limiting laws}
+The argument of Section 7 still gives a Schwartz density in any fixed progression of positive probability. Indeed the selected primes eventually avoid the modulus, and each use of a fixed moment estimate under the extra condition costs at most the reciprocal of its probability in that moment. Section 5 gives convergence there. Lemmas 6 and 7 and the crossing argument show that the support is $\RR$. This proves Theorem 1, including convergence of interval frequencies since the endpoints have probability zero.
+
+\lead{Lower bound.} For a chosen sign and progression keep the corresponding construction fixed. Lemma 7 gives a center with signed value at least $(a-o(1))\log Y$. For large $Y$ at least half the conditional mass is within one of this center by Lemma 6. The class lies in the progression and has probability at least $1/L$. Thus for any $0<b<a$,
+\begin{equation}
+   \PP(\pm F>b\log Y)\ge \frac1{2L}
+                           =\exp(-(1+o(1))Y)                 \label{j:tailbelow}
+\end{equation}
+in that progression. Taking $Y=\lceil\exp(x/b)\rceil$ proves the lower bound in \eqref{j:tails}. In particular the explicit constants of Theorem 3 also give
+\[
+    \limsup_{x\to\infty}\frac{\log\log(1/\PP(\pm F>x))}{x}
+                    \le \frac1{a_\pm}
+\]
+for each of the three original models.
+
+\lead{Upper bound.} We need control over every residue of positive probability, including ones with a large common divisor with $L$. We first work in the unrestricted and prime models. In both,
+\begin{equation}
+   \left|\EE(F_M\mid q\bmod 4L)\right|\ll\log Y
+                                      \qquad(M\ge1).         \label{j:meanbound}
+\end{equation}
+To see this, as in Section 8 put $h=vt$, $v=(h,L)$, now allowing $t=1$. Write $t=bu$ with all primes of $b$ at most $Y$ and every prime of $u$ greater than $Y$. Then $(u,4vb)=1$. Fix the class $q\equiv q_0\bmod4L$. By the Chinese remainder theorem the phase splits into a factor of modulus $4vb$ and one of modulus $u$.
+\newpage
+\heading{A uniform estimate on every class}
+The digits above the prescribed ones at primes up to $Y$ remain uniform in both models. Since $(L/v,b)=1$, the average of the first factor is
+\[
+       [b\mid a^2]\,e_{4vb}(-q_0\bar u a^2).
+\]
+The second gives $[u\mid a^2]$ or $R_u(a^2)$, respectively. By the expansion in Section 6 it is a linear combination of $[d\mid a^2]$ for $d\mid u$, with absolute coefficient sum at most $\prod_{p\mid u}(p+1)/(p-1)\ll_\eta u^\eta$.
+
+For each $d$ substitute $a=l(b)l(d)j$, using the function $l$ of Section 6. This is exact since $(b,d)=1$. The remaining phase has denominator dividing $4v$, as $b\mid l(b)^2$. Its signed sum is $O(\sqrt v)$ by Lemma 3 and period cancellation, uniformly even for nonunit $q_0$. Hence
+\[
+    \left|\EE(T_h\mid q\bmod4L)\right|\ll_\eta
+                                   \frac1{v t^{3/2-\eta}} .
+\]
+Taking $\eta<1/2$ and summing over $t$, then over $v\mid L$, proves \eqref{j:meanbound}.
+
+\lead{Concentration about the conditional mean.} Given the class, the remaining random digits at different primes are independent. Changing the digits at $p$ can affect $T_h$ only for $p^{f_p+1}\mid h$, where $f_p=\ord_p(L)$, including $f_p=0$ for $p>Y$. This also holds at 2 because $q$ is specified modulo $4L$. By \eqref{j:Thsup} the oscillation in $F_M$ on changing that coordinate is at most
+\[
+          d_p=C\frac{\log(2M)}{p^{f_p+1}},\qquad
+               \sum_p d_p^2\ll\frac{\log^2(2M)}Y.
+\]
+The last step uses the distinct integers $p^{f_p+1}>Y$. Only finitely many coordinates occur in $F_M$.
+
+Expose these coordinates in succession. Each increment of the martingale of conditional means is centered and lies in an interval of length at most $d_p$ given the past. Its conditional exponential moment at $\lambda$ is at most $\exp(\lambda^2 d_p^2/8)$, since the second derivative of the log moment generating function is a tilted variance bounded by $d_p^2/4$.
+\newpage
+\heading{From concentration to a tail estimate}
+Iterate the exponential bound and optimize $\lambda$ in Markov's inequality, using both signs. The conditional probability of an absolute deviation of at least 1 is at most $2\exp(-2/\sum_p d_p^2)$, with the deterministic case immediate. Take $M=\fl{\exp(Y^{1/3})}$. By \eqref{j:meanbound}, uniformly over the classes,
+\[
+             \PP(|F_M|>C\log Y+1\mid q\bmod4L)
+                           \ll\exp(-cY^{1/3}).
+\]
+Average this estimate. By Lemma 4 and Markov's inequality $\PP(|F-F_M|>1)$ has the same bound with a possibly smaller $c$. Consequently
+\[
+                    \PP(|F|>C\log Y+2)\ll\exp(-cY^{1/3}).
+\]
+Taking $Y=\fl{\exp((x-2)/C)}$ gives the upper bound in \eqref{j:tails} after decreasing the constant in its exponent.
+
+The squarefree model is the unrestricted one conditioned on avoiding all odd prime squares, an event of probability $8/\pi^2$. This follows by first avoiding finitely many squares and taking the decreasing intersection. The same $F$ is obtained there by $L^2$ convergence. Hence the upper bound transfers at a bounded cost. Conditioning on any additional fixed progression of positive probability only changes that cost. This proves Theorem 2.
+
+\pdfbookmark[1]{10. Extreme values in finite samples}{jumps.31}
+\heading{10\quad Extreme values in finite samples}
+To obtain many large values in every sufficiently large dyadic interval we use an eighth moment in the integers. This makes the proportion of exceptions smaller than the relative density of the primes we need in one residue class.
+
+For $X<n\le2X$ put
+\begin{equation}
+     Y=\fl{\log X/\log\log X},\qquad L=L_Y,\qquad K=\fl{X^{1/32}} .
+                                                               \label{j:params}
+\end{equation}
+In particular $L=X^{o(1)}$ and $\log Y\sim\log\log X$. Write $\mathcal C$ for any one class $q\equiv q_0\bmod4L$ with $q_0\equiv3\bmod4$ and $(q_0,L)\le g_0$ for a fixed $g_0$. It contains $X/L+O(1)$ indices in the interval. We compare its empirical average over all these integers with the unrestricted model given $\mathcal C$.
+\newpage
+\heading{Few exceptional integers in a prescribed class}
+Let $\EE_{X,\mathcal C}$ denote the empirical mean and $\EE_{\mathcal C}$ the model mean just described. For some fixed $\nu>0$,
+\begin{equation}
+ \EE_{X,\mathcal C}|Y_n-F_K|^8+
+                      \EE_{\mathcal C}|F-F_K|^8\ll X^{-\nu}. \label{j:condcut}
+\end{equation}
+Indeed both restrictions cost $O(L)=X^{o(1)}$ in a nonnegative average. For the model use Lemma 4. For the empirical mean use \eqref{j:approx} with $H=\fl{X^{2/3}}$ and sum \eqref{j:sieve} as in Section 5, starting at $K$. This gives the unrestricted second moment
+\[
+        \EE_X|Y_n-F_K|^2\ll_\eps X^\eps(K^{-1}+X^{-1/3}).
+\]
+The pointwise bounds give $O(\log X)$ for the difference. Multiplying by the sixth power of this bound proves \eqref{j:condcut}.
+
+Write $D=D_L(q_0)$. Expanding the eighth power yields
+\[
+  \left|\EE_{X,\mathcal C}|F_K-D|^8-\EE_{\mathcal C}|F_K-D|^8\right|
+          \ll \frac{L K^8}{X}\,(\log X)^8 .
+\]
+In fact each product of up to eight $T_h$ has period at most $K^8$ in the index of the progression, and its complete average is the conditional model average. The sum of the products of the suprema, including powers of $D$, is at most $(|D|+\sum_{h\le K}\|T_h\|_\infty)^8\ll\log^8 X$.
+
+Together with Lemma 6 this proves, uniformly in the specified classes,
+\begin{equation}
+ \PP_{X,\mathcal C}(|Y_n-D|>1)\ll_{\eps,g_0}Y^{-2+\eps}
+                                      =o(1/\log X)             \label{j:thin}
+\end{equation}
+for a sufficiently small fixed $\eps$. Choose the class of Lemma 7 for each sign. This proves Theorem 3 for unrestricted integers. In a squarefree-compatible class all prime squares up to $Y$ are excluded for large $X$. For $p>Y$ the remaining exclusions remove a relative
+\[
+      O\left(\sum_{Y<p\le\sqrt{8X}}(p^{-2}+L/X)\right)
+                             =O(1/Y+L/\sqrt X)=o(1).
+\]
+This proves the squarefree assertion as well.
+\newpage
+\pdfbookmark[2]{Primes in the chosen class}{jumps.33}
+\heading{Primes in the chosen residue class}
+Put $Q=4L$, $x=8X-1$ and $h=4X$. We use Gallagher's prime number theorem in the form of [7, Theorems 11.1--11.2]. We record the precise consequence to account for a possible exceptional real zero.
+
+Let $\Psi(x,\xi)=\sum_{m\le x}\Lambda(m)\xi(m)$ for a Dirichlet character $\xi$, where $\Lambda$ is the von Mangoldt function. For primitive characters of conductor at most $Q$ put
+\[
+ E(\xi)=\Psi(x,\xi)-\Psi(x-h,\xi)-[\xi=\mathbf1]h
+                          +[\xi=\xi_*]\,U,\quad
+              U=\frac{x^\beta-(x-h)^\beta}{\beta}.
+\]
+Here $\mathbf1$ is the primitive character of conductor one. The last term is absent unless there is an exceptional real primitive character $\xi_*$ of conductor $d\le Q$ with real zero $\beta$ close to 1. There is at most one, with $1-\beta\ll 1/\log Q$. In this notation Gallagher's estimate gives
+\[
+             \sum_{f\le Q}\ \sum_{\xi\bmod f}^{*}|E(\xi)|
+                \ll h\exp(-c\log x/\log Q)=o(h),
+\]
+where the star restricts to primitive characters. The underlying theorem requires $\exp(\sqrt{\log x})\le Q$ and $Q^{a_0}\le x/Q\le h\le x$ for an absolute $a_0$. Both hold by \eqref{j:params}. A possible extra factor $(1-\beta)\log Q$ is bounded.
+
+By character orthogonality, for every unit $b\bmod Q$,
+\begin{equation}
+ \varphi(Q)\!\!\sum_{\substack{x-h<p\le x\\p\equiv b\ (Q)}}\log p
+        = h-[d\mid Q]\xi_*(b)U+o(h).                         \label{j:gall}
+\end{equation}
+Again the correction is omitted in the absence of the exceptional character. Each primitive character of conductor dividing $Q$ induces just one character modulo $Q$. Prime powers and primes dividing $Q$ cost at most $O(Q\sqrt x\log^2 x)=o(h)$ after summation over characters. The error is uniform in $b$.
+
+Equation \eqref{j:gall} suffices if the correction is absent or $\xi_*(b)=-1$. We can arrange the latter sign, when needed, while preserving the leading coefficient of $D_L$.
+\newpage
+\heading{A change at one prime}
+Suppose the exceptional character occurs, $d\mid Q$ and the class $b=q_Y$ from Lemma 7 has $\xi_*(b)=1$. Along any sequence of such exceptions the largest odd prime $p_0\mid d$ tends to infinity. Indeed the odd part of the conductor of a primitive real nonprincipal character is squarefree and its 2-part divides eight. At odd primes this follows from the odd order of the reduction kernel modulo the prime, and at 2 from the fact that units congruent to one modulo eight are squares modulo every higher power. The latter follows by lifting an odd square one bit at a time. Bounded prime factors would thus give only finitely many possible characters, contrary to $\beta\to1$ and nonvanishing of their $L$-functions at 1.
+
+Consequently $p_0$ eventually lies outside all fixed conditions. Change $b$ at $p_0$ to a unit with opposite local character, preserving all other coordinates by the Chinese remainder theorem. The local character is nontrivial by primitivity. Let $b'$ denote the new class. By \eqref{j:Thsup},
+\[
+       |D_L(b')-D_L(b)|\ll
+              \sum_{\substack{k\mid L\\p_0\mid k}}\frac1k
+                      \le\frac{S_L}{p_0}=o(\log Y).
+\]
+The class is still a unit and still satisfies the prescribed progression. We use \eqref{j:thin} on this new class, for which the estimate is just as strong. In every case \eqref{j:gall} now gives at least
+\[
+                       \gg \frac{X}{L\log X}
+\]
+primes in the chosen class. Equation \eqref{j:thin} discards $o(X/(L\log X))$ integers from the class, including any primes among them. All remaining primes satisfy the signed lower bound by Lemma 7 and $\log Y\sim\log\log X$. The count is $X^{1-o(1)}$ since $L=X^{o(1)}$. This completes Theorem 3.
+
+\lead{Role of the prime theorem.} We applied the estimate only to the single modulus $4L$. The eighth moment, even for this last step, was an average over integers in a progression. This permits a growing modulus larger than any fixed power of $\log X$ without requiring uniform prime estimates for the products of eight frequencies.
+\newpage
+\pdfbookmark[1]{11. Square divisors and prime powers}{jumps.35}
+\heading{11\quad Square divisors and prime powers}
+We record what can be separated exactly at a fixed odd modulus. For all positive odd $q$ define
+\[
+              U(q)=q^{-1/2}\sum_{0<j<q/2}W(j/q)\psi(j^2/q).
+\]
+For $q=4n-1$, Lemma 1 gives $Y_n=U(q)+O(q^{-1/2})$. In the discrete Fourier expansion of $\psi$ modulo $q$, let $U^*(q)$ retain only frequencies relatively prime to $q$. Put $U(1)=U^*(1)=0$.
+
+\lead{Proposition 8.} The total contribution to $U(q)$ from frequencies divisible by $g\mid q$ is exactly $\chi(g)g^{-3/2}U(q/g)$. In particular
+\begin{align*}
+ U(q)&=\sum_{g\mid q}\frac{\chi(g)}{g^{3/2}}U^*(q/g),&
+ U^*(q)&=\sum_{g\mid q}\frac{\mu(g)\chi(g)}{g^{3/2}}U(q/g).
+\end{align*}
+
+\lead{Proof.} Retaining frequencies divisible by $g$ amounts to averaging $\psi(x+t/g)$ over $0\le t<g$. This gives $\psi(gx)/g$ by adding the fractional parts, including the midpoint convention at integers. Put $b=q/g$. The half sum may be replaced by half the full sum modulo $q$ since the summand is even and zero at the origin. Grouping $j$ modulo $b$ now uses
+\[
+       \sum_{t=0}^{g-1}W((x+t)/g)=\chi(g) W(x).
+\]
+Indeed on the circle the only jumps of the left side are at the images of $1/4$ and $3/4$ under multiplication by $g$. Their order is preserved or reversed according to $\chi(g)$. The jumps and zero means agree on both sides, as do midpoint values. This proves the assertion for multiples of $g$.
+
+To retain frequencies with gcd exactly $g$, use inclusion-exclusion on multiples of $g$ inside the divisors of $q$. For $g=1$ this gives the second formula. For general $g$ the result is $\chi(g)g^{-3/2}U^*(q/g)$, giving the first. \hfill$\square$
+
+For $1\le R\le q$ the groups of exact gcd $g\ge R$ contribute at most
+$O(R^{-1/2}\log(2q/R))$ in absolute sum, since $|U^*(b)|\ll\log(2b)$ by Section 3.
+\newpage
+\pdfbookmark[2]{The full square part}{jumps.36}
+\heading{Prescribing the entire square part}
+For any odd prime power the recurrence is
+\[
+        U(p^a)=U^*(p^a)+\chi(p)p^{-3/2}U(p^{a-1}).
+\]
+Only $p\equiv3\bmod4$ with $a$ odd occur in the original sequence. For fixed $a$ and $p\to\infty$ the second term is $o(1)$. This places the problem of large values on pure powers in the primitive term. In particular we do not determine its sharp maximum on that sparse sequence.
+
+There are also infinite families on which the full distribution argument survives. Fix a positive odd integer $k$ and consider each of the two samples
+\[
+        q=kP,\quad P\ \text{prime},\qquad
+        q=ks,\quad s\ \text{squarefree}.
+\]
+In each case $q=4n-1$ as before. Taking $k=d^2$ in the second sample prescribes the entire square part $\sq(q)=d$, since $\sq(d^2s)=d$ precisely when $s$ is squarefree.
+
+\lead{Theorem 9.} In each sample $Y_n$ converges in law and in all moments. The law has a Schwartz density, full support and the bounds \eqref{j:tails} and \eqref{j:extremes} with positive constants depending on $k$. This holds also on any fixed progression $\mathcal A$ of positive relative frequency. In \eqref{j:extremes} replace $a_\pm$ by $a_\pm(k,\mathcal A)>0$.
+
+For the two samples before the further restriction, use \eqref{j:means} with the following local functions at each odd prime $p$, where $f=\ord_p(k)$:
+\[
+   B_{p,f}(z)\quad\text{and}\quad
+        \frac{pB_{p,f}(z)+B_{p,f+1}(z)}{p+1},
+\]
+respectively. Thus the role of each prescribed exponent in the mean is explicit.
+
+\lead{Proof.} Take $q$ uniform at 2 subject to $q\equiv3\bmod4$, and at each odd prime multiply the old prime or squarefree coordinate by $k$. This gives the stated mean factors by the valuation computation in Section 6. The character bound \eqref{j:character} now has numerator $k$ in place of 1, since multiplication reduces an odd conductor $D$ to $D/(D,k)$ and $\varphi(D)/\varphi(D/(D,k))\le k$. This change costs a fixed factor in Lemma 4. The primes of Section 7 eventually avoid $k$ and the fixed progression, so the same smoothness proof applies.
+\newpage
+\heading{Transfer with a fixed multiplier}
+In Section 5 use $P$ modulo $4d$ with $kP\equiv3\bmod4$ to average a frequency of denominator $d$. The residue of $n$ modulo $d$ is determined. Siegel--Walfisz gives the same approximation with constants depending on $k$. The proportion of the prime sample among all $n$ is now asymptotic to $2/(k\log X)$. The squarefree quotient sample has positive density by the same square exclusions applied to $s$, with $ks\equiv3\bmod4$. This proves empirical convergence by the original argument.
+
+In Section 8 include the primes of $k$ in $\mathcal S_0$ and choose compatible finite valuations there. For large $Y$, $k\mid L$ and all these valuations are determined by the class. Specifying $q$ modulo $4L$ amounts to specifying the quotient modulo $4L/k$. Consequently each compatible class used in Lemma 7 has mass at least $1/L$, since the local conditions on the quotient at primes up to $Y$ are already settled. The remaining digits at these primes are uniform. Beyond $Y$ multiplication by $k$ is invertible. The proof of Lemma 6 therefore applies unchanged. The compatible crossing and the lower-tail proof follow.
+
+For the prime quotient, at every compatible class for large $Y$ the higher digits at small primes are uniform, and at primes above $Y$ the law is uniform on units. These are exactly the hypotheses used in Section 9. For the squarefree quotient, condition the unrestricted law on $k\mid q$ and on $q/k$ squarefree, an event of positive probability. This proves the upper tails.
+
+Finally \eqref{j:thin} is a statement about all integers in the class, still applicable here. For the squarefree quotient, exclude the remaining $p^2\mid s$ with $p>Y$ just as before, since $p\nmid k$. For primes use \eqref{j:gall} with
+\[
+             x=(8X-1)/k,\qquad h=4X/k,\qquad Q=4L/k
+\]
+and the unit class $q_Y/k$ modulo $Q$. The hypotheses on these parameters persist for fixed $k$. A sign change at a sufficiently large prime of the exceptional conductor changes $q_Y$ only at that prime after multiplication by $k$. The count is still $\gg_k X/(L\log X)$ before removing the exceptional integers in \eqref{j:thin}. This proves Theorem 9. \hfill$\square$
+\newpage
+\pdfbookmark[1]{12. Numerical comparisons}{jumps.38}
+\heading{12\quad Finite comparisons}
+The table uses the defining count for $4\le n\le X$. The last column of the first table is an approximation to \eqref{j:means}, independent of the measured values. The standard deviations use the sample size as divisor. All decimal entries are rounded.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+$q=4n-1$ & Count at $400{,}000$ & Mean & Std.\ dev. & Limit mean\\
+\midrule
+All          &399,997 & $-0.14678$ & $0.10774$ & $-0.14797$\\
+Squarefree   &324,225 & $-0.15894$ & $0.10587$ & $-0.16010$\\
+Prime        & 60,601 & $-0.20365$ & $0.08690$ & $-0.20485$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{Means at three cutoffs.} Each entry averages the normalized error $Y_n$ with equal weight per index. The inequalities between the limiting means were established separately by comparing the Euler factors.
+
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$X$ & All & Squarefree & Prime\\
+\midrule
+ 10,000 &$-0.14061$ & $-0.15306$ & $-0.19566$\\
+100,000 &$-0.14561$ & $-0.15780$ & $-0.20206$\\
+400,000 &$-0.14678$ & $-0.15894$ & $-0.20365$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{Means within each sample at $X=400{,}000$.} The four columns split $q$ modulo 16. Theorem 3 permits each of these classes separately.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+$q\bmod16$ & 3 & 7 & 11 & 15\\
+\midrule
+All        &$-0.12325$ & $-0.08620$ & $-0.17051$ & $-0.20718$\\
+Squarefree &$-0.13571$ & $-0.09815$ & $-0.18236$ & $-0.21953$\\
+Prime      &$-0.18153$ & $-0.14201$ & $-0.22627$ & $-0.26484$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{Reproduction.} The program \texttt{count\_jumps.c} updates successive square residues by adding odd integers. The script \texttt{sample\_jumps.py} independently checks selected indices, sieves the three samples and evaluates truncated products. These finite comparisons neither certify the asymptotic decimal values nor locate the threshold for the extreme-value estimates.
+\newpage
+\pdfbookmark[1]{Scope and references}{jumps.39}
+\heading{Scope and sources}
+The question in [1] concerns the first-order density. The solution in [2] establishes that density by joint equidistribution. The uniform bound here addresses its Task 2. The valuation formulas, extreme values, exact decomposition and fixed-multiplier families address Task 3. The upper bound $O(\sqrt q\log q)$ and the lower bounds on extremes leave a gap. In particular, the arguments do not imply a sharp maximal order or universal extremal constants for prime powers.
+
+The analytic results in this note are proved in ordinary mathematical prose. The accompanying programs check finite identities and examples. They do not constitute a formal verification of the distribution theorems.
+
+\heading{References}
+\begin{enumerate}[label={[\arabic*]},leftmargin=2.3em,itemsep=8pt]
+ \item Jorge Garcia, \emph{Class Number of the Imaginary Quadratic Field and Quadratic Residues Identities}, \source{https://arxiv.org/abs/2301.02951v1}{arXiv:2301.02951v1} (2023), especially Corollary 5.8 and Conjecture 6.5.
+
+ \item Principia Math In Progress, \emph{The density of Garcia's quadratic-residue jumps}, 29 September 2026, \source{https://github.com/PrincipiaMathOrg/math-solutions/blob/a1b33719539381f690f2658716ce496d796bd7c9/site-backup/mathdb-357172/mathdb-357172-solution.tex}{archived solution and follow-up questions for MathDB 357172}.
+
+ \item K. I. Oskolkov, \emph{On functional properties of incomplete Gaussian sums}, \source{https://doi.org/10.4153/CJM-1991-010-0}{Canadian Journal of Mathematics \textbf{43} (1991)}.
+
+ \item Emek Demirci Akarsu and Jens Marklof, \emph{The value distribution of incomplete Gauss sums}, \source{https://arxiv.org/abs/1207.1607}{arXiv:1207.1607}.
+
+ \item Kiran S. Kedlaya, \emph{Notes on analytic number theory}, \source{https://kskedlaya.org/ant/chapter-11.html}{Chapter 11}, especially the Siegel--Walfisz theorem.
+
+ \item Robert J. Lemke Oliver and Kannan Soundararajan, \emph{The distribution of consecutive prime biases and sums of sawtooth random variables}, \source{https://arxiv.org/abs/1709.06168}{arXiv:1709.06168}.
+
+ \item Olivier Ramar\'e, \emph{Local models and pseudo-characters}, \source{https://ramare-olivier.github.io/Maths/ChennaiLectures2010.pdf}{IMSc Chennai lectures} (2010), Chapter 11, Theorems 11.1 and 11.2. See also P. X. Gallagher, \emph{A large sieve density estimate near $\sigma=1$}, \source{https://doi.org/10.1007/BF01403187}{Inventiones Mathematicae \textbf{11} (1970), 329--339}.
+\end{enumerate}
+\end{document}

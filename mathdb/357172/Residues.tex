@@ -1,0 +1,554 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=26mm,headheight=15pt,headsep=9mm,footskip=13mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=0.95]{sourcesanspro}
+\usepackage{microtype,enumitem,booktabs,fancyhdr,xcolor}
+\definecolor{navy}{HTML}{142E49}
+\definecolor{teal}{HTML}{006B68}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\small\color{teal}\project}
+\fancyhead[R]{\sffamily\small\color{navy}Research note\enspace / \enspace December 2026}
+\fancyfoot[L]{\sffamily\small\color{navy}\shortname}
+\fancyfoot[R]{\sffamily\bfseries\small\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlist{leftmargin=*,itemsep=4pt,topsep=3pt,parsep=0pt}
+\newcommand{\heading}[1]{\par\addvspace{8pt}{\color{navy}\sffamily\bfseries\Large #1\par}\nopagebreak}
+\newcommand{\topline}[1]{{\color{navy}\sffamily\bfseries\fontsize{23}{25}\selectfont #1\par}\vspace{3pt}}
+\newcommand{\lead}[1]{\textcolor{teal}{\sffamily\bfseries #1}\enspace}
+\newcommand{\source}[2]{\href{#1}{#2}}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\fr}[1]{\{#1\}}
+\newcommand{\cl}[1]{\lceil #1\rceil}
+\newcommand{\ds}{\displaystyle}
+\allowdisplaybreaks[1]
+\raggedbottom
+\usepackage{tikz}
+\newcommand{\project}{POLYNOMIAL RESIDUES\enspace / \enspace MATHDB 357172}
+\newcommand{\shortname}{Polynomial residues in moving polytopes}
+\hypersetup{pdftitle={Polynomial residues in moving polytopes},pdfsubject={Discrepancy, limiting measures and carries}}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\kerZ}{\ker_{\ZZ}}
+\newcommand{\iunit}{\mathrm i}
+\newcommand{\mb}[1]{\lVert #1\rVert_\infty}
+\begin{document}
+\pdfbookmark[1]{Polynomial residues in moving polytopes}{res.1}
+\topline{Polynomial residues in moving polytopes}
+
+Given $q\ge2$ and an integer polynomial $P$, consider the $q$ points
+\[
+            \left(\frac jq,\fr{P(j)/q}\right),\qquad 0\le j<q .
+\]
+Garcia's jump count [1] leads to the part of the unit square with $x\le1/4$ and $x+y\ge3/4$, up to moving endpoints [2]. When the coefficients vary with $q$, the degree alone does not decide whether the area predicts the count.
+
+\begin{center}
+\begin{tikzpicture}[x=5.30cm,y=5.30cm,font=\sffamily\small]
+\fill[teal!13] (0,.75)--(0,1)--(.25,1)--(.25,.5)--cycle;
+\draw[teal,line width=.6pt] (0,.75)--(.25,.5)--(.25,1);
+\draw[navy!36] (0,0) rectangle (1,1);
+\draw[navy] plot[only marks,mark=*,mark size=0.68pt] coordinates {(0.00000,0.00000) (0.00317,0.00317) (0.00635,0.01270) (0.00952,0.02857) (0.01270,0.05079) (0.01587,0.07937) (0.01905,0.11429) (0.02222,0.15556) (0.02540,0.20317) (0.02857,0.25714) (0.03175,0.31746) (0.03492,0.38413) (0.03810,0.45714) (0.04127,0.53651) (0.04444,0.62222) (0.05714,0.02857) (0.06032,0.14603) (0.06349,0.26984) (0.06667,0.40000) (0.06984,0.53651) (0.08254,0.14603) (0.08571,0.31429) (0.08889,0.48889) (0.09841,0.05079) (0.10159,0.25079) (0.10476,0.45714) (0.11429,0.11429) (0.11746,0.34603) (0.12063,0.58413) (0.12698,0.07937) (0.13016,0.33651) (0.13333,0.60000) (0.13968,0.14603) (0.14286,0.42857) (0.14921,0.01270) (0.15238,0.31429) (0.16190,0.25714) (0.16508,0.58413) (0.17143,0.25714) (0.18095,0.31429) (0.18730,0.05079) (0.19048,0.42857) (0.19683,0.20317) (0.20317,0.00317) (0.20635,0.41270) (0.21270,0.25079) (0.21905,0.11429) (0.22540,0.00317) (0.22857,0.45714) (0.23492,0.38413) (0.24127,0.33651) (0.24762,0.31429) (0.25079,0.81270) (0.25397,0.31746) (0.25714,0.82857) (0.26032,0.34603) (0.26349,0.86984) (0.26667,0.40000) (0.26984,0.93651) (0.27302,0.47937) (0.27619,0.02857) (0.27937,0.58413) (0.28254,0.14603) (0.28571,0.71429) (0.28889,0.28889) (0.29206,0.86984) (0.29524,0.45714) (0.29841,0.05079) (0.30159,0.65079) (0.30476,0.25714) (0.30794,0.86984) (0.31111,0.48889) (0.31429,0.11429) (0.31746,0.74603) (0.32063,0.38413) (0.32381,0.02857) (0.32698,0.67937) (0.33016,0.33651) (0.33333,0.00000) (0.33651,0.66984) (0.33968,0.34603) (0.34286,0.02857) (0.34603,0.71746) (0.34921,0.41270) (0.35238,0.11429) (0.35556,0.82222) (0.35873,0.53651) (0.36190,0.25714) (0.36508,0.98413) (0.36825,0.71746) (0.37143,0.45714) (0.37460,0.20317) (0.37778,0.95556) (0.38095,0.71429) (0.38413,0.47937) (0.38730,0.25079) (0.39048,0.02857) (0.39365,0.81270) (0.39683,0.60317) (0.40000,0.40000) (0.40317,0.20317) (0.40635,0.01270) (0.40952,0.82857) (0.41270,0.65079) (0.41587,0.47937) (0.41905,0.31429) (0.42222,0.15556) (0.42540,0.00317) (0.42857,0.85714) (0.43175,0.71746) (0.43492,0.58413) (0.43810,0.45714) (0.44127,0.33651) (0.44444,0.22222) (0.44762,0.11429) (0.45079,0.01270) (0.45397,0.91746) (0.45714,0.82857) (0.46032,0.74603) (0.46349,0.66984) (0.46667,0.60000) (0.46984,0.53651) (0.47302,0.47937) (0.47619,0.42857) (0.47937,0.38413) (0.48254,0.34603) (0.48571,0.31429) (0.48889,0.28889) (0.49206,0.26984) (0.49524,0.25714) (0.49841,0.25079) (0.50159,0.25079) (0.50476,0.25714) (0.50794,0.26984) (0.51111,0.28889) (0.51429,0.31429) (0.51746,0.34603) (0.52063,0.38413) (0.52381,0.42857) (0.52698,0.47937) (0.53016,0.53651) (0.53333,0.60000) (0.53651,0.66984) (0.53968,0.74603) (0.54286,0.82857) (0.54603,0.91746) (0.54921,0.01270) (0.55238,0.11429) (0.55556,0.22222) (0.55873,0.33651) (0.56190,0.45714) (0.56508,0.58413) (0.56825,0.71746) (0.57143,0.85714) (0.57460,0.00317) (0.57778,0.15556) (0.58095,0.31429) (0.58413,0.47937) (0.58730,0.65079) (0.59048,0.82857) (0.59365,0.01270) (0.59683,0.20317) (0.60000,0.40000) (0.60317,0.60317) (0.60635,0.81270) (0.60952,0.02857) (0.61270,0.25079) (0.61587,0.47937) (0.61905,0.71429) (0.62222,0.95556) (0.62540,0.20317) (0.62857,0.45714) (0.63175,0.71746) (0.63492,0.98413) (0.63810,0.25714) (0.64127,0.53651) (0.64444,0.82222) (0.64762,0.11429) (0.65079,0.41270) (0.65397,0.71746) (0.65714,0.02857) (0.66032,0.34603) (0.66349,0.66984) (0.66667,0.00000) (0.66984,0.33651) (0.67302,0.67937) (0.67619,0.02857) (0.67937,0.38413) (0.68254,0.74603) (0.68571,0.11429) (0.68889,0.48889) (0.69206,0.86984) (0.69524,0.25714) (0.69841,0.65079) (0.70159,0.05079) (0.70476,0.45714) (0.70794,0.86984) (0.71111,0.28889) (0.71429,0.71429) (0.71746,0.14603) (0.72063,0.58413) (0.72381,0.02857) (0.72698,0.47937) (0.73016,0.93651) (0.73333,0.40000) (0.73651,0.86984) (0.73968,0.34603) (0.74286,0.82857) (0.74603,0.31746) (0.74921,0.81270) (0.75238,0.31429) (0.75556,0.82222) (0.75873,0.33651) (0.76190,0.85714) (0.76508,0.38413) (0.76825,0.91746) (0.77143,0.45714) (0.77460,0.00317) (0.77778,0.55556) (0.78095,0.11429) (0.78413,0.67937) (0.78730,0.25079) (0.79048,0.82857) (0.79365,0.41270) (0.79683,0.00317) (0.80000,0.60000) (0.80317,0.20317) (0.80635,0.81270) (0.80952,0.42857) (0.81270,0.05079) (0.81587,0.67937) (0.81905,0.31429) (0.82222,0.95556) (0.82540,0.60317) (0.82857,0.25714) (0.83175,0.91746) (0.83492,0.58413) (0.83810,0.25714) (0.84127,0.93651) (0.84444,0.62222) (0.84762,0.31429) (0.85079,0.01270) (0.85397,0.71746) (0.85714,0.42857) (0.86032,0.14603) (0.86349,0.86984) (0.86667,0.60000) (0.86984,0.33651) (0.87302,0.07937) (0.87619,0.82857) (0.87937,0.58413) (0.88254,0.34603) (0.88571,0.11429) (0.88889,0.88889) (0.89206,0.66984) (0.89524,0.45714) (0.89841,0.25079) (0.90159,0.05079) (0.90476,0.85714) (0.90794,0.66984) (0.91111,0.48889) (0.91429,0.31429) (0.91746,0.14603) (0.92063,0.98413) (0.92381,0.82857) (0.92698,0.67937) (0.93016,0.53651) (0.93333,0.40000) (0.93651,0.26984) (0.93968,0.14603) (0.94286,0.02857) (0.94603,0.91746) (0.94921,0.81270) (0.95238,0.71429) (0.95556,0.62222) (0.95873,0.53651) (0.96190,0.45714) (0.96508,0.38413) (0.96825,0.31746) (0.97143,0.25714) (0.97460,0.20317) (0.97778,0.15556) (0.98095,0.11429) (0.98413,0.07937) (0.98730,0.05079) (0.99048,0.02857) (0.99365,0.01270) (0.99683,0.00317)};
+\draw[teal] plot[only marks,mark=*,mark size=0.90pt] coordinates {(0.04762,0.71429) (0.05079,0.81270) (0.05397,0.91746) (0.07302,0.67937) (0.07619,0.82857) (0.07937,0.98413) (0.09206,0.66984) (0.09524,0.85714) (0.10794,0.66984) (0.11111,0.88889) (0.12381,0.82857) (0.13651,0.86984) (0.14603,0.71746) (0.15556,0.62222) (0.15873,0.93651) (0.16825,0.91746) (0.17460,0.60317) (0.17778,0.95556) (0.18413,0.67937) (0.19365,0.81270) (0.20000,0.60000) (0.20952,0.82857) (0.21587,0.67937) (0.22222,0.55556) (0.23175,0.91746) (0.23810,0.85714) (0.24444,0.82222)};
+\node[anchor=north, text=navy] at (.5,-.025){$j^2$\qquad 27 hits};
+\end{tikzpicture}
+\hspace{9mm}\begin{tikzpicture}[x=5.30cm,y=5.30cm,font=\sffamily\small]
+\fill[teal!13] (0,.75)--(0,1)--(.25,1)--(.25,.5)--cycle;
+\draw[teal,line width=.6pt] (0,.75)--(.25,.5)--(.25,1);
+\draw[navy!36] (0,0) rectangle (1,1);
+\draw[navy] plot[only marks,mark=*,mark size=0.68pt] coordinates {(0.00000,0.00000) (0.00317,0.33968) (0.00635,0.34603) (0.00952,0.01905) (0.01270,0.35873) (0.01587,0.36508) (0.01905,0.03810) (0.02222,0.37778) (0.02540,0.38413) (0.02857,0.05714) (0.03175,0.39683) (0.03492,0.40317) (0.03810,0.07619) (0.04127,0.41587) (0.04444,0.42222) (0.04762,0.09524) (0.05079,0.43492) (0.05397,0.44127) (0.05714,0.11429) (0.06032,0.45397) (0.06349,0.46032) (0.06667,0.13333) (0.06984,0.47302) (0.07302,0.47937) (0.07619,0.15238) (0.07937,0.49206) (0.08254,0.49841) (0.08571,0.17143) (0.08889,0.51111) (0.09206,0.51746) (0.09524,0.19048) (0.09841,0.53016) (0.10159,0.53651) (0.10476,0.20952) (0.10794,0.54921) (0.11111,0.55556) (0.11429,0.22857) (0.11746,0.56825) (0.12063,0.57460) (0.12381,0.24762) (0.12698,0.58730) (0.13016,0.59365) (0.13333,0.26667) (0.13651,0.60635) (0.14286,0.28571) (0.15238,0.30476) (0.16190,0.32381) (0.17143,0.34286) (0.18095,0.36190) (0.19048,0.38095) (0.20000,0.40000) (0.20952,0.41905) (0.21905,0.43810) (0.22857,0.45714) (0.23810,0.47619) (0.24762,0.49524) (0.25079,0.83492) (0.25397,0.84127) (0.25714,0.51429) (0.26032,0.85397) (0.26349,0.86032) (0.26667,0.53333) (0.26984,0.87302) (0.27302,0.87937) (0.27619,0.55238) (0.27937,0.89206) (0.28254,0.89841) (0.28571,0.57143) (0.28889,0.91111) (0.29206,0.91746) (0.29524,0.59048) (0.29841,0.93016) (0.30159,0.93651) (0.30476,0.60952) (0.30794,0.94921) (0.31111,0.95556) (0.31429,0.62857) (0.31746,0.96825) (0.32063,0.97460) (0.32381,0.64762) (0.32698,0.98730) (0.33016,0.99365) (0.33333,0.66667) (0.33651,0.00635) (0.33968,0.01270) (0.34286,0.68571) (0.34603,0.02540) (0.34921,0.03175) (0.35238,0.70476) (0.35556,0.04444) (0.35873,0.05079) (0.36190,0.72381) (0.36508,0.06349) (0.36825,0.06984) (0.37143,0.74286) (0.37460,0.08254) (0.37778,0.08889) (0.38095,0.76190) (0.38413,0.10159) (0.38730,0.10794) (0.39048,0.78095) (0.39365,0.12063) (0.39683,0.12698) (0.40000,0.80000) (0.40317,0.13968) (0.40635,0.14603) (0.40952,0.81905) (0.41270,0.15873) (0.41587,0.16508) (0.41905,0.83810) (0.42222,0.17778) (0.42540,0.18413) (0.42857,0.85714) (0.43175,0.19683) (0.43492,0.20317) (0.43810,0.87619) (0.44127,0.21587) (0.44444,0.22222) (0.44762,0.89524) (0.45079,0.23492) (0.45397,0.24127) (0.45714,0.91429) (0.46032,0.25397) (0.46349,0.26032) (0.46667,0.93333) (0.46984,0.27302) (0.47302,0.27937) (0.47619,0.95238) (0.47937,0.29206) (0.48254,0.29841) (0.48571,0.97143) (0.48889,0.31111) (0.49206,0.31746) (0.49524,0.99048) (0.49841,0.33016) (0.50159,0.33651) (0.50476,0.00952) (0.50794,0.34921) (0.51111,0.35556) (0.51429,0.02857) (0.51746,0.36825) (0.52063,0.37460) (0.52381,0.04762) (0.52698,0.38730) (0.53016,0.39365) (0.53333,0.06667) (0.53651,0.40635) (0.53968,0.41270) (0.54286,0.08571) (0.54603,0.42540) (0.54921,0.43175) (0.55238,0.10476) (0.55556,0.44444) (0.55873,0.45079) (0.56190,0.12381) (0.56508,0.46349) (0.56825,0.46984) (0.57143,0.14286) (0.57460,0.48254) (0.57778,0.48889) (0.58095,0.16190) (0.58413,0.50159) (0.58730,0.50794) (0.59048,0.18095) (0.59365,0.52063) (0.59683,0.52698) (0.60000,0.20000) (0.60317,0.53968) (0.60635,0.54603) (0.60952,0.21905) (0.61270,0.55873) (0.61587,0.56508) (0.61905,0.23810) (0.62222,0.57778) (0.62540,0.58413) (0.62857,0.25714) (0.63175,0.59683) (0.63492,0.60317) (0.63810,0.27619) (0.64127,0.61587) (0.64444,0.62222) (0.64762,0.29524) (0.65079,0.63492) (0.65397,0.64127) (0.65714,0.31429) (0.66032,0.65397) (0.66349,0.66032) (0.66667,0.33333) (0.66984,0.67302) (0.67302,0.67937) (0.67619,0.35238) (0.67937,0.69206) (0.68254,0.69841) (0.68571,0.37143) (0.68889,0.71111) (0.69206,0.71746) (0.69524,0.39048) (0.69841,0.73016) (0.70159,0.73651) (0.70476,0.40952) (0.70794,0.74921) (0.71111,0.75556) (0.71429,0.42857) (0.71746,0.76825) (0.72063,0.77460) (0.72381,0.44762) (0.72698,0.78730) (0.73016,0.79365) (0.73333,0.46667) (0.73651,0.80635) (0.73968,0.81270) (0.74286,0.48571) (0.74603,0.82540) (0.74921,0.83175) (0.75238,0.50476) (0.75556,0.84444) (0.75873,0.85079) (0.76190,0.52381) (0.76508,0.86349) (0.76825,0.86984) (0.77143,0.54286) (0.77460,0.88254) (0.77778,0.88889) (0.78095,0.56190) (0.78413,0.90159) (0.78730,0.90794) (0.79048,0.58095) (0.79365,0.92063) (0.79683,0.92698) (0.80000,0.60000) (0.80317,0.93968) (0.80635,0.94603) (0.80952,0.61905) (0.81270,0.95873) (0.81587,0.96508) (0.81905,0.63810) (0.82222,0.97778) (0.82540,0.98413) (0.82857,0.65714) (0.83175,0.99683) (0.83492,0.00317) (0.83810,0.67619) (0.84127,0.01587) (0.84444,0.02222) (0.84762,0.69524) (0.85079,0.03492) (0.85397,0.04127) (0.85714,0.71429) (0.86032,0.05397) (0.86349,0.06032) (0.86667,0.73333) (0.86984,0.07302) (0.87302,0.07937) (0.87619,0.75238) (0.87937,0.09206) (0.88254,0.09841) (0.88571,0.77143) (0.88889,0.11111) (0.89206,0.11746) (0.89524,0.79048) (0.89841,0.13016) (0.90159,0.13651) (0.90476,0.80952) (0.90794,0.14921) (0.91111,0.15556) (0.91429,0.82857) (0.91746,0.16825) (0.92063,0.17460) (0.92381,0.84762) (0.92698,0.18730) (0.93016,0.19365) (0.93333,0.86667) (0.93651,0.20635) (0.93968,0.21270) (0.94286,0.88571) (0.94603,0.22540) (0.94921,0.23175) (0.95238,0.90476) (0.95556,0.24444) (0.95873,0.25079) (0.96190,0.92381) (0.96508,0.26349) (0.96825,0.26984) (0.97143,0.94286) (0.97460,0.28254) (0.97778,0.28889) (0.98095,0.96190) (0.98413,0.30159) (0.98730,0.30794) (0.99048,0.98095) (0.99365,0.32063) (0.99683,0.32698)};
+\draw[teal] plot[only marks,mark=*,mark size=0.90pt] coordinates {(0.13968,0.61270) (0.14603,0.62540) (0.14921,0.63175) (0.15556,0.64444) (0.15873,0.65079) (0.16508,0.66349) (0.16825,0.66984) (0.17460,0.68254) (0.17778,0.68889) (0.18413,0.70159) (0.18730,0.70794) (0.19365,0.72063) (0.19683,0.72698) (0.20317,0.73968) (0.20635,0.74603) (0.21270,0.75873) (0.21587,0.76508) (0.22222,0.77778) (0.22540,0.78413) (0.23175,0.79683) (0.23492,0.80317) (0.24127,0.81587) (0.24444,0.82222)};
+\node[anchor=north, text=navy] at (.5,-.025){$2j+105j^2$\qquad 23 hits};
+\end{tikzpicture}
+\end{center}
+{\small Both plots use $q=315$ and the same shaded region. On the left, the limiting fraction as $q\to\infty$ is $3/32$. On the right, taking $P(j)=2j+(q/3)j^2$ along multiples of three gives $2/27$. The second graph lies on two lines on the torus, with weights $1/3$ and $2/3$.}
+
+\lead{Main result.} We give a single parameter for the discrepancy of a polynomial map over any composite or prime modulus. It is the length $\rho$ of a shortest exact relation among the nonconstant coefficients, defined on the next page. For degree at most $d$ in each input, the error in a proportion is $O_\eps(\rho^{-1/d+\eps})$, uniformly over polytopes with a bounded number of faces. The exponent is best possible up to $\eps$.
+
+We also describe all limiting measures, decide which of them arise from graphs, and give a rule for moving boundaries even when a limiting face carries positive mass. The last section applies the results to Tasks 4 and 5 of [2].
+\newpage
+\pdfbookmark[1]{1. The shortest relation}{res.2}
+\heading{1\quad The shortest relation}
+Write $\TT=\RR/\ZZ$, with representatives in $[0,1)$. Fix positive integers $r,s,d$. Take an integer vector polynomial in $r$ variables with $s$ output coordinates,
+\[
+       P(j)=a_0+\sum_{\nu\in I}a_\nu j^\nu,\qquad
+       I=\{0,\ldots,d\}^r\setminus\{0\},\quad a_\nu\in\ZZ^s.
+\]
+The bound $d$ is on the degree in each variable separately. For $j$ uniform modulo $q$ in every coordinate, write $\mu_{P,q}$ for the law of
+\[
+                   x_j=\fr{P(j)/q}\in[0,1)^s .
+\]
+All coefficients may vary arbitrarily with $q$. Define
+\begin{align}
+ \cL&=\{u\in\ZZ^s:q\mid u\cdot a_\nu\ \text{for all }\nu\in I\},
+             &\rho&=\min_{0\ne u\in\cL}\mb u .                \label{r:lat}
+\end{align}
+Thus $1\le\rho\le q$. We use the formal coefficients even when different polynomials give identical functions on the residue ring.
+
+For an integer $F\ge2$, let $\cP_F$ consist of intersections of the cube $[0,1)^s$ with at most $F$ affine half-spaces. Each inequality may be strict or weak. Define
+\[
+       D_F(P,q)=\sup_{K\in\cP_F}
+                    |\mu_{P,q}(K)-\vol_s(K)|.
+\]
+The volume is ordinary Lebesgue measure. The supremum allows real normals and moving offsets.
+
+\lead{Theorem 1.} For every $\eps>0$,
+\begin{equation}
+       \boxed{\quad \frac1{s\rho+2}\le D_F(P,q)
+                \ll_{r,s,d,F,\eps}\rho^{-1/d+\eps}.\quad}      \label{r:main}
+\end{equation}
+The power $1/d$ in the upper bound cannot be increased. Along any sequence $q\to\infty$ the measures tend weakly to Haar measure on $\TT^s$ if and only if $\rho\to\infty$. The same condition characterizes uniform convergence of the counts to volume over each fixed family $\cP_F$.
+\newpage
+\heading{What the parameter measures}
+\lead{Lower bound and necessity.} Choose a shortest nonzero $u$ in \eqref{r:lat}. The points satisfy $u\cdot x_j\equiv u\cdot a_0/q\bmod1$. On the cube, the range of the linear form has length at most $s\rho$. The parallel level sets at these prescribed values cut the cube into at most $s\rho+2$ open strips, ignoring their boundaries. Their volumes sum to one. The largest contains no points, giving the lower bound in \eqref{r:main}.
+
+If $\rho$ stays bounded along a subsequence, we can fix one such $u\ne0$ on a further subsequence. The average of $e(u\cdot x_j)$, where $e(z)=\exp(2\pi\iunit z)$, has modulus one there. It cannot converge to its Haar average zero. Conversely, convergence in \eqref{r:main} for $F\ge2s$ gives convergence on boxes, which suffices for weak convergence.
+
+\lead{Sharpness.} Let $q=p^d$ with $p$ prime and $r=s=1$. For $P(j)=j^d$ we have $\rho=q$. The single point 0 has mass $1/p=q^{-1/d}$. The same example works in the graph $(j/q,\fr{j^d/q})$ for $d\ge2$, with $\rho=q$. Section 8 gives a matching example for a fixed carry rule.
+
+More generally let $p_1<\cdots<p_s$ be distinct primes and $q=\prod_i p_i^d$. Use $P_i(j)=(q/p_i^d)j_1^d$. A relation forces $p_i^d\mid u_i$ for every $i$ by reduction at that prime. Thus $\rho=p_1^d$, and the first coordinate has mass $1/p_1$ at zero. This proves sharpness for all fixed dimensions, including $d=1$.
+
+\lead{Context.} For linear lattice rules, the spectral test already controls discrepancy over all convex sets [3]. Quantitative polynomial equidistribution on nilmanifolds has a much broader theory [4]. Our estimate concerns complete residue boxes, including composite moduli. We combine classical complete-sum bounds [5,6] with a count of the possible orders of short integer frequencies. That count is what keeps the upper bound independent of $q$ at fixed $\rho$.
+\newpage
+\pdfbookmark[1]{2. Complete sums with several inputs}{res.4}
+\heading{2\quad Complete sums with several inputs}
+For $u\in\ZZ^s$ put
+\[
+     R_u=\min\{R\ge1:Ru\in\cL\}
+         =\frac{q}{\gcd(q,(u\cdot a_\nu)_{\nu\in I})}.
+\]
+This is the common denominator of the nonconstant coefficients of $u\cdot P/q$. It is also the order of $u$ in $\ZZ^s/\cL$.
+
+\lead{Lemma 2.} For every $\eps>0$,
+\begin{equation}
+          \left|\int e(u\cdot x)\,\mathrm d\mu_{P,q}(x)\right|
+                    \ll_{r,d,\eps} R_u^{-1/d+\eps}.             \label{r:hua}
+\end{equation}
+This is the classical multiple-sum bound with individual degree $d$, due to Chubarikov in a more explicit form [5, p.~278]. We include a reduction to one variable to spell out the content condition at each prime.
+
+\lead{A sublevel estimate.} Let $f$ have degree at most $d$ in each of $m\ge1$ variables and at least one coefficient prime to $p$, possibly its constant. For independent uniform inputs modulo $p^k$,
+\begin{equation}
+     \PP(p^k\mid f)\le d^m(k+1)^{m-1}p^{-k/d}\qquad(k\ge1).   \label{r:root}
+\end{equation}
+For one variable the solutions occupy at most $d$ classes modulo $p^{\lceil k/d\rceil}$. Otherwise interpolate $f$ at $d+1$ integer solutions from distinct such classes. Each denominator in the Lagrange formula has valuation at most $d(\lceil k/d\rceil-1)<k$. Every coefficient would be divisible by $p$, a contradiction. The number of possible lifts gives \eqref{r:root}.
+
+For more variables, view $f$ as a polynomial in one variable with coefficient polynomials in the others. Choose a coefficient polynomial $A$ with some coefficient prime to $p$. After fixing the other inputs let $g$ be the smallest valuation of all coefficients of the resulting univariate polynomial, capped at $k$. For $1\le l\le k$, $g\ge l$ implies $p^l\mid A$. Reduction of the other inputs modulo $p^l$ preserves uniformity.
+\newpage
+\heading{Reduction to the primitive modulus}
+By induction, using also the trivial estimate at $l=0$,
+\begin{align}
+ \EE p^{g/d}
+ &\le\sum_{l=0}^k p^{l/d}\PP(g\ge l)
+ \le d^{m-1}\sum_{l=0}^k(l+1)^{m-2}
+ \le d^{m-1}(k+1)^{m-1}.                                  \label{r:content}
+\end{align}
+Divide out $p^g$ and apply the one-variable estimate. The conditional probability is at most $d\,p^{-(k-g)/d}$, also for $g=k$. Averaging proves \eqref{r:root}.
+
+\lead{Proof of Lemma 2.} We may ignore the constant phase. Divide the other coefficients and the modulus by the gcd in the definition of $R_u$. The input remains uniform modulo $R_u$. By the Chinese remainder theorem the normalized complete sum is a product of those at $p^k\Vert R_u$, each with a unit multiplier and at least one nonconstant coefficient prime to $p$.
+
+For a univariate polynomial $f$ with that condition, Hua's estimate [6, equation (14)] gives
+\[
+             \left|p^{-k}\sum_{x\bmod p^k}e(f(x)/p^k)\right|
+                               \le C_d\,p^{-k/d}.
+\]
+One may use the maximum of the constants through degree $d$. In the linear case the sum vanishes by orthogonality.
+
+For $r\ge2$, choose a variable occurring to a positive power in a monomial with unit coefficient. Slice in this variable. This time let $g$ be the minimum valuation of the \emph{nonconstant} coefficients in the slice, capped at $k$. The chosen monomial supplies a suitable coefficient polynomial $A$, so \eqref{r:content} still applies with $m=r$. After removing the constant, divide by $p^g$ and apply Hua's estimate at $p^{k-g}$, using 1 when $g=k$. The factor at $p$ is at most
+\[
+                    C_d\,d^{r-1}(k+1)^{r-1}p^{-k/d}.
+\]
+Multiplication gives the claimed estimate since $C^{\omega(R)}\tau(R)^{r-1}\ll_{C,r,\eps}R^\eps$ for fixed $C$, with $\omega$ and $\tau$ the prime-factor and divisor counts. The case $R_u=1$ is immediate. \hfill$\square$
+\newpage
+\pdfbookmark[1]{3. Counting the possible orders}{res.6}
+\heading{3\quad Counting the possible orders}
+We need a bound in terms of $\rho$ even for a modulus much larger than any fixed power of $\rho$. Replacing all divisor losses by $q^\eps$ would lose that uniformity.
+
+For an orthonormal basis $E=(e_1,\ldots,e_s)$ of $\RR^s$ put
+\[
+              w_E(u)=\prod_{i=1}^s (1+|u\cdot e_i|)^{-1}.
+\]
+Write $|u|$ for Euclidean length. The following estimate is uniform over the basis, including bases that depend on the modulus.
+
+\lead{Lemma 3.} For $0<\delta\le1$ and every $\eps>0$,
+\begin{equation}
+       \sum_{0<|u|\le\rho^2} w_E(u)R_u^{-\delta}
+                     \ll_{s,\eps}\rho^{-\delta+\eps}.        \label{r:weight}
+\end{equation}
+
+\lead{Proof.} First consider nonzero vectors in this ball with $R_u\le\rho$. All their orders divide one positive integer $\Delta\le s!\rho^{3s}$. Indeed, choose a maximal linearly independent family from them, say $v_1,\ldots,v_b$. The integer columns $R_{v_i}v_i$ lie in $\cL$ and have coordinates bounded by $\rho^3$. Let $\Delta$ be the absolute determinant of any nonsingular $b$-row minor. For every integer vector $u$ in their real span, Cramer's rule gives
+\[
+                       \Delta u\in\sum_i\ZZ R_{v_i}v_i\subseteq\cL .
+\]
+Thus $R_u\mid\Delta$. If the family is empty take $\Delta=1$. There are consequently $O_{s,\eta}(\rho^\eta)$ distinct small orders for any $\eta>0$.
+
+Fix such an order $R$. All the corresponding vectors belong to $\{u:Ru\in\cL\}$. Two distinct ones are separated in Euclidean distance by at least $D=\rho/R$, and each is at least that far from the origin. For coordinates in the basis $E$, group them by dyadic sizes $U_i\le1+|u\cdot e_i|<2U_i$, starting at $U_i=1$.
+\newpage
+\heading{Packing in rotated boxes}
+A block lies in a box of side lengths $4U_i$ in the rotated coordinates. Subdivide into boxes of diameter less than $D$ to see that at most
+\[
+                         O_s\!\left(\prod_i(1+U_i/D)\right)
+\]
+vectors occur. A nonempty block has $\max_i U_i\ge D/(2\sqrt s)$. Multiplication by the weight therefore bounds its contribution before $R^{-\delta}$ by
+\[
+                \ll_s\prod_i(U_i^{-1}+D^{-1})\ll_s 1/D,
+\]
+since $D\ge1$. There are $O_s((1+\log\rho)^s)$ blocks. After restoring the power of $R$, the cost per order is
+\[
+              \ll_s(1+\log\rho)^s\frac{R^{1-\delta}}{\rho}
+                       \le (1+\log\rho)^s O_s(\rho^{-\delta}).
+\]
+Sum over the divisors of $\Delta$ found above. All vectors of order greater than $\rho$ can be handled together by the same packing bound with $D=1$ and $R_u^{-\delta}\le\rho^{-\delta}$. This proves \eqref{r:weight}. \hfill$\square$
+
+\lead{Consequence for transforms.} Let $\widehat\mu(u)=\int e(-u\cdot x)\,\mathrm d\mu_{P,q}(x)$. Taking $\delta=1/d-\eta$ with $0<\eta<\min(1/d,\eps/2)$ and using Lemma 2 gives
+\begin{equation}
+       \sum_{0<|u|\le\rho^2} w_E(u)|\widehat\mu(u)|
+                 \ll_{r,s,d,\eps}\rho^{-1/d+\eps}.           \label{r:sum}
+\end{equation}
+For axis-parallel boxes this is the type of sum appearing in the Erd\H os--Tur\'an--Koksma inequality. For general polytopes the relevant frames depend on their faces. We give the geometric argument to retain uniformity when the orientations or the angles between faces vary.
+
+The order count and the packing estimate are separate. The former uses that all frequencies are integral in the original coordinate system. The latter uses only distances and therefore works in each new frame.
+\newpage
+\pdfbookmark[1]{4. Polytopes without angle assumptions}{res.8}
+\heading{4\quad Polytopes without angle assumptions}
+We use the usual descent through the faces of a polytope. See [7] for related trigonometric approximation and discrepancy estimates. Here we need a bound for arbitrary orientations with constants depending only on the dimension and the number of inequalities.
+
+\lead{Lemma 4.} If $K\subset[-1,2]^s$ is cut out by at most $F+2s$ half-spaces, there is a list of $O_{s,F}(1)$ orthonormal bases $E$ such that for every $u\in\RR^s$,
+\begin{equation}
+       \left|\int_K e(-u\cdot x)\,\mathrm dx\right|
+                        \ll_{s,F}\sum_E w_E(u).              \label{r:flag}
+\end{equation}
+
+\lead{Proof.} A lower-dimensional or empty $K$ has zero integral. Otherwise pass to its closure. For a face $J$ of dimension $i$ let $V_J$ be its direction space, $u_J$ the orthogonal projection of $u$ onto $V_J$, and $I_J$ the integral over $J$ for $i$-dimensional volume, with counting measure for $i=0$. Include $K$ itself as a face.
+
+For $|u_J|>1$, use the divergence theorem within the affine span with vector field $e(-u\cdot x)u_J$. Its divergence is $-2\pi\iunit |u_J|^2 e(-u\cdot x)$ and the absolute normal multiplier on each facet is at most $|u_J|$. Thus
+\[
+                  |I_J|\le \frac1{2\pi |u_J|}
+                                  \sum_{J'\text{ facet of }J}|I_{J'}| .
+\]
+For $|u_J|\le1$ use the volume bound $O_s(1)$, since the diameter is bounded. On every lower face the projection then also has length at most one.
+
+Iterate along flags $K=J_s\supset J_{s-1}\supset\cdots\supset J_0$. A stopped flag may be completed, at cost at most $2^s$ for the additional factors $(1+|u_{J_i}|)^{-1}$. The number of flags is bounded in terms of $s,F$ since every face is specified by a subset of the inequalities. For each flag choose an orthonormal basis with $V_{J_i}=\spn(e_1,\ldots,e_i)$. Then $|u_{J_i}|\ge|u\cdot e_i|$, proving the lemma. \hfill$\square$
+\newpage
+\heading{Upper and lower approximations at the boundary}
+\lead{Proof of Theorem 1, upper bound.} Include the $2s$ cube inequalities and normalize all face normals to length one. Constant inequalities may first be discarded or may make the set empty. Let $\eta=1/(10\rho)$. To form $K_+$ move every bounding plane outward by $\eta$, and for $K_-$ move each inward by $\eta$, taking weak inequalities in both auxiliary sets. Both lie in $[-1,2]^s$ and
+\[
+                  \vol(K_+)-\vol(K_-)\ll_{s,F}\eta .
+\]
+Indeed their difference lies in a union of slabs of thickness $2\eta$ inside a bounded box. This argument includes polytopes with empty interior.
+
+Let $\phi_\eta(x)=\eta^{-s}\phi(x/\eta)$ for a nonnegative smooth function $\phi$ of integral one supported in the ball of radius $1/2$. Periodize the convolutions $\mathbf1_{K_\pm}*\phi_\eta$ to get $f_\pm$ on $\TT^s$. On the representative cube,
+\[
+                        f_-\le\mathbf1_K\le f_+ .
+\]
+At a point of $K$ the enlarged region contains the entire translated support of the bump. A nonzero lower convolution requires all original inequalities strictly, and the eroded cube prevents wraparound of that convolution. Thus the bounds cover all choices at the faces.
+
+The Fourier series of $f_\pm$ are absolutely convergent. The constant terms are $\vol(K_\pm)$. For $0<|u|\le\rho^2$ the absolute Fourier coefficients are bounded by \eqref{r:flag}, since $|\widehat\phi(\eta u)|\le1$. Use \eqref{r:sum} in the finitely many frames for each polytope. For the remaining frequencies the absolute contribution is at most
+\[
+       \ll_s\sum_{|u|>\rho^2}(1+\eta |u|)^{-2s-2}
+                                   \ll_s \rho^{-2},
+\]
+by integration by parts in the smooth factor and a dyadic sum. This proves \eqref{r:main}, since the volume loss is $O_{s,F}(1/\rho)$. \hfill$\square$
+
+The proof applies to singular empirical measures. In particular, a polynomial taking a value exactly on a facet for many inputs causes no additional error term.
+\newpage
+\pdfbookmark[1]{5. Finite approximation on tori}{res.10}
+\heading{5\quad An approximation on lower-dimensional tori}
+When a short relation is present, the full cube is often the wrong comparison measure. We now give a finite replacement. All measures on tori are read in the representative cube when evaluating inequalities.
+
+Let $U$ be an $s$-by-$s$ unimodular integer matrix, with first $b$ rows $B$ and remaining rows $W$. The rows of $B$ span a saturated subgroup $S$ of $\ZZ^s$, meaning that $ku\in S$ for an integer $k\ne0$ implies $u\in S$. Let
+\[
+ N=\lcm_{\text{rows }u\text{ of }B} R_u,\quad
+ \theta_t=\fr{BP(t)/q}\quad (t\in(\ZZ/N\ZZ)^r),
+\]
+where $N=1$ for $b=0$. We always have $N\mid q$. The first $b$ coordinates of $Ux_j$ on the torus are exactly $\theta_t$ when $j\equiv t\bmod N$, since all nonconstant coefficients of $BP/q$ have denominators dividing $N$.
+
+Write $m_{B,\theta}$ for Haar probability on the coset $Bx=\theta$ in $\TT^s$. Equivalently take $w$ uniform on $\TT^{s-b}$ and form $x=U^{-1}(\theta,w)$ modulo one. Put
+\[
+       \lambda_U=\frac1{N^r}\sum_{t\bmod N}m_{B,\theta_t},\qquad
+       \rho_S=\min_{u\in\cL\setminus S}\mb u \quad(b<s).
+\]
+For matrices, $\mb{\cdot}$ denotes the largest absolute entry.
+
+\lead{Theorem 5.} For $b<s$ and $0<\eps<1/d$ the following bound holds uniformly in $K\in\cP_F$:
+\begin{align}
+ |\mu_{P,q}(K)-\lambda_U(K)|
+ &\ll_{r,s,d,F,\eps}
+ (1+\mb{U^{-1}})^s
+ \left(\frac{s\mb U\,N^{rd}}{\rho_S}\right)^{1/d-\eps}.
+                                                           \label{r:coset}
+\end{align}
+For $b=s$ there is exact equality of measures. Repetitions in the list of cosets count with their multiplicity. In particular the distinct cosets need not have equal weights.
+\newpage
+\heading{The conditional polynomial and its relations}
+\lead{Proof.} Condition on $j\equiv t\bmod N$. The argument has the form $j=t+Ny$ with $y$ uniform modulo $q/N$ in all $r$ coordinates. The last $s-b$ coordinates of $Ux_j$ are, modulo one,
+\[
+       w=\frac{WP(t)}q+\frac{P_t(y)}{q/N},\qquad
+       P_t(y)=\frac{WP(t+Ny)-WP(t)}N.
+\]
+The polynomial $P_t$ has integer coefficients and degree at most $d$ in each variable. The constant translation can either be retained in the Fourier proof of Theorem 1 or handled by cutting the translated cube into at most $2^{s-b}$ pieces.
+
+Let $z\in\ZZ^{s-b}$ be a nonzero relation for $P_t$ modulo $q/N$. Then $u=W^{\mathsf T}z$ lies outside $S$ by independence of the rows. All nonconstant coefficients in $y$ of
+\[
+                            u\cdot P(t+Ny)/q
+\]
+are integers. On substituting $y=(j-t)/N$, multiplication by $N^{rd}$ clears all denominators of nonconstant terms because the total degree is at most $rd$. Hence $N^{rd}u\in\cL\setminus S$, so
+\[
+                        \mb z\ge\frac{\rho_S}{s\mb U\,N^{rd}} .
+\]
+For $q/N=1$ use the trivial bound with shortest relation 1, for which the same reasoning holds.
+
+To test $x=\fr{U^{-1}(\theta_t,w)}\in K$ in these coordinates, split the $w$ cube according to the integer vector $k$ satisfying
+\[
+                     k\le U^{-1}(\theta_t,w)<k+\mathbf1
+\]
+coordinatewise. There are $O_s((1+\mb{U^{-1}})^s)$ possibilities. For each $k$ the cell and the test $U^{-1}(\theta_t,w)-k\in K$ together use at most $2s+F$ affine inequalities besides the $w$ cube. Apply Theorem 1, sum over the cells and average over $t$. This proves \eqref{r:coset}. With $b=s$ there are no free coordinates, giving the asserted equality. \hfill$\square$
+\newpage
+\heading{A bound independent of the original modulus}
+\lead{Corollary 6.} Fix $r,s,d,F$. For any $0<\delta<1/2$ there is a choice of $b,U$ in Theorem 5 such that
+\[
+ \sup_{K\in\cP_F}|\mu_{P,q}(K)-\lambda_U(K)|\le\delta,\qquad
+          N+\mb U+\mb{U^{-1}}\le C\delta^{-C},
+\]
+where $C$ depends only on the fixed parameters. The offsets $\theta_t$ still use the actual constant term, which may have large denominator.
+
+\lead{Proof.} Start with no rows chosen. Suppose $b$ independent vectors in $\cL$ of sup norm at most $M\ge1$ have been chosen. Take $S$ to be the integer points of their real span. Then we can choose the first $b$ rows of a unimodular $U$ to be a basis of $S$, with
+\[
+                \mb U+\mb{U^{-1}}\ll_s M^{O_s(1)}.
+\]
+Here is one construction. By column operations on the chosen rows, reduce the first nonzero row to a single gcd in position one. For a pair $(a,b')$ of gcd $g>0$, a matrix with columns $(x,y)^{\mathsf T}$ and $(-b'/g,a/g)^{\mathsf T}$ works when $ax+b'y=g$. B\'ezout coefficients of size $O(1+|a|+|b'|)$ suffice. Use swaps as needed and skip zero pairs. Repeat on the remaining columns and rows. The resulting row space is the first $b$ coordinate space. There are $O_s(1)$ such operations, each with polynomial growth. Take the inverse of their product for $U$. This also proves the extension assertion for saturated subgroups used below.
+
+A nonsingular minor of the original rows shows, as in Lemma 3, that $N\le b! M^b$ when $b>0$. If $b=s$ stop. Otherwise use \eqref{r:coset} with $\eps=1/(2d)$. If $\rho_S\ge C_0(M/\delta)^{C_0}$ for a sufficiently large fixed $C_0$, the desired approximation holds. If it fails this test, add a minimizing vector from $\cL\setminus S$ and update $M$. Starting with $M=1$, at most $s$ enlargements give the asserted polynomial bound. \hfill$\square$
+\newpage
+\pdfbookmark[1]{6. Classification of limiting measures}{res.13}
+\heading{6\quad Classification of limiting measures}
+Take a sequence $q\to\infty$ with fixed $r,s,d$. The polynomials may change at every term. We use weak convergence on $\TT^s$, so that wrapping around the coordinate cuts is continuous. Counts with specified boundary conventions will be treated separately.
+
+\lead{Theorem 7.} Every subsequence has a further subsequence whose limiting measure is
+\begin{equation}
+        \lambda=\frac1{N^r}\sum_{t\bmod N}
+                   m_{B,\,\theta+\sum_{\nu\in I}\beta_\nu t^\nu}.
+                                                             \label{r:law}
+\end{equation}
+Here the $b$ rows of $B$ can be completed to a unimodular matrix, $0\le b\le s$, $\theta\in\TT^b$ and the $\beta_\nu\in(\QQ/\ZZ)^b$ have least common denominator $N$. Conversely every such law occurs. The case $b=0$ means Haar measure on the whole torus.
+
+\lead{Extraction.} Diagonalize over $u\in\ZZ^s$. For each $u$ either $R_u\to\infty$ or the tuple
+\[
+                       (u\cdot a_\nu/q\bmod1)_{\nu\in I}
+\]
+is eventually fixed. Indeed bounded orders allow only finitely many tuples, and unbounded orders admit a subsequence tending to infinity. Extract further so $a_0/q$ tends to $c$ on the torus.
+
+The vectors with eventually fixed tuples form a subgroup $S$. It is saturated because $R_u\mid |k|R_{ku}$ for $k\ne0$. Use a basis $B$ of this subgroup as the first rows of a unimodular $U$. For large $q$, the tuples of the basis rows have stabilized, giving exactly
+\[
+           B a_\nu/q\equiv\beta_\nu\bmod1,\qquad N\mid q.
+\]
+If $b<s$ then $\rho_S\to\infty$, since each bounded set has only finitely many integer vectors and every vector outside $S$ has order tending to infinity. Thus Theorem 5 gives a discrepancy tending to zero from the corresponding moving mixture with $\theta_q=B a_0/q$. For $b=s$ this is exact.
+\newpage
+\heading{Realizing the limiting laws}
+The discrepancy comparison applies to boxes by taking $F\ge2s$. Approximate a continuous torus function by step functions on a fixed fine grid of such boxes. Uniform continuity shows that its two integrals differ by $o(1)$. The coset measures depend weakly continuously on the offset by the parametrization with $U^{-1}$. Thus we get \eqref{r:law} with $\theta=Bc$.
+
+\lead{Converse.} Fix the data in \eqref{r:law}, and take $q\to\infty$ through multiples of $N$. Lift the $\beta_\nu$ to rational vectors with denominator dividing $N$. The matrix $B$ has an integer right inverse by its unimodular completion. Choose rational vectors $v_\nu$ of denominator dividing $N$ with $Bv_\nu=\beta_\nu$ for the chosen lifts. Start with $a_\nu=qv_\nu$. Choose the constant integer vector $a_0$ so that $a_0/q$ tends to any lift $c$ of $\theta$ under $B$ on the torus.
+
+Let $z_1,\ldots,z_{s-b}$ be an integer basis of $\kerZ B$. Modify only the coefficient of $j_1$, adding
+\begin{equation}
+                  z(q)=\sum_{i=1}^{s-b}
+                                  \fl{q^{i/(s+1)}}z_i.         \label{r:mod}
+\end{equation}
+All projected coefficients under $B$ are unchanged. For any fixed $u\notin S$ at least one $u\cdot z_i$ is nonzero. The last such term dominates the preceding ones, so $|u\cdot z(q)|\to\infty$ while $u\cdot z(q)=o(q)$. The modified linear coefficient of $u\cdot P/q$ differs from a fixed rational by a nonzero quantity tending to zero. Its denominator must tend to infinity since rationals modulo one of bounded denominator form a finite set.
+
+It follows that for this construction every $u$ outside $S$ has $R_u\to\infty$. The same comparison now gives exactly the desired weak limit. For $b=s$ the perturbation is empty and there are no other characters to test. This proves Theorem 7. \hfill$\square$
+
+The statement concerns the existence of a sequence of moduli realizing each law. A prescribed sequence may restrict the possible denominators $N$.
+\newpage
+\pdfbookmark[1]{Boundary conventions and moving faces}{res.15}
+\heading{The boundary rule for moving polytopes}
+Weak convergence alone need not predict a jump count on a limiting hyperplane. The finite comparison allows all such cases to be evaluated by a rule involving only affine functions.
+
+\lead{Corollary 8.} For any sequence $K_q\in\cP_F$, all subsequential limits of $\mu_{P,q}(K_q)$ are obtained by the extraction of Theorem 7 and the following finite volume rule, allowing further subsequences.
+
+Use the actual offsets $\theta_{q,t}=\fr{BP(t)/q}$, represented in $[0,1)^b$. For each $t\bmod N$ and each possible integer vector $k$ in the proof of Theorem 5, impose on $w\in[0,1)^{s-b}$ the inequalities
+\begin{align*}
+    k&\le U^{-1}(\theta_{q,t},w)<k+\mathbf1,\\
+       &\hspace{4mm}U^{-1}(\theta_{q,t},w)-k\in K_q .
+\end{align*}
+There are a bounded number of these systems since $U,N,F$ are fixed on the extracted subsequence. Keep their strict or weak types fixed after further extraction, padding with tautologies if needed.
+
+Write each inequality with an affine function on the left and zero on the right. Pass to a further subsequence on which each such function either vanishes identically or is never identically zero. In the first case retain its actual truth value, which depends on the inclusion convention. In the second divide by the positive Euclidean norm of the vector of all its coefficients, \emph{including the constant}. Extract limits of these normalized vectors, which still have norm one. Use the resulting inequalities to compute the volume in the $w$ cube. Sum the volumes over $k$ and average over $t$.
+
+\lead{Justification.} Theorem 5 makes the discrepancy from this moving mixture tend to zero. Each nonzero limiting affine function has a null zero set. Thus the indicators converge almost everywhere in each of the finitely many systems, and bounded convergence gives the rule. In dimension zero use probability one at the unique point and evaluate the constant inequalities. Every convergent subsequence can be further extracted this way without changing its limit. Conversely every such extraction gives the computed limit. \hfill$\square$
+\newpage
+\pdfbookmark[1]{7. Realizability by graphs}{res.16}
+\heading{7\quad Which limits are possible for graphs?}
+Require $s\ge r$ and fix the first $r$ coordinates to be $j/q$, in their original order. The other $s-r$ coordinates may use any polynomials of the allowed degrees. Write
+\[
+               B=(B_0\mid C)
+\]
+in \eqref{r:law}, with $B_0$ consisting of the first $r$ columns. For each $\nu\in I$ put $b_\nu$ equal to column $i$ of $B_0$ when the monomial is $j_i$ and equal to zero otherwise. Write $z_\nu=N\widetilde\beta_\nu$ with any rational lifts $\widetilde\beta_\nu$ of the specified coefficients.
+
+\lead{Theorem 9.} The data of \eqref{r:law} can occur as stabilized projected coefficients for a sequence of graphs with precisely the bounded-order subgroup generated by $B$ if and only if the following two conditions hold.
+\begin{enumerate}
+ \item $C$ has full row rank $b$.
+ \item Put $G=\ZZ^b/C\ZZ^{s-r}$ and let $D$ be the exponent of this finite group, with $D=1$ for the trivial group. There is one integer $m$ prime to $D$ such that for every $\nu\in I$,
+ \begin{equation}
+                  m z_\nu=b_\nu\quad\text{in }G/NG.          \label{r:test}
+ \end{equation}
+\end{enumerate}
+This test is independent of the lifts and requires only residues of $m$ modulo $D$. There is no restriction on $\theta\in\TT^b$.
+
+\lead{Necessity.} Every nonzero integer character confined to the input coordinates has order tending to infinity. A dependence among the rows of $C$ would give, after clearing denominators, a nonzero character of that kind in the row span of $B$. Thus $C$ has full row rank. Since $B$ can be completed to a unimodular matrix, its columns generate $\ZZ^b$. The images of the columns of $B_0$ therefore generate $G$.
+
+For a stabilized tuple, $q=mN$ for some integer $m\ge1$. The unknown output coefficient $a'_\nu$ must satisfy
+\[
+                       C a'_\nu+b_\nu\equiv m z_\nu\bmod mN .
+\]
+\newpage
+\heading{The finite test and a lifting construction}
+The displayed system is solvable exactly when $m z_\nu=b_\nu$ in $G/(mN)G$ for every $\nu$. If a prime $p$ divided both $m$ and $D$, reduction modulo $pG$ would annihilate all the generators $b_\nu$ in the nonzero group $G/pG$, which is impossible. Thus $(m,D)=1$ and $mNG=NG$, proving \eqref{r:test}.
+
+\lead{Sufficiency.} Choose one positive $m$ passing the test. We have just seen that at $q_*=mN$ there are integer output vectors $a'_{\nu,*}$ solving all the congruences. Take a rational matrix $H$ with $CH=B_0$, possible by full row rank. Write $h_\nu$ for the corresponding column of $H$ on linear monomials, and zero for all other monomials.
+
+Let $l\to\infty$ through positive integers congruent to 1 modulo a common denominator of $H$. Put
+\[
+            q=l q_*,\qquad a'_\nu=l a'_{\nu,*}+(l-1)h_\nu .
+\]
+These vectors are integral and $Ca'_\nu+b_\nu=l(Ca'_{\nu,*}+b_\nu)$, as required. The input coordinates remain exactly as specified. Choose the output constants so their ratios to $q$ tend to a vector mapping under $C$ to $\theta$. This is possible because the map induced by $C$ on the tori is onto.
+
+Finally add \eqref{r:mod} to the output coefficient of $j_1$, now using an integer basis of $\kerZ C$ in place of $\kerZ B$. For $u=(u_0,u')$ outside the row space of $B$, two cases remain.
+\begin{itemize}
+ \item If $u'$ is outside the row space of $C$, the linear coefficient at $j_1$ has a perturbation whose numerator grows in absolute value and is $o(q)$, in addition to a fixed rational and a term of size $O(1/q)$. Its order tends to infinity.
+ \item Otherwise $u'=v^{\mathsf T}C$ in row notation. The perturbation vanishes under $u'$. The vector of linear coefficients is a fixed rational vector plus $(u_0-u'H)/q$. This correction is nonzero since $u'H=v^{\mathsf T}B_0$ and $u$ is outside the row space of $B$.
+\end{itemize}
+In both cases $R_u\to\infty$, completing the construction. \hfill$\square$
+\newpage
+\heading{Recognition of a given measure}
+The condition in Theorem 9 applies to a presentation. For instance, with $r=1$, $B=(1,2)$ and $d=2$, the tuple $(\beta_1,\beta_2)=(0,1/2)$ fails the test in $G=\ZZ/2\ZZ$, while $(1/2,0)$ passes. The two polynomials give the same values on integers, since $t^2-t$ is even. Thus one must allow different descriptions of a measure.
+
+\lead{Corollary 10.} For a proposed finite mixture of probability Haar measures on cosets of a common connected subtorus, membership in the family of Theorem 7 or its graph subfamily reduces to a finite check once the relevant offsets and weights are given exactly and rationality of their differences is known.
+
+Combine coincident cosets and discard zero weights. The underlying connected subtorus is determined by the support, since the distinct cosets are its connected components. Take $B$ to be a basis of its annihilator, the integer characters vanishing on the subtorus in additive notation. Such a basis is primitive by connectedness. The projected law on $\TT^b$ is a finite set of atoms with their weights.
+
+All weights must be rational and all differences of projected atoms torsion by \eqref{r:law}. Let $R$ be the least common denominator of the differences, with $R=1$ if there is only one atom. Try each projected atom as $\theta$, since $t=0$ occurs. It suffices to enumerate $\beta_\nu$ of denominator dividing
+\[
+                                M=R(d!)^r .
+\]
+Indeed the projected polynomial after subtraction of $\theta$ takes values killed by $R$ at every integer argument. Multiply a rational lift by $R$ and interpolate on $\{0,\ldots,d\}^r$. In each variable the Lagrange denominators have absolute values $i!(d-i)!$ dividing $d!$. The resulting coefficient denominators therefore divide $(d!)^r$. This proves $N\mid M$.
+
+For each candidate compute the histogram in \eqref{r:law}, using its actual least denominator $N$. Require equality with the target atoms and weights. For graphs, also require Theorem 9. These tests are necessary by the argument above and sufficient by the constructions. \hfill$\square$
+\newpage
+\pdfbookmark[1]{8. Polynomial jumps and densities}{res.19}
+\heading{8\quad Polynomial jumps and limiting densities}
+Return to one integer input $j$ and a scalar integer polynomial
+\[
+                      P_q(j)=\sum_{i=0}^d a_i(q)j^i.
+\]
+Write $x=j/q$, $y=\fr{P_q(j)/q}$. Theorem 1 says exactly which sequences give joint uniform distribution of $(x,y)$, with no restrictions on the prime factorization of $q$.
+
+\lead{Corollary 11.} Joint uniform distribution holds if and only if, for every fixed pair $u,v$ of integers with $v\ge1$, only finitely many terms of the sequence satisfy
+\begin{equation}
+           q\mid v a_1(q)-u,\qquad
+           q\mid v a_i(q)\quad (2\le i\le d).                 \label{r:graph}
+\end{equation}
+Indeed this is precisely the exclusion of a fixed relation $(-u,v)$. A nonzero fixed relation with second component zero is impossible for large $q$, and changing the sign allows $v>0$.
+
+For a fixed polynomial of degree at least two, any nonzero nonlinear coefficient $a_i$ forces $|v|\ge q/|a_i|$ in \eqref{r:graph}. Thus $\rho\gg_P q$, for \emph{every} sequence of moduli. In contrast, the fixed linear polynomial $P(j)=aj+b$ gives the relation $(-a,1)$.
+
+\lead{Graph when a relation persists.} On any subsequence satisfying \eqref{r:graph}, put $c_q=\fr{a_0(q)/q}$. Then
+\begin{equation}
+        y=\fr{c_q+(u/v)x+R(j)/v},                             \label{r:lines}
+\end{equation}
+where $R$ may be fixed modulo $v$ after extraction. Its coefficients are the integers $(v a_1-u)/q$ and $v a_i/q$ for $i\ge2$, reduced modulo $v$. This identity holds at the sampled points. For $j$ in any one class modulo $v$, $x$ is asymptotically uniform on $[0,1)$, even when $v\nmid q$. The resulting law as $c_q\to c$ is an equal mixture over the $v$ classes of these parametrized lines.
+\newpage
+\heading{Wrapped residues and unwrapped thresholds}
+Let $I_q\subset[0,1)$ be an interval with either endpoint convention. Use real parameters $a,b$ that may depend on $q$. For a carry of two least residues, an integer slope $a$ and $b=B/q$ correspond to a second residue $r_q(aj+B)/q$. Define the two proportions
+\begin{align*}
+ C_q &= q^{-1}\#\{j:x\in I_q,\ y+\fr{a x+b}\ge1\},\\
+ H_q &= q^{-1}\#\{j:x\in I_q,\ y+a x\ge b\}.
+\end{align*}
+In these counts $0\le j<q$. Write $[z]_0^1=\min(1,\max(0,z))$.
+
+\lead{Theorem 12.} With $\rho$ the parameter of the graph, for every $\eps>0$,
+\begin{align}
+ C_q&=\int_{I_q}\fr{a x+b}\,\mathrm dx
+             +O_{d,\eps}\big((1+|a|)\rho^{-1/d+\eps}\big),  \label{r:carry}\\
+ H_q&=\int_{I_q}[1-b+a x]_0^1\,\mathrm dx
+             +O_{d,\eps}\big(\rho^{-1/d+\eps}\big).         \label{r:threshold}
+\end{align}
+Both estimates include exact ties. For fixed bounded slopes the power is sharp already for carries.
+
+\lead{Proof.} In the first count cut $I_q$ according to $k\le a x+b<k+1$. Each of the at most $|a|+2$ nonempty pieces uses one linear carry inequality. In the second count the region is already a single polytope. Apply Theorem 1 and integrate the vertical lengths. \hfill$\square$
+
+For $I_q$ with endpoints $l,h$ and $a\ne0$, the main term in \eqref{r:carry} is
+\[
+     \frac{G(ah+b)-G(al+b)}a,\qquad
+           G(z)=\frac{\fl z+\fr z^2}2 ,
+\]
+where $\fr z^2$ denotes $(\fr z)^2$. For $a=0$ use $(h-l)\fr b$. In \eqref{r:threshold} a primitive of the clipped function $[z]_0^1$ is $(z_+^2-(z-1)_+^2)/2$ with $z_+=\max(0,z)$. These give the limiting densities directly when the parameters converge, except for possible discontinuity of the first integral at $a=0$, $b\in\ZZ$.
+\newpage
+\heading{Garcia's proportions and sharp examples}
+\lead{General fixed proportions.} For $P(j)=j^2$ the graph parameter is $q$. As an example take $1\le j\le L_q$ with $L_q/q\to\alpha\in[0,1]$, and second residue $r_q(j+B_q)$ with $B_q/q\to\beta$. Then the count divided by $q$ tends to $G(\alpha+\beta)-G(\beta)$. Moving either endpoint by $O(1)$ indices costs $O(1/q)$. With $\alpha>0$, division by the interval length instead gives this limit divided by $\alpha$. For $0\le\beta\le1-\alpha$ the first limit simplifies to
+\[
+                          \alpha\beta+\alpha^2/2 .
+\]
+
+For Garcia [1] set $q=4n-1$, $j=k-1$, $L_q=n+1$ and $B_q=n+1$. The original residue $r_q(j+2-3n)$ equals $j+n+1$ in this range. Thus $\alpha=\beta=1/4$, giving $3/32$ per modulus and $3/8$ per $n$. Theorem 12 gives an error $O_\eps(q^{1/2+\eps})$ in the count. A separate analysis of the fluctuations in the accompanying paper \emph{Three limit laws for Garcia's quadratic-residue jumps} gives $O(\sqrt q\log(2q))$ for these specific parameters.
+
+\lead{A sharp power for carries.} Take $I_q=[0,1)$, $a=0$, $b=\fl{q/2}/q$. For $d\ge2$ take $q=p^d$, $P(j)=j^d$, with primes $p\equiv1\bmod 2d$ tending to infinity. We have $\rho=q$. The zero residue has mass $1/p$. All other residues are paired with their negatives with equal multiplicity, since $-1$ is a $d$th power modulo $p^d$ by cyclicity of the unit group. Hence
+\[
+              C_q=\frac{1-1/p}2,\qquad
+              |C_q-b|=\frac12(p^{-1}-p^{-d}).
+\]
+For $d=1$ instead take $q=m^2$ with odd $m\to\infty$ and $P(j)=mj$. Now $\rho=m$, since $m^2\mid u+mv$ forces $m\mid u$, and $u=0$ then forces $m\mid v$. The second coordinate is uniform on the $m$-point grid, giving $|C_q-b|=(m^{-1}-m^{-2})/2$.
+\newpage
+\heading{Limiting counts on exceptional sequences}
+For a bounded sequence of slopes, any subsequence admits a further one with either $\rho\to\infty$ or a fixed relation \eqref{r:graph}. In the first case \eqref{r:carry} and \eqref{r:threshold} give the answers. In the second use \eqref{r:lines}. For each $t\bmod v$ insert
+\[
+                 y=\fr{c_q+(u/v)x+R(t)/v}
+\]
+into the desired inequalities. Split at the finitely many integer crossings of the affine expressions inside fractional parts, using disjoint intervals with the actual inclusion conventions. Subtracting an integer from $b$ in a wrapped term keeps the number of cuts bounded. Each class $j\equiv t\bmod v$ gives an interval count equal to its length times $q/v$ with error $O(1)$. Thus the average of the resulting lengths over $t$ gives the proportion up to $O(1/q)$ with a constant depending on the relation and slope bound. The boundary rule of Corollary 8, or direct one-sided limits of these inequalities, gives all cluster values.
+
+\lead{The right panel on page 1.} When $3\mid q$ and $P(j)=2j+(q/3)j^2$, the two laws in the mixture are $y=\fr{2x}$ with weight $1/3$ and $y=\fr{2x+1/3}$ with weight $2/3$. For $0\le x\le1/4$ the first line satisfies $x+y\ge3/4$ only at the endpoint. For the second the permitted interval is $5/36\le x\le1/4$. The limit is $(2/3)(1/4-5/36)=2/27$.
+
+\lead{A boundary with full mass.} Take $P(j)=-j$. For $1\le j<q$ we have $x+y=1$. The tests $x+y\ge1$ and $x+y>1$ then have limits 1 and 0. Even keeping the weak inequality and using $1+(-1)^q/q$ as the threshold produces both limits along different subsequences. A rule using only the limiting line and limiting threshold would miss one of them.
+
+This also gives a criterion for a single jump density. A limit exists exactly when all the subsequential values computed by the two alternatives coincide. Joint uniformity suffices when the area has a limit, but it is not necessary for an individual count.
+\newpage
+\pdfbookmark[1]{Scope and references}{res.23}
+\heading{Scope and references}
+The finite estimates concern complete input grids and degree bounded in each variable. The implied constants may depend on both dimensions, the degree bound, the number of inequalities and the chosen $\eps$. The estimates do not require squarefree moduli or coprime leading coefficients.
+
+Theorem 1 combines existing complete exponential sum estimates with a determinant bound for the orders of all short characters. Theorems 5, 7 and 9 separate three questions. They give a finite approximation on cosets, the possible weak limits, and the extra arithmetic restriction when the input coordinates are retained. The boundary rule uses actual representatives before taking limits.
+
+The supplied programs check finite instances. The proofs of the uniform bounds and the limiting statements are analytic.
+
+\heading{References}
+\begin{enumerate}[label={[\arabic*]},leftmargin=2.3em,itemsep=8pt]
+ \item Jorge Garcia, \emph{Class Number of the Imaginary Quadratic Field and Quadratic Residues Identities}, \source{https://arxiv.org/abs/2301.02951v1}{arXiv:2301.02951v1} (2023), Conjecture 6.5.
+
+ \item Principia Math In Progress, \emph{The density of Garcia's quadratic-residue jumps}, \source{https://github.com/PrincipiaMathOrg/math-solutions/blob/a1b33719539381f690f2658716ce496d796bd7c9/site-backup/mathdb-357172/mathdb-357172-solution.tex}{MathDB 357172}, especially Tasks 4 and 5.
+
+ \item Mathias Sonnleitner and Friedrich Pillichshammer, \emph{On the relation of the spectral test to isotropic discrepancy and $L_q$-approximation in Sobolev spaces}, \source{https://arxiv.org/abs/2010.04522}{arXiv:2010.04522}.
+
+ \item Ben Green and Terence Tao, \emph{The quantitative behaviour of polynomial orbits on nilmanifolds}, \source{https://arxiv.org/abs/0709.3562}{arXiv:0709.3562}.
+
+ \item J. H. Loxton, \emph{Estimates for complete multiple exponential sums}, \source{https://matwbn.icm.edu.pl/ksiazki/aa/aa92/aa9237.pdf}{Acta Arithmetica \textbf{92} (2000)}, p.~278 for the bound of Chubarikov.
+
+ \item James Wright, \emph{From oscillatory integrals and sublevel sets to polynomial congruences and character sums}, \source{https://webhomes.maths.ed.ac.uk/~wright/papers/hua.pdf}{equation (14)} for Hua's one-variable estimate.
+
+ \item Leonardo Colzani, Giacomo Gigante and Giancarlo Travaglini, \emph{Trigonometric approximation and a general form of the Erd\H os Tur\'an inequality}, \source{https://arxiv.org/abs/1001.0948}{arXiv:1001.0948}.
+\end{enumerate}
+\end{document}
