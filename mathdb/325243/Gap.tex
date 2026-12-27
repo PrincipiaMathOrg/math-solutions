@@ -1,0 +1,425 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=26mm,headheight=15pt,headsep=9mm,footskip=13mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=0.95]{sourcesanspro}
+\usepackage{microtype,enumitem,booktabs,fancyhdr,xcolor}
+\definecolor{navy}{HTML}{142E49}
+\definecolor{teal}{HTML}{006B68}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\small\color{teal}\project}
+\fancyhead[R]{\sffamily\small\color{navy}Research note\enspace / \enspace December 2026}
+\fancyfoot[L]{\sffamily\small\color{navy}\shortname}
+\fancyfoot[R]{\sffamily\bfseries\small\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlist{leftmargin=*,itemsep=4pt,topsep=3pt,parsep=0pt}
+\newcommand{\heading}[1]{\par\addvspace{8pt}{\color{navy}\sffamily\bfseries\Large #1\par}\nopagebreak}
+\newcommand{\topline}[1]{{\color{navy}\sffamily\bfseries\fontsize{23}{25}\selectfont #1\par}\vspace{3pt}}
+\newcommand{\lead}[1]{\textcolor{teal}{\sffamily\bfseries #1}\enspace}
+\newcommand{\source}[2]{\href{#1}{#2}}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\fr}[1]{\{#1\}}
+\newcommand{\cl}[1]{\lceil #1\rceil}
+\newcommand{\ds}{\displaystyle}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\project}{MATHDB 325243\enspace / \enspace NONNEGATIVE MULTIPLES}
+\newcommand{\shortname}{The excess degree of a nonnegative multiple}
+\hypersetup{pdftitle={The excess degree of a nonnegative multiple},pdfsubject={The additive conjecture for powers of quadratic polynomials}}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\dpos}{\deg_{+}}
+\newcommand{\dall}{\deg_{++}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\kk}{Kepka and Korbelá\v r}
+\newcommand{\dist}{\operatorname{dist}}
+\begin{document}
+\topline{The excess degree of a\\nonnegative multiple}
+Let $d_k$ be the minimum degree of a nonzero real polynomial with nonnegative coefficients having a zero of multiplicity at least $k$ at $e^{\ii\theta}$. We fix $0<\theta<\pi/2$ and put
+\[
+  \alpha=\pi/\theta,\qquad p(z)=1-2\cos(\theta)z+z^2.
+\]
+In the notation of \kk{} [1], $d_k=\dpos(p^k)$. The same answer holds at any positive radius by scaling the variable. Write $d_k^+$ for the minimum when \emph{every} coefficient through the degree must be strictly positive.
+
+\heading{1\quad The additive conjecture}
+The classical bounds in [1, Theorem 2.9] are $\cl{k\alpha}\le d_k\le k\cl\alpha$. After Example 2.11 the authors conjecture that the upper bound can be replaced by $\cl{k\alpha}+1$. The excess is in fact unbounded at every fixed angle for which the two classical bounds can differ.
+
+\lead{Theorem 1.} If $\alpha$ is an integer then $d_k=k\alpha$. Otherwise there are $C_\theta>c_\theta>0$ such that for all sufficiently large $k$,
+\begin{equation}
+ \boxed{\qquad k\alpha+c_\theta\log k<d_k\le d_k^+\le k\alpha+C_\theta\log k .\qquad}
+ \label{g:lower}
+\end{equation}
+Thus both excess degrees have order $\log k$. All logarithms are natural. In particular, no additive constant works even if it may depend on the fixed quadratic. For example $\theta=2\pi/5$ gives $p(z)=1-\frac{\sqrt5-1}{2}z+z^2$. Here $c_\theta=1/19872$ works. Sections 8--9 give finite counterexamples. One has integer coefficients and a formally verified minimum degree of $389$.
+
+\lead{The idea.} If $F(z)=\sum_{j=0}^n a_j z^j$ is divisible by $p^k$, then
+\begin{equation}
+  \sum_{j=0}^n a_j e^{\ii j\theta} Q(j)=0
+  \qquad\text{for every complex polynomial }Q\text{ of degree }<k.
+ \label{g:moment}
+\end{equation}
+Indeed, apply the powers of $z\,d/dz$ through order $k-1$ at the zero. Thus it suffices to make $\operatorname{Im}(e^{\ii j\theta}Q(j))$ strictly positive at \emph{every} sample $0,\ldots,n$. A real linear factor can correct a change of sign of a sine between adjacent samples. Moving selected roots slightly above the real axis also changes the phase at distant samples. The combined shift saves a logarithmic number of sign changes. For the converse, we place additional roots on two rays and a logarithmic number of roots on the negative axis.
+
+\newpage
+\heading{2\quad Uniform control of the phase}
+The elementary bounds follow directly from \eqref{g:moment}. If $n<k\alpha$, choose a sufficiently small positive $\ep$ with $n\theta+\ep<k\pi$, avoiding zeros at the samples. Multiply $e^{\ii\ep}$ by a real linear factor with root in each gap where $\sin(j\theta+\ep)$ changes sign. There are at most $k-1$ such factors. An overall sign then gives the required strict positivity. For $\alpha=m$ integral, $(1+z^m)^k$ gives equality. For nonintegral $\alpha$, the rays at angles $j\theta$ for $0\le j\le\cl\alpha$ have all circular gaps less than $\pi$. Their unit vectors have zero inside their convex hull, giving a strictly positive relation using all vectors. Raising the corresponding polynomial to the $k$th power gives the elementary upper bound.
+
+Suppose henceforth that $\rho=\dist(\alpha,\ZZ)>0$. Fix an integer $L\ge2\alpha+4$. Partition $[0,n]$ into consecutive blocks $[a,a+L]$ of length $L$ starting at zero and a possible final remainder of length less than $L$. Take an arbitrary half-integer $t\in\ZZ+\tfrac12$ in each full block and none in the remainder. For $0<y\le1$ put
+\[
+ S(j)=\sum_t\arctan\frac{y}{t-j},\qquad
+ D(x)=\frac yL\log\frac{n-x+1}{x+1},\qquad C=30+4L .
+\]
+
+\lead{Lemma 2.} For every such choice,
+\begin{equation}
+ |S(j)-D(j)|\le Cy \quad(j=0,\ldots,n),\qquad
+ |D'(x)|\le2y/L\quad(0\le x\le n).
+ \label{g:error}
+\end{equation}
+\lead{Proof.} Replacing each arctangent by its argument costs at most
+\[
+ \frac{y^3}{3}\sum_{v\in\ZZ+1/2}|v|^{-3}\le\frac{20y}{3}.
+\]
+The estimate follows by keeping the terms at $\pm1/2$ and bounding the rest by an integral. Set $f(u)=\operatorname{sgn}(u)/(1+|u|)$. Compare $1/(t-j)$ with the average of $f(x-j)$ on its block. If the distance $d$ from $j$ to that block is at least one, the error is at most $(1+L)/d^2$. The change at $t-j$ costs at most $1/d^2$, and the derivative bound on the block gives the rest. At distance zero the error is at most three. There are at most two full blocks at each integer distance. The integral over the remainder divided by $L$ costs at most one. Since $\sum_{d\ge1}d^{-2}\le2$ and
+\[
+  \frac{y}{L}\int_0^n f(x-j)\,dx=D(j),
+\]
+the total error is at most $(4L+53/3)y$. Differentiation gives the other bound. \hfill$\square$
+
+\newpage
+\heading{3\quad Displacing the roots}
+Take
+\[
+ y=\frac{\theta\rho}{16(C+3)} .
+\]
+In each full block freeze the phase correction at $D(a)$ and choose two consecutive zeros of $\sin(\theta x+D(a))$ in $[a+1,a+L-1]$. They exist because the interval has length greater than $2\alpha$. Their difference is $\alpha$, so at least one zero $x$ has distance at least $\rho/2$ from the integers. Designate $t=\fl x+\tfrac12$ for that block.
+
+At the two integers bordering $t$, the frozen phases straddle a common multiple of $\pi$. Their distances to it are between $\theta\rho/2$ and $\theta$. For $|\ep|<y$ put
+\[
+ B(j)=\theta j+S(j)+\ep .
+\]
+By Lemma 2 the change from either frozen value is at most $(C+3)y=\theta\rho/16$. In particular these two samples still straddle that multiple of $\pi$. This simultaneous choice is legitimate because the lemma holds for \emph{all} choices of the designated points.
+
+Avoid the finitely many exceptional $\ep$ for which some $B(j)$ is in $\pi\ZZ$. By \eqref{g:error}, the steps of $B$ differ from $\theta$ by at most $(2C+2/L)y<\theta/8$, so each lies in $(0,\pi)$. Let $E$ consist of the half-integers in the gaps where $\sin B$ changes sign. It includes the entire designated set $T$. Its size satisfies
+\begin{align}
+ J=|E| &\le 1+\frac{B(n)-B(0)}{\pi}\notag\\
+ &\le 1+\frac n\alpha-\frac{2y}{\pi L}\log(n+1)+\frac{2Cy}{\pi}.
+ \label{g:J}
+\end{align}
+Set
+\[
+ Q(X)=\pm e^{\ii\ep}\prod_{t\in T}(X-t-\ii y)
+                          \prod_{t\in E\setminus T}(X-t).
+\]
+At an integer $j$, the identity $j-t-\ii y=(j-t)(1+\ii y/(t-j))$ shows that the imaginary part of $e^{\ii j\theta}Q(j)$ has, up to the global sign, the sign of
+\[
+ \sin B(j)\prod_{t\in E}(j-t) .
+\]
+The two factors change sign in exactly the same gaps. Hence the sign can be made positive everywhere.
+
+Take $c_\theta=y/(\theta L)$ and $n=\fl{k\alpha+c_\theta\log k}$. Then \eqref{g:J} gives
+\[
+ J\le k+1+\frac{2Cy}{\pi}-\frac{y}{\pi L}\log k<k
+ \quad\text{if}\quad \log k>\pi L/y+2CL .
+\]
+This proves the lower bound. For $\theta=2\pi/5$ take $L=9$, giving $y=\pi/5520$ and the sufficient condition $\log k>50868$. This large threshold is only a bound from the proof. \hfill$\square$
+\newpage
+\heading{4\quad A potential on two auxiliary rays}
+We turn to the upper bound. It is enough to handle $2<\alpha<4$. In fact for nonintegral $\alpha>2$ set $m=\fl{\alpha/2}$. Then $2<\alpha/m<4$. If $F$ is a strict multiple at angle $m\theta$, then
+\[
+   (1+z+\cdots+z^{m-1})F(z^m)
+\]
+is strict and has the required zero at angle $\theta$, with the same multiplicity. Its degree is $m\deg F+m-1$.
+
+Set $\beta=\pi/2+\theta$ and $\delta=(\alpha-2)\pi/2\in(0,\pi)$. Thus $\alpha\beta=2\pi+\delta$ and $\alpha(\pi-\beta)=\delta$. For $z=e^{x+\ii t}$ with $-\pi\le t\le\pi$ put
+\[
+ U(x,t)=
+ \begin{cases}
+ \log|1+e^{\alpha(x+\ii t)}|,& |t|\le\beta,\\
+ \log|1+e^{\alpha(x+\ii(\pi-|t|))}|,&\beta\le |t|\le\pi .
+ \end{cases}
+\]
+The two formulas agree at the joins. The first is related to the sector construction of Eremenko and Fryntov [3]. Reflection toward the negative ray lets us use just two rays of auxiliary roots. Define
+\[
+ q_s(z)=1-2e^{-s}\cos(\beta)z+e^{-2s}z^2,\qquad
+ v(s)=\frac{\alpha\sin\delta}{2\pi(\cosh(\alpha s)+\cos\delta)} .
+\]
+Each $q_s$ has strictly positive coefficients. We have
+\begin{equation}
+ U(x,t)=\log|p(z)|+\int_{\RR}\log|q_s(z)|\,v(s)\,ds .
+ \label{g:potential}
+\end{equation}
+
+\lead{Proof.} In log coordinates, the Laplacian of the first expression for $U$ has mass $2\pi$ at each of $(0,\pm\theta)$ and no others in its open region. The reflected piece is harmonic and extends across $t=\pi$ by periodicity. Across $t=\beta$ the jump in $\partial_t U$ is
+\[
+  \frac{2\alpha e^{\alpha x}\sin\delta}
+       {1+2e^{\alpha x}\cos\delta+e^{2\alpha x}}=2\pi v(x).
+\]
+The jump across $-\beta$ is the same. These are exactly the distributional Laplacians of the terms on the right of \eqref{g:potential}, by the logarithmic fundamental solution. The identities transfer to the punctured plane by conformality.
+
+Both sides tend uniformly to zero at the origin and have at most logarithmic growth at infinity. For the integral, each logarithm of a linear factor differs from $(x-s)_+=\max(x-s,0)$ by $O(e^{-|x-s|})$ when $|x-s|\ge1$, and by at most $C+|\log|x-s||$ in absolute difference otherwise. Use the bounded density and its exponential tails. The harmonic difference extends through zero and is constant by the interior gradient estimate. This proves \eqref{g:potential}. \hfill$\square$
+
+\newpage
+\heading{5\quad Rounding the measure}
+The density $v$ is even with mass $a=(\alpha-2)/2$, by comparing the slopes at infinity in \eqref{g:potential}. Let $N$ be a nearest integer to $ka$. Take the quantiles $s_i$ of $v/a$ at $(i-1/2)/N$, $1\le i\le N$, taking none if $N=0$. The polynomial
+\[
+ B(z)=p(z)^k\prod_{i=1}^N q_{s_i}(z)
+\]
+is reciprocal by symmetry, of degree $2k+2N=\alpha k+O(1)$, and positive on the positive ray. For every bounded function $h$ of bounded variation,
+\begin{equation}
+ \left|\sum_{i=1}^N h(s_i)-k\int h(s)v(s)\,ds\right|
+ \le \operatorname{Var}(h)+\|h\|_\infty .
+ \label{g:bv}
+\end{equation}
+Sum the oscillations on the equal-probability cells and use $|N-ka|\le1/2$.
+
+Write $w(x)=e^x/(1+e^x)^2$, $H=kw(\alpha x)$ and $E=\{0,\pm2\theta,\pm\pi\}$. In what follows positive constants in bounds may depend on $\theta$ but are uniform in $k,x$ and the additional integer $A$ below. Let $b(u)=\log B(e^u)$, real on the real line.
+
+\lead{Lemma 3.} For some fixed $t_0>0$ and $|\operatorname{Im}u|\le t_0$,
+\begin{equation}
+ b^{(j)}(u)=\left(\frac{d}{du}\right)^j k\log(1+e^{\alpha u})+O(1),
+ \qquad j=1,2,3 .
+ \label{g:jets}
+\end{equation}
+For real $x$ and $-\pi\le t\le\pi$,
+\begin{equation}
+ \log\frac{|B(e^{x+\ii t})|}{B(e^x)}
+ \le C-cH\,\dist(t,E)^2 .
+ \label{g:angles}
+\end{equation}
+
+\lead{Local proof.} Take $t_0<\theta/2$. On this strip all analytic logarithms are well defined by continuation from the real axis. Differentiate \eqref{g:potential} at $t=0$ in $x$, then continue analytically. For a linear factor of $q_s$ the first derivative is $-Y/(1-Y)$ with $Y=e^{u-s\pm\ii\beta}$. This is uniformly bounded, since $|1-Y|\ge c(1+|Y|)$. The second through fourth derivatives are $O(e^{-|\operatorname{Re}u-s|})$ by the same bound. These estimates justify differentiation and continuation under the integral. They give bounded variation in $s$ for the first three derivatives, so \eqref{g:bv} gives \eqref{g:jets}. In particular
+\[
+ b'(x)=\frac{\alpha k e^{\alpha x}}{1+e^{\alpha x}}+O(1),\qquad
+ b''(x)=\alpha^2 H+O(1),\qquad
+ b'''(x+\ii t)=O(1+H)\quad (|t|\le t_0).
+\]
+
+\newpage
+\heading{6\quad Uniform angular control}
+\lead{Proof of \eqref{g:angles}.} First, on either piece of $U$, with $\tau=t$ or $\pi-|t|$ as appropriate,
+\begin{align}
+ k(U(x,t)-U(x,0))
+ &=\tfrac{k}{2}\log\!\left(1-4w(\alpha x)\sin^2(\alpha\tau/2)\right)\notag\\
+ &\le -c_0 H\,\dist(t,E)^2 .
+ \label{g:deficit}
+\end{align}
+Indeed the sine vanishes only at the indicated points on each piece and vanishes simply there. It remains to bound the error in discretizing this difference. We only need an upper bound, including near the two rays. If the discrete numerator vanishes the desired result already holds.
+
+For each $\gamma=\pm\beta$ the integrand from the corresponding linear factor of $q_s$ is
+\[
+ h_\gamma(s)=
+ \log|1-R e^{\ii(t-\gamma)}|-\log|1-R e^{-\ii\gamma}|,\qquad R=e^{x-s}.
+\]
+Raise the first logarithm to $\log\eta$ wherever it is smaller, with $0<\eta<1/4$ fixed for now. Denote the resulting majorant by $\widetilde h_\gamma$. This has uniformly bounded supremum norm and total variation for fixed $\eta$. In fact its exponential squared is
+\[
+ \frac{\max\{\eta^2,\,1-2R\cos(t-\gamma)+R^2\}}
+      {1-2R\cos\gamma+R^2}.
+\]
+It stays in a fixed compact subinterval of $(0,\infty)$, and is monotone on a bounded number of pieces because the rational functions have bounded degree. Thus \eqref{g:bv} costs just $O_\eta(1)$.
+
+The change requires $|x-s|\le 2\eta$ and angular distance at most $C_1\eta$ from $\gamma$ modulo $2\pi$. There $v(s)\le C_2 w(\alpha x)$ and the change is at most $\log(2\eta/|x-s|)$. Consequently
+\[
+ k\int(\widetilde h_\gamma-h_\gamma)v\,ds\le C_3\eta H .
+\]
+The points $\pm\beta$ have positive distance from $E$, since $2\theta<\beta<\pi$. Take $\eta$ small enough that both changes together cost at most half the deficit on the right of \eqref{g:deficit} in absolute value wherever a change occurs. The prescribed factor $p^k$ is never rounded. This proves \eqref{g:angles}. \hfill$\square$
+
+\heading{Why a second step is needed}
+The continuous angular maximum is attained at several points of $E$. Even a bounded quadrature error can interfere with the contribution from $t=0$. We now separate that maximum at every relevant radius. The cost will be bounded per unit of log radius.
+
+\newpage
+\heading{7\quad Positivity of every coefficient}
+Put $L=\cl{\log k}$ and, for a positive integer $A$, take
+\[
+ G(z)=\prod_{h=-L}^L(1+e^h z)^A,\qquad F=BG,\qquad
+ V=A\sum_{h=-L}^L w(x+h).
+\]
+The polynomial $F$ is reciprocal. Write $g(u)=\log G(e^u)$. Then $g''(x)=V$, $g'''(x+\ii t)=O(V)$ for $|t|\le t_0$ (decrease $t_0$ if necessary), and on $[-\pi,\pi]$,
+\[
+  \log\frac{|G(e^{x+\ii t})|}{G(e^x)}
+  \le -2 V\sin^2(t/2)\le -c Vt^2 .
+\]
+These follow by differentiating or taking the modulus of each factor.
+
+\lead{Claim.} A single sufficiently large $A$ gives strictly positive coefficients for all $k$.
+Otherwise take $A\to\infty$ with a nonpositive coefficient, of index $j\le\deg F/2$ by symmetry. Bounded $j$ are impossible. Indeed, after rescaling, all coefficients through any fixed index of
+\[
+ p(e^{-L}z)^k(1+z)^A
+\]
+are positive for large $A$. The first factor has constant term one and sum of absolute coefficients at most $(1+e^{-L})^{2k}\le e^2$. Thus for fixed $j\ge1$ the product coefficient is $\binom Aj+O_j(A^{j-1})$. The remaining factors have nonnegative coefficients and positive constant terms. We may assume $j\to\infty$.
+
+Choose $x\le0$ with $(b+g)'(x)=j$ by continuity, since the derivative tends to zero at $-\infty$ and equals $\deg F/2$ at zero. Then $V\to\infty$. Indeed for $-L\le x\le0$ there is a term with $|x+h|\le1$ and $V\ge cA$. For $x<-L$ we have $g'(x)\le2V$ and $b'(x)=O(1)$ by \eqref{g:jets} and $ke^{-\alpha L}\le1$.
+
+Let $\sigma^2=(b+g)''(x)=\alpha^2H+V+O(1)\asymp H+V$. In the coefficient integral, the normalized integrand near zero is
+\[
+ \frac{F(e^{x+\ii t})}{F(e^x)}e^{-\ii jt}
+ =\exp\!\left(-\sigma^2t^2/2+O((H+V)|t|^3)\right).
+\]
+On a small fixed interval $|t|\le t_1$ this gives a Gaussian majorant after the change of variable $\sigma t=u$. Its integral is $(\sqrt{2\pi}+o(1))/\sigma$ by dominated convergence. On the rest, \eqref{g:angles} and the bound for $G$ give absolute integral at most
+\[
+  C e^{-c' V}\int_{-\pi}^\pi e^{-cH\,\dist(t,E)^2}\,dt
+  \le C' e^{-c' V}/\sqrt{1+H}=o(1/\sigma).
+\]
+Here $\sigma/\sqrt{1+H}=O(\sqrt{1+V})$. Cauchy's formula gives a positive coefficient, a contradiction. The degree of $F$ is $\alpha k+O(1)+A(2L+1)$. This proves the upper bound. \hfill$\square$
+\newpage
+\heading{8\quad A finite counterexample over the integers}
+The large threshold in Section 3 is unnecessary for disproving the proposed bound. Here is a specific quadratic and power with both degrees determined. The arithmetic assertions below have a formal proof in Lean 4.31.0.
+
+\lead{Proposition 4.} Put $P(z)=174-107z+174z^2$, $k=155$ and $\theta=\arccos(107/348)$. Then
+\[
+ \boxed{\quad \cl{155\pi/\theta}+1=388,\qquad d_{155}=d_{155}^+=389 .\quad}
+\]
+In particular there is an open interval of angles with this same discrepancy.
+
+\lead{Angle.} Starting with $S_0=0$, $S_1=1$, form
+\[
+ S_{j+1}=107S_j-174^2 S_{j-1}.
+\]
+Then $S_j=174^{j-1}\sin(j\theta)/\sin\theta$ for $j\ge1$. None of $S_1,\ldots,S_{387}$ vanish. The list through $386$ has $154$ sign changes, and through $387$ has $155$. Each step has angular length less than $\pi$, so $386<155\pi/\theta<387$. The formal proof instead bounds the cosine using small-angle estimates and doubling.
+
+\lead{Lower certificate.} Write $P^{155}=\sum_{i=0}^{310}p_i z^i$. The file \texttt{Problem325243Gap.lean} contains lists named \texttt{lowerHalf} and \texttt{upperHalf}. Number them from zero. Using the first list $b_0,\ldots,b_{194}$ set $w_j=b_{|j-194|}$. The integer checks are
+\[
+ w_j>0\quad(0\le j\le388),\qquad
+ \sum_{i=0}^{310}p_i w_{h+i}=0\quad(0\le h\le78).
+\]
+Thus the functional with these weights annihilates every multiple of degree at most $388$. A nonzero polynomial of that degree range with nonnegative coefficients has strictly positive value under this functional. The obstruction works with arbitrary real multipliers, without symmetry restrictions.
+
+\lead{Upper certificate.} For the second list $a_0,\ldots,a_{39}$ put $q_j=a_{\min(j,79-j)}$, $0\le j\le79$. Every one of the $390$ coefficients of $P^{155}\sum q_j z^j$ is strictly positive. The two strict tests persist locally. For nonexistence, if multiples existed for a sequence of angles converging to this one, normalize their coefficient sums to one. A subsequence would converge to a prohibited multiple, by continuity of polynomial remainders. \hfill$\square$
+
+\lead{Reproduction.} The Python check in \texttt{check\_gap.py} multiplies out $P^{155}$ before applying either certificate. Lean checks consecutive multiplications by $P$ and the corresponding adjoint operations. The public theorem \texttt{additive\_counterexample} states the conclusion with the monic polynomial $P/174$. Theorem 1 is a written proof independent of these computations.
+
+\newpage
+\heading{9\quad A certificate at a fifth root of unity}
+A second example illustrates a useful basis for the dual problem. Using powers $1,j,j^2,\ldots$ directly in \eqref{g:moment} creates a poorly scaled linear program. Instead put the interpolation nodes at sign changes.
+
+\lead{Proposition 5.} For $p(z)=1-\frac{\sqrt5-1}{2}z+z^2$ we have
+\[
+ \dpos(p^{232})\ge582>581=\cl{232\pi/\theta}+1,\qquad \theta=2\pi/5 .
+\]
+We do not need to determine the minimum degree for this example.
+
+\lead{Proof.} Set $k=232$, $n=581$, $\ep=3\pi/10$. The $k$ zeros of $\sin(\theta x+\ep)$ in $[0,n]$ are
+\[
+  t_i=\frac{10i-3}{4},\quad 1\le i\le k .
+\]
+None are integers. Thus $P_*(X)=\prod_i(t_i-X)$ and $\sin(\theta X+\ep)$ start positive and switch signs together. The polynomial
+\[
+  Q(X)=e^{\ii\ep}P_*(X)\sum_{i=1}^k\frac{a_i+\ii b_i}{X-t_i}
+\]
+has degree at most $k-1$. To get a strict separator as in Section 1, it suffices that
+\begin{equation}
+  \sum_{i=1}^k\frac{a_i+b_i\cot(\theta j+\ep)}{j-t_i}>0
+  \qquad(0\le j\le n).
+  \label{g:cauchy}
+\end{equation}
+Since $t_i+t_{k+1-i}=n$ and the cotangent changes sign under $j\mapsto n-j$, we can impose $a_{k+1-i}=-a_i$ and $b_{k+1-i}=b_i$ by averaging a separator with its reflection. The matrix in \eqref{g:cauchy} now consists of sums and differences of Cauchy entries, with one trigonometric weight per row.
+
+The accompanying \texttt{verify\_k232.py} gives the first $116$ values of $a_i$ and then the first $116$ values of $b_i$ as integers. In order of $j$ modulo five the cotangents are
+\[
+ u,-u,v,0,-v,\qquad
+ u=\sqrt{5-2\sqrt5},\qquad v=\sqrt{5+2\sqrt5}.
+\]
+These values follow from the fifth-root identities or the double-angle formula. The program encloses each radical with rational bounds checked by squaring. All $582$ lower bounds in \eqref{g:cauchy} exceed $7300$ with the supplied scaling. This gives the claimed exclusion by \eqref{g:moment}. \hfill$\square$
+
+The search used floating-point linear programming. Only the final integer lists enter the exact checks. Neither finite example is claimed to use the smallest possible exponent.
+
+\newpage
+\heading{10\quad Exact transition for the square}
+For comparison, one can decide the minimum degree in closed form for $k=2$. We include the strict version because a zero coefficient matters in the finite test in [2]. Put $l=\cl{\alpha}\ge3$ and $T=l-\tfrac12$.
+
+\lead{Proposition 6.} The value of $d_2$ is $2l-1$ precisely when
+\begin{equation}
+ T\theta>\pi,\qquad 2T\tan(T\theta)\ge \tan(\theta/2).
+ \label{g:transition}
+\end{equation}
+It is $2l$ otherwise. For $\alpha$ nonintegral the same rule gives $d_2^+$ with strict inequality in the tangent test. At $\alpha=l$ integral, $d_2^+=2l+1$.
+
+\lead{Proof.} The elementary bounds leave just $2l-1$ and $2l$. For candidate degree $2l-1$ add the reversal of length $2l-1$ to any nonzero nonnegative multiple, padding by zeros if necessary. This preserves divisibility since $p$ is reciprocal. Pairing terms about the center $T$ gives two moment equations for weights $a_x\ge0$ at $x=\tfrac12,\tfrac32,\ldots,T$,
+\begin{equation}
+ \sum_x a_x\cos(x\theta)=0,\qquad \sum_x a_x x\sin(x\theta)=0.
+ \label{g:sq}
+\end{equation}
+These are also sufficient by differentiating the centered trigonometric sum. For the strict question all weights must be positive.
+
+For $x<T$ we have $0<x\theta<\pi$. If $T\theta\le\pi$, the second equation forces every lower weight to vanish, and the two equations then force $a_T=0$. Otherwise $\pi<T\theta<3\pi/2$. Divide the balance in the first equation by the positive common mass in the second. Equivalently $\cot(T\theta)/T$ must lie in the convex hull of
+\[
+ u(x)=\frac{\cot(x\theta)}x,\qquad x<T .
+\]
+Indeed the lower masses are $a_x x\sin(x\theta)$ and their sum is $-a_T T\sin(T\theta)$. On $(0,\pi/\theta)$ the derivative of $u$ has the sign of $-(x\theta+\tfrac12\sin(2x\theta))$, which is negative. The minimum is negative since $(T-1)\theta>\pi/2$, and the maximum is $2\cot(\theta/2)$. This gives \eqref{g:transition}. Strict weights correspond to the open interval between the endpoints. For nonintegral $\alpha$ the upper bound $2l$ is attainable strictly by squaring.
+
+At integral $\alpha=l$, the imaginary part of \eqref{g:moment} with $Q(X)=l-X$ forces all coefficients off the multiples of $l$ to vanish in degree $2l$. A strict multiple of degree $l+1$ of $p$ exists by the convex hull argument. Multiplying it by $1+z^l$ proves the claim. \hfill$\square$
+
+\newpage
+\heading{11\quad Cubes and an exact family for every power}
+In each interval $\pi/T<\theta<\pi/(l-1)$ the tangent test changes sign exactly once. The difference of the two sides in \eqref{g:transition} starts negative and ends positive. Its derivative is at least $2T^2-1>0$.
+
+\lead{Corollary 7.} For $k=2,3$ the conjectured bound $d_k\le\cl{k\alpha}+1$ holds at every angle under consideration.
+
+\lead{Proof.} The square follows from the elementary bounds. For the cube, if $\alpha>l-2/3$, then $3l\le\cl{3\alpha}+1$. Otherwise $T\theta-\pi\ge\theta/6$. Convexity of the tangent gives
+\[
+ \tan(\theta/2)\le 2\theta/\pi<T\theta/3\le 2T\tan(T\theta).
+\]
+A multiple for the square times one for $p$ gives degree $3l-1\le\cl{3\alpha}+1$. \hfill$\square$
+
+\lead{Proposition 8.} For each $k\ge2$ there is a nonempty open interval of angles on which $d_k=d_k^+=\cl{k\alpha}+1$. At the boundary angle
+\[
+ n=3k+1,\qquad \theta_0=k\pi/n,\qquad c_0=2\cos\theta_0
+\]
+both degrees are $n+1$.
+
+\lead{Lower bound.} At $\theta_0$ take
+\[
+ Q(X)=\prod_{h=1}^{k-1}(hn/k-X).
+\]
+Its roots $3h+h/k$ lie strictly between successive integers. The quantity $Q(j)\sin(j\theta_0)$ is positive at every $1\le j<n$ and zero at the endpoints. By \eqref{g:moment} only the two endpoints could occur in a nonnegative multiple of degree at most $n$. A nonzero polynomial $a_0+a_nz^n$ cannot have a multiple zero at $e^{\ii\theta_0}$.
+
+\lead{Construction.} Write $\delta=c_0-1$, $a=k\delta$ and put
+\[
+ B=1+z^3,\qquad R=z+z^2,\qquad A=1+\tfrac45z+z^2.
+\]
+Since $\theta_0=\pi/3-\pi/(3n)$, one has
+\begin{equation}
+ 0<a<\frac{\sqrt3\pi}{9}<\frac{303}{500}<\frac58.
+ \label{g:small}
+\end{equation}
+Use $\cos x+\sqrt3\sin x-1\le\sqrt3 x$ at $x=\pi/(3n)$, then $\sqrt3<26/15$ and $\pi<22/7$. We will show strict positivity of
+\[
+ H=(1-c_0z+z^2)^k(1+z)^k A=(B-\delta R)^k A .
+\]
+
+\newpage
+\heading{12\quad Checking the coefficients}
+Put $T_h=\binom kh\delta^h R^h B^{k-h}A$. Since $RA\le(9/5)BA$ coefficientwise, for $2\le h<k$ we have
+\[
+ T_{h+1}\le\frac{9a(k-h)}{5k(h+1)}T_h.
+\]
+Group the terms starting with $T_2-T_3$. Each pair starting at an even $h\ge2$ is nonnegative, and the first retains at least a fraction $\beta$ of $T_2$, where
+\[
+ H\ge T_0-T_1+\beta T_2,\qquad
+ \beta=1-\frac{3a(k-2)}{5k},\qquad b=\frac{\beta a^2(k-1)}{2k}.
+\]
+For $k=2$ take $T_3=0$. By \eqref{g:small}, $\beta\ge(5k+6)/(8k)$, and $(k-1)(5k+6)\ge4k^2$ for $k\ge2$. Thus $a^2/4\le b\le a^2/2$.
+
+Use $\binom uj=0$ outside $0\le j\le u$. Since $RA=z+\tfrac95z^2+\tfrac95z^3+z^4$, the coefficient at $3j+1$ of $T_0-T_1$ is $(4/5-a)\binom kj>0$ for $0\le j\le k$. For $0\le j\le k$ at $3j+2$ the identity $[z^2]R^2A=1$ gives
+\begin{align*}
+ \frac{[z^{3j+2}]H}{\binom kj}
+ &\ge 1-\tfrac95a(1-j/k)+b\,\frac{\binom{k-2}j}{\binom kj}\\
+ &\ge 1-\tfrac95a+b+(\tfrac95a-2b)j/k\\
+ &\ge 1-\tfrac95a+a^2/4>1009/10^6 .
+\end{align*}
+The binomial ratio is at least $1-2j/k$, and $\tfrac95a-2b>0$. The last inequality uses \eqref{g:small}. Reciprocity in degree $3k+2$ supplies residue class zero.
+
+Strict positivity persists near $c_0$ with this same multiplier. Nonexistence in degree at most $n$ also persists. Otherwise normalize coefficient sums to one and take a convergent subsequence in that simplex. Division by the monic $(1-cz+z^2)^k$ has continuous remainder, giving an impossible multiple at $c_0$. For $c<c_0$ sufficiently close, $n-1<k\pi/\arccos(c/2)<n$. This proves Proposition 8. \hfill$\square$
+
+\heading{References}
+{\small
+\begin{enumerate}[label={[\arabic*]},itemsep=4pt]
+\item T. Kepka and M. Korbelá\v r, \href{https://arxiv.org/pdf/1210.6868\#page=6}{\emph{The lowest-degree polynomials with non-negative coefficients}}, 2012. See Theorems 2.8--2.9 and the conjecture following Example 2.11.
+\item \emph{Finite positivity and powers of a quadratic}, companion note, MathDB 325243, 2026. Sections 6--7 treat the separate truncation conjecture in [1, \S3]. Sections 8--11 give $d_k/k\to\alpha$ and $d_k^+/k\to\alpha$ independently of Theorem 1.
+\item A. Eremenko and A. Fryntov, \href{https://www.math.purdue.edu/~eremenko/dvi/fryntov6.pdf}{\emph{Remarks on the Obrechkoff inequality}}, especially the construction in \S3.
+\end{enumerate}}
+\end{document}
