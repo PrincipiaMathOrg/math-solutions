@@ -1,0 +1,683 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=26mm,headheight=15pt,headsep=9mm,footskip=13mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=0.95]{sourcesanspro}
+\usepackage{microtype,enumitem,booktabs,fancyhdr,xcolor}
+\definecolor{navy}{HTML}{142E49}
+\definecolor{teal}{HTML}{006B68}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\small\color{teal}\project}
+\fancyhead[R]{\sffamily\small\color{navy}Research note\enspace / \enspace December 2026}
+\fancyfoot[L]{\sffamily\small\color{navy}\shortname}
+\fancyfoot[R]{\sffamily\bfseries\small\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlist{leftmargin=*,itemsep=4pt,topsep=3pt,parsep=0pt}
+\newcommand{\heading}[1]{\par\addvspace{8pt}{\color{navy}\sffamily\bfseries\Large #1\par}\nopagebreak}
+\newcommand{\topline}[1]{{\color{navy}\sffamily\bfseries\fontsize{23}{25}\selectfont #1\par}\vspace{3pt}}
+\newcommand{\lead}[1]{\textcolor{teal}{\sffamily\bfseries #1}\enspace}
+\newcommand{\source}[2]{\href{#1}{#2}}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\fr}[1]{\{#1\}}
+\newcommand{\cl}[1]{\lceil #1\rceil}
+\newcommand{\ds}{\displaystyle}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\project}{MATHDB 325243\enspace / \enspace ABSOLUTE MONOTONICITY}
+\newcommand{\shortname}{Exact optimization for rational functions with one repeated pole}
+\hypersetup{pdftitle={Exact optimization for rational functions with one repeated pole},pdfsubject={A terminating algorithm for all numerator degrees, denominator degrees and orders}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\BBB}{B_{n,s,p}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\fall}[2]{(#1)_{\underline{#2}}}
+\newcommand{\lc}{\operatorname{lc}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\coef}[1]{[x^{#1}]}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\pois}{\operatorname{Pois}}
+\begin{document}
+\topline{Exact optimization for rational\\functions with one repeated pole}
+For integers $n\ge0$, $s\ge1$ and $p\ge2$, consider
+\[
+ f(z)=\frac{P(z)}{(1-az)^s},\qquad a\in\RR,\qquad P\in\RR[z],\qquad
+ \deg P\le n,\qquad f(z)=e^z+O(z^{p+1}).
+\]
+The radius of absolute monotonicity is the supremum of the $R\ge0$ such that $f$ is regular and all its derivatives, including $f$ itself, are nonnegative on $[-R,0]$. Write $\BBB$ for the supremum over the class, with output zero if no positive radius is possible. Cancellations are allowed.
+
+\lead{Theorem 1.} There is a terminating algorithm for every triple $(n,s,p)$ that decides whether the class is empty, computes $\BBB$ exactly as a real algebraic number, and returns a maximizing function with real algebraic coefficients in every nonempty case. The class is empty exactly for $p>n+1$. Otherwise the optimum is positive and, for $p\le n$, strictly exceeds the polynomial optimum.
+
+\lead{Theorem 2.} All optimal pole parameters can be listed by a terminating algorithm. There are only finitely many, and uniqueness of the optimizer is decidable.
+
+\lead{Theorem 3.} At each such pole we can compute the dimension of the set of optimal numerators and decide if it is a polytope. In that case all vertices can be listed.
+
+The degree bounds may be unequal. For $p=0,1$ the answer is infinite, as witnessed by $(1-z/s)^{-s}$. The restriction to one repeated real pole is essential to our method. We make no assertion here for several distinct poles or for a nonlinear numerical method.
+
+For $n=s$ this gives an exact optimization procedure for the single-pole class of [1,2]. The companion paper [3] computes the unique optimizer at $(n,s,p)=(5,5,3)$ and proves termination when $n=s$ and $p\le5$ or $p\ge s-2$. See [4,5] for counterexamples to earlier proposed formulas, asymptotics and additional exact cases. Our proof below is self-contained apart from standard general results.
+
+\heading{The obstruction at infinity}
+A polynomial controls the signs of an infinite Taylor tail on the integer grid. As parameters vary, its degree can drop and several short intervals of nonpositivity can move to infinity. A single such interval is tractable by moving its midpoint between integers. To treat several, we test an upper bound at a \emph{fixed candidate radius}. The moment equations then allow only two runs of missing degrees in a perturbation. After rescaling, these become integer zeros of an auxiliary polynomial. Either there is at most one distant interval, or we can lift a strictly positive polynomial to an actual law, even through a loss of rank of the moment matrix.
+\newpage
+\heading{1\quad Taylor laws and a finite search}
+For $R>0$ write $G(z)=f(R(z-1))=\sum g_j z^j$. An uncanceled negative pole lies in the interval of interest or to its left. The former violates regularity, and the latter gives eventually alternating Taylor signs at $-R$ by partial fractions. A polynomial can always be represented with $a=0$. Otherwise use
+\[
+ q=\frac{aR}{1+aR}\in(0,1),\qquad
+ G(z)=\frac{\widetilde P(z)}{(1-qz)^s},\quad \deg\widetilde P\le n.
+\]
+The Taylor series converges beyond $z=1$. Thus absolute monotonicity on $[-R,0]$ is equivalent to $g_j\ge0$ at every site. The order equations are
+\begin{equation}
+ \sum_{j\ge0} j^\ell g_j=\EE_{\pois(R)} X^\ell
+       \quad(0\le\ell\le p), \label{esc:mom}
+\end{equation}
+using $0^0=1$. These are the ordinary-moment versions of $G^{(\ell)}(1)=R^\ell$. In particular $g$ is a probability law with mean and variance $R$. The right sides are polynomials in $R$ by expansion in falling factorials $\fall X\ell$.
+
+\lead{A uniform radius bound.} Take $R\ge1$, $t=R^{-1/2}$. For $0\le v\le t$,
+\[
+ \operatorname{Re}\big(e^{-\ii Rv}G(e^{\ii v})\big)
+   =\EE_g\cos(v(X-R))\ge1-\tfrac12 v^2 R\ge\tfrac12 .
+\]
+Thus the continuous argument of $G(e^{\ii v})$ starting at zero exceeds $\sqrt R-\pi/2$ at $t$. Each numerator factor $e^{\ii v}-\xi$ contributes at most $\pi+t/2$ in absolute value. Indeed, dividing by $e^{\ii v/2}$ leaves a real linear image of $(\cos(v/2),\sin(v/2))$. For an invertible map the image of this arc is in an open half-plane through zero. In the singular case it stays on one ray since there is no zero. Each inverse denominator factor contributes at most $\pi/2$ since $1-q e^{\ii v}$ stays in the right half-plane. This proves the convenient bound
+\[
+                       R\le M=16(n+s+1)^2.
+\]
+
+\lead{Orders above the numerator degree.} If $p>n$, the coefficients $c_j=[z^j]e^z(1-az)^s$ must vanish for $n<j\le p$. They satisfy $c_0=1$, $c_1=1-sa$ and
+\[
+       (j+1)c_{j+1}=(1+(j-s)a)c_j-a c_{j-1}\quad(j\ge1).
+\]
+Two consecutive zeros are impossible, by descending to $c_0$ for $a\ne0$ and directly for $a=0$. Hence the class is empty for $p\ge n+2$.
+\newpage
+\heading{The last nonempty order}
+For $p=n+1$, each real root of $c_{n+1}(a)$ gives exactly one numerator, the truncation of $e^z(1-az)^s$ through $n$. We record that the list is nonempty and contains a function of positive radius. Put
+\[
+ F_m(x)=(1-\partial_x)^s\frac{x^m}{m!}
+       =\sum_{i=0}^{\min(s,m)}(-1)^i\binom{s}{i}\frac{x^{m-i}}{(m-i)!}.
+\]
+Then $F_m'=F_{m-1}$ for $m\ge1$ and $c_m(a)=a^m F_m(1/a)$ for $a\ne0$. For $m\ge1$ all roots of $F_m$ are nonnegative, and its largest root is positive and simple. Indeed the operation $P\mapsto P-P'$ retains each root of multiplicity $b$ with multiplicity $b-1$, and adds a simple root in each gap between distinct roots and one to their right. This follows from $P'/P=\sum b_i/(x-x_i)$, strictly decreasing between its poles, with value tending to zero at positive infinity. To the left of all roots $P^\prime/P<0$. Counting degrees exhausts the roots. Start with $P=x^m/m!$ and iterate $s$ times.
+
+At the largest root $\rho$ of $F_{n+1}$ all derivatives of orders one through $n+1$ are strictly positive. Expand the factored polynomial at $\rho$ to see this, using simplicity and the positive leading coefficient. With $a=1/\rho$, all $c_j(a)$ for $0\le j\le n$ are therefore positive. The numerator and all its derivatives through degree $n$ remain positive on a sufficiently short interval to the left of zero. The inverse denominator is absolutely monotone there, so their product has positive radius.
+
+\lead{Maximizing on the list.} All candidates have positive $a$ by the root description. A polynomial function cannot match through $n+1$. At each candidate write the partial fractions as a polynomial of degree at most $n$ plus $\sum_{i=1}^t b_i(1-az)^{-i}$ with $b_t\ne0$. For $j>n$ the sign of $g_j$ at positive $R$ is the sign of
+\[
+         \sum_{i=1}^t \frac{b_i}{(1+aR)^i}\binom{j+i-1}{i-1}.
+\]
+A negative leading sign excludes this function. Otherwise the leading coefficient in $j$ stays bounded below by a positive constant on $0\le R\le M$, and all coefficients are bounded. A uniform Cauchy root bound therefore leaves finitely many tests. Include $g_0,\ldots,g_n\ge0$ and optimize on $0<R\le M$ by real quantifier elimination. Each positive supremum is attained by continuity. This completes the high-order case.
+\newpage
+\heading{A polynomial tail for unequal degrees}
+Take $2\le p\le n$ from now on. Put
+\[
+ j_0=\max(n-s+1,0),\qquad D=n-j_0,\qquad
+ u=\max(s-n-1,0),\qquad \omega(x)=\binom{x+u}{u}.
+\]
+At $q>0$ there are $j_0$ independent atoms $g_0,\ldots,g_{j_0-1}$ and a tail
+\begin{equation}
+             g_j=q^j\omega(j)H(j)\quad(j\ge j_0),\qquad
+             \deg H\le D . \label{esc:tail}
+\end{equation}
+Indeed if $n\ge s$ the polynomial part supplies the free sites, and the $s$ partial fractions have binomial polynomials of degrees $0$ through $s-1$. If $n<s$, expanding the numerator in powers of $1-qz$ gives inverse powers $i=s-n,\ldots,s$. Their binomial polynomials $\binom{x+i-1}{i-1}$ have common factor $\omega$, with quotients of distinct degrees $0,\ldots,n$. These basis arguments prove the converse as well.
+
+For $q=0$ use arbitrary laws on $0,\ldots,n$. For all $q$ use coordinates $(R,q,g_0,\ldots,g_n)$, with $1\le R\le M$, $0\le q<1$ and $0\le g_j\le1$ on the displayed sites. The degree-$n$ Taylor polynomial of $e^z$ is feasible at $R=1$, since its derivatives at the left endpoint are alternating truncations of $e^{-1}$. Thus the lower cutoff loses no optimizer.
+
+Let $L_i$ be the cardinal polynomials for interpolation at $j_0,\ldots,n$. Define
+\[
+ W(x)=\sum_{i=j_0}^n g_i q^{n-i}L_i(x)/\omega(i),\qquad
+ g_j=q^{j-n}\omega(j)W(j)\quad(j>n).
+\]
+For $q>0$ we have $W=q^n H$. At $q=0$ we obtain $W=g_n L_n/\omega(n)$ with all later $g_j$ zero. Thus all moments in \eqref{esc:mom} are rational functions, continuous for $0\le q<1$, with denominators powers of $1-q$. For instance, apply powers of $q\,\dd/\dd q$ to the geometric series starting at exponent one to sum each monomial in $j-n$.
+\newpage
+\heading{The fixed-radius test}
+\lead{Lower candidates.} Write $B=\BBB$. For $N\ge n$ impose the displayed coordinate bounds, $q\le1-1/(N+1)$, \eqref{esc:mom}, $W(j)\ge0$ for $n<j\le N$, and
+\[
+                    \Delta^i W(N)\ge0\qquad(0\le i\le D)
+\]
+with $\Delta W(x)=W(x+1)-W(x)$. Maximize $R$ on this compact semialgebraic set, calling the result $l_N$. The tests suffice for every later integer by Newton's forward formula and persist on increasing $N$. At $q=0$ they hold from $n$ since $L_n(x)$ is a positive constant times $\prod_{i=j_0}^{n-1}(x-i)$. This includes the polynomial maximum $B_{\rm pol}\ge1$. At every feasible point $W$ is zero or has positive actual leading coefficient, so all differences are eventually nonnegative. Once we have proved attainment, it will follow that $l_N=B$ for all sufficiently large $N$.
+
+\lead{Upper test.} For a fixed $R\ge B_{\rm pol}$ the \emph{strict test} asks for the coordinate bounds with $0<q<1$ (no $N$-dependent cutoff), \eqref{esc:mom} and
+\begin{align}
+ &g_0,\ldots,g_n>0,\qquad W(j)>0\quad(n<j\le N),\notag\\
+ &\text{for all real }x\ge n\text{ there is a }y\in[x,x+1]
+                     \text{ with }W(y)>0 . \label{esc:test}
+\end{align}
+The second line is a single real-algebraic test. It forces positive leading coefficient in the actual degree. Every component of $\{W\le0\}$ beyond $n$ has length strictly less than one, since the components are closed intervals, possibly singletons, and $W(n)>0$. A trial passing these tests can still have a nonpositive value at an integer beyond $N$.
+
+Any feasible radius larger than $R\ge B_{\rm pol}$ is furnished by a nonpolynomial function. At the smaller radius $R$ all Taylor coefficients of that function are strictly positive. Indeed we replace its generating function at the larger radius by $G(1-\lambda+\lambda z)$ with $0<\lambda<1$, and the support is unbounded. Thus the strict test succeeds, since each closed unit interval contains an integer.
+
+Conversely a genuine law at $R=B$ with $q>0$ cannot be strictly positive at all integer sites. A small increase in radius would preserve the finite signs and the sign of the tail. To see the latter, use the reduced pole order. As in the high-order calculation, beyond $n$ the signs are given by a polynomial of fixed degree one less than that order, with coefficients continuous under displacement of the center and positive leading coefficient. It stays positive uniformly for all sufficiently large indices.
+
+\lead{The loop.} At each $N$ compute $l_N$ and run the strict test with $R=l_N$. Stop at the first failure, returning $l_N$ and an inner maximizing witness. Each step uses real quantifier elimination and algebraic sampling. The preceding paragraphs prove correctness on stopping. To prove termination we must show attainment and eventual failure of the strict test at $R=B$.
+
+\newpage
+\heading{At the polynomial boundary}
+Let $v(x)=(1,x,\ldots,x^p)$ and $m(R)=\EE_{\pois(R)}v(X)$. We work in the affine hyperplane with first coordinate one. The hull of $v(0),\ldots,v(n)$ has dimension $p$ by the Vandermonde determinant. At any polynomial maximum $m(B_{\rm pol})$ lies on its boundary, since otherwise we could increase $R$. A supporting facet gives a nonzero polynomial $F$ of degree at most $p$ which is nonnegative on the grid $0,\ldots,n$ and has zero Poisson expectation. It vanishes at $p$ distinct grid sites since a facet contains $p$ affinely independent generators.
+
+Consequently $F$ has degree $p$ and must be negative above $n$, as the Poisson law has full support. In particular $n$ is a simple root. Then $F(x)/(n-x)$ is a polynomial strictly positive from $n$ onwards and nonnegative at all nonnegative integers. If a maximizing law had $g_n=0$, it would be supported at the other zeros of $F$, giving zero expectation for this quotient. This contradicts moment matching with the Poisson law. Thus $g_n>0$ at every polynomial maximum.
+
+\lead{Strict improvement.}
+In fact $B>B_{\rm pol}$ whenever $2\le p\le n$. For each $i=0,\ldots,n$ set the initial coordinates $(g_0,\ldots,g_n)$ to the $i$th unit vector, extend by the formula for $W$ and normalize to total mass one. Denote the resulting moment vector by $v_i(q)$. These are \emph{signed} laws for now. The normalizing masses tend to one, and near zero
+\begin{align*}
+ v_i(q)&=v(i)+O(q^2) &&(i<n),\\
+ v_n(q)&=v(n)+Cq\big(v(n+1)-v(n)\big)+O(q^2),
+ & C&=\frac{\omega(n+1)L_n(n+1)}{\omega(n)}>0 .
+\end{align*}
+Indeed the contribution past $n$ from column $i$ starts at $q^{n+1-i}$. For small $q$ the facets of the hull have the same index sets as at zero. All determinants of $p+1$ columns retain their nonzero signs and determine on which side of each supporting plane the remaining generators lie.
+
+Let $m=m(B_{\rm pol})=\sum g_i v(i)$ be a maximizing representation at zero. For every facet through $m$, choose an inward affine functional $\lambda_q$ vanishing on its moving generators, continuous in $q$ and normalized at zero by $\lambda_0(v(x))=F(x)$ as above. All indices with $g_i>0$ belong to that facet. Hence
+\[
+ \lambda_q(m)=\lambda_q(m)-\lambda_q\left(\sum g_i v_i(q)\right)
+                  =-Cqg_n F(n+1)+o(q)>0 .
+\]
+All other facets are strict already at zero. Therefore $m$ is interior for every sufficiently small positive $q$ and admits a convex representation with \emph{all} coefficients positive. For example, subtract a small fraction of the barycenter and renormalize inside the hull.
+
+Every such representation, after undoing the column normalizations, keeps the initial coordinate at $n$ bounded below away from zero as $q\to0$. Otherwise a subsequential limit would represent $m$ without site $n$. All other coordinates stay bounded. Thus $W$ is uniformly close in coefficients to a positive multiple of $L_n$, whose ratio to $1+x^D$ has positive infimum for $x\ge n$. This gives positive signs throughout the tail for sufficiently small $q$, and all initial sites are strictly positive as well. The resulting genuine law admits an increase of radius by the preceding argument, proving the strict improvement. \hfill$\square$
+
+\newpage
+\heading{The other endpoint of the pole parameter}
+We show that $q\to1$ is impossible along a maximizing sequence. The proof also applies to trials passing \eqref{esc:test} with $R\to B$. More generally take either type of sequence with $R\to R_0>0$. We show that if $q\to1$, then $R_0$ can be strictly improved.
+
+Pass to a subsequence with the free atoms converging. If $H$ is identically zero along a subsequence, the limiting law is polynomial and $R_0\le B_{\rm pol}<B$. Otherwise write $H(x)=\sum H_i x^i$, $\delta=1-q$ and $K=\max_i |H_i|\delta^{-i}$. Pass to a subsequence with
+\[
+              K^{-1}H(y/\delta)\longrightarrow A(y)
+\]
+coefficientwise. The coefficient norm of $A$ is one. Also $A\ge0$ throughout $[0,\infty)$. A negative value at positive $y$ would give an interval of length greater than one past $n$ in the original variable, impossible both for true laws and for trials. For $0\le r\le p$ we have
+\begin{equation}
+ \frac{\delta^{r+u+1}}{K}\sum_{j\ge j_0} j^r q^j\omega(j)H(j)
+ \ \longrightarrow\ \frac1{u!}\int_0^\infty y^{r+u}e^{-y}A(y)\,\dd y>0.
+ \label{esc:geom}
+\end{equation}
+To see this, expand the fixed polynomial $\omega$ and the normalized polynomial in monomials. For $b\ge0$, $\delta^{b+1}\sum_{j\ge j_0}j^bq^j\to b!$, by summing falling factorials. This proves the formula termwise.
+
+The tail moment of order $p$ is bounded by the moment equation and boundedness of the free atoms, even for trials. Hence $K=O(\delta^{p+u+1})$, so all lower tail moments tend to zero. The top one has a nonnegative limit $\beta$. With $k=j_0-1$ and the limiting atoms $a_i$ this gives
+\begin{equation}
+            m(R_0)=\sum_{i=0}^k a_i v(i)+\beta(0,\ldots,0,1).
+                         \label{esc:limit}
+\end{equation}
+The atoms are a probability distribution. Their falling factorial moment of order $p-1$ is $R_0^{p-1}>0$. Thus $k\ge p-1$, which forces $n\ge s+p-1$ and $\omega=1$. In particular no such limit can arise in the balanced case.
+
+\newpage
+\heading{Replacing the lost moment by a geometric tail}
+For $q<1$ close to one, let $\mu_q$ be the geometric law on $j>k$ with weights $(1-q)q^{j-k-1}$. Consider the hull of $v(0),\ldots,v(k)$ and $w_q=\EE_{\mu_q}v(X)$. The hull is feasible at this $q$ since its tail has constant $H$. Its dimension is $p$. If $k=p-1$, the degree-$p$ product with roots $0,\ldots,k$ has strictly positive expectation on the tail and separates $w_q$ from the affine span of the grid. If $k\ge p$ the grid alone has full dimension.
+
+We claim $m(R_0)$ is interior for all sufficiently large $q<1$. A facet is represented by a polynomial of degree at most $p$ with nonnegative evaluations on the grid and nonnegative expectation on the tail. It vanishes as a functional on at least $p$ generators.
+
+\lead{Facets containing $p$ grid sites.} The polynomial has degree $p$ and all its roots lie on the grid. The tail expectation forces a positive leading coefficient. The polynomial is nonnegative on every nonnegative integer and strictly positive beyond $k$. Thus the facet inequality is strict at $m(R_0)$.
+
+\lead{Facets containing the tail.} There are exactly $p-1$ grid roots, since $p$ would force positive tail expectation. Degree $p-1$ is likewise impossible because the product of these $p-1$ factors has constant nonzero sign on the tail. Write $F$ for their product of linear factors, up to sign. The facet polynomial, up to a positive scalar, is
+\[
+ F(x)(1-x/\xi_q),\qquad
+ \xi_q=\frac{\EE_{\mu_q}[XF(X)]}{\EE_{\mu_q} F(X)}>k.
+\]
+Indeed $F$ has constant nonzero sign past $k$, so the displayed quotient is well defined, and the remaining factor is forced by zero expectation on the tail. Also $\xi_q\to\infty$ by the geometric moment formula. Orient $F$ to be nonnegative on the grid.
+
+Use Poisson expectations at $R_0$. From \eqref{esc:limit}, $\EE F(X)=\sum a_i F(i)\ge0$. A positive value gives a strict facet inequality for $q$ near one. If this expectation vanishes, $F$ must be negative throughout $x>k$. Consequently $(X-k)F(X)$ is nonpositive on the integer half-line and strictly negative past $k$, so $\EE[XF(X)]<0$. This again gives strict inequality. There are only finitely many choices of grid roots. The interior claim follows, and increasing $R_0$ slightly keeps the moment vector in this feasible hull. \hfill$\square$
+
+A maximizing sequence therefore has a subsequence with $q$ converging below one. The bounded initial coordinates have a convergent subsequence as well. All moment equations and each fixed integer sign pass to the limit. This proves attainment.
+\newpage
+\heading{2\quad A sequence of false positives}
+Suppose at $R=B$ there are successful trials for unbounded $N$. Along a subsequence the coordinates converge to a genuine law, since each fixed integer site is eventually tested and Section 1 excludes the endpoint $q=1$. The limit cannot be polynomial because $B>B_{\rm pol}$. Thus the limiting $q_0$ is in $(0,1)$.
+
+Use $(\mathbf a,H)$ from now on, where $\mathbf a$ lists the $j_0$ free atom masses, possibly none. Denote the limit by $G_0=(\mathbf a_0,H_0)$. Here $H_0$ is nonzero of degree $d\le D$ and leading coefficient $c>0$. Write $w=D-d$. Let $Z$ consist of the finite set of zero sites of $G_0$, including any zero free atoms.
+
+\lead{Mixing observation.} Suppose at the parameter $q$ of a trial we have any genuine law at $B$ that is strictly positive at every integer beyond a fixed $J$, independent of the trial. Take $N\ge J$. A sufficiently small positive mixture of the trial into the law would give a strictly positive genuine law at $B$. Indeed both have the same moments, $q$ and degree bound. The trial has positive actual leading coefficient and so its nonpositive sites form a finite set. They are all beyond $N$ and the genuine law is positive there. On the first $N+1$ sites the trial supplies strict positivity. The mixing fraction may depend on the trial.
+
+This rules out $q=q_0$ for all large trials. After taking a subsequence let
+\[
+ q=q_0 e^{\eta t},\qquad \eta\in\{-1,1\}\text{ fixed},\qquad t\downarrow0 .
+\]
+These logarithmic coordinates are used only in the proof.
+
+\heading{Signed vectors at the limiting parameter}
+Allow pairs $V=(\mathbf a,A)$ with real atoms and a real polynomial of arbitrary finite degree. Write
+\[
+ M_j(q,V)=\sum_{0\le x<j_0}x^j a_x+\sum_{x\ge j_0} x^j q^x\omega(x) A(x),\qquad
+ \TT_q V=(M_j(q,V))_{j=0}^p .
+\]
+Degree and leading coefficient refer to $A$. The unweighted evaluation $V(x)$ is $a_x$ below $j_0$ and $A(x)$ otherwise. Let $\CC V$ list these evaluations on $Z$. Write $XV$ for multiplication by the site, on both the atoms and the polynomial. Set
+\[
+ \KK=\{V:\TT_{q_0}V=0,\ \CC V\ge0\},\qquad
+ \beta(V)=M_{p+1}(q_0,V).
+\]
+For $V\in\KK$ the first $p$ entries of $\TT_{q_0}(XV)$ vanish and the last is $\beta(V)$.
+\newpage
+\heading{3\quad Only two runs of missing degrees}
+Let $e$ be the first degree strictly greater than $d$ occurring in $\KK$. Let $b\ge e$ be the first occurring degree with some vector of nonzero $\beta$. Let $h$ be the first occurring degree above $b$. They exist. Multiply the limiting law by its monic orthogonal polynomial of degree $p+1$, multiplying each free atom by the value at its site. This gives a member of $\KK$ with zero evaluations on $Z$ and $\beta$ equal to the squared norm. Higher monic orthogonal polynomials give unbounded degrees. The Gram matrices are positive definite by infinite support.
+
+Call a sign available at a degree if it occurs as the leading sign of a member of $\KK$ of that degree. Choose \emph{any} available signs $\alpha,\gamma\in\{-1,1\}$ at $e,h$. We normalize within the cone by positive factors. We claim there are $V,Y\in\KK$ of these degrees with leading coefficients $\alpha,\gamma$, respectively, such that
+\[
+ X^iV\in\KK\quad(0\le i\le b-e),\qquad
+ \beta(X^{b-e}V)\ne0 .
+\]
+For $b=e$ one may perturb a vector of the required sign by a small positive multiple of a vector with nonzero $\beta$ and then normalize. For $b>e$ take any $V$ of the required sign, normalized. All the indicated multiples belong to $\KK$ by minimality of $b$. If the last had zero $\beta$, take $U\in\KK$ of degree $b$ with $\beta(U)\ne0$ and consider
+\[
+ U-\frac{\lc U}{\alpha}X^{b-e}V+J V .
+\]
+For large positive $J$ this lies in $\KK$, since on the finite set $Z$ the multiplier on $V$ is nonnegative. Its degree is below $b$ and can be kept at least $e$ by avoiding at most one $J$. Its $\beta$ is nonzero, a contradiction.
+
+\lead{A family of monic null vectors.} Choose any such $Y$ at $h$. Put
+\[
+ U_i=X^{i-e}V/\alpha\quad(e\le i\le b),\qquad U_h=Y/\gamma ,
+ \qquad
+ U_{i+1}=XU_i-\frac{\beta(U_i)}{\beta(U_b)}XU_b\quad(i\ge h).
+\]
+Each $U_i$ is monic of degree $i$ with $\TT_{q_0}U_i=0$. The last recurrence follows by canceling the last moment. Every $U_i$ vanishes on
+\[
+ Z'=\{x\in Z: V(x)=Y(x)=0\},
+\]
+with the site convention of Section 2. In the first block all $U_i$ vanish wherever $V$ does. The only missing degrees above $d$ in $\KK$ are $d+1,\ldots,e-1$ and $b+1,\ldots,h-1$. For the second block this follows by adding sufficiently large positive multiples of $V,Y$ to restore signs at $Z$ without changing a leading term above $h$.
+
+\newpage
+\heading{4\quad Scaling a trial polynomial}
+Set
+\[
+ r=e-d,\quad l=b-d,\quad m=h-d,\quad
+ S=\{1,\ldots,r-1\}\cup\{l+1,\ldots,m-1\}.
+\]
+We allow empty runs. For a trial $H$, write $H_j=\coef jH$ and put
+\[
+ A_t=\max_{0\le i\le w}|H_{d+i}|\,t^{-i}.
+\]
+This is bounded below away from zero because $H_d\to c$. Passing to a subsequence gives coefficientwise convergence
+\begin{equation}
+ \frac{t^d}{A_t}H(z/t)\ \longrightarrow\ z^d B_0(z),
+ \qquad 0\ne B_0\in\RR[z],\qquad\deg B_0\le w . \label{esc:scale}
+\end{equation}
+The coefficients below $d$ vanish in the limit. The strict unit test implies $B_0(z)\ge0$ on $[0,\infty)$, since a negative value at $z>0$ would give a negative real interval of length greater than one in the original variable. It is possible that $B_0(0)=0$.
+
+\lead{Leading coefficient constraint.} For each integer $i\ge1$ the number
+\[
+ a_i=[z^i]e^{\eta z}B_0(z)
+\]
+is zero or is the leading coefficient of some vector in $\KK$ of degree $d+i$.
+
+Indeed multiply the tail polynomial by $e^{\eta t x}$ to work at $q_0$, truncate the product in $x$ through degree $d+i$, and keep the free atoms unchanged. The error in each moment at $q_0$ and in each evaluation on $Z$ is $O(A_t t^{i+1})$. For the monomial $H_j x^j$, use $|H_j|\le C A_t t^{j-d}$ and, if $j\le d+i$, the exponential remainder starting at degree $d+i+1-j$. For $j>d+i$ discard the term entirely. A fixed polynomial times $(q_0 e^t)^x$ is uniformly summable for small $t$. The coefficient at $d+i$, divided by $A_t t^i$, tends to $a_i$ by \eqref{esc:scale}.
+
+Subtract the limiting vector and divide by $A_t t^i$. The lower coefficients need not be bounded. Instead project the polyhedron
+\[
+ \deg U\le d+i,\quad \TT_{q_0}U=u,\quad
+ \CC U\ge-\delta\mathbf1,\quad [x^{d+i}]U=v
+\]
+onto $(u,\delta,v)$. This means linear constraints on the displayed coefficient space. The projection is closed since it is polyhedral. The projected triples tend to $(0,0,a_i)$, proving the claim.
+\newpage
+\heading{5\quad A polynomial on the integer grid}
+For a polynomial $P$ of degree at most $w$ define its transform by
+\[
+ \mathcal B_\eta P(z)=e^{-\eta z}\sum_{i\ge0} P(i)\frac{(\eta z)^i}{i!}.
+\]
+This linear operation sends the falling factorial $\fall{x}{j}$ to $(\eta z)^j$, so it preserves degree. Set
+\[
+ P(x)=\sum_{j=0}^w \eta^j [z^j]B_0(z)\,\fall{x}{j}.
+\]
+Then $\mathcal B_\eta P=B_0$ and $a_i=\eta^i P(i)/i!$. The leading coefficient constraint implies $P=0$ on $S$, and whenever nonzero, $\eta^r P(r)$ and $\eta^m P(m)$ have available signs at $e$ and $h$ respectively.
+
+Let $S'$ be $S$ together with those of $r,m$ at which $P$ vanishes. This extends either run by at most one integer and still gives at most two runs. The first run, if nonempty, starts at one. If it is empty there can be just the later run. Write
+\[
+ J(x)=\prod_{i\in S'}(1-x/i),\qquad v=w-|S'|\ge0 .
+\]
+
+\lead{Shape alternative.} At least one of the following assertions holds.
+\begin{enumerate}[label=\textbf{(\Alph*)}]
+\item $B_0(0)>0$, $\deg B_0\ge w-1$, and $B_0$ has at most two positive real roots counted with multiplicity.
+\item There is a polynomial $P_*$ of degree $w$ with $P_*(0)=1$ and $P_*=0$ on $S$ such that $\eta^rP_*(r)$ and $\eta^mP_*(m)$ are nonzero with available signs at $e,h$. Its transform $B_*=\mathcal B_\eta P_*$ is strictly positive throughout $[0,\infty)$ with positive leading coefficient.
+\end{enumerate}
+
+\lead{An observation for negative $\eta$.} For any set of distinct positive integer roots in $J$, the coefficients in $B_J=\mathcal B_{-1}J=\sum d_i z^i/i!$ satisfy
+\[
+ 1=d_0\ge d_1\ge d_2\ge\cdots\ge0 .
+\]
+Adjoin roots $k$ in increasing order. Multiplication by $1-x/k$ replaces $d_i$ by $(1-i/k)d_i+(i/k)d_{i-1}$, using $x\fall{x}{j}=\fall{x}{j+1}+j\fall{x}{j}$. Up to the new degree, $i\le k$, so each new entry lies between the old neighboring entries. Beyond that degree the coefficients are zero. In particular $B_J-B_J'$ is coefficientwise nonnegative.
+
+\newpage
+\heading{When few degrees are left}
+First suppose $v\le1$. Write $P=J(c_0+c_1 x)$ with $c_0\ge0$. For $\eta=1$ the sequence $P(0),P(1),\ldots$, after deleting zeros, has at most three sign changes. The two runs in $S'$ can each cause at most one, and the linear factor at most one more. Therefore $e^z B_0(z)$ has at most three positive zeros, counted with multiplicity. We use Descartes' rule for this convergent power series. One proof is to divide by $z^j$ at the last nonzero coefficient of the first sign block, differentiate and use Rolle's theorem. The derivative has one fewer sign change, after clearing any negative powers by a positive power of $z$. The case of no changes is immediate. Since $B_0\ge0$, its positive roots have even multiplicity, giving at most two in total.
+
+For $\eta=-1$ the transform is
+\[
+ B_0=c_0 B_J-c_1 z(B_J-B_J').
+\]
+Its leading sign forces $c_1\le0$, and the formula gives strict positivity for $z>0$ since $B_0\ne0$. In either sign case $\deg B_0\ge|S'|\ge w-1$. Thus if $c_0>0$ we have (A).
+
+If $c_0=0$, necessarily $v=1$ and $P=c_1 xJ$ has degree $w$. For $\eta=1$ there is at most one sign change on the positive integer sites. The initial run before the first nonzero value cannot cause a change, and the factor $c_1 x$ has constant sign there. Hence there is no positive zero of $B_0$, by nonnegativity. We have now obtained $B_0>0$ on $(0,\infty)$ for either $\eta$.
+
+Replace $P$ by $P+\epsilon J$ for small $\epsilon>0$. Its transform is positive near zero since $(\mathcal B_\eta J)(0)=1$. On the rest of the half-line positivity persists because $B_0$ has full degree and is strictly positive away from zero. This change preserves all nonzero signs at $r,m$ for small enough $\epsilon$. The last adjustment to meet (B) is given below.
+
+\heading{When at least two degrees are left}
+Suppose $v\ge2$. We construct a polynomial $Q$ of degree $w$ vanishing on $S'$, with $Q(0)=1$ and strictly positive transform of positive leading coefficient. For $\eta=-1$ append $v$ new distinct positive integer roots to $J$, each larger than the preceding ones, using factors with constant term one. Apply the coefficient observation on the preceding page.
+
+\newpage
+\heading{Completing the shape alternative}
+For $\eta=1$, start from $J$. For each maximal consecutive run in $S'$ of odd length, with last integer $b'$, insert the factor $1-x/(b'+1/2)$. There are at most two such factors. Each run now has an even number of roots, counting the inserted root, before the next nonzero integer value. Thus the polynomial is nonnegative on all nonnegative integers. Fill any remaining degrees with factors $1+x$. This gives $Q$. Its transform is strictly positive by the term at zero in its defining series, and the leading coefficient is positive.
+
+Now $P+\epsilon Q$ has strictly positive transform on the closed half-line with full degree and positive leading coefficient. For sufficiently small $\epsilon>0$ it preserves all the nonzero signs at $r,m$.
+
+\lead{Final adjustment.} In either construction divide by the positive constant term. If both values at $r,m$ are now nonzero, we are done. If either is zero then $w-|S|\ge2$: this is automatic when $v\ge2$, and follows from $v=1$ and $|S'|>|S|$ in the remaining construction. Keeping the value at zero and all zeros in $S$, we can therefore perturb the two values at $r,m$ independently by interpolation. Choose arbitrarily small nonzero values of the required signs where needed. Strict positivity on $[0,\infty)$ with positive leading coefficient in fixed full degree is open, by dividing by $1+z^w$ and using compactness up to infinity. This proves (B) and the alternative. \hfill$\square$
+
+\heading{6\quad Excluding alternative (A)}
+Choose an integer $J_0\ge n$ beyond every nonnegative real zero of $H_0$, with $H_0$ strictly positive on $[J_0,\infty)$. In (A), $A_t$ is bounded above because $H_d/A_t\to B_0(0)>0$. There are no roots with $x\to+\infty$ and $tx\to0$, since
+\[
+ H(x)/x^d=H_d+O(1/x)+O(tx)
+\]
+in this range. There are also no bounded roots in $[J_0,\infty)$ for large trials along any bounded subsequence, by convergence to $H_0$.
+
+At finite positive scales $z=tx$ there are at most two real roots counted with multiplicity for all sufficiently large trials. Indeed convergence in \eqref{esc:scale} bounds the count near each positive root by its multiplicity, and excludes other roots on compact sets away from zero. At scales $tx\to\infty$ there is at most one root, since the reversed polynomials of degree bound $D$ converge after scaling to a polynomial with a zero of order at most one at zero. These root-count statements follow, for example, by taking disjoint small circles about limiting roots and applying Rouché's theorem.
+
+\newpage
+\heading{One component, including an isolated zero}
+The preceding count gives at most three real roots beyond $J_0$. For clarity, if four roots occurred infinitely often, pass to a subsequence on which all four scaled locations converge in $[0,\infty]$. The three scale estimates preclude this. The polynomial is positive at $J_0$ and eventually positive on the real axis. Every component of its nonpositive set in $[J_0,\infty)$ therefore costs at least two roots counted with multiplicity, including a singleton at an even-order zero. There is at most one component.
+
+For $N\ge J_0$ the trials must have such a component containing an integer larger than $N$, since otherwise every integer site is strictly positive. By \eqref{esc:test} its length is less than one. Thus the midpoints go to infinity. Now fix the test at $J_0$, still at $R=B$. Add the requirement that on $[J_0,\infty)$ the nonpositive set be exactly one closed interval $[a,b]$, allowing $a=b$. This can be written with real quantifiers on $a,b,x$.
+
+The projection to $(a+b)/2$ in the original compact coordinates is semialgebraic and unbounded above, hence contains a half-line. Choose a half-integer midpoint. The component then misses every integer, producing a genuine law strictly positive at all sites. This contradicts maximality and rules out (A). \hfill$\square$
+
+\heading{7\quad Lifting a positive shape}
+Assume (B). Use its two available signs for the choice of $V,Y$ in Section 3. Our goal is to construct, for every sufficiently small $t>0$, a genuine law with the fixed target moments at $q=q_0 e^{\eta t}$. Only the sites in $Z'$ will be allowed to have zero values. This will contradict the mixing observation of Section 2.
+
+\lead{Why a loss of rank is harmless.} For $k\ge0$ let $E_k$ be the space of all signed vectors through degree $k$ vanishing at $Z'$. The map $\TT_{q_0}$ on $E_{h-1}$ is onto. Indeed it is onto from the union of all $E_k$. Otherwise a nonzero polynomial $P$ of degree at most $p$ would annihilate that image. Test with all free atoms zero and tail
+\[
+ P(x)\prod_{j\in Z',\ j\ge j_0}(x-j)^2 .
+\]
+The pairing is strictly positive. Now reduce any degree at least $h$ without changing the moments or the vanishing sites by subtracting the requisite multiple of the monic $U_i$ of Section 3. This proves surjectivity.
+\newpage
+\heading{A right inverse with at most polynomial growth}
+The kernel on $E_{h-1}$ contains the $b-e+1$ independent vectors $U_e,\ldots,U_b$. Since $P_*$ vanishes on $S$ and is nonzero of degree $w$,
+\[
+ w\ge |S|=r-1+m-l-1,\qquad b-e+1\ge h-D-1 .
+\]
+Thus $\dim E_{h-1}\ge p+1+(b-e+1)$, so $\dim E_D\ge p+1$, since removing one degree reduces dimension by at most one. This also holds directly if $D\ge h-1$.
+
+On $E_D$ the moment matrix at $q$ has full row rank except at finitely many $0<q<1$. Let $I$ be the free atom sites outside $Z'$ and $f=|I|$. If $f\ge p+1$, use a Vandermonde minor on $p+1$ atoms. Otherwise put
+\[
+ Q(x)=\prod_{j\in Z',\ j\ge j_0}(x-j),\qquad
+ U(x)=\prod_{a\in I}(x-a),\qquad L_0=p+1-f .
+\]
+Use the $f$ atom columns and the pure tail columns $Q,xQ,\ldots,x^{L_0-1}Q$, available since $\dim E_D=f+D+1-\deg Q$ and $\dim E_D\ge p+1$. The zeros of $U$ all precede the tail. Take as moment rows $1,\ldots,x^{f-1}$ (no such rows if $f=0$) followed by $U,xU,\ldots,x^{L_0-1}U$. These monic polynomials form a basis. The determinant factors into a nonzero atom Vandermonde and
+\[
+ \det\left(\sum_{x\ge j_0}q^x\omega(x) Q(x)U(x)x^{i+j}\right)_{0\le i,j<L_0}.
+\]
+By Cauchy--Binet first for finite sums and then coefficientwise, this is a sum over $L_0$ distinct increasing tail sites of the squared Vandermonde times the product of their weights $q^x\omega(x)Q(x)U(x)$. The least exponent with nonzero weight comes uniquely from the smallest $L_0$ tail sites outside $Z'$. Its coefficient is nonzero even though the weights can have either sign. The determinant is therefore a nonzero rational function of $q$.
+
+On our punctured side an inverse of this minor, extended by zero in the unused columns, gives a right inverse with norm
+\begin{equation}
+ O(t^{-A}) \qquad (t\downarrow0) \label{esc:inverse}
+\end{equation}
+for a fixed nonnegative integer $A$, since rational functions have poles of finite order and $|q-q_0|$ is comparable to $t$. The moment matrix may well lose rank at $q_0$. We will make the error small enough to absorb this loss.
+
+\heading{Correcting a long Taylor truncation}
+With the minor and $A$ fixed, choose an integer $L>\max(D,h)+A+1$. Write $\mathcal I=\{e,\ldots,b\}\cup\{h,\ldots,L\}$. We will use analytic coefficients $u_i(t)$ in the vector
+\[
+ F(t)=G_0+c\sum_{i\in\mathcal I} t^{i-d}u_i(t)U_i .
+\]
+Its moments at $q_0$ are exactly the target, regardless of these coefficients.
+
+\newpage
+\heading{A triangular linear system}
+Write $F_{\rm tail}(t,x)$ for the polynomial part. Require
+\begin{equation}
+ [x^k]e^{-\eta t x}F_{\rm tail}(t,x)=0
+                   \quad(D<k\le L). \label{esc:system}
+\end{equation}
+In the variable $z=tx$, multiply the entire expression by $t^d/c$. The resulting linear system is analytic at $t=0$ because each $U_i$ has degree exactly $i$. At zero it takes the form
+\[
+ [z^k] e^{-\eta z}\left(z^d+\sum_{i\in\mathcal I}u_i(0)z^i\right)=0
+                    \quad(D<k\le L).
+\]
+A solution is
+\[
+ u_i(0)=\frac{\eta^{i-d} P_*(i-d)}{(i-d)!}.
+\]
+Indeed the expression in parentheses is $z^d e^{\eta z} B_*(z)$ truncated at $L$, since the missing indices correspond to $S$. The product $z^d B_*$ has degree $D$.
+
+\lead{Full row rank at zero.} For rows $k=D+1,\ldots,h-1$, if any, use columns $i=e,\ldots,e+h-D-2$, which are contained in the first block since $b-e+1\ge h-D-1$. Their entries are $(-\eta)^{k-i}/(k-i)!$, with zero for $k<i$. After nonzero row and column scalings they are $\fall{k}{i}$. We have $e\le D+1$ since $r-1\le w$. Take out the nonzero row factor $\fall{k}{e}$ to obtain consecutive monic falling factorials in $k-e$ starting at degree zero. Their determinant is a nonzero Vandermonde. Rows $k\ge\max(D+1,h)$ pivot on the columns $i=k$, with diagonal one and zeros above. This proves the rank claim.
+
+Hold the free variables at their values at zero and solve the invertible minor for analytic $u_i(t)$ with the prescribed initial values. This proves \eqref{esc:system} for all small $t$.
+
+\lead{Returning to degree $D$.} The free atom coordinates have no $q$-factor. Retain them from $F(t)$ and truncate $e^{-\eta t x}F_{\rm tail}(t,x)$ at degree $D$. Call the resulting vector $\widehat G(t)$. Its tail polynomial $\widehat H_t$ satisfies
+\[
+ \frac{t^d}{c}\widehat H_t(z/t)\ \longrightarrow\ z^d B_*(z)
+ \quad\text{coefficientwise},\qquad
+ \widehat H_t(x)\to H_0(x)\quad\text{at fixed }x.
+\]
+Both follow from the scaled system and the explicit powers $t^{i-d}$.
+
+\newpage
+\heading{Exact moments and signs at all sites}
+The error in $\TT_q\widehat G(t)$ compared with $\TT_{q_0}F(t)$ is $O(t^{L+1-d})$. The same bound holds at every site of $Z$ relative to the untruncated expression $e^{-\eta t x}F_{\rm tail}(t,x)$, with free atoms unchanged. Indeed \eqref{esc:system} allows truncation through $L$ in place of $D$. A monomial of degree $j$ in $F_{\rm tail}$ has coefficient $O(t^{j-d})$ by construction. Its exponential remainder starts at degree $L+1-j$, and the moment sums are controlled by a fixed polynomial times $(q_0 e^{2t})^x$.
+
+First restore exact zeros on $Z'$ by interpolation at its tail sites. The specified free atoms already vanish. There are at most $d$ such tail sites because $H_0$ has degree $d$. This costs $O(t^{L+1-d})$ in the coefficients. Correct the remaining moment error by the right inverse in \eqref{esc:inverse}, retaining those zeros. The total coefficient correction is
+\[
+ O(t^{L+1-d-A})=o\big(t^{\max(D,h)-d}\big).
+\]
+It preserves the scaled limit and the following finite signs.
+
+At any site of $Z$ with $V(x)>0$ the first nonzero term of $F(t)$ is
+\[
+ c t^{e-d}u_e(0)V(x)/\alpha .
+\]
+Its coefficient is positive by our sign choice. At the remaining sites in $Z\setminus Z'$ the entire first block vanishes and the corresponding first term is $c t^{h-d}u_h(0)Y(x)/\gamma$, again positive. The exponential factor is positive. All fixed sites outside $Z$ retain positivity by convergence, including all applicable free atoms.
+
+Write $H_t$ for the corrected tail polynomial. For $x\ge1$ the scaled convergence and boundedness of the coefficients below $d$ give
+\[
+ H_t(x)/x^d=cB_*(tx)+o(1)(1+(tx)^w)+O(1/x),
+\]
+uniformly in $x$. The quotient $B_*(z)/(1+z^w)$ has positive infimum on $[0,\infty)$. Hence the tail is positive past a fixed site for all sufficiently small $t$. The finitely many other sites have just been handled. This supplies a genuine law at $B$ for every sufficiently small $t$ on our side. Mixing it with the trial at that same $q$ as in Section 2 contradicts maximality.
+
+This eliminates (B) and completes the termination proof of Theorem 1. \hfill$\square$
+\newpage
+\heading{8\quad What the algorithm computes}
+For input $n\ge0$, $s\ge1$, $p\ge2$, the following procedure uses only operations on polynomials, real quantifier elimination and algebraic sampling.
+\begin{enumerate}
+\item Return the empty class for $p>n+1$. At $p=n+1$ isolate the roots of $c_{n+1}$ and use the finite procedure of Section 1.
+\item For $2\le p\le n$ start at $N=n$. Compute the real-algebraic maximum $l_N$ on the inner set of Section 1 and retain a maximizing witness.
+\item At $R=l_N$ ask whether the strict test \eqref{esc:test} succeeds. If it does, increase $N$ by one and repeat. Otherwise return $l_N$ and the maximizing witness.
+\end{enumerate}
+The inner set includes the polynomial maximum. The strict test at positive $q$ therefore suffices for the upper bound. Since $l_N$ eventually equals $B$, the proof at the fixed radius $B$ shows that this loop stops. For $q>0$ the pole parameter in the original variable is $a=q/(R(1-q))$ and $f(z)=G(1+z/R)$. Multiplying the series by $(1-qz)^s$ recovers the numerator from the first $n+1$ coordinates. The answer also decides feasibility at any specified positive algebraic radius by comparison.
+
+\lead{Scope.} The theorem gives neither a practical bound on the number of iterations nor an efficiency claim for general quantifier elimination. The degree-five computation in [3] uses a separate, much smaller certificate. Our argument does not assert that the variable-radius outer maxima of [3] always stabilize.
+
+\heading{Why listing all poles takes more work}
+An algebraic optimizer does not by itself imply that every optimal pole is algebraic. Nor would countability rule out infinitely many isolated optima. For the second theorem we first fix the degree and the vanishing integer sites. Scaling the moment equations near $q=1$ shows that each pattern permits only finitely many optimal poles.
+
+The remaining difficulty is to exclude infinitely many patterns with zeros moving out to infinity. We will choose extreme laws within each fixed-pole set. The shape alternative leaves at most two moving integer zeros, consecutive if there are two. The last obstruction is then a repeated factor of a determinant with a free root parameter. A limit involving two consecutive orthogonal polynomials rules it out. This use of $q\to1$ tests polynomial identities and does not require feasible laws near one.
+
+\newpage
+\heading{9\quad Finiteness of the optimal poles}
+\lead{Theorem 2.} In every nonempty class of Theorem 1 the optimal pole parameters form a finite set of real algebraic numbers. A terminating algorithm lists all of them and decides uniqueness of the maximizing rational function. If there are several maximizers it can produce two distinct ones with real algebraic coefficients.
+
+For $p=n+1$ use the finite list of Section 1. Assume $2\le p\le n$. By strict improvement over polynomials each optimizer has a genuine pole. The variable $a$ in the moving-zero argument below will denote a site, distinct from the original pole parameter. We use the coordinate $q\in(0,1)$ at $R=B$. At this fixed radius $q$ determines the original pole parameter and conversely.
+
+\lead{Fixing the zero sites.} A pattern consists of the indices $I$ of the positive free atoms, the actual degree $d'$ of the tail polynomial and its set $Z_1$ of integer zeros on the tail. At a law with this pattern we can vary the $f=|I|$ atoms and every coefficient in
+\[
+ H=Q T,\quad Q(x)=\prod_{j\in Z_1}(x-j),\quad
+ \deg T<K,\qquad K=d'+1-|Z_1|\ge1 .
+\]
+All sufficiently small variations in this space preserve the signs. Indeed the degree and positive leading coefficient of $H$ are stable, the specified zeros are retained and only finitely many other signs require individual checks. This also holds as $q$ varies near its value. If the moment matrix on this space has full row rank we can increase $R$ at fixed $q$, using a right inverse to match the nearby target. In particular $f\le p$ by the atom Vandermonde.
+
+Set
+\[
+ U(x)=\prod_{a\in I}(x-a),\quad L=p+1-f,\quad
+ b_i(R)=\EE_{\pois(R)}[X^iU(X)]\quad(0\le i<L).
+\]
+Using moment rows $1,\ldots,x^{f-1}$ and $U,\ldots,x^{L-1}U$ as in Section 7, eliminate the atoms. The remaining system for $T=\sum_{j<K}t_jx^j$ is
+\begin{equation}
+ \sum_{j=0}^{K-1} m_{i+j}(q)t_j=b_i(R),\qquad
+ m_r(q)=\sum_{x\ge j_0}q^x\omega(x)Q(x)U(x)x^r,\qquad 0\le i<L .
+ \label{esc:reduced}
+\end{equation}
+The atom masses are recovered uniquely using the first $f$ rows. Crucially $b_0(B)>0$ since all factors of $U$ are positive on the tail, which has positive mass.
+
+\newpage
+\heading{A fixed pattern permits only finitely many parameters}
+Write $\delta=1-q$, $\alpha=u+\deg Q+f$ and use the normalization
+\[
+ \widetilde m_r=\delta^{\alpha+1+r}m_r,\quad
+ \widetilde t_j=\delta^{-\alpha-1-j}t_j,\quad
+ \widetilde b_i=\delta^i b_i(B).
+\]
+This preserves the system at $B$ after row and column scalings. As $q\to1$ its entries have limits
+\begin{equation}
+ \widetilde m_r\to \frac{1}{u!}\int_0^\infty x^{\alpha+r}e^{-x}\,\dd x,
+ \qquad \widetilde b\to b_0(B)(1,0,\ldots,0)^{\mathsf T}.
+ \label{esc:scaledrows}
+\end{equation}
+This follows by the monomial sums in Section 1 regardless of signs at bounded sites. The $m_r$ are rational functions of $q$.
+
+If $K\ge L$, the square minor on the first $L$ columns is generically invertible. Its normalized limit is a positive definite Gram matrix. A maximizer requires failure of full row rank, so only finitely many $q$ are possible. If $K<L$, append the target column and take rows $0,\ldots,K$. The determinant is generically nonzero, since in the limit expansion along the last column leaves a positive definite Gram matrix with the extra factor $x$ in the weight. Consistency requires its vanishing. Again there are only finitely many possibilities, all algebraic since $B$ is algebraic.
+
+There are countably many patterns. Thus the set of maximizing $q$ is countable. This first argument does not give finiteness since the integer zero sites are unbounded.
+
+\lead{Extreme laws.} At each optimal $q$ choose an extreme point of the compact convex set of maximizing laws there. Compactness follows from the first $n+1$ coordinates and the closed conditions at fixed $q$. On the space of variations of this law with its pattern retained, the moment map must be injective. A nonzero kernel vector would give a two-sided perturbation. Full row rank is impossible, as noted above. Hence
+\begin{equation}
+                 f+K\le p,\qquad K\le L-1 . \label{esc:extreme}
+\end{equation}
+We will use this bound for one extreme law at each pole. We do not assume that all laws there are extreme.
+
+\newpage
+\heading{How many zeros can escape?}
+Suppose there is a sequence of distinct optimal $q$. Take extreme laws as above. After passage to a subsequence their coordinates converge to a law at $0<q_0<1$ by Section 1. Take the same actual degree $d'$ and the same positive atom indices $I$ for each member of the sequence.
+
+The analysis of Sections 2--7 up to the shape alternative applies to this sequence. Indeed the exact moments hold, every fixed site is nonnegative and every unit interval beyond $n$ contains a point of nonnegativity. These weak inequalities suffice for the cone projection in Section 4 and nonnegativity of $B_0$. There is no need to invoke the mixing observation, since the parameters are distinct. In alternative (B), Section 7 constructs a genuine law at $B$ for \emph{every} $q$ on a one-sided neighborhood of $q_0$. This contradicts countability.
+
+In alternative (A), use the root count of Section 6. Beyond a fixed integer $J$ all large members of the sequence have at most three real roots counted with multiplicity. They are positive at $J$ and have positive leading sign, so there is at most one component of nonpositivity there. If it is a singleton it contains at most one integer. Otherwise its interior is strictly negative, since a further zero in the interior would cost at least two more roots. It follows that at most two integer zeros can occur there, and two must be consecutive.
+
+After a further subsequence, the tail zeros thus consist of a fixed set $Z_1$ and $r=1$ or $2$ additional sites tending to infinity. Indeed bounded sites can be fixed, and no escaping sites would give a single pattern. For $r=1$ write the extra site as $a$, and for $r=2$ as $a,a+1$. Now use $Q$ and $K$ of Section 9 for the \emph{fixed} zeros only, so the full pattern has $K-r$ tail coefficients. Thus $K-r\le L-1$ by \eqref{esc:extreme}. Also $K\ge L$, since for $K<L$ the augmented determinant for the fixed zeros alone already allows only finitely many $q$. We are left with
+\[
+        K=L,\quad r=1\ \text{or}\ 2,\qquad\text{or}\qquad
+        K=L+1,\quad r=2.
+\]
+
+\lead{A polynomial fact.} Suppose $D(q,a)$ is a polynomial in $a$ over $\mathbb C(q)$, nonzero and squarefree there. Apart from finitely many values of either coordinate, $D=\partial_qD=0$ has no solutions. Clear denominators and remove factors in $q$ alone. Any common irreducible factor of the resulting polynomial and its $q$-derivative must then depend only on $a$, by squarefreeness and characteristic zero. Remove these vertical or horizontal exceptions. Two coprime plane polynomials have only finitely many common zeros.
+\newpage
+\heading{10\quad Ruling out the remaining patterns}
+For $K=L$ the solution $T(q,x)$ of \eqref{esc:reduced} at $R=B$ is unique and rational in $q$ outside a finite exceptional set. In the scaling of \eqref{esc:scaledrows},
+\[
+       \delta^{-\alpha-1}T(q,y/\delta)\ \longrightarrow\ T_0(y).
+\]
+The limit is nonzero by the first row. By rows $1,\ldots,L-1$ it is orthogonal to all polynomials through degree $L-2$ for the weight $y^{\alpha+1}e^{-y}$ on $(0,\infty)$. Thus it has degree $L-1$ and $L-1$ distinct positive roots. This standard root fact follows by multiplying by the product over all sign-changing roots in that interval. If there were fewer than $L-1$, orthogonality would contradict the constant nonzero sign of the product off its zeros.
+
+Consequently near $q=1$ the roots of $T(q,x)$ are simple and their pairwise distances tend to infinity. For $L=1$ the solution is a nonzero constant. In particular $T(q,x)$ is squarefree over $\mathbb C(q)$, and $T(q,x),T(q,x+1)$ are relatively prime over that field. Two adjacent zeros would force a zero of a nonzero rational resultant, so this case cannot occur infinitely often.
+
+If there is just one escaping zero $a$, then
+\[
+                       T(q,a)=\partial_q T(q,a)=0 .
+\]
+Indeed if the derivative were nonzero, vary the target to $b(R)$ near $R=B$ in the same invertible system. The implicit function theorem gives $q(R)$ retaining the zero at this \emph{fixed} integer $a$. The atom masses are recovered continuously and all other signs persist as for a fixed pattern in Section 9. This permits an increase in radius. The polynomial fact on the preceding page now excludes an infinite sequence of distinct $q$ with $a\to\infty$.
+
+\heading{Two adjacent zeros and one extra coefficient}
+For $K=L+1$, $r=2$ we have $T(x)=(x-a)(x-a-1)S(x)$ with $\deg S\le L-2$. In particular $L\ge2$. Set $m=L-1$ and form the $L$ by $m$ matrix
+\[
+ A_{ij}=m_{i+j+2}-(2a+1)m_{i+j+1}+a(a+1)m_{i+j},
+           \qquad 0\le i<L,\quad 0\le j<m.
+\]
+The $m_j$ here are the rational functions in \eqref{esc:reduced}. At the chosen laws $A$ has full column rank by extremality and atom elimination.
+
+\newpage
+\heading{A squarefree determinant}
+Define $D(q,a)=\det[A\mid b(B)]$. Consistency gives $D=0$. Again $\partial_qD=0$ at each chosen law. Otherwise we could keep the two integers fixed and solve $\det[A\mid b(R)]=0$ for $q$ as $R$ increases. Full column rank then gives a continuous solution for the coefficients of $S$, keeping the exact zeros and all remaining signs.
+
+We prove that $D$ is squarefree as a polynomial in $a$ over $\mathbb C(q)$. Substitute $a=y/\delta$. Multiply row $i$ by $\delta^i$ and column $j$ of $A$ by $\delta^{\alpha+3+j}$. By \eqref{esc:scaledrows}, the scaled determinant converges coefficientwise, up to a nonzero constant factor, to
+\[
+ J_m(y)=\det\left[\int_0^\infty x^{i+j}(x-y)^2
+                       x^{\alpha+1}e^{-x}\,\dd x\right]_{0\le i,j<m}.
+\]
+Here expansion along the limiting last column removes row zero and supplies the extra power of $x$. The polynomial $J_m$ has the full degree $2m$ by positive definiteness of the leading Gram matrix. It has no real roots by positive definiteness for every real $y$.
+
+\lead{Why its complex roots are simple.} Write $p_j$ for the monic orthogonal polynomials for the weight $\rho(x)=x^{\alpha+1}e^{-x}$ on $(0,\infty)$. Up to a nonzero constant,
+\[
+                    J_m=p_m p'_{m+1}-p'_m p_{m+1}.
+\]
+For a direct determinant proof take as rows the $m$ functionals of integration against $x^i\rho(x)$, $0\le i<m$, followed by evaluation and differentiation at $y$. Use columns of degrees $0$ through $m+1$. In the basis $p_0,\ldots,p_{m+1}$, expand on the last two columns to obtain the Wronskian times a nonzero constant. In the monic basis $1,x,(x-y)^2,x(x-y)^2,\ldots,x^{m-1}(x-y)^2$, expand on the last two rows to obtain $J_m$ up to sign.
+
+The polynomials satisfy
+\[
+                  x p_j''+(\alpha+2-x)p_j'+j p_j=0 .
+\]
+Indeed the differential part is $\rho^{-1}(x\rho\,p_j')'$, symmetric on polynomials by integration by parts. It preserves degree bounds, so it maps $p_j$ to a multiple of itself by orthogonality. The leading term determines the multiplier.
+
+\newpage
+\heading{From finiteness to an exact list}
+At a root $y$ of the Wronskian, the differential equations give
+\[
+  y\big(p_m p'_{m+1}-p'_m p_{m+1}\big)'(y)=-p_m(y)p_{m+1}(y)\ne0.
+\]
+Indeed $y$ is nonreal whereas both orthogonal polynomials have only real roots. The limiting determinant therefore has full degree and simple roots. The same holds for the scaled determinant for all sufficiently small positive $\delta$, by continuity of the discriminant. This proves squarefreeness over $\mathbb C(q)$. The polynomial fact of Section 9 rules out the final case. The set of optimal poles is finite. \hfill$\square$
+
+\heading{11\quad Listing the poles and deciding uniqueness}
+Maintain a finite list of already found optimal $q$ at $R=B$. Starting with the empty list, decide whether another exists. In all tests below impose $0<q<1$ and exclude the listed values. For $N=n,n+1,\ldots$, test the inner conditions at $B$ from Section 1. If successful, sample an algebraic point, append its $q$ and start a new search. In parallel at each $N$ run the \emph{weak test} obtained from \eqref{esc:test} by replacing every strict positivity condition on the sites and on $W(y)$ by nonnegativity, retaining $0<q<1$. Failure means the list is complete.
+
+If a further pole exists it eventually passes an inner test. Otherwise suppose weak trials exist for unbounded $N$. By Section 1 the limit along a subsequence is a genuine optimizer with $0<q_0<1$. The argument at $q\to1$ needs only the weak unit condition. No constant subsequence of trial parameters is possible, since its limit would be an unlisted optimum. Take distinct parameters approaching $q_0$. The shape alternative applies again, and (B) would give an interval of optimal poles.
+
+In (A) there is at most one nonpositive component past a fixed integer $J\ge n$, with positive value at $J$ and eventual strict positivity. The trial must be strictly negative at some integer beyond $N$, or we have an unlisted optimum. Thus the component is an interval with strictly negative interior by the three-root count. Its length is at most one by the weak unit condition. Repeat the semialgebraic projection of Section 6 with the weak test at $J$ and the finite list of exclusions. Explicitly require that the only nonpositive component past $J$ be an interval $[a,b]$ with $b-a\le1$. The sequence just constructed meets this extra condition. An unbounded set of midpoints contains a half-integer. The interval then contains no integer in its interior, even if its length is exactly one. The endpoints may be integer zeros. This yields a genuine unlisted optimizer, a contradiction. Thus the tests terminate, and finiteness ensures that the whole enumeration stops.
+\newpage
+\heading{Testing a fiber at a fixed pole}
+For each listed $q$ we have an algebraic law $G_0=(\mathbf a_0,H_0)$ from an inner test. Determine its degree $d$ and all its zero sites $Z$ by a polynomial root bound. Another law at this same $q$ exists if and only if there is a nonzero signed vector $V=(\mathbf a,A)$ of degree at most $D$ with
+\[
+ \TT_q V=0,\qquad V(x)\ge0\quad(x\in Z),\qquad
+ \deg A\le d\ \text{or}\ \lc A>0 .
+\]
+The zero polynomial is included in the degree inequality. Necessity follows by subtracting $G_0$ from another law. For sufficiency take $G_0+\epsilon V$ for sufficiently small $\epsilon>0$. If $\deg A\le d$, the positive leading coefficient of $H_0$ controls the tail uniformly. If $\deg A>d$, then $A$ itself is positive beyond a fixed index. At the remaining finitely many sites the displayed signs suffice.
+
+This is a finite union of linear feasibility tests, by splitting on degrees, signs and a nonzero coordinate. Algebraic sampling gives a direction when one exists. Decrease a positive rational $\epsilon$ by successive halvings, testing each polynomial exactly by a root bound, until a second law is obtained. The correspondence with rational functions is injective at fixed radius. Distinct listed poles already give distinct functions. This proves Theorem 2. \hfill$\square$
+
+\heading{An example with a simple pole}
+As an illustration, at $s=1$, $p=2$ and $n\ge1$ the optimum is $R_*=n+\sqrt n$, uniquely attained by
+\[
+                  f(z)=\frac{(1+z/R_*)^n}{1-\sqrt n\, z/R_*}.
+\]
+Here the constant tail polynomial in \eqref{esc:tail} gives a geometric tail even when $n=1$. At $R=R_*$ the proposed law is $n+Y$, where $Y$ is geometric on $0,1,\ldots$ with mean $\sqrt n$ and variance $n+\sqrt n$. It matches both moments. For the reverse bound take $R\ge R_*$ and put $t=R-n+1$. The law has atoms up to $n-1$ and, with probability $\lambda$, a tail $n+Y$ where $Y$ is geometric of mean $r=\EE Y$. Then $t\le\lambda(1+r)\le1+r$. For $V=X-n+1$, all integers have $V(V-1)\ge0$, so
+\[
+       n-1+t^2=\EE[V(V-1)]\ge 2\lambda r(1+r)\ge 2t(t-1).
+\]
+Hence $(t-1)^2\le n$ with equality forcing $r=t-1$ and $\lambda=1$. This proves the assertion. The example uses no general quantifier elimination.
+\newpage
+\heading{12\quad The set of numerators at a listed pole}
+\lead{Theorem 3.} At each optimal pole one can compute the affine hull and dimension of the set of maximizing numerators. One can decide if this set is a polytope and, if it is, return all its vertices. If it is not, it has countably infinitely many extreme points, all algebraic and effectively enumerable.
+
+For $p=n+1$ there is just one numerator per pole. Otherwise work with the compact convex set $\mathcal F$ of laws at $(B,q)$, which maps linearly and injectively to the numerators. For $G\in\mathcal F$ write
+\[
+              C_G=\{\lambda(G'-G):G'\in\mathcal F,\ \lambda\ge0\}.
+\]
+The test of Section 11, now allowing the zero direction, describes this entire cone. It is convex and a finite union of sets given by linear equalities and weak or strict linear inequalities. For one algebraic witness $G$ we compute its span, and hence $\operatorname{aff}\mathcal F=G+\operatorname{span} C_G$. For example, successively sample directions outside the span of the ones already found until none remain.
+
+\lead{A dimension bound.} Let $d$ be the largest degree occurring in $\mathcal F$, and take $G_*$ of this degree positive at every site that is positive for any member. Such a law exists by mixing, since a law of degree $d$ has only finitely many zeros. Use its pattern from Section 9 with $z=|Z_1|$. The affine dimension of $\mathcal F$ equals the nullity of the matrix in \eqref{esc:reduced}. Indeed all differences are supported on this pattern and all kernel vectors lift uniquely to two-sided small perturbations at $G_*$.
+
+The nullity is at most $z$. If $K\ge L+z$, a nonzero left null vector, viewed as a polynomial $F$ of degree at most $L-1$, could be paired with the column polynomial $QF$. This gives the contradiction $\sum_{x\ge j_0}q^x\omega(x)U(x)Q(x)^2F(x)^2>0$ to the rank defect required at optimality. Thus $K<L+z$. If a right null polynomial vanishes at all $z$ sites it has the form $QT$ with $\deg T\le K-1-z<L$. Pairing with row $T$ gives the same positive-square contradiction unless $T=0$. Evaluation at the $z$ zeros is therefore injective on the kernel. In particular if $z=0$ there is a unique numerator, and if $z=1$ there is at most a segment.
+
+\newpage
+\heading{Two finite tests run side by side}
+First test for a law $G$ with $C_G$ not closed. Enumerate patterns of Section 9 by increasing site cutoff, and search for a law of each pattern by an inner test with that cutoff $N$. Specify the exact degree, zeros and positive sites through $N$, with $N$ beyond the specified zeros. Require $W(N)>0$ and the nonnegative forward differences there to ensure all later sites are positive. Revisit each pattern at every larger cutoff. Every realized pattern will be found, since each law eventually meets these conditions. Closedness of $C_G$ depends only on the pattern and is decidable by real quantifier elimination. A nonclosed cone rules out a polytope, for a polytope gives a cone generated by the finitely many vertex differences.
+
+For the other test, let $d$ be the highest coefficient index of the tail that is not identically zero on $\operatorname{aff}\mathcal F$. This is the largest degree realized in $\mathcal F$. Inside that affine hull take the initial coordinate box, the signs through $N$ and the inequality $[x^d]H\ge0$. This is a compact polytope since interpolation at the first $D+1$ tail sites controls the coefficients. Test every vertex for genuine feasibility by a root bound. If all pass, the outer polytope equals $\mathcal F$, giving the required list.
+
+\lead{Termination.} Suppose every $C_G$ is closed. Fix $G$ with zero set $Z$ and degree $d_0$. Within the direction space of the affine hull, $C_G$ is then given by the signs at $Z$ and, only if $d_0<d$, nonnegativity of the coefficient of degree $d$ of the direction. This follows from Section 11 directly when $d_0=d$. Otherwise add an arbitrarily small positive multiple of $G_*-G$ to the direction to make its top coefficient positive, then use closedness.
+
+This is a polyhedral cone. Locally at $G$, $\mathcal F$ agrees with $G+C_G$. Indeed scale finitely many generators into $\mathcal F-G$. Their convex hull with zero contains a neighborhood of zero relative to the cone. To see this, represent each direction using a linearly independent subset of the generators. The sum of the coefficients is bounded by a constant times its norm, since there are finitely many such subsets.
+
+If the outer tests never succeed, points outside $\mathcal F$ in the successive outer polytopes have a subsequence converging to some $G\in\mathcal F$. Their differences from $G$ eventually satisfy its finitely many cone conditions, contradicting local agreement. Thus one of the two tests stops.
+
+Finally each extreme law is uniquely determined by its pattern and the moment equations, by injectivity in Section 9. Conversely, an injective pattern with a feasible solution gives an extreme law. In a convex decomposition all summands must vanish at the specified zeros, and higher degrees cannot cancel since every leading sign is positive. Thus each summand solves the same injective system. These linear systems give an effective enumeration over countably many patterns, checking the actual zeros and signs by root bounds. A compact convex set in finite dimension with only finitely many extreme points is their convex hull. This proves Theorem 3. \hfill$\square$
+\newpage
+\heading{Reproducible finite checks}
+The three accompanying programs use only Python's standard library and exact integer or rational arithmetic. Run without optimization flags so that the assertions are active.
+\begin{itemize}
+\item \texttt{check\_rectangular.py} checks the weighted interpolation for unequal degrees, the rescaling of geometric moments and examples of the facet inequalities of Section 1. One example has zero expectation of $F$ and verifies the sign of the next term.
+\item \texttt{check\_escape.py} checks the factorial transform, the negative orientation, signed moment determinants and an instance of the triangular system of Section 7. The signed determinant can vanish at an interior parameter, illustrating why a uniform bounded inverse was not assumed.
+\item \texttt{check\_poles.py} checks instances of the determinant and Wronskian in Section 10, and the example of Section 11.
+\end{itemize}
+These calculations illustrate parts of the proofs. The limit arguments and the termination theorems are analytic. The programs do not implement the general quantifier elimination loop. The separate certificate in [3] implements a direct elimination for a specific optimum.
+
+\heading{References}
+{\small
+\begin{enumerate}[label={[\arabic*]},itemsep=5pt]
+\item L. Lóczi and D. I. Ketcheson, \href{https://arxiv.org/abs/1303.6651}{\emph{Rational functions with maximal radius of absolute monotonicity}}, LMS J. Comput. Math. \textbf{17} (2014), 159--205.
+\item Principia Math In Progress, \href{https://github.com/PrincipiaMathOrg/math-solutions/blob/a1b33719539381f690f2658716ce496d796bd7c9/site-backup/mathdb-325243/mathdb-325243-solution.tex}{\emph{Finite positivity forces binomial rigidity}}, MathDB 325243, Task 5.
+\item \href{https://github.com/osvo/math-solutions/blob/75867efdd4fc6723776b8bce35fe949207597477/mathdb/325243/Radii.pdf}{\emph{Exact certificates for repeated-pole radii}}, companion paper. Sections 2--6 give the degree-five calculation and Sections 7--15 treat the balanced case.
+\item R. Ait-Haddou, \href{https://arxiv.org/abs/2611.06941}{\emph{Maximal Absolute Monotonicity of Balanced Rational Functions with a Single Repeated Pole}}, preprint, 2026.
+\item J. Sunil, \href{https://hexagonmath.org/pdf/2612.01797v1}{\emph{Threshold factors of rational approximations to the exponential grow quadratically}}, preprint, 2026. See Theorems E and G and Appendix C.
+\end{enumerate}}
+\end{document}

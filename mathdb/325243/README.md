@@ -1,6 +1,6 @@
 # MathDB 325243
 
-These three notes address the four follow-up tasks in [the existing solution](https://github.com/PrincipiaMathOrg/math-solutions/blob/a1b33719539381f690f2658716ce496d796bd7c9/site-backup/mathdb-325243/mathdb-325243-solution.tex). They were developed with AI assistance. The proof of the finite counterexample at k = 155 is also formalized in Lean.
+These four notes address the four follow-up tasks in [the existing solution](https://github.com/PrincipiaMathOrg/math-solutions/blob/a1b33719539381f690f2658716ce496d796bd7c9/site-backup/mathdb-325243/mathdb-325243-solution.tex). They were developed with AI assistance. The proof of the finite counterexample at k = 155 is also formalized in Lean.
 
 ## Excess degree for powers of a quadratic
 
@@ -39,13 +39,33 @@ floating-point linear programming. The verifiers only consume the final
 integer data. The asymptotic theorem is a written proof. No Comparator
 contract or project configuration is changed.
 
-## Task 5 — Exact certificates for repeated-pole radii
+## Task 5 — Exact optimization at every degree and order
+
+[Exact.pdf](Exact.pdf) · [TeX](Exact.tex)
+
+For real rational functions P(z)/(1−az)ˢ of order p at the exponential, the numerator degree bound n and denominator degree s may differ. Sections 1–8 give a terminating algorithm for **every n ≥ 0, s ≥ 1 and p ≥ 2** in this single-pole class. The class is empty precisely when p > n+1. Otherwise its optimum is positive, attained and algebraic. For 2 ≤ p ≤ n it strictly exceeds the polynomial maximum.
+
+The lower problems require nonnegative forward differences sufficiently far along a Taylor tail. For the upper certificate we test strict positivity **at a fixed candidate radius**. The proof treats the loss of degree, zeros escaping to infinity and a possible loss of rank when the pole varies.
+
+Sections 9–11 prove that only finitely many optimal pole parameters occur. They give an algorithm to list them all and decide uniqueness of the maximizing function. The last possible pattern of moving integer zeros leads to a determinant involving consecutive Laguerre polynomials. Section 12 computes the dimension of the numerator set at each listed pole and decides whether it is a polytope.
+
+Run from this directory with Python 3.10 or newer, with assertions enabled.
+
+~~~text
+python -B check_rectangular.py
+python -B check_escape.py
+python -B check_poles.py
+~~~
+
+These are exact arithmetic checks of representative identities and boundary cases. The proofs use real quantifier elimination. The general optimization loop is not implemented in the checkers. No practical complexity bound, result for several distinct poles or nonlinear method guarantee is claimed.
+
+## Task 5 — The specific order-three optimum in degree five
 
 [Radii.pdf](Radii.pdf) · [TeX](Radii.tex)
 
 For order three and type (5,5) with a single repeated real pole, the unique maximizer has radius strictly between 9.16268878962 and 9.16268878963. Sections 2–5 specify the function and prove optimality. This improves the radius 9 construction in [Ait-Haddou](https://arxiv.org/abs/2611.06941). [Sunil](https://hexagonmath.org/pdf/2612.01797v1) gives asymptotic results and exact order-two optima. Their results are discussed in the note.
 
-Sections 6–15 give a general decision procedure for a prescribed positive algebraic radius. Exact optimization terminates for every order p ≤ 5 and every p ≥ s−2, in particular for all orders when s ≤ 8. Sections 13–15 use a unit-interval test, the moment geometry at polynomial maximizers and a second bound on the effective pole multiplicity. Finite termination for 6 ≤ p ≤ s−3 is left open. This is a termination theorem using real quantifier elimination. The programs below implement the much smaller direct certificate for degree five.
+Sections 6–15 give earlier termination results for the balanced class. The new Exact paper resolves the remaining orders and treats unequal degree bounds. The following programs implement the degree-five certificate directly.
 
 Run from this directory with Python 3.10 or newer, without the optimization flags that disable assertions.
 
