@@ -1,0 +1,1634 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=26mm,headheight=15pt,headsep=9mm,footskip=13mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=0.95]{sourcesanspro}
+\usepackage{microtype,enumitem,booktabs,fancyhdr,xcolor}
+\definecolor{navy}{HTML}{142E49}
+\definecolor{teal}{HTML}{006B68}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\small\color{teal}\project}
+\fancyhead[R]{\sffamily\small\color{navy}Research note\enspace / \enspace December 2026}
+\fancyfoot[L]{\sffamily\small\color{navy}\shortname}
+\fancyfoot[R]{\sffamily\bfseries\small\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlist{leftmargin=*,itemsep=4pt,topsep=3pt,parsep=0pt}
+\newcommand{\heading}[1]{\par\addvspace{8pt}{\color{navy}\sffamily\bfseries\Large #1\par}\nopagebreak}
+\newcommand{\topline}[1]{{\color{navy}\sffamily\bfseries\fontsize{23}{25}\selectfont #1\par}\vspace{3pt}}
+\newcommand{\lead}[1]{\textcolor{teal}{\sffamily\bfseries #1}\enspace}
+\newcommand{\source}[2]{\href{#1}{#2}}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\fr}[1]{\{#1\}}
+\newcommand{\cl}[1]{\lceil #1\rceil}
+\newcommand{\ds}{\displaystyle}
+\allowdisplaybreaks[1]
+\raggedbottom
+\usepackage{tikz}
+\newcommand{\project}{FLOOR DIFFERENCES\enspace / \enspace MATHDB 371228}
+\newcommand{\shortname}{Shrinking targets for runs and jumps}
+\hypersetup{pdftitle={Shrinking targets for square-root runs and quadratic-residue jumps},pdfsubject={Joint densities, uniform tails and approximation in arithmetic progressions}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\sq}{\operatorname{sq}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\primed}{\mathop{\sum}\nolimits^{\prime}}
+\newcommand{\Rel}{\operatorname{Re}}
+\newcommand{\flaw}{\mathcal F}
+\newcommand{\cut}{\mathcal U}
+\newcommand{\fij}{\mathcal C}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\wt}{\widetilde}
+\linespread{1.16}
+\setlength{\parskip}{7pt plus 1pt minus 1pt}
+\begin{document}
+\pdfbookmark[1]{Shrinking targets}{fluc.1}
+\topline{Shrinking targets for square-root runs\\and quadratic-residue jumps}
+For an odd integer $n$, form the list
+\[
+ d_n(j)=\fl{\sqrt{2jn}}-\fl{\sqrt{(2j-1)n}},
+                \qquad 1\le j\le(n-1)/2 .
+\]
+Count its zeros, their maximal runs and how often each of the first $R$ lengths occurs. Subtract the leading terms and divide by $\sqrt n$. Can we prescribe all the resulting errors at once?
+
+\lead{Yes, even at primes.} Fix $R$ and any admissible progression. Every sufficiently large interval $X<n\le2X$ contains at least $X^{1-o(1)}$ primes approximating any given vector of errors to within
+\[
+                        C\,\frac{\log\log X}{\log X}.
+\]
+The target can vary with $X$. A ball of radius $c\log\log\log X$ is available for vectors, and an interval of radius $c\log\log X$ for any one normalized linear combination. The constants work simultaneously for all directions.
+
+\lead{A second statistic.} When $n\equiv3\bmod4$, we can prescribe one more error, in Garcia's count of carries of quadratic residues. The same conclusions hold for odd integers and for squarefree integers. More general prime-power restrictions are allowed.
+
+All these vectors have limiting distributions with smooth, everywhere positive densities. We prove double exponential bounds on the density of every one-dimensional projection in both tails. The proof uses a local central limit theorem inside congruence classes and two different families of classes with large means.
+
+The bounds on counts concern each target separately. The displayed radius is sufficient. We do not have a matching obstruction to smaller radii.
+\newpage
+\pdfbookmark[1]{1. Statistics and samples}{fluc.2}
+\heading{1. The statistics and the samples}
+Write $Z(n)$ for the number of zeros, $B(n)$ for the number of maximal runs of zeros and $B_k(n)$ for the number of such runs of length exactly $k$. Fix $R\ge1$. Start with the vector
+\begin{equation}\label{fl:vector}
+ \frac1{\sqrt n}\left(Z(n)-\frac n8,\ B(n)-\frac n{16},\
+     \left(B_k(n)-\frac n{4k(k+1)(k+2)}\right)_{1\le k\le R}\right).
+\end{equation}
+In the mixed problem require $n=4m-1$ with $m\ge4$, let $r_n$ denote the least nonnegative residue modulo $n$, and append
+\begin{equation}\label{fl:garcia}
+ \frac{J_m-3m/8}{\sqrt n},\quad
+ J_m=\#\{2\le j\le m+2:r_n((j-1)^2)+r_n(j+1-3m)\ge n\}.
+\end{equation}
+Call the resulting vector $W(n)$ and its dimension $s$. All norms on real vectors are Euclidean. Throughout, the number of coordinates is fixed.
+
+\lead{Sampling.} Use the integers $X<n\le2X$ subject to oddness, the extra condition in the mixed problem and one of the following rules.
+\begin{itemize}
+ \item Take all such $n$.
+ \item For each odd prime $p$ fix $e_p\in\{2,3,\ldots,\infty\}$. Exclude $p^{e_p}\mid n$ when $e_p$ is finite. In particular $e_p=2$ for all $p$ gives the squarefree sample.
+ \item Take primes $n$.
+\end{itemize}
+One may also impose any fixed admissible arithmetic progression. This means that the congruences are consistent and locally allowed. In the second rule they must force no forbidden prime power. For primes the combined residue class must be coprime to its modulus. When there are two possible classes modulo four, this description applies to each compatible refinement.
+
+Each allowed integer in the interval gets equal weight. Constants below may depend on the fixed data, including the progression. We use natural logarithms and consider iterated logarithms only for sufficiently large arguments.
+\newpage
+\pdfbookmark[1]{Theorem 1. Pointwise densities and tails}{fluc.3}
+\heading{The limiting distribution}
+\lead{Theorem 1.} In every sample on p.~2, $W(n)$ converges in distribution and in all mixed moments to a random vector $W$. Sampling up to $X$ gives the same limit. Its density $f$ on $\RR^s$ is a Schwartz function and
+\[
+                              f(z)>0 \qquad (z\in\RR^s).
+\]
+Thus every nonempty open box has strictly positive limiting frequency. No independence between coordinates is assumed.
+
+For every unit vector $u$, let $f_u$ be the continuous density of $u\cdot W$. There exist $C>c>0$ and $t_0>0$, independent of $u$, such that for $t\ge t_0$ each of
+\begin{equation}\label{fl:project}
+             f_u(t),\qquad \PP(u\cdot W>t)
+\end{equation}
+lies between $\exp(-\exp(Ct))$ and $\exp(-\exp(ct))$. The opposite tail is included by the choice of $u$. In the full space our bounds for large $|z|$ are
+\begin{equation}\label{fl:joint}
+    \exp(-\exp(\exp(C|z|)))\le f(z)\le \exp(-\exp(c|z|)).
+\end{equation}
+The number of exponentials in the two bounds in \eqref{fl:joint} differs. Even uniform bounds for every marginal would not by themselves close this gap.
+
+\lead{Example.} In the mixed problem with $R=1$, divide all errors by $\sqrt n$. We may require a large positive error in the number of zeros, a negative error in the number of runs, a positive error in the number of isolated zeros and a negative error in $J_m$, within any prescribed open intervals of those signs. This assertion applies on the primes $n\equiv7\bmod8$, for instance.
+
+The smoothness assertion means that the density and every derivative decay faster than any inverse power. Positivity at \emph{each} point is a separate conclusion. A smooth density with full support can vanish on a nonempty closed set with empty interior.
+\newpage
+\pdfbookmark[1]{Theorem 2. Uniform approximation}{fluc.4}
+\heading{Moving targets in a finite interval}
+\lead{Theorem 2.} In any sample on p.~2 there are $c,C>0$ for which the following hold for all sufficiently large $X$, with
+\[
+                       \Delta_X=C\,\frac{\log\log X}{\log X}.
+\]
+\begin{enumerate}[label=(\roman*),leftmargin=2.1em]
+ \item For every $z\in\RR^s$ with $|z|\le c\log\log\log X$,
+ \[
+     \#\{n\text{ in the sample}: |W(n)-z|\le\Delta_X\}
+                                                     \ \ge X^{1-o(1)} .
+ \]
+ \item For every unit $u\in\RR^s$ and every $|t|\le c\log\log X$,
+ \[
+     \#\{n\text{ in the sample}: |u\cdot W(n)-t|\le\Delta_X\}
+                                                     \ \ge X^{1-o(1)} .
+ \]
+\end{enumerate}
+The $o(1)$ is uniform in the indicated targets and directions. Equivalently, for each $\eta>0$, the individual counts are at least $X^{1-\eta}$ beyond a common threshold. Different targets may use different congruence classes.
+
+Taking $t$ at either endpoint gives fluctuations of both signs of order at least $\sqrt n\log\log n$ in any unit linear combination of the unnormalized errors. The pointwise upper bound we obtain is $O(\sqrt n\log n)$.
+
+\lead{Context.} The block problem comes from Chamberland and Dilcher [7] and the follow-up questions in [8]. The single-length means are studied in [1]. The extra statistic \eqref{fl:garcia} extends Garcia's prime-modulus question [2] to all $n\equiv3\bmod4$, as in [3]. That manuscript gives a smooth law of full support and signed extremes for the last coordinate alone in three samples.
+
+Here we need uniform variation in every linear combination, including those in which two different quadratic phases interact. We also need accuracy tending to zero in a single large congruence class, while retaining enough primes in it.
+\newpage
+\pdfbookmark[1]{Overview of the proof}{fluc.5}
+\heading{How the two scales arise}
+The arithmetic errors can be approximated by a series of periodic vectors indexed by $h\ge1$. The $h$th vector depends only on $n\bmod 4h$ and has norm $O(1/h)$. Fixing the residues at small primes, with sufficiently many digits, fixes the terms indexed by divisors of a large integer $L$.
+
+\lead{Small steps.} When a new prime $p$ enters $L$, the new terms of first degree in $p$ have indices $pm$ for \emph{all} old divisors $m$. A bounded quadratic test isolates a contribution of size $1/p$ even after summing over this entire set. In each unit direction there is a choice of residue giving at least $c/p$ and another giving at most $-c/p$. Each step has length $O((\log p)/p)$.
+
+The sum of the guaranteed advances through $Y$ has order $\log\log Y$. This lets us approach every point in a ball of that radius. A small random fluctuation remains beyond $Y$. We prove a uniform Gaussian approximation to its density after centering and rescaling.
+
+\lead{Long excursions.} The divisor sum itself can reach order $\log Y$. To do so we prescribe the same negative square or twice a negative square at almost all primes. We can force a large excursion in any one direction. A first crossing followed by small steps then reaches any intermediate projected value with high accuracy.
+
+\lead{Returning to integers.} With $Y$ a little smaller than $\log X$, the resulting modulus is $X^{o(1)}$. A Fourier approximation allows us to count hits in a region much smaller than the scale of the remaining fluctuation. Its terms involve many moduli but only characters of controlled conductor. A possible exceptional character in the prime number theorem requires care. If changing one residue would displace our center too far, we make the change early enough to correct that displacement by further steps.
+
+We give the analytic argument in detail. The accompanying finite checks concern the arithmetic identities. They play no role in passing to unbounded moduli or in the assertions of uniform convergence.
+\newpage
+\pdfbookmark[1]{2. Periodic vectors}{fluc.6}
+\heading{2. Periodic vectors}
+For $1\le k\le R+2$ set
+\[
+ S_k(n)=\sum_{1\le a<n/(2k)}(-1)^{\cl{a^2/n}},\qquad
+ E_k(n)=\sum_{\substack{1\le j\le n\\2\mid j}}
+    \left(\fl{\sqrt{nj}}-\fl{\sqrt{n(j-1)}}-k\right)_+ ,
+\]
+where $x_+=\max(0,x)$. The elementary identities of [1, pp.~4--5] give
+\begin{equation}\label{fl:ek}
+ \begin{aligned}
+  E_k&=\frac n{8k}+\frac12S_k(n)+O_k(1),\\
+  Z&=E_1,\qquad B=E_1-E_2,\qquad
+          B_k=E_k-2E_{k+1}+E_{k+2}.
+ \end{aligned}
+\end{equation}
+For clarity, the level $j$ of $a\mapsto\cl{a^2/n}$ occurs $D_j=\fl{\sqrt{nj}}-\fl{\sqrt{n(j-1)}}$ times. Reflection $a\mapsto n-a$ pairs its flat edges with jumps across missing levels of the same parity. Missing even levels are precisely the zeros. Two such levels two apart must arise from adjacent jumps, since after a jump by two all subsequent real steps exceed one. Hence every even level with $D_j\ge2$ contributes one maximal run of length $D_j-1$, giving the second line.
+
+The real step of $\sqrt{nj}$ is at least $k$ through
+$J=\fl{(n+k^2)^2/(4nk^2)}$ for $n\ge k^2$. Count the points $1\le a\le\fl{\sqrt{nJ}}$ with even level, subtract $k\fl{J/2}$, and use $J=n/(4k^2)+O_k(1)$ to obtain the first line.
+
+Let $H(n)$ have coordinates $S_k(n)/\sqrt n$ and, if present, \eqref{fl:garcia}. Thus $W(n)=D H(n)+O(n^{-1/2})$ for a fixed invertible matrix $D$. Its run rows are half the corresponding differences in \eqref{fl:ek}, triangular with nonzero diagonal. The optional last row simply retains the last coordinate.
+\newpage
+\pdfbookmark[1]{Lemma 3. Approximation and size}{fluc.7}
+\heading{Two kinds of quadratic sum}
+Write $e(x)=\exp(2\pi\ii x)$, $e_d(x)=e(x/d)$. A prime on a sum gives half weight to either included endpoint. Set $\sgn(0)=0$. For odd $h$ put
+\begin{equation}\label{fl:u}
+ U_{h,k}(n)=-\frac4{\pi h^{3/2}}
+ \Im\left(e(1/8)\primed_{0\le j<h/(2k)}
+                     e\left(-\frac{n j^2}{2h}\right)\right).
+\end{equation}
+For even $h$ set $U_{h,k}=0$. For every $h\ge1$ put
+\begin{equation}\label{fl:t}
+ T_h(n)=-\frac1{\pi\sqrt2\,h^{3/2}}
+ \Im\left(e(1/8)\primed_{0\le j\le h}\sgn(h-2j)
+                     e\left(-\frac{n j^2}{4h}\right)\right).
+\end{equation}
+Let $\Phi_h$ collect the $R+2$ cut terms \eqref{fl:u} followed by \eqref{fl:t} in the mixed case. For $M\ge1$ put $F_M=\sum_{h\le M}\Phi_h$. For fixed odd $b\bmod 4$, each $\Phi_h(b+4z)$ is periodic of period dividing $h$ in $z$.
+
+\lead{Lemma 3.} For $X<n\le2X$ and $M\ge2$,
+\begin{equation}\label{fl:approx}
+ H(n)=F_M(n)+O_\eta\left(\frac{X^{1/2+\eta}}M+
+                           \frac{\log^2(2M)}{\sqrt X}\right).
+\end{equation}
+For all odd $n$,
+\begin{equation}\label{fl:sup}
+                  |\Phi_h(n)|\ll\frac1{h\sqrt{(n,h)}} .
+\end{equation}
+In particular $|W(n)|\ll\log(2n)$ by taking $M=n$.
+
+The two approximations in \eqref{fl:approx} are [1, Lemma 3] and [3, pp.~7--8], with $q=n$ and index $(n+1)/4$ in the latter. We recall the estimates and give the uniform improvement \eqref{fl:sup} for the cut terms.
+\newpage
+\pdfbookmark[1]{Quadratic estimates}{fluc.8}
+\heading{Transformation and cancellation}
+We use two forms of quadratic summation [3, Lemmas 2 and 3]. If $f(x)=\alpha x^2/2+\beta x$, $\alpha>0$, with endpoint derivatives $A=f'(u),B=f'(v)$ each integral or at distance at least $\lambda>0$ from the integers, then
+\begin{equation}\label{fl:poisson}
+ \primed_{u\le j\le v}e(f(j))
+ =\frac{e(1/8)}{\sqrt\alpha}
+   \primed_{A\le a\le B}e\left(-\frac{(a-\beta)^2}{2\alpha}\right)
+       +O_\lambda(\log(2+B-A)).
+\end{equation}
+If $\alpha$ has reduced denominator $d$ and $\beta$ is arbitrary real, on at most $d$ consecutive integers
+\begin{equation}\label{fl:incomp}
+                    \left|\sum_j e(\alpha j^2/2+\beta j)\right|\ll\sqrt d .
+\end{equation}
+For \eqref{fl:poisson}, symmetric Poisson summation and completion of the square give the Gaussian integrals, including halves at the endpoints. The omitted tails cost reciprocal distances to the derivative endpoints. In the far range pair opposite frequencies after integration by parts. Without separation add $O(1/\sqrt\alpha)$ for the closest frequencies, using the bounded Fresnel primitive.
+
+For \eqref{fl:incomp}, adjust $\beta$ using $j^2\equiv j\bmod2$ and conjugate to make $\alpha=a/d$ with $1\le a\le d/2$ when $d>1$. Divide the transformed bound by $\sqrt d$. The main term is bounded by the corresponding normalized supremum at denominator $a$ and the error costs $O(1/\sqrt a+\log(2a)/\sqrt d)$. A possible extra endpoint costs $O(1/\sqrt a)$. The errors sum along the halving chain, proving the stated uniformity.
+
+In \eqref{fl:u} put $g=(h,n)$. Shifting $j$ by $h/g$ negates the phase since both $n/g$ and $h/g$ are odd. Remove whole periods and apply \eqref{fl:incomp} at denominator $h/g$ to the remainder. In \eqref{fl:t} remove equal numbers of whole periods from the two halves, whose lengths differ by at most one. The period $4h/g$ is twice the quadratic denominator. These bounds prove \eqref{fl:sup}.
+\newpage
+\pdfbookmark[1]{Endpoints and truncation}{fluc.9}
+\heading{Endpoints and the uniform approximation}
+For odd $n=d b^2$ with $d$ squarefree, the terms with $a^2/n$ integral in $S_k$ have $a=dbj$ and signs $(-1)^j$. Replacing them by zero costs at most one. The resulting sign function is $-\sgn(\sin(\pi a^2/n))$. Its Fourier series uses the sines $\sin(\pi h a^2/n)$ with coefficients $-4/(\pi h)$ for positive odd $h$. In \eqref{fl:poisson} the derivative runs from $0$ to $h/(2k)$, giving exactly \eqref{fl:u} after normalization, up to the bounded change at zero.
+
+For the extra variable use the identity [3, Lemma 1]
+\[
+ J_m-\frac{3m}8=\sum_{0<j<n/2}
+       \sgn(\cos(2\pi j/n))\,\psi(j^2/n)+O(1),
+\]
+where $\psi(x)=\fr{x}-1/2$ off the integers and zero on them. The Fourier coefficients of $\sin(2\pi h x)$ are $-1/(\pi h)$ here. Apply \eqref{fl:poisson} to the two quarter intervals. The derivative endpoints are $0,h/2,h$ and the opposite halves cancel at an integral midpoint. This gives \eqref{fl:t}. The total transformation error in either calculation is $O(X^{-1/2}\log^2(2M))$.
+
+For both truncated sine series the error is zero at integers and otherwise $O(1/(M\|x\|))$ by summation by parts, with $\|x\|$ distance to the nearest integer. Put $\sq(b)=\max\{j:j^2\mid b\}$. For every modulus $b$,
+\begin{equation}\label{fl:roots}
+ \#\{a\bmod b:a^2\equiv r\bmod b\}\ll_\eta b^\eta\sq((b,r)).
+\end{equation}
+At each prime power there are at most four unit roots. Removing a square factor, or counting roots of zero, gives the stated square part. Multiply and use the divisor bound. Since $\sum_{1\le r\le n/2}\sqrt{(r,n)}/r\le(1+\log n)\sum_{d\mid n}d^{-1/2}$, summing the errors gives the first term in \eqref{fl:approx} after adjusting $\eta$.\hfill$\square$
+\newpage
+\pdfbookmark[1]{3. Rational frequencies and moments}{fluc.10}
+\heading{3. Rational frequencies and moments}
+Fix $n\equiv b\bmod4$, where $b=1$ or $3$, and put $z=(n-b)/4$. In the mixed problem $b=3$. Before imposing any further progression, choose compatible random residues of $n$ independently at each prime. At $2$ take $z$ uniform. At each odd prime $p$ take uniform residues of $n$ modulo all powers, either unchanged, conditioned on $p^{e_p}\nmid n$ for the exclusion rule, or conditioned on $p\nmid n$ for the prime rule. At an exponent $\infty$ there is no conditioning.
+
+At a reduced frequency $a/d$ these measures satisfy
+\begin{equation}\label{fl:character}
+                         |\EE e(az/d)|\le1/\varphi(d).
+\end{equation}
+In fact for a primitive local frequency of denominator $p^j$ the absolute expectation is zero in the unrestricted case. When multiples of $p^\nu$ are excluded, it is $1/(p^\nu-1)$ for $1\le j\le\nu$ and zero for $j>\nu$. Subtract the forbidden multiples from a complete sum. At odd primes the affine change of variable is invertible, and at two $z$ remains uniform. Multiply the bounds.
+
+\lead{Lemma 4.} For any subset $\cA\subset[K,2K)$ of positive integers, every fixed $1\le r<\infty$ and every $\eta>0$,
+\begin{equation}\label{fl:block}
+                  \left\|\sum_{h\in\cA}\Phi_h\right\|_r
+                                      \ll_{r,\eta} K^{-1/2+\eta}.
+\end{equation}
+Consequently $F_M$ tends to a vector $F$ in all finite $L^r$, with this same bound for the tail starting at $K$. The assertion persists on conditioning on any fixed event of positive probability, with a constant depending on that event.
+
+We use the same counting principle as [3, Lemma 4]. The numerator in the frequency for a cut has an extra factor two, which is invertible at its odd denominator. The next page includes the argument because we will apply it again with a different grouping of the terms.
+\newpage
+\pdfbookmark[1]{Denominator estimate}{fluc.11}
+\heading{A denominator estimate for arbitrary blocks}
+Consider one coordinate and collect like frequencies $a/d$ in $z$, taken modulo one and reduced, with zero represented by $0/1$. Its block coefficients satisfy
+\begin{equation}\label{fl:coef}
+                     d\le2K,\qquad
+              |b_{a/d}|\ll_\eta K^{-1/2+\eta}/d .
+\end{equation}
+Indeed each frequency arises from $\pm c j^2/h$, with $c=2$ for cuts or $c=1$ otherwise. We need $h=dv$, and $\pm c j^2\equiv av\bmod h$. By \eqref{fl:roots} at most $O_\eta(K^\eta\sq(v))$ indices contribute, including both endpoint conventions. Multiply by $O(K^{-3/2})$ and sum over $v\le2K/d$, using
+\[
+             \sum_{v\le V}\sq(v)
+                 \le\sum_{j\le\sqrt V}j\fl{V/j^2}\ll V\log(2V).
+\]
+Absorb the logarithm by decreasing the auxiliary exponent.
+
+Take an even moment $r$. For fixed denominators $d_1,\ldots,d_r$ set $l=\lcm(d_1,\ldots,d_r)$. Extend the sum of absolute character averages to all numerators modulo their denominators. The addition map onto the grid of denominator $l$ is surjective and every point has $\prod d_j/l$ preimages. For each $D\mid l$ there are $\varphi(D)$ points of reduced denominator $D$. Thus \eqref{fl:character} bounds the sum by $\tau(l)\prod d_j/l$, where $\tau$ counts divisors.
+
+The product of denominators cancels against \eqref{fl:coef}. For each $l$ every $d_j$ divides $l$, so the moment is at most
+\[
+ C_{r,\alpha} K^{-r/2+r\alpha}
+     \sum_{l\le(2K)^r}\frac{\tau(l)^{r+1}}l
+                                   \ll_{r,\eta} K^{-r/2+r\eta}
+\]
+for $0<\alpha<\eta$, by the elementary divisor bound. Monotonicity of the norms gives the remaining exponents. Sum over dyadic blocks to obtain convergence and the tail bound.\hfill$\square$
+\newpage
+\pdfbookmark[1]{Transfer to finite integers}{fluc.12}
+\heading{Finite samples and the infinite series}
+For integers $X<n\le2X$ in the class $b\bmod4$ write $\EE_X^0$ for uniform averaging before the other restrictions. For a block $P_K$ as in Lemma 4,
+\begin{equation}\label{fl:sieve}
+       \EE_X^0|P_K|^2\ll_\eta K^{-1+\eta}
+                         \left(1+\frac{K^2\log(2K)}X\right).
+\end{equation}
+By \eqref{fl:coef} the sum of squares of the coefficients is $O_\eta(K^{-1+\eta})$. Distinct reduced fractions are separated on the circle by at least $1/(4K^2)$. For a nonzero frequency difference $\theta$ the empirical average is $O(1/(X\|\theta\|))$. Ordering by distance, the off-diagonal absolute row sums are $O(K^2\log(2K)/X)$. Apply $2|uv|\le |u|^2+|v|^2$.
+
+Set $M=\fl{X^{2/3}}$. Use \eqref{fl:approx} and sum the square roots of \eqref{fl:sieve} over blocks between $K$ and $M$. For $2\le K\le M$ this gives
+\begin{equation}\label{fl:empirical}
+         \EE_X^0|H(n)-F_K(n)|^2
+            \ll_\eta K^{-1+\eta}+X^{-1/3+\eta}.
+\end{equation}
+The difference is $O(\log X)$ pointwise.
+
+For unrestricted integers every fixed set of congruences has the limiting frequency of the residue model. The same holds for the power exclusions. First impose them at primes up to a fixed $P$. Those at larger primes remove at most
+\[
+                     O\left(\sum_{p>P}p^{-2}+X^{-1/2}\right)
+\]
+of the original sample, by counting multiples of $p^2$ for $p\le\sqrt{2X}$. The product of local survival probabilities is positive, also after any admissible fixed progression. Thus \eqref{fl:empirical} applies at bounded cost. For a fixed even moment $r\ge2$, use $|P_K|\ll1$ on each dyadic block to sum its empirical $L^r$ norms from fixed $K$ to $M$.
+\newpage
+\pdfbookmark[1]{Prime sampling and convergence}{fluc.13}
+\heading{Taking limits over primes}
+In the two integer cases the preceding argument gives a limiting upper bound $O_{r,\eta}(K^{-1/r+\eta})$ for the empirical $r$-norm of $H-F_K$. Indeed the terms from $K'\!/X$ in \eqref{fl:sieve} sum after taking $r$th roots to $O_{r,\eta}(X^{-1/(3r)+\eta})$ for $K'\le M$.
+
+For primes the second moment costs a factor $O(\log X)$ by the prime number theorem in a fixed progression. In \eqref{fl:empirical} take $K'= \fl{(\log X)^B}$ for $B$ sufficiently large in terms of $r$. Multiplication by $O((\log X)^{r-2})$ shows the empirical $r$-norm of $H-F_{K'}$ tends to zero.
+
+For the remaining difference $F_{K'}-F_K$, expand the even moment in each coordinate. Its rational frequencies in $z$ have denominators at most $(K')^r$, and the sum of absolute coefficient bounds is $O_r((K')^{r/2})$ by \eqref{fl:u}--\eqref{fl:t}. By Siegel--Walfisz [4, Theorem 11.5], each frequency average differs from its prime model counterpart by $O_{A,B,r}((\log X)^{-A})$ for arbitrary fixed $A$. Indeed count the reduced classes modulo four times the denominator times the fixed progression modulus. Increase the saving to cover all classes and the normalization. The total discrepancy is $o(1)$ on taking $A>Br/2+1$.
+
+Lemma 4 now gives a vanishing error as $K\to\infty$. For each fixed $K$ the periodic vector $F_K$ has the predicted limiting distribution. Approximation in mean gives weak convergence by bounded Lipschitz tests. The higher moment bounds give uniform integrability for every fixed monomial. This proves the convergence in Theorem 1 with $W=DF$.
+
+If both odd classes modulo four are allowed, take the mixture with their limiting proportions. Dyadic summation gives the same limit up to $X$, since the sample moments on large dyadic intervals are bounded and the relative sample sizes are given by the positive density or the prime number theorem.
+\newpage
+\pdfbookmark[1]{4. Conditioning on prime powers}{fluc.14}
+\heading{4. Conditioning on many prime powers}
+For $Y\ge3$ define
+\begin{equation}\label{fl:L}
+ f_p=\fl{6\log Y/\log p},\qquad L=L(Y)=\prod_{p\le Y}p^{f_p},
+ \qquad Q=4L .
+\end{equation}
+Thus $\log Q\asymp Y$ by the prime number theorem, $p^{f_p}>Y^5$ for $p\le Y$, and $\sum_{v\mid L}1/v\ll\log Y$ by Mertens' theorem [6]. A cylinder $\fij$ is a class $n=n_0\bmod Q$ of positive probability. Call $p\le Y$ old and $p>Y$ new. Assume for now
+\begin{equation}\label{fl:gcd}
+                              (n_0,L)\le g_0
+\end{equation}
+with $g_0$ fixed. Take $Y$ sufficiently large in terms of $g_0$ and the fixed progression, if any.
+
+In $n=n_0+4Lz$ the variable $z$ has uniform higher digits at every old prime. Indeed $p^{f_p}>g_0$ fixes the entire valuation at an old prime, so no further power exclusion is pending. At a new prime the variable $z$ is an invertible affine transform of $n$. Consequently \eqref{fl:character} holds conditionally in $z$.
+
+Write each height uniquely as
+\[
+             h=vt,\quad v=(h,L),\quad v\mid L,\quad(t,L/v)=1 .
+\]
+The part $t=1$ is fixed and is denoted by $D_Y=\sum_{v\mid L}\Phi_v(n_0)$. This vector should be distinguished from the linear map $D$ on p.~6.
+
+\lead{Lemma 5.} For any subset of pairs $(v,t)$ as above with $K\le t<2K$, $t>1$, the conditional $L^r$ norm of the sum of $\Phi_{vt}$ is at most
+\begin{equation}\label{fl:cond}
+                     C_{r,\eta,g_0}(\log Y)K^{-1/2+\eta}.
+\end{equation}
+If every $t$ has an old prime factor, this bound can be multiplied by $Y^{-5/2}$. Here $1\le r<\infty$ and $\eta>0$ are fixed.
+\newpage
+\pdfbookmark[1]{Proof of the conditional estimate}{fluc.15}
+\heading{The frequency left after conditioning}
+In \eqref{fl:u} or \eqref{fl:t} fix $j=k\bmod t$. The frequency in $z$ becomes
+\[
+         \pm c(L/v)k^2/t,\qquad
+         c=2\ \text{for a cut},\quad c=1\ \text{for a jump}.
+\]
+In either case the multiplier of $k^2$ is a unit modulo $t$. In the cut case $vt$ is odd. For $j=k+tl$ the remaining phase, up to conjugation, is
+\[
+                 e\left(-\frac{n_0(k+tl)^2}{a vt}\right),
+              \qquad a=2\ \text{or}\ 4
+\]
+respectively. Its quadratic parameter in $l$ has reduced denominator $d'=v/(n_0t,v)$ or $2v/(n_0t,2v)$. Split each interval of $O(v)$ terms into pieces of length at most $d'$. By \eqref{fl:incomp} the sum for this $k$ is
+\[
+               O\big((1+v/d')\sqrt{d'}\big)
+                              = O_{g_0}\big(\sqrt{v(t,v)}\big).
+\]
+For a frequency of reduced denominator $d$ we need $d\mid t$ and at most $O_\alpha(t^\alpha\sq(t/d))$ classes $k$ by \eqref{fl:roots}. Set
+\[
+             B(t)=\prod_{\substack{p\mid t\\p\le Y}}p^{f_p}.
+\]
+Then $B(t)\mid v$ and $(t,v)\le B(t)$. At a fixed $t$ the sum of absolute coefficient bounds over $v$ is at most a constant times
+\[
+ t^{-3/2+\alpha}\sq(t/d)\sqrt{B(t)}
+           \sum_{\substack{v\mid L\\ B(t)\mid v}}v^{-1}
+      \ll \frac{t^{-3/2+\alpha}\sq(t/d)\log Y}{\sqrt{B(t)}} .
+\]
+Sum over $t$ as on p.~11. The coefficient bound \eqref{fl:coef} gains a factor $O_{g_0}(\log Y)$, and also $Y^{-5/2}$ if an old prime always divides $t$. The same moment argument proves Lemma 5. The absolute coefficient bounds allow arbitrary subsets of pairs.\hfill$\square$
+\newpage
+\pdfbookmark[1]{One new prime and the remainder}{fluc.16}
+\heading{The terms containing one new prime}
+Given $\fij$, put
+\[
+ V_{p,L}=\sum_{v\mid L}\Phi_{pv},\qquad
+ A_Y=D_Y+\sum_{p>Y}\EE_{\fij}V_{p,L},\qquad
+ \Sigma_Y=\sum_{p>Y}\Cov_{\fij}(V_{p,L}).
+\]
+Here and below the sums indexed by $p$ run over primes. We verify convergence of the means just below. Each $V_{p,L}$ depends only on $n\bmod p$ once the class is fixed. By \eqref{fl:sup}, $|V_{p,L}|\ll(\log Y)/p$. The centered terms are independent with summable variances.
+
+By Lemma 5 we have, for any fixed $r\ge1$,
+\begin{equation}\label{fl:split}
+     F=D_Y+\sum_{p>Y}V_{p,L}+\mathcal E_Y,\qquad
+           \|\mathcal E_Y\|_{r,\fij}\ll_{r,\eta,g_0}Y^{-1+\eta}.
+\end{equation}
+Indeed terms with an old prime in $t>1$ cost $O(Y^{-5/2}\log Y)$. With only new primes and at least two factors counted with multiplicity we have $t>Y^2$. Sum \eqref{fl:cond} with a smaller exponent. The series may be regrouped this way as the bounds hold for every partial block. For fixed $Y$ conditioning also preserves the original convergence by positive probability.
+
+\lead{A mean bound for later use.} If $p$ is odd and $p\nmid m$, fix $n\bmod 4m$ odd and average $n\bmod p$ by any of the sampling rules, including the uniform rule on units. Then
+\begin{equation}\label{fl:individual}
+                         |\EE_p\Phi_{pm}|\ll\frac1{p^{3/2}m}.
+\end{equation}
+The constant is independent of $(n,m)$. This gives $|A_Y-D_Y|\ll (\log Y)\sum_{p>Y}p^{-3/2}\ll Y^{-1/2}$ by the prime number theorem. The proof on the next page gives a useful two-prime version as well.
+\newpage
+\pdfbookmark[1]{Mean estimates for one or two primes}{fluc.17}
+\heading{Averages without a coprimality assumption}
+In a cut row use $a=2$ and the indicator of $[0,1/(2k))$ as weight. In a jump row use $a=4$ and $\sgn(1-2x)$ on $[0,1]$. The argument of the weight is $j/h$, with the endpoint convention of \eqref{fl:u}--\eqref{fl:t}. Take $h=mu$, where $u$ is one new prime or a product of two different new primes coprime to $m$. The phase splits as
+\[
+  e_{am}(-n\bar u j^2)\ e_u(-n\overline{am}j^2).
+\]
+Bars denote inverses in the indicated moduli. The expectation of the second factor is a combination of $[d\mid j]$ for $d\mid u$, with absolute coefficient sum bounded by a constant. Indeed at each prime $p\mid u$ the value is $1$ for $p\mid j$ and a constant of absolute value at most $1/(p-1)$ otherwise. Multiply the one or two expansions.
+
+After $j=dl$, the first phase in a cut still has an odd numerator over $2m$ and $m$ is odd. Its sum on any interval is $O(\sqrt m)$ by the sign reversal on p.~8. For the jump row the two intervals in $l$ still have equal lengths up to an endpoint, so the signed sum is $O(\sqrt m)$ by period cancellation. This proves
+\begin{equation}\label{fl:two}
+                 \left|\EE_{p\mid u}\Phi_{mu}\right|
+                           \ll\frac1{u^{3/2}m},
+\end{equation}
+where the expectation uses all prime coordinates dividing $u$. This includes \eqref{fl:individual}.
+
+We will also use the pure sums before multiplying by $(pm)^{-3/2}$. For $u=p$ the sum of the first factor with the weights above is $O(\sqrt m)$, both over all $j$ and over the subsequence $p\mid j$. These two bounds allow us to center a test function even when $m$ is much larger than $p$. Termwise estimates on those subsequences would not suffice.
+\newpage
+\pdfbookmark[1]{5. Variation at a single prime}{fluc.18}
+\heading{5. Variation at a single prime}
+\lead{Lemma 6.} Let $p$ be a sufficiently large odd prime, and $\mathcal M$ any finite set of positive integers containing $1$, all of whose prime factors are $<p$. Fix the residues of $n$ away from $p$ with $n$ odd and
+\begin{equation}\label{fl:G}
+             (n,m)\le G\le p^{1/4}\quad (m\in\mathcal M).
+\end{equation}
+In the mixed problem require $n\equiv3\bmod4$. Put
+\[
+                            V=\sum_{m\in\mathcal M}\Phi_{pm}.
+\]
+Uniformly in these data, in each local sampling rule and for every unit vector $\theta$,
+\begin{equation}\label{fl:variation}
+              \Var_p(\theta\cdot V)\gg p^{-2},\qquad
+              |\EE_p V|\ll\frac{\log p}{p^{3/2}},\qquad
+              |V|\ll\frac{\log p}{p}.
+\end{equation}
+For each sign a unit residue of $n\bmod p$ gives $\pm\theta\cdot V\ge c/p$ with a uniform $c>0$.
+
+The last two bounds in \eqref{fl:variation} follow from \eqref{fl:individual}, \eqref{fl:sup} and
+\[
+               \sum_{m\in\mathcal M}\frac1m
+                      \le\prod_{\ell<p}(1-1/\ell)^{-1}\ll\log p ,
+\]
+with the product over primes. For the variance we need a stronger statement. With $X=\theta\cdot V$ we construct a complex test $Z$ with $|Z|\le1$ such that
+\begin{equation}\label{fl:test}
+                   \left|p\EE_p\big(X(Z-\EE_p Z)\big)\right|\gg1 .
+\end{equation}
+Cauchy--Schwarz gives the variance bound. Applying the test for uniform units gives $\EE_p|X|\gg1/p$. Since $|\EE_p X|=o(1/p)$, each of the positive and negative parts has mean $\gg1/p$. This proves the claim about both signs once \eqref{fl:test} is established.
+\newpage
+\pdfbookmark[1]{Two quadratic tests}{fluc.19}
+\heading{Two quadratic tests}
+By linearity combine the cuts with their coefficients in $\theta$ to give
+\[
+                 w(x)=\sum_{k=1}^{R+2}\theta_k[0\le x<1/(2k)] .
+\]
+For $a=2$ let $w_a=w$ on $[0,1/2]$, $c_a=-4/\pi$ and use only odd $m$. For $a=4$ let $w_a(x)=\sgn(1-2x)$ on $[0,1]$ and $c_a=-1/(\pi\sqrt2)$. Use the latter row with the last coefficient of $\theta$ in the mixed case. Extend the weights by zero. The row with $h=pm$ has the form
+\[
+ c_a(pm)^{-3/2}\Im\left(e(1/8)
+       \primed_j w_a(j/(pm))\,e_{am p}(-n j^2)\right).
+\]
+Here and in the next sums the endpoint halves belong to the original intervals. At an interior jump of the cut function there is no grid point since $pm$ is odd in that case.
+
+Choose $b=2$ or $4$ and a bounded positive odd integer $d$, specified below. Put $y=n/b\bmod p$, using field division, and take
+\[
+ Z=Z_{b,d}(y)=p^{-1/2}\sum_{z\bmod p}e_p(yz^2-dz/2),\quad
+ Z^0=Z-\EE_p Z.
+\]
+We have $Z(0)=0$ and $|Z(y)|=1$ for $y\ne0$, by summing the squared modulus at a fixed difference of the two indices. Under full uniform averaging $\EE_p Z=p^{-1/2}$. In any allowed rule the mass at $y=0$ is at most $1/p$ and the other residues are equiprobable. Thus for functions vanishing at zero the uniform answer is multiplied by a real $\lambda_p=1+O(1/p)$.
+
+We multiply by $Z^0$ without taking its conjugate. Separating the two orientations of the imaginary part is important for distinguishing the two types of row.
+\newpage
+\pdfbookmark[1]{The centered projection}{fluc.20}
+\heading{The centered projection}
+For orientation $\sigma=1$ or $-1$ the phase factors as
+\[
+           e_{am}(-\sigma n\bar p j^2)\,
+                 e_p(-\sigma y b\overline{am}j^2).
+\]
+For $p\nmid j$, orthogonality of the full average in $y$ gives
+\begin{align*}
+ \sqrt p\,\EE_p\big(e_p(-\sigma y b\overline{am}j^2)Z^0\big)
+       &=\lambda_p\sum_{4am r^2\equiv\sigma b d^2\ (p)}
+                           e_p(rj)+\gamma_p ,
+\end{align*}
+where $\gamma_p=O(1/p)$ is independent of $j$. In fact $z=-2rj/d$ in the test. For the correction, $\sqrt p\,\EE_p Z=\lambda_p$ and the mean of the nontrivial linear phase in $y$ is constant for all nonzero coefficients, of size at most $1/(p-1)$. For $p\mid j$ the centered average vanishes.
+
+Put
+\begin{equation}\label{fl:B}
+ B_\sigma(m)=\frac1{pm}\primed_j w_a(j/(pm))e_{am}(-\sigma n\bar p j^2)
+                   \sum_{4am r^2\equiv\sigma b d^2\ (p)} e_p(rj).
+\end{equation}
+For this type of row, before the optional Garcia multiplier, its contribution to $p\EE_p(XZ^0)$ is
+\begin{equation}\label{fl:proj}
+ \frac{c_a\lambda_p}{2\ii}\sum_m
+       \frac{e(1/8)B_+(m)-e(-1/8)B_-(m)}{\sqrt m}
+                  +O\left(\frac{\log p}p\right).
+\end{equation}
+Indeed on multiples of $p$ the root sum is constant. Both their inclusion and the correction $\gamma_p$ can be estimated by the pure sums on p.~17. After the normalization $1/(pm\sqrt m)$ each costs $O(1/(pm))$. Sum over the allowed $m\in\mathcal M$ using p.~18. No bound on the number of cofactors occurs in this step.
+\newpage
+\pdfbookmark[1]{Controlling large cofactors}{fluc.21}
+\heading{Controlling all cofactors}
+For a root $r$ in \eqref{fl:B} let $v$ be the signed representative of $amr\bmod p$ with $|v|\le p/2$. Then
+\begin{equation}\label{fl:v}
+                 v^2\equiv\sigma D_0 m\bmod p,
+                 \qquad D_0=ab d^2/4,\qquad v\ne0 .
+\end{equation}
+On any interval of length at most $am$, the twisted quadratic phase in \eqref{fl:B} sums to $O(\sqrt{mG})$. Indeed its quadratic parameter has denominator comparable to $m/(n,m)$, since $n$ is odd. Apply \eqref{fl:incomp} on consecutive pieces. The added linear term is arbitrary.
+
+Split at the bounded number of steps of the weight, and on each piece take blocks of $am$ terms. Consecutive full blocks differ by the multiplier $e_p(v)$. Their geometric sum costs $O(p/|v|)$. Including the two possible partial blocks gives, for each root, a bound on its part of $B_\sigma(m)$ of
+\begin{equation}\label{fl:twisted}
+                            O\left(\frac{\sqrt G}{\sqrt m\,|v|}\right).
+\end{equation}
+This estimate is useful even for $m\gg p$. We must sum it with the additional weight $1/\sqrt m$ in \eqref{fl:proj}.
+
+For $m\le p/(2D_0)$ the congruence \eqref{fl:v} gives $|v|\ge\sqrt{p/2}$ unless $\sigma=1$ and $v^2=D_0m$ as integers. Thus these small nonexceptional terms cost $O(\sqrt G\log p/\sqrt p)$.
+
+For $p/(2D_0)<m\le N=\exp((\log p)^2)$ enlarge the sum to all integers in this range coprime to $p$. In each interval $[jp,(j+1)p)$ any nonzero $v$ determines $m$ uniquely by \eqref{fl:v}. The sum of $1/|v|$ there is $O(\log p)$. Weighting by $1/m$ gives a total cost $O_{D_0}(\sqrt G\log^3 p/p)$, including the first interval.
+\newpage
+\pdfbookmark[1]{The remaining squares}{fluc.22}
+\heading{The remaining squares}
+For $m>N$ use $|v|\ge1$. With $\alpha=1/\log p$,
+\[
+ \sum_{\substack{m\in\mathcal M\\m>N}}\frac1m
+        \le N^{-\alpha}\prod_{\ell<p}(1-\ell^{-1+\alpha})^{-1}
+        \ll \frac{\log p}{p}.
+\]
+The logarithm of the ratio of the product to that in Mertens' theorem is $O(1)$. Indeed $\ell^\alpha-1\ll\alpha\log\ell$ here and $\sum_{\ell<p}(\log\ell)/\ell\ll\log p$ over primes. Together with \eqref{fl:G} and \eqref{fl:twisted} this completes the $o(1)$ estimate for all terms except small positive-orientation squares.
+
+Suppose $m\le p/(2D_0)$ and $D_0m=v^2$ with $v>0$. Write $amr=v+pc$. The two linear phases are
+\[
+                e_{am}(\pm cj)e(\pm v x/a),\qquad x=j/(pm).
+\]
+In a fixed class of $j\bmod am$ the $x$ grid has step $a/p$. Replace its sum by the integral with this spacing. The total variation of the weighted integrand is $O(1+v)$, giving
+\begin{equation}\label{fl:grid}
+ B_+(m)=2C_m\int w_a(x)\cos(2\pi v x/a)\,\dd x
+                         +O((1+v)/p),
+\end{equation}
+where
+\[
+              C_m=\frac1{am}\sum_{j\bmod am}e_{am}(-n\bar p j^2+cj).
+\]
+The two class averages are equal by $j\mapsto-j$ and $|C_m|\le1$.
+
+The exceptional $m$ lie in one fixed square class $m=m_0 l^2$, so the errors in \eqref{fl:grid}, weighted by $m^{-1/2}$, sum to $O_{D_0}(p^{-1/2})$. The integrals are $O(1/v)$ by bounded variation. Thus the total contribution of the main terms is bounded absolutely, uniformly over all permitted subsets.
+\newpage
+\pdfbookmark[1]{A test for all cuts}{fluc.23}
+\heading{Detecting the cuts}
+First use $b=2$ in the test. For the cut rows $a=2$, let
+\[
+               I_d=\int_0^{1/2}w(x)\cos(\pi d x)\,\dd x ,
+                         \qquad d>0\text{ odd}.
+\]
+Then $\pi d I_d=\sum_k\theta_k\sin(\pi d/(2k))$ is periodic on the positive odd integers. Choose $d$ in one period maximizing $|d I_d|$. There is a constant $c_R>0$ such that
+\begin{equation}\label{fl:choose}
+          |I_d|\ge c_R\left(\sum_{k\le R+2}|\theta_k|^2\right)^{1/2}.
+\end{equation}
+Indeed if every $I_d$ vanishes, the even extension of $w$ to $[-1/2,1/2]$ is orthogonal to all $e((l+1/2)x)$, $l\in\ZZ$. These form an orthonormal basis, being a common unitary translate of the usual basis. Hence $w=0$ almost everywhere and its nested indicators are linearly independent. Compactness on the unit sphere of cut coefficients proves \eqref{fl:choose}.
+
+Here the exceptional terms have $m=l^2$ with $l$ odd and $v=dl$. Their integrals are $I_{dl}$. When $m=1$, the relation $2r=d+pc$ makes $c$ odd, giving $C_1=1$. After the factor $1/\sqrt m$ the other terms have total magnitude at most
+\[
+                  2|I_d|\sum_{\substack{l\ge3\\l\ {\rm odd}}}l^{-2}
+                 =2|I_d|(\pi^2/8-1)<0.24\cdot2|I_d|
+\]
+since $|I_{dl}|\le |I_d|/l$. The first term is always present. Thus the cut contribution in \eqref{fl:proj} has modulus bounded below by a positive constant times the norm of the cut coefficients, up to a uniform $o(1)$.
+
+For this same test the jump row has $D_0=2d^2$, so its exceptional terms have $m=2l^2$. The absolute bound on p.~22 applies.
+\newpage
+\pdfbookmark[1]{Separating the jump coordinate}{fluc.24}
+\heading{Separating Garcia's coordinate}
+Now suppose the jump row is present. Use $b=4$, $d=1$. For cuts we would need $2m$ to be a square, impossible for odd $m$. Thus their total in \eqref{fl:proj} is $o(1)$.
+
+For the jump row $D_0=4$, $m=l^2$ and $v=2l$ in the exceptional terms. Formula \eqref{fl:grid} gives the main term
+\[
+              2 C_m\int_0^1\sgn(1-2x)\cos(\pi l x)\,\dd x
+                 =\frac{4C_m}{\pi l}\sin(\pi l/2).
+\]
+For $m=1$, $4r=2+pc$ gives $c\equiv2\bmod4$. The class factor is one for even $j$ and $e_4(2-n\bar p)$ for odd $j$. Thus $C_1=(1+\ii)/2$ or $(1-\ii)/2$, in either case of modulus $1/\sqrt2$.
+
+After the weight $1/\sqrt m$ the other terms have total magnitude at most
+\[
+                \frac4\pi(\pi^2/8-1)<0.34\cdot\frac4{\pi\sqrt2}.
+\]
+Only one orientation supplies squares. It follows that this test detects the jump coefficient with a uniform lower bound on the modulus, up to $o(1)$, independently of the cuts.
+
+Choose a small fixed $\tau>0$. For a unit $\theta$ with absolute jump coefficient at least $\tau$, the second test proves \eqref{fl:test} for sufficiently large $p$. Otherwise the cut norm is at least $\sqrt{1-\tau^2}$. Choose $\tau$ small enough that the bounded jump contribution in the first test, multiplied by $\tau$, is less than half the cut lower bound there. The triangle inequality proves \eqref{fl:test} in this case as well. This proves Lemma 6.\hfill$\square$
+
+The estimate includes both residue classes of $p\bmod4$. Only the modulus of the complex covariance is used. Requiring its real part to have a common sign would unnecessarily exclude one of the two classes.
+\newpage
+\pdfbookmark[1]{6. A conditional local central limit theorem}{fluc.25}
+\heading{6. A conditional local central limit theorem}
+Return to the cylinders on p.~14. All constants in this section are uniform over their allowed residues with \eqref{fl:gcd}. The matrix inequalities below are in the sense of quadratic forms.
+
+\lead{Theorem 7.} As $Y\to\infty$,
+\begin{equation}\label{fl:sigma}
+        \frac{c}{Y\log Y}\,I_s\ \le\ \Sigma_Y\
+                     \le\ \frac{C\log Y}{Y}\,I_s .
+\end{equation}
+Conditionally on the cylinder, the vector
+\[
+                          \Sigma_Y^{-1/2}(F-A_Y)
+\]
+has a continuous density tending uniformly on $\RR^s$ to $(2\pi)^{-s/2}\exp(-|x|^2/2)$.
+
+For \eqref{fl:sigma}, each $V_{p,L}$ has variance at least $c/p^2$ in every unit direction by Lemma 6 with $\mathcal M$ the divisors of $L$. Use $Y<p\le2Y$ for the lower bound. For the upper bound use $|V_{p,L}|\ll(\log Y)/p$ and $\sum_{p>Y}p^{-2}\ll1/(Y\log Y)$.
+
+\lead{Lemma 8.} For any fixed $0<\delta<1/8$ and $A>0$, with $T=|\xi|\ge Y^{1/2+\delta}$,
+\begin{equation}\label{fl:rapid}
+          \left|\EE_{\fij}\exp(\ii\xi\cdot F)\right|
+                                       \ll_{\delta,A,g_0} T^{-A}.
+\end{equation}
+For the law with just a fixed admissible progression, the transform and all its derivatives decay faster than any power of $T$.
+
+The small frequencies in Theorem 7 will be treated by the independent variables on p.~16. Above this range the dependent remainder in \eqref{fl:split} can no longer be discarded by its norm alone. Instead we select a new set of primes depending on the frequency, and expand the interaction with the discarded terms to a sufficiently high order.
+\newpage
+\pdfbookmark[1]{A frequency-dependent set of primes}{fluc.26}
+\heading{Independent terms at a chosen frequency}
+Put $P=T^{2-\delta}$ and $H_0=T^{2+\delta}$. For sufficiently large $T$ we have $P>Y$, since $(2-\delta)(1/2+\delta)>1$. Truncate the series at $t\le H_0$ in the notation $h=vt$ of Lemma 5. Write $G$ for this sum, including $D_Y$, and $R_0=F-G$.
+
+Select all primes $P<p\le2P$. Since $H_0<P^2$, each term in $G$ involves at most one selected prime, to the first power. Fix all other coordinates. The part involving $p$ has heights $pm$ with
+\[
+           m=jv,\quad j\le H_0/p,\quad v\mid L,\quad (j,L/v)=1 .
+\]
+There is no duplication since $v=(m,L)$. The set contains $1$, all prime factors of $m$ are $<p$, and
+\[
+              (n,m)\le g_0 j\le g_0 T^{2\delta}\le p^{1/4}
+\]
+for large $T$. Thus Lemma 6 applies even if earlier residues have been chosen unfavorably. In the unit direction $\xi/T$ the selected part $X_p$ has variance $\gg p^{-2}$ and absolute value $O((\log p)/p)$.
+
+For an independent copy $X_p'$ the identity
+\[
+        1-|\EE_p\exp(\ii T X_p)|^2
+           =\EE_p\{1-\cos(T(X_p-X_p'))\}
+\]
+uses the joint expectation on the right. As $T(\log p)/p=o(1)$, it gives a lower bound $\gg T^2/p^2$. The conditional independence now yields
+\begin{equation}\label{fl:decay}
+   \left|\EE_{\rm selected}\exp(\ii\xi\cdot G)\right|
+                \le\exp\left(-c\,\frac{T^\delta}{\log T}\right).
+\end{equation}
+The estimate survives prescribing any bounded number of further selected primes. Indeed the number remaining is still $\gg P/\log P$.
+\newpage
+\pdfbookmark[1]{Polynomial expansion of the remainder}{fluc.27}
+\heading{A polynomial expansion for the remainder}
+Choose $\alpha>0$ so small that $(2+\delta)\alpha<\delta/12$. Lemma 5 gives for every fixed finite $r$,
+\[
+       T\|R_0\|_{r,\fij}\ll_{r,\alpha}T(\log Y)H_0^{-1/2+\alpha}
+                                               \ll T^{-\delta/3}.
+\]
+Here $\log Y\le2\log T$. Expand $\exp(\ii\xi\cdot R_0)$ through degree $r-1$, taking an integer $r$ with $r\delta/3>A+1$. The integrated error is $O(T^{-A-1})$ by the real-variable Taylor bound.
+
+In that polynomial also discard terms of the series with $t>T^B$, for $B$ sufficiently large in terms of $r,A,\delta$. Their $r$-norm is $\ll(\log Y)T^{-B(1/2-\alpha)}$. Factor each difference of powers and apply H\"older's inequality, with $T\|R_0\|_r=O(1)$. This costs $O(T^{-A-1})$ on increasing $B$.
+
+By \eqref{fl:sup} the sum of suprema of all the individual vector terms through $t\le T^B$ is
+\[
+             \ll\sum_{v\mid L}v^{-1}\sum_{t\le T^B} t^{-1}
+                                                  \ll_B\log^2 T.
+\]
+Hence the sum of the absolute majorants in the polynomial is at most $O_{r,B}((1+T\log^2 T)^r)$. Each monomial depends on only $O_{r,B}(1)$ selected primes, by the size of $t$ and since none divides $L$. Fix those primes and apply \eqref{fl:decay} to the rest in the factor $\exp(\ii\xi\cdot G)$. Its exponential saving absorbs this polynomial cost. This proves \eqref{fl:rapid}.
+
+All choices were made in the order $\delta,A,\alpha,r,B$. The number of divisors of $L$ never multiplies a tail estimate. This is why it was useful to group the series by $t$ before deciding which primes to vary.
+\newpage
+\pdfbookmark[1]{Smoothness on fixed progressions}{fluc.28}
+\heading{Smoothness on every fixed progression}
+To prove the final assertion of Lemma 8 work with the fixed class $b\bmod4$ and any fixed admissible progression. Use the same $P,H_0$, but truncate at $h\le H_0$ itself. Lemma 4 replaces Lemma 5 at a cost depending only on the progression. This avoids any bound on the common divisor of random old residues with a growing modulus.
+
+All sufficiently large selected primes avoid the progression modulus. For each such $p$ the set of cofactors now consists of $1\le m\le H_0/p$. It contains $1$ and satisfies $(n,m)\le m\le T^{2\delta}$. Thus \eqref{fl:decay} holds exactly as before.
+
+All derivatives of the transform exist by the moment bounds. A derivative of order $j$ inserts a monomial of degree $j$ in the components of $F$, times a power of $\ii$. In this monomial first truncate the series at $h\le T^B$. Factoring differences and using Lemma 4 and H\"older's inequality costs $O(T^{-A-1})$ for sufficiently large $B$. The truncated monomial has sum of absolute majorants $O_{j,B}((1+\log T)^j)$.
+
+Now carry out the expansion on p.~27, increasing $r$ and then $B$ to absorb these logarithms. More explicitly, use a saving $T^{-A-2}$ there before multiplication by the monomial. Its extra factors fix only $O_{B,j}(1)$ more selected primes per term. The exponential estimate therefore applies to the remaining primes. This proves rapid decay of every derivative and completes Lemma 8.\hfill$\square$
+
+By Fourier inversion the law on any such progression has a Schwartz density. The same conclusion holds after the invertible linear transformation $D$ or a finite mixture over $b$. For each individual cylinder of p.~14 the same argument applies with that cylinder viewed as a fixed progression. The next step needs the uniform estimate \eqref{fl:rapid} as the cylinder varies.
+\newpage
+\pdfbookmark[1]{Normal approximation}{fluc.29}
+\heading{Normal approximation on the lower frequencies}
+Condition on $\fij$ and define
+\[
+     S=\sum_{p>Y}(V_{p,L}-\EE_{\fij}V_{p,L}),\qquad
+                          \Sigma=\Sigma_Y .
+\]
+Its covariance is $\Sigma$. Every individual centered summand of $\Sigma^{-1/2}S$ has norm
+\[
+          \ll\sqrt{Y\log Y}\,\frac{\log Y}{p}
+                    \ll (\log Y)^{3/2}/\sqrt Y=o(1).
+\]
+The standardized sum has covariance $I_s$. On every fixed ball of $\eta$-frequencies its transform tends uniformly to $\exp(-|\eta|^2/2)$. Indeed expand each centered factor through degree two. The sum of absolute third moments in a direction is bounded by the largest absolute summand in this direction times the sum of second moments. This tends to zero uniformly. The sum of squares of the individual variances tends to zero by the same maximum bound. Multiplying the expansions proves the assertion, first for finite products and then in the limit.
+
+Fix $0<\delta<\min(1/8,1/(4(s+1)))$ and set $T_0=Y^{1/2+\delta}$. Write $\eta=\Sigma^{1/2}\xi$. For $|\xi|\le T_0$ the individual arguments are $O(T_0\log Y/Y)=o(1)$. The independent-copy estimate of p.~26 therefore gives
+\[
+                |\EE_{\fij}\exp(\ii\xi\cdot S)|
+                            \le \exp(-c|\eta|^2).
+\]
+The image of this region contains a ball of radius $cY^\delta/\sqrt{\log Y}$ in $\eta$ by \eqref{fl:sigma}. Its standardized transform, restricted to the region and extended by zero, hence converges in $L^1(\dd\eta)$ to the Gaussian transform. The proof uses the uniform convergence on fixed balls just obtained and the integrable majorant for their complements.
+
+No pointwise approximation of the dependent terms by independent ones has been used. It remains to integrate the effect of $\mathcal E_Y$ on this whole frequency range.
+\newpage
+\pdfbookmark[1]{Inversion and pointwise lower bounds}{fluc.30}
+\heading{Inversion with a changing covariance matrix}
+By \eqref{fl:split}, $F-A_Y=S+\mathcal E_Y$. For any fixed small $\alpha>0$,
+\[
+ \left|\EE_{\fij}e^{\ii\xi\cdot(F-A_Y)}
+                    -\EE_{\fij}e^{\ii\xi\cdot S}\right|
+                   \ll |\xi|Y^{-1+\alpha}.
+\]
+In the normalized variable $\eta=\Sigma^{1/2}\xi$, its integral over $|\xi|\le T_0$ is at most a constant times
+\begin{align*}
+ (\det\Sigma)^{1/2}Y^{-1+\alpha}T_0^{s+1}
+  &\ll(\log Y)^{s/2}Y^{-1/2+\alpha+(s+1)\delta}\\
+  &=o(1),
+\end{align*}
+on taking $\alpha<1/8$. Above $T_0$, Lemma 8 gives an integral $O_A((\det\Sigma)^{1/2}T_0^{s-A})=o(1)$ for $A>s$. We have proved $L^1$ convergence of the entire normalized characteristic function. Fourier inversion gives Theorem 7.\hfill$\square$
+
+\lead{Why keep the mean of each new prime?} Our bound on $A_Y-D_Y$ is $O(Y^{-1/2})$, whereas \eqref{fl:sigma} only guarantees a standard deviation of order at least $(Y\log Y)^{-1/2}$. Discarding that shift could move a target outside any fixed normalized ball. The mean of the remaining error in \eqref{fl:split} is harmless by the stronger bound just integrated.
+
+\lead{Consequences.} Uniformly for targets $z$ with $|\Sigma_Y^{-1/2}(z-A_Y)|\le1/2$, the conditional density of $F$ at $z$ is at least
+\[
+                            c_s(\det\Sigma_Y)^{-1/2}.
+\]
+For a unit vector $u$ put $\sigma_u=|\Sigma_Y^{1/2}u|$. The conditional density of $u\cdot F$ at any $t$ with $|t-u\cdot A_Y|\le\sigma_u/2$ is at least $c_s/\sigma_u$. Indeed integrate the normalized density on the section of the unit ball normal to $\Sigma_Y^{1/2}u$ at signed distance $(t-u\cdot A_Y)/\sigma_u$. This section has volume bounded below independently of $u$.
+\newpage
+\pdfbookmark[1]{7. Excursions in every direction}{fluc.31}
+\heading{7. Large values of a linear combination}
+\lead{Theorem 9.} Fix the sample and an admissible progression. For each unit $u$ there is a coherent choice of cylinders as $Y$ increases such that
+\begin{equation}\label{fl:excursion}
+                       u\cdot D_Y\ge c\log Y
+                            \qquad(Y\ge Y_0).
+\end{equation}
+One can use a \emph{finite} family of choices for all $u$, with common $c,Y_0,g_0$. Coherence means the new cylinder always refines the earlier ones. In particular \eqref{fl:gcd} holds throughout. Both signs are included by replacing $u$ by $-u$.
+
+We first work with any nonzero linear combination of the cuts. Write $c_k$ for its coefficients and put
+\[
+ w(x)=\sum_k c_k[0\le x<1/(2k)],\quad
+ f(d)=\sum_k c_k(-1)^{\fl{d/(2k)}}\qquad(d\ {\rm odd}).
+\]
+On odd classes of period $M=\lcm_k(4k)$ this $f$ is odd under negation, since the endpoints $2k\ZZ$ are even. It is not identically zero. Indeed, in the variable $l=(d-1)/2$ the wave of index $k$ has period $2k$, with $k$ consecutive plus signs followed by $k$ minus signs. Its Fourier coefficient at $1/(2k)$ is nonzero by a geometric sum. For the largest index present this frequency occurs in none of the shorter periods.
+
+We will show that for any fixed positive odd $d$ maximizing $|f|$, the choice $n\equiv-d^2$ at almost all odd primes gives a limiting coefficient of sign $-f(d)$ for the sum divided by $\log Y$. At the finitely many other primes we may make \emph{any} compatible choices of finite valuation. A uniform bound on their joint effect is what permits a prescribed progression.
+
+For a combination involving the extra coordinate with nonzero coefficient we instead use $-2d^2$. At that scale all the cuts cancel, while the jump term has either sign at will.
+\newpage
+\pdfbookmark[1]{Harmonic weights and compatible classes}{fluc.32}
+\heading{Harmonic weights on the good divisors}
+Fix a finite set $S$ of primes containing two, the prime divisors of $d$ and those of the progression modulus. For each $p\in S$ choose a compatible local integer $Q_p$ of finite valuation. For example one can choose an ordinary nonzero integer representing a permitted refinement in each coordinate. Impose these residues to the full precision of $4L(Y)$ at those primes. At $p\notin S$ take the prescribed negative value, either $-A$ or $-2A$ with $A=d^2$.
+
+By the Chinese remainder theorem this gives a coherent class. Its common divisor in \eqref{fl:gcd} is bounded. At each of the finitely many exceptional primes we can ensure the power exclusion, when required, by choosing a valuation below the forbidden exponent. The prime sample uses only units.
+
+Write $B$ for the divisor of $L$ made up of primes outside $S$. In this section $B$ denotes a modulus. Put
+\begin{equation}\label{fl:SB}
+                 S_B=\sum_{v\mid B}v^{-1}
+               \sim e^\gamma\log Y\prod_{p\in S}(1-1/p),
+\end{equation}
+where $\gamma$ is Euler's constant. This follows by Mertens' theorem. The removed tails in the local geometric sums cost a relative $o(1)$ since $p^{f_p}>Y^5$.
+
+Under the weights $1/(v S_B)$, $v\mid B$ becomes uniform on the units of every fixed modulus supported on $S$. Indeed for a nonprincipal character the normalized Euler product tends to zero in modulus. In its logarithm the linear term is
+\[
+              -\sum_{\substack{p\le Y\\p\notin S}}
+                          (1-\Rel\chi(p))/p,
+\]
+which tends to $-\infty$ by the prime number theorem in fixed progressions. The remaining terms are bounded. Character orthogonality proves the claim.
+
+Write $h=tv$ with $t$ supported on $S$ and $v\mid B$. For each row, \eqref{fl:sup} bounds the sum over $v$ divided by $S_B$ by $C/t$. These bounds are summable over $t$ supported on $S$. We may take limits first for fixed $t$.
+\newpage
+\pdfbookmark[1]{Negative squares and quadratic transformation}{fluc.33}
+\heading{Transforming the negative square pattern}
+Take $n\equiv-A\bmod B$ with $A=d^2$. In the cut rows $t$ is odd. Choose $Q$ odd representing the prescribed residues modulo $t$, and put $C=(Q+A)/2$. Then
+\[
+             e\left(-\frac{n j^2}{2tv}\right)
+              = e\left(\frac{A j^2}{2tv}\right)
+                        e_t(-C\bar v j^2).
+\]
+In the last factor the coefficient of $e_t(-rj)$ is
+\[
+                \frac1t\sum_{b\bmod t}e_t(-C\bar v b^2+r b).
+\]
+Apply \eqref{fl:poisson} to the first phase times this linear mode. For dual index $l$ write $u=tl+r$. The dual cut is $0\le u<At/(2k)$, with half at zero and no integral upper endpoint. The dual phase is $e(-v u^2/(2At))$ and the scale factor is $e(1/8)\sqrt{tv}/d$.
+
+Substitute $b=vx\bmod t$ in the coefficient. Passing from denominator $2At$ to modular division by two modulo $At$ introduces $(-1)^u$, since $v$ and $At$ are odd. The two factors $e(1/8)$ multiply to $\ii$. Consequently, writing $U_h=\sum_k c_k U_{h,k}$,
+\begin{align}
+ U_{tv}&=-\frac4{\pi d t v}G_t(v)+O_{d,t,w}(v^{-3/2}),\label{fl:dual}\\
+ G_t(v)&=\primed_{u\ge0}w\left(\frac u{At}\right)(-1)^u
+  \Rel\left(\frac1t\sum_{x\bmod t}
+           e_{At}\left(-v\left[ACx^2-Axu+\frac{u^2}2\right]\right)\right).
+ \notag
+\end{align}
+The half applies only at zero. In the bracket $1/2$ is a modular inverse. For fixed $t$ the errors in \eqref{fl:dual} have bounded sum over $v$ and hence disappear after division by $S_B$.
+\newpage
+\pdfbookmark[1]{Local operators for the cuts}{fluc.34}
+\heading{The local operators}
+Write $R_l(z)=\varphi(l)^{-1}\sum_{a\bmod l}^{*} e_l(az)$ for the normalized Ramanujan sum, over units, with $R_1=1$. At a prime power,
+\begin{equation}\label{fl:ram}
+ R_{p^a}(z)=\frac{p[p^a\mid z]-[p^{a-1}\mid z]}{p-1}
+                                  \qquad(a\ge1).
+\end{equation}
+This follows by subtracting the nonunits. The function is multiplicative in the modulus. By p.~32 we may replace the character in \eqref{fl:dual} by $R_{At}$ of its argument without the factor $-v$.
+
+For an odd $p\in S$ put $e=\operatorname{ord}_p d$, $a=\operatorname{ord}_p t$. The local value vanishes unless $p^e\mid u$. Otherwise $u^2/2$ has valuation strictly below $2e-1$ and the other terms have valuation at least $2e$. Thus write $u=dy$. Divide the polynomial and modulus by $d^2$ locally, ignoring unit factors in \eqref{fl:ram}. We obtain
+\begin{equation}\label{fl:Ha}
+ H_{p,a}(y)=\frac1{p^a}\sum_{x\bmod p^a}
+   R_{p^a}\left(C_p x^2-dxy+y^2/2\right),\qquad C_p=(Q_p+A)/2 .
+\end{equation}
+This includes $H_{p,0}=1$. A simultaneous unit scaling of $x,y$ shows the dependence on $y$ is only through $(y,p^a)$. Write by successive differences
+\[
+             H_{p,a}(y)=\sum_{j=0}^a h_{p,a,j}[p^j\mid y].
+\]
+On the odd classes modulo $M$ let $P_p f(x)=f(px)$ and define
+\begin{equation}\label{fl:operator}
+              V_p=\sum_{a\ge0}p^{-a}\sum_{j=0}^a h_{p,a,j} P_p^{a-j}.
+\end{equation}
+These operators commute and converge absolutely since $|h_{p,a,j}|\le2$. All coefficients use the original $d$ throughout. The symbol $V_p$ here denotes an operator, distinct from the random vector $V_{p,L}$.
+\newpage
+\pdfbookmark[1]{The leading coefficient of the center}{fluc.35}
+\heading{From local factors to the center}
+After setting $u=dy$, a product of the divisibility indicators in \eqref{fl:Ha} restricts $y$ to multiples of $l=\prod p^{j_p}$ with $l\mid t$. This $l$ is odd. The elementary identity
+\[
+          \primed_{0\le z<m/(2k)}(-1)^z=\tfrac12(-1)^{\fl{m/(2k)}}
+                           \qquad(m\text{ odd and positive})
+\]
+applied with $m=dt/l$ gives $f(dt/l)/2$ after taking the linear combination. Combining the factors and summing over $t$ gives
+\begin{equation}\label{fl:cutcenter}
+         \lim_{Y\to\infty}\frac{\sum_{h\mid L}U_h(n)}{S_B}
+                 =-\frac2{\pi d}
+                       \left(\prod_{p\in S,\ p>2} V_p\, f\right)(d).
+\end{equation}
+Here the operator product acts on a single function $f$. The passage to the infinite sum follows from the domination on p.~32. Absolute convergence of the finite product of series also follows from \eqref{fl:operator}.
+
+\lead{Lemma 10.} For every $p>2$ in this product there is a real
+$\alpha_p\ge1-1/(p(p-1))$ with
+\begin{equation}\label{fl:opbound}
+ V_p=\alpha_p(I+E_p),\quad
+       \|E_p\|\le \delta_p=\frac{2p+1}{p(p^2-p-1)},\qquad
+            \prod_{p>2}(1+\delta_p)<1.92 .
+\end{equation}
+The norm is the operator norm on bounded functions with the supremum norm. The estimates in fact hold for the sum of absolute coefficients in the formal powers of $P_p$, before any powers are identified on a particular residue space.
+
+In particular $\|\prod_{p\in S,\ p>2}(I+E_p)-I\|<0.92$. At a point where $|f(d)|=\|f\|_\infty>0$, the sign of the value of the normalized product is the sign of $f(d)$. This proves the asserted sign in \eqref{fl:cutcenter} once Lemma 10 is shown.
+\newpage
+\pdfbookmark[1]{Quadratic averages at all valuations}{fluc.36}
+\heading{Evaluating the quadratic average}
+Fix one prime and write $H_a=H_{p,a}$, $C=C_p$, $Q=Q_p$, $g=\operatorname{ord}_p C$ and $\kappa=\operatorname{ord}_p Q$. We allow $g=\infty$ and take $\kappa$ finite. For $1\le a\le g$ average first in $x$ inside the unit sum defining $R_{p^a}$. The linear phase gives
+\[
+                        H_a(y)=[p^a\mid dy] R_{p^a}(y^2).
+\]
+For $a>g$ that average vanishes unless $p^g\mid dy$, by translation through multiples of $p^{a-g}$. On this support the shift $dy/(2C)$ is $p$-integral. Completing the square leaves the constant
+\[
+                     E y^2=\frac{Q y^2}{4C}
+                           =\frac{y^2}2-\frac{(dy)^2}{4C},
+\]
+also $p$-integral even if $E$ itself is not. Put $j=a-g$. On the indicated support,
+\begin{equation}\label{fl:quadratic}
+ H_a(y)=
+ \begin{cases}
+  p^{-j/2}R_{p^a}(Ey^2), & j\text{ even},\\[2pt]
+  \ds\frac{p^{-(j-1)/2}}{p-1}
+       \left(\frac{-Q/p^\kappa}{p}\right)
+       [\operatorname{ord}_p(E y^2)=a-1], & j\text{ odd}.
+ \end{cases}
+\end{equation}
+The parentheses denote a Legendre symbol.
+
+Indeed the normalized sum of $e_{p^j}(t(C/p^g)x^2)$ with $t$ a unit reduces by two levels with a factor $1/p$, by summing the last digit. At level one the unnormalized sum is $(t(C/p^g)\mid p)\tau_p$, where $\tau_p=\sum_{x\bmod p}(x\mid p)e_p(x)$. This follows by counting square roots. We have $|\tau_p|^2=p$ by orthogonality and $\bar\tau_p=(-1\mid p)\tau_p$, so $\tau_p^2=(-1\mid p)p$.
+\newpage
+\pdfbookmark[1]{Proof of the perturbation bound}{fluc.37}
+\heading{A uniform bound on the perturbation}
+In the odd case of \eqref{fl:quadratic} the remaining average over $t$ is twisted by $(t\mid p)$. Summing its lifts gives zero unless $\operatorname{ord}_p(Ey^2)=a-1$. At that valuation the average is another Gauss sum divided by $p-1$. The two unit parts multiply, up to squares, to $Q/p^\kappa$ since $CE=Q/4$. This proves the formula, including its sign.
+
+By \eqref{fl:ram}, as the valuation of $y$ increases a Ramanujan factor can take in order the values $0,-1/(p-1),1$, possibly skipping some. The initial divisibility restriction can only omit initial values or replace them by zero. In the odd case of \eqref{fl:quadratic} there is only one possible nonzero valuation. Hence $\sum_l |h_{p,a,l}|\le(p+1)/(p-1)\le2$, counting the change from an initial zero. At $a=2$ this improves to one. For $g\ge2$ there is just a divisibility indicator, for $g=1$ use $2/(p-1)$ and for $g=0$ use $2/p$.
+
+The level $a=1$ in \eqref{fl:operator} is
+\[
+ \begin{cases}
+   c(P_p-I),\quad |c|=1/(p(p-1)),&g=\kappa=0,\\
+   0,&g=0<\kappa,\\
+   I/p,& g\ge1,\ p\nmid d,\\
+   I/(p-1)-P_p/(p(p-1)),&g\ge1,\ p\mid d.
+ \end{cases}
+\]
+Take $\alpha_p$ equal to one plus the formal constant coefficient at this level. The remaining absolute coefficient sum is at most
+\[
+        \frac1{p(p-1)}+\frac1{p^2}+\frac2{p^2(p-1)}
+                                    =\frac{2p+1}{p^2(p-1)}.
+\]
+Dividing by the lower bound for $\alpha_p$ gives $\delta_p$. Direct multiplication for $3\le p\le31$ gives $\prod(1+\delta_p)<1.82$. For larger primes $\delta_p\le3/p^2$, whose sum over all odd integers above $31$ is at most $3/62$. Thus the whole product is below $1.82\cdot62/59<1.92$.\hfill$\square$
+\newpage
+\pdfbookmark[1]{Simultaneous signs for the accumulated counts}{fluc.38}
+\heading{Consecutive signs and simultaneous excursions}
+The argument of Lemma 10 controls several cut rows at once. Let $f_k(d)=(-1)^{\fl{d/(2k)}}$. At every odd $d$ each row has $|f_k(d)|=\|f_k\|_\infty=1$. The same choice of $d$ in \eqref{fl:cutcenter} therefore gives limiting coefficients of signs $-f_k(d)$ simultaneously for every fixed list of cuts, in any admissible progression.
+
+\lead{Corollary 11.} Suppose $k_1,\ldots,k_l$ are positive integers for which
+\[
+                     M_0=2,\qquad M_i=\lcm(M_{i-1},4k_i)
+                               \quad\text{satisfy}\quad M_i>M_{i-1}.
+\]
+For every prescribed sign vector $\sigma\in\{-1,1\}^l$ there is a coherent choice of cylinders with $\sigma_i(D_Y)_{k_i}\gg\log Y$ for all $i$. Include all these cuts in the vector under study. The assertion holds also with $A_Y$.
+
+Indeed in lifting an odd class modulo $M_{i-1}$ the possible residues modulo $4k_i$ form a set of at least two equally spaced points on the circle. They avoid the endpoints $0,2k_i$ by oddness, so both open halves occur. Choose the required sign successively. Use the resulting odd positive $d$ and \eqref{fl:cutcenter}. The mean correction is $o(1)$ by p.~16.\hfill$\square$
+
+For $1,2,3,4,5$ the successive moduli are $4,8,24,48,240$. Thus all $32$ sign patterns occur. The criterion also applies to any finite initial list of powers of two. For the first six cuts this particular list of waves gives only $48$ patterns as $d$ runs over the odd classes modulo $240$. This count does not rule out other arithmetic constructions.
+
+By \eqref{fl:ek} the cut signs are those of the errors of $E_k$ at this scale. Taking successive differences can change or cancel them. We return to actual finite samples after proving the approximation theorem.
+\newpage
+\pdfbookmark[1]{8. Isolating the jumps}{fluc.39}
+\heading{8. A pattern that isolates the jumps}
+Suppose $n\equiv3\bmod4$. Keep the construction of p.~32 but take $n\equiv-2A\bmod B$, $A=d^2$. For every divisor $v\mid B$ write
+\[
+                        n=-2A+vR,\qquad R\ \text{odd}.
+\]
+We do not impose divisibility by $t$ on $R$. We will use $d=1$ or $d=\ell$ for an odd prime $\ell\equiv3\bmod4$ outside the given modulus.
+
+\lead{Cuts.} For $t$ odd and $Q$ representing the chosen residues modulo $t$, take $C\equiv(Q+2A)/2\bmod t$. As $R$ is odd,
+\[
+       e\left(-\frac{n j^2}{2tv}\right)
+        =e\left(\frac{A j^2}{tv}\right)(-1)^j e_t(-C\bar v j^2).
+\]
+Expand the last factor in $e_t(-rj)$ and combine $(-1)^j=e(j/2)$ with that linear phase. In \eqref{fl:poisson} put $u=2tl-t+2r$ for dual integer $l$. Then $u$ is odd and the dual phase is
+\[
+                             e\left(-\frac{v u^2}{16At}\right).
+\]
+The derivative endpoints are fixed rationals for fixed $t,d,k,r$, so the transformation errors after the row normalization are $O_{t,d,k}(v^{-3/2})$.
+
+In the finite coefficient substitute $b=vx\bmod t$ as on p.~33. The harmonic average over $v$ contains a Ramanujan sum of modulus $16At$, with argument $u^2+16A(Cx^2-rx)$ up to sign. Its factor at two is zero by \eqref{fl:ram}, since the argument is odd. This applies separately at every dual point. Thus for every cut,
+\begin{equation}\label{fl:nocuts}
+                     \frac1{S_B}\sum_{h\mid L} U_{h,k}(n)\to0
+\end{equation}
+by the domination on p.~32. There is no residual term from an endpoint.
+\newpage
+\pdfbookmark[1]{The dual jump sum}{fluc.40}
+\heading{The dual jump sum}
+Now $t$ may be even. Write $D=Q+2A$ with $Q$ representing the exceptional choices modulo $4t$. In \eqref{fl:t} we have
+\[
+       e\left(-\frac{n j^2}{4tv}\right)
+          =e\left(\frac{A j^2}{2tv}\right)e_{4t}(-D\bar v j^2).
+\]
+Use the Fourier modes $e_{4t}(-rj)$, with coefficients
+\[
+                 \frac1{4t}\sum_{b\bmod 4t}e_{4t}(-D\bar v b^2+rb).
+\]
+In \eqref{fl:poisson} put $u=4tl+r$. The stationary point is $vu/(4A)$, so the range is $0\le u\le4At$ with weight $\sgn(4At-2u)$ and endpoint halves. The dual phase is $e(-v u^2/(32At))$ and the scale factor is $e(1/8)\sqrt{tv}/d$.
+
+Combining with the coefficient after $b=vx\bmod4t$, define
+\[
+       K_t(u)=\frac1{4t}\sum_{x\bmod4t}
+              R_{32At}\left(8ADx^2-8Aux+u^2\right).
+\]
+Here $r$ can be replaced by $u$ in the linear term since $u-r$ is a multiple of $4t$. The same limiting argument as on p.~33 gives
+\begin{equation}\label{fl:jumpdual}
+ \lim_{Y\to\infty}\frac1{S_B}\sum_{v\mid B}T_{tv}(n)
+    =-\frac1{\pi\sqrt2\,dt}
+       \primed_{0\le u\le4At}\sgn(4At-2u)K_t(u).
+\end{equation}
+The two Fresnel phases again give $\ii$. The midpoint contributes zero, including when an endpoint in each of the two transformed intervals has half weight there.
+
+The average $K_t$ is a product of local averages by the Chinese remainder theorem. The factor at two is different from the odd factors. We evaluate it before summing over $t$.
+\newpage
+\pdfbookmark[1]{Cancellation at the prime two}{fluc.41}
+\heading{Why every even height cancels in the mean}
+Write $a=\operatorname{ord}_2 t$, $D_2=Q_2+2A\equiv1\bmod4$. Divide the argument of the local Ramanujan sum by the odd unit $A$. The factor at two is
+\[
+ C_a(u)=2^{-a-2}\sum_{y\bmod 2^{a+2}}
+       R_{2^{a+5}}\left(8D_2 y^2-8uy+\bar A u^2\right).
+\]
+By \eqref{fl:ram}, $C_0(u)=0$ unless $4\mid u$, and $C_0(4z)=(-1)^z/2$. Indeed odd $u$ and twice an odd $u/2$ give valuations zero and two. For $4\mid u$ only even $y$ contribute and the argument modulo $32$ is $16z^2$ there.
+
+At $a=1$, odd $y$ again contribute nothing for $4\mid u$. For $u=4z$ with odd $z$ the even terms have valuation four, also giving zero. For $z$ even, writing $y=2w$ gives $32D_2w^2\bmod64$, with opposite contributions for even and odd $w$. Hence $C_1=0$.
+
+At level $a+2$ odd $u$ vanish. For $u=2w$ the argument at odd $y$ has valuation two or three according as $w$ is odd or even. At $y=2z$ divide by four, using $R_{4N}(4x)=R_N(x)$. Each old class occurs twice. Thus $C_{a+2}(2w)=C_a(w)/2$, and
+\begin{equation}\label{fl:twofactor}
+ C_{2k+1}=0,\qquad
+ C_{2k}(u)=
+ \begin{cases}
+ 2^{-k-1}(-1)^{u/2^{k+2}},&2^{k+2}\mid u,\\
+ 0,&\text{otherwise}.
+ \end{cases}
+\end{equation}
+When $a=2k\ge2$, $4At/2^{k+2}$ is even. Thus $C_a(4At-u)=C_a(u)$. Each odd factor also has this symmetry by negating $x$ locally. The sign in \eqref{fl:jumpdual} reverses and the endpoint halves match. All terms with even $t$ therefore vanish in that limit.
+\newpage
+\pdfbookmark[1]{The odd factors for Garcia}{fluc.42}
+\heading{An odd product for the remaining coefficient}
+For $t$ odd put $u=4z$ in \eqref{fl:jumpdual}. The factor at two contributes $(-1)^z/2$ with $0\le z\le At$. At each odd $p\in S$ put $a=\operatorname{ord}_p t$, $e=\operatorname{ord}_p d$, $D_p=Q_p+2A$. Dividing by the unit eight gives
+\[
+     K_{p,a}(z)=\frac1{p^a}\sum_{x\bmod p^a}
+                      R_{p^{a+2e}}(A D_p x^2-4Azx+2z^2).
+\]
+This depends only on $\min(\operatorname{ord}_p z,a+2e)$ by simultaneous unit scaling of $x,z$. Write
+\[
+        K_{p,a}(z)=\sum_{j=0}^{a+2e} b_{p,a,j}[p^j\mid z]
+\]
+by successive differences. For any odd positive $m$,
+\begin{equation}\label{fl:alt}
+       \primed_{0\le z\le m}\sgn(m-2z)(-1)^z=\chi_4(m),
+                  \qquad \chi_4(m)=(-1)^{(m-1)/2}.
+\end{equation}
+Indeed the two halves match under reflection and the first has alternating sum $\chi_4(m)/2$ with half at zero. After imposing any product of the divisibilities, divide the range by the corresponding odd divisor of $At$. This preserves the alternating signs. By multiplicativity of $\chi_4$, setting
+\[
+      W_{p,a}=\sum_{j=0}^{a+2e} b_{p,a,j}\chi_4(p^{a+2e-j}),
+                  \qquad V'_p=\sum_{a\ge0}p^{-a} W_{p,a},
+\]
+we obtain
+\begin{equation}\label{fl:jumpcenter}
+ \lim_{Y\to\infty}\frac1{S_B}\sum_{h\mid L}T_h(n)
+                    =-\frac1{2\pi\sqrt2\,d}
+                              \prod_{p\in S,\ p>2} V'_p .
+\end{equation}
+The original limits are dominated as on p.~32, and $|b_{p,a,j}|\le2$ suffices for absolute convergence of every local series.
+\newpage
+\pdfbookmark[1]{The sign-changing prime}{fluc.43}
+\heading{Changing precisely one sign}
+For $p\nmid d$ put $g=\operatorname{ord}_p D_p$, possibly infinite. When $a\le g$ the linear average forces $p^a\mid z$ and then the constant term vanishes modulo $p^a$. Thus $K_{p,a}(z)=[p^a\mid z]$ and $W_{p,a}=1$.
+
+For $a=g+j>g$ the same lifting as on p.~36 forces $p^g\mid z$. The remaining normalized quadratic sum has modulus at most $p^{-j/2}$, uniformly in the unit multiplier. There are at most $j+1$ valuation levels after this initial restriction. The first difference costs at most $p^{-j/2}$ and subsequent ones at most twice as much, giving
+\[
+                         |W_{p,g+j}|\le(2j+1)p^{-j/2}.
+\]
+At a finite $g$ the tail therefore costs less than $0.84p^{-g}$, since for $x=p^{-3/2}\le3^{-3/2}$,
+\[
+                    \sum_{j\ge1}(2j+1)x^j
+                              =\frac{x(3-x)}{(1-x)^2}<0.84 .
+\]
+It follows that $V'_p>0$ in all these cases.
+
+For $d=\ell\equiv3\bmod4$ a prime outside the prescribed modulus, choose $Q_\ell$ a unit. Then $D_\ell$ is a unit. At $a=0$,
+\[
+                    K_{\ell,0}(z)=R_{\ell^2}(2z^2)=[\ell\mid z],
+                       \qquad W_{\ell,0}=\chi_4(\ell)=-1 .
+\]
+For $a\ge1$ we again need $\ell\mid z$. Writing $z=\ell y$ reduces the polynomial inside $R_{\ell^a}$ to $D_\ell x^2-4\ell yx+2y^2$. This average has modulus at most $\ell^{-a/2}$ and depends only on $(y,\ell^a)$. Thus only $a+1$ levels remain and $|W_{\ell,a}|\le(2a+1)\ell^{-a/2}$. The same tail estimate proves $V'_\ell<0$.
+
+Taking $d=1$ gives a negative value in \eqref{fl:jumpcenter} and taking $d=\ell$ a positive one.
+\newpage
+\pdfbookmark[1]{Uniformity over the sphere}{fluc.44}
+\heading{Uniformity over directions}
+We have now constructed a coherent path for each fixed unit $u$. When its jump coefficient vanishes, apply \eqref{fl:cutcenter} at a maximum with the appropriate sign. When it does not vanish, \eqref{fl:nocuts} and \eqref{fl:jumpcenter} give the desired sign for the entire combination. By \eqref{fl:SB} in both cases the limit of $u\cdot D_Y/\log Y$ is strictly positive.
+
+Uniformly for all paths and all residues, \eqref{fl:sup} gives
+\[
+                           |D_Y|\ll\sum_{h\mid L}\frac1h\ll\log Y .
+\]
+Consequently the same path has a positive lower bound for $(u'\cdot D_Y)/\log Y$ throughout a neighborhood of $u$ for all sufficiently large $Y$. A finite subcover of the unit sphere gives common constants $c,Y_0,g_0$, proving Theorem 9.\hfill$\square$
+
+\lead{Change of coordinates.} If $B_0$ is a fixed matrix of full row rank, the corresponding projection of $B_0 F$ in a unit direction $v$ uses $B_0^{\mathsf T}v$. Its norm is bounded above and below by positive constants. Thus Theorem 9 applies uniformly after this change. The same observation will let us make small steps in a prescribed direction for a subvector of the counts.
+
+\lead{Two different uses of uniformity.} The finite family of paths gives excursions large in each prescribed direction. It need not give centers near each point of a ball of radius $c\log Y$. In particular an argument about the convex hull of the centers would not suffice to prove that assertion.
+
+We next turn these excursions into accurate one-dimensional approximations. In the whole space we can always guarantee a smaller ball of radius $c\log\log Y$ by choosing a suitable step at every large prime. A separate construction for vectors of exact run counts appears in the companion note on joint extremes.
+\newpage
+\pdfbookmark[1]{9. Approaching a prescribed point}{fluc.45}
+\heading{9. Approaching a prescribed point}
+Follow $L(Y)$ through increasing real $Y$. Start beyond all fixed congruences with a choice of finite allowed valuations at their primes. At later primes use only units. This keeps $(n,L)$ bounded by a fixed $g_0$. Write $A_{Y-}$ for the center just before a change. We use the center including future means on p.~16.
+
+\lead{New prime.} At $Y=p$ take $L_0=L(p-)$. The six powers of $p$ through $p^6$ enter together. For any choice of the unit modulo $p$ and any lifts to these powers,
+\begin{equation}\label{fl:step}
+                 A_p-A_{p-}=V_{p,L_0}+O((\log p)/p^{3/2}).
+\end{equation}
+Indeed the contribution from powers of exponent at least two costs $O((\log p)/p^2)$ by \eqref{fl:sup}. The old mean of $V_{p,L_0}$ disappears, of size $O((\log p)/p^{3/2})$ by \eqref{fl:individual}. For each $q>p$ the change to its mean comes only from the new divisors containing $p$ and is $O((\log p)/(p q^{3/2}))$ by the same estimate. Sum over $q$.
+
+By Lemma 6, for any prescribed unit vector the jump can be chosen with projection at least $c/p$ in that direction and has norm at most $C\log p/p$. This also holds for $B_0 A_Y$ with $B_0$ as on p.~44, using the normalized transpose direction.
+
+\lead{An old prime.} At $Y=\ell^{a/6}>\ell$, adding one digit at $\ell$ adds only divisors containing the new power $\ell^a=Y^6$. Keep all the old digits, so the valuation remains unchanged. The deterministic change is $O(\log Y/Y^6)$ by \eqref{fl:sup}. The sum of the changes to future means obeys this same bound by \eqref{fl:individual}. There are at most $O(M\log M)$ such events in $[M,2M]$ by listing the possible primes and exponents. Their total variation there is $O(\log^2 M/M^5)$.
+\newpage
+\pdfbookmark[1]{Maintaining the approximation}{fluc.46}
+\heading{Tracking the target after the first visit}
+Let $a_Y$ be the full center $A_Y$ or its image under a fixed full-row-rank matrix, including a scalar projection. The constants for scalar projections of norm one are uniform. For target $z$ let $\rho=|z-a_{p-}|$ just before a new prime. If $\rho>0$ choose its step toward $z$. Squaring the new distance gives
+\[
+     |z-a_p|^2\le \rho^2-2c\rho/p+C^2\log^2 p/p^2.
+\]
+In particular for a sufficiently large fixed $C_0$,
+\begin{equation}\label{fl:decrease}
+ \rho\ge C_0\frac{\log^2 p}p
+        \quad\Longrightarrow\quad |z-a_p|\le\rho-\frac c{2p}.
+\end{equation}
+At distance zero choose any unit.
+
+\lead{Lemma 12.} Suppose at some sufficiently large $M$ the distance is $\le K\log^2 M/M$, for fixed $K$. With these choices at new primes it is $O_K(\log^2 Y/Y)$ at every $Y\ge M$. If instead the starting error is $o(1)$ at $M=Z^\theta$, we may obtain that bound by $Z^{\theta'}$ for any fixed $0<\theta<\theta'<1$ as $Z\to\infty$.
+
+\lead{Proof.} On $(M,2M]$ use the common threshold $C_0\log^2 M/M$. While above this threshold the new-prime steps decrease distance. The sum of the available decreases is $\gg1/\log M$ by the prime number theorem, greater than the starting error and the total variation of the old-prime steps. Hence the distance visits the threshold ball. Afterwards it exceeds that radius by at most one new-prime step and the total old-prime variation, since steps begun outside the ball reduce distance.
+
+The end bound is therefore $\le(C_0+1)\log^2 M/M$ for large $M$, independent of the starting constant. Enlarge $K$ to at least $3(C_0+1)$ before choosing the initial lower cutoff for $M$. Iterating gives the claimed bound at every intermediate point as well.
+\newpage
+\pdfbookmark[1]{Accessible regions for vectors and scalars}{fluc.47}
+\heading{Two accessible regions at a fixed final scale}
+Starting at $Z^\theta$ with error $o(1)$, the sum of the available decreases through $Z^{\theta'}$ tends to
+\[
+                          \frac c2\log(\theta'/\theta)>0
+\]
+by Mertens' theorem. The old-prime variation tends to zero. Thus at some new prime the distance before its step must be less than the threshold in \eqref{fl:decrease}. Immediately afterwards it is still $O(\log^2 p/p)$, so the first assertion applies. This also works with any bounded initial error strictly smaller than the displayed budget by a fixed margin.\hfill$\square$
+
+\lead{Proposition 13.} At each sufficiently large final $Z$ we can choose a cylinder of bounded common divisor such that
+\begin{align}
+ |A_Z-z|&\ll\log^2 Z/Z && (|z|\le c_1\log\log Z),\label{fl:vec}\\
+ |u\cdot A_Z-t|&\ll\log^2 Z/Z && (|t|\le c_1\log Z,\ |u|=1).\label{fl:scalar}
+\end{align}
+The choices are separate and the constants uniform over the stated regions. The same conclusions hold for any fixed invertible transformation of the vector.
+
+\lead{Proof.} For \eqref{fl:vec} start at a large fixed scale. Up to $Z^{1/2}$ the sum in \eqref{fl:decrease} is $(c/2)\log\log Z+O(1)$, whereas the starting distance is at most $c_1\log\log Z+O(1)$. Take $c_1<c/2$. The old-prime variation is bounded. A first visit as above must occur by $Z^{1/2}$. Apply Lemma 12.
+
+For \eqref{fl:scalar} absorb the sign of $t$ into the direction. Use the same argument for bounded levels. For larger $t$ start along an excursion of Theorem 9 at a fixed scale with $u\cdot A_Y<t$. Its projection at $Z^{1/2}$ exceeds $t$ for small enough $c_1$, by the mean bound on p.~16. The first crossing leaves an error at most one jump, even if it occurs at an old prime. Apply Lemma 12 from there. The initial scales and the division into bounded and larger levels can be chosen uniformly by the finite family on p.~44.\hfill$\square$
+\newpage
+\pdfbookmark[1]{10. Pointwise lower bounds}{fluc.48}
+\heading{10. Pointwise lower bounds}
+For $Z$ large, any compatible cylinder used above has probability at least $1/(4L(Z))$ in the fixed progression. At two the original residue of $n$ modulo four is prescribed. At odd primes the class either has unrestricted probability or its probability increases upon deleting the forbidden residues. The entire cylinder is contained in the progression. The bounded common divisor ensures that all old valuations have been decided, including for varying power exclusions. Consequently its probability is at least $\exp(-C Z)$.
+
+In \eqref{fl:vec} the normalized target lies at distance
+\[
+                |\Sigma_Z^{-1/2}(z-A_Z)|
+                      \ll \log^{5/2} Z/\sqrt Z=o(1)
+\]
+from the origin by \eqref{fl:sigma}. The same estimate applies to the standardized scalar displacement in \eqref{fl:scalar}. Page 30 therefore gives lower bounds on both conditional densities that exceed a positive constant for large $Z$.
+
+The original measure dominates its conditional measure times the probability of the cylinder. Both densities are continuous, so this inequality holds pointwise for the densities by integration over shrinking balls. Thus on the respective regions in Proposition 13 the full and projected densities are at least $\exp(-C Z)$, with a uniform bound for all unit directions.
+
+Choose $Z=\exp(\exp(C_1(1+|z|)))$ for vectors and $Z=\exp(C_1(1+|t|))$ for scalars, increasing $C_1$ if necessary. This proves strict positivity everywhere and the lower estimates for densities in Theorem 1, after adjusting constants and applying the fixed transformation $D$. Integration on $[t,t+1]$ gives the projected lower tail bound. All conclusions persist under a fixed finite mixture with positive weights.
+
+\lead{A useful extension.} For a fixed surjective linear map $B_0$, suppose $B_0 A_Z$ can be brought within $O(\log^2 Z/Z)$ of a specified target. A fixed right inverse lifts that error to a displacement of the same order in the full space. Equivalently, the least singular value of $B_0\Sigma_Z^{1/2}$ is $\gg(Z\log Z)^{-1/2}$. Integrating over a section of the normalized unit ball as on p.~30 gives the same lower estimate $\exp(-C Z)$ for the density at that target.
+\newpage
+\pdfbookmark[1]{Conditional means without a gcd bound}{fluc.49}
+\heading{Uniform upper tails, including large common divisors}
+For an upper bound we must control every class of positive probability. We first use the unrestricted and prime models in a fixed odd class modulo four, without any other progression. For every $n_0\bmod4L(Y)$ in their support,
+\begin{equation}\label{fl:meanall}
+                   |\EE(F_M\mid n\equiv n_0\bmod4L)|\ll\log Y
+                                        \qquad(M\ge1).
+\end{equation}
+There is no assumption on $(n_0,L)$.
+
+Write $h=vt$ as on p.~14, allowing $t=1$, and $t=bu$, where $b$ is supported on old primes and $u$ on new ones. Split the phase at $a v b$ and $u$ with $a=2$ or $4$ as on p.~19. The old higher digits remain uniform in these two models. Since $(L/v,b)=1$, their average gives
+\[
+                    [b\mid j^2]\,e_{avb}(-n_0\bar u j^2).
+\]
+For $a=2$ all the heights are odd, so the extra multiplier two in the varying phase is invertible modulo $b$.
+
+The new digits give $[u\mid j^2]$ or $R_u(j^2)$ in the two models. By \eqref{fl:ram} this is a combination of $[d\mid j^2]$ for $d\mid u$, with absolute coefficient sum at most
+\[
+                  \prod_{p\mid u}(p+1)/(p-1)\ll_\eta u^\eta .
+\]
+For each term put $j=l(b)l(d)k$ where $l(m)=\prod_{p^a\parallel m}p^{\lceil a/2\rceil}$. This imposes exactly the two divisibilities because $(b,d)=1$.
+
+The remaining pure phase has denominator dividing $av$. In a cut it is an odd numerator over $2v$ since $b$ and all multipliers are odd. In a jump the two intervals still have lengths differing by at most one. The cancellation on p.~8 gives $O(\sqrt v)$ for the sum in both cases. Thus the conditional mean of $\Phi_h$ is $O_\eta(1/(v t^{3/2-\eta}))$. Sum over $t$ and $v\mid L$ with $\eta<1/2$ to get \eqref{fl:meanall}.
+\newpage
+\pdfbookmark[1]{Concentration and upper bounds}{fluc.50}
+\heading{From concentration to density bounds}
+Conditional on such a class, digits at different primes remain independent. Changing the remaining digits at $p$ can affect only rows with $p^{f_p+1}\mid h$, with $f_p=0$ for $p>Y$. For each coordinate of $F_M$ the possible variation is at most
+\[
+             d_p=C\frac{\log(2M)}{p^{f_p+1}},\qquad
+                     \sum_p d_p^2\ll\frac{\log^2(2M)}Y
+\]
+by \eqref{fl:sup}, since the powers in the denominators are distinct integers greater than $Y$.
+
+Expose the finitely many relevant coordinates one by one. The changes of conditional expectation are centered given the past and lie in intervals of lengths $d_p$. Their conditional exponential moments at $\lambda$ are bounded by $\exp(\lambda^2 d_p^2/8)$, since the second derivative of the log moment generating function is a tilted variance at most $d_p^2/4$. Iterating and optimizing Markov's inequality gives probability at most $2\exp(-2/\sum d_p^2)$ for an absolute deviation of at least one, with the deterministic case immediate.
+
+Take $M=\fl{\exp(Y^{1/3})}$. Use \eqref{fl:meanall}, a union over the finitely many coordinates and Lemma 4 for $F-F_M$ after averaging over classes. We obtain
+\[
+             \PP(|F|>C\log Y+2\sqrt s)\ll\exp(-cY^{1/3}).
+\]
+This gives a double exponential upper tail. The power-exclusion model is the unrestricted one conditioned on an event of positive probability since $\sum p^{-e_p}<\infty$, omitting infinite exponents. The series agrees there by $L^2$ convergence. Conditioning on further fixed progressions also costs only a constant.
+
+The density of $W=DF$ has bounded gradient. A value $a>0$ at $z$ forces values at least $a/2$ on a ball of radius $c a$ by this bound. Its probability is $\gg a^{s+1}$ and is bounded by the norm tail beyond $|z|/2$ for large $|z|$. The same argument applies uniformly to $f_u$ since integrating a radial Schwartz majorant for the density and its gradient on hyperplanes bounds $f_u$ and $f'_u$ uniformly. This proves all upper bounds and completes Theorem 1.\hfill$\square$
+\newpage
+\pdfbookmark[1]{11. A small ball in an arithmetic sample}{fluc.51}
+\heading{11. From a small cylinder to actual hits}
+We now prove Theorem 2. Put
+\begin{equation}\label{fl:arpar}
+ U=\log X,\quad l=\log U,\quad Y=\frac{U}{\sqrt l},\quad
+ Q=4L(Y),\quad J=Y^{M_0},\qquad M_0=100s+100 .
+\end{equation}
+Thus $\log Q\asymp Y$ and $Q=X^{o(1)}$. We use a radius
+\begin{equation}\label{fl:delta}
+                         \Delta=C_*\,l/U
+\end{equation}
+with a sufficiently large fixed $C_*$. In particular $\Delta Y=C_*\sqrt l\to\infty$. We work with $H(n)$ from p.~6. At the end we apply the fixed linear map, absorb constant factors and allow for its $O(n^{-1/2})$ error.
+
+\lead{Proposition 14.} Use the unrestricted or prime model inside a cylinder $\fij$ at $Y$ satisfying \eqref{fl:gcd}. In the prime case take a unit class and impose the exceptional-character condition specified below. Suppose
+\begin{equation}\label{fl:near}
+                          |z-A_Y|=o((Y\log Y)^{-1/2}).
+\end{equation}
+Then there are at least $X^{1-o(1)}$ members of the corresponding sample in $\fij$, $X<n\le2X$, with $|H(n)-z|\le3\Delta$. In the unrestricted case we may subsequently impose any of the power exclusions, provided the old digits already satisfy them. The assertion is uniform whenever the little-oh in \eqref{fl:near} is uniform.
+
+The small ball is much smaller than the natural conditional standard deviation. Merely showing concentration near $A_Y$ would give insufficient precision. We separate the one-prime sum and the terms with two new prime factors. A Fourier integral for the former can be tested at primes using a polynomial with controlled character conductors. A weighted second moment of the latter will be needed \emph{inside} the small ball.
+
+We first prove the analytic and algebraic estimates for an arbitrary cylinder as above. We treat the possible exceptional character during the transfer to primes and then construct the required cylinders.
+\newpage
+\pdfbookmark[1]{Separating the prime factors}{fluc.52}
+\heading{One new prime, two new primes and the tail}
+Throughout the arithmetic estimates, $\EE$ means expectation in the chosen model conditioned on $\fij$. Write $V_p=V_{p,L}$ again for the one-prime vector. For $Y<p\le q\le J$ put
+\[
+       H_{pq}=\sum_{v\mid L}\Phi_{vpq},\quad
+       P=D_Y+\sum_{Y<p\le J}V_p,\quad
+       R_2=\sum_{Y<p\le q\le J} H_{pq}.
+\]
+In particular $H_{pp}$ may depend on the residue modulo $p^2$. Set $A=\EE P$ and $\Sigma=\Cov(P)$. By the one-prime estimates,
+\begin{equation}\label{fl:finitecov}
+     |A-A_Y|\ll\frac{\log Y}{\sqrt J},\qquad
+       \frac{cI_s}{Y\log Y}\le\Sigma\le\frac{C I_s\log Y}{Y}.
+\end{equation}
+Moreover the sum of the suprema of $V_p$ and $H_{pq}$ over the indicated ranges is $O_{M_0}(\log Y)$ by \eqref{fl:sup} since $\sum_{Y<p\le J}1/p\ll_{M_0}1$.
+
+\lead{Lemma 15.} For any fixed $B>0$, in the interval $X<n\le2X$ the number of integers of the class $\fij$ with
+\[
+                         |H(n)-P(n)-R_2(n)|>\Delta
+\]
+is $O_B((X/Q)Y^{-B})$.
+
+\lead{Proof.} For this estimate use the unrestricted model in the cylinder, whether or not we seek primes. The terms in $F-P-R_2$ that have an old prime in $t$ cost $O_r(Y^{-5/2}\log Y)$ in any fixed $L^r$ by Lemma 5. The terms with at least three new factors counted with multiplicity have $t>Y^3$. All other omitted terms have $t>J$. Summing \eqref{fl:cond} gives
+\[
+                        \|F-P-R_2\|_r\ll_{r,\eta}Y^{-3/2+\eta}.
+\]
+\newpage
+\pdfbookmark[1]{A fixed moment over the integers}{fluc.53}
+\heading{The empirical tail in a single class}
+Fix an even $r\ge2$ and take $K=\fl{X^{1/(4r)}}$. Restricting \eqref{fl:empirical} to our class costs at most $O(Q)=X^{o(1)}$. The pointwise bound on $H-F_K$ is $O(\log X)$. Thus for some $\nu_r>0$ the empirical $r$th moment of $H-F_K$ in the class is $O_r(X^{-\nu_r})$. In the model, restricting the $r$th moment of $F-F_K$ from Lemma 4 costs the same factor $O(Q)$ and gives a power saving as well.
+
+It remains to compare the $r$th moments of $F_K-P-R_2$ in the two settings. Expand them coordinatewise. In the progression index $z'$ defined by $n=n_0+Qz'$, each row of $F_K$ has period at most $K$. For $P$ and $R_2$ the period of each individual term divides $t\le J^2<K$, irrespective of the size of $v\mid L$. Each product therefore has period at most $K^r$, and its complete average is the unrestricted conditional model average.
+
+The sum of the products of the absolute bounds in this expansion is $O_r(\log^r X)$ by \eqref{fl:sup} and p.~52. The incomplete periods give total error
+\[
+                          O_r(Q K^r\log^r X/X)=O_r(X^{-1/2}).
+\]
+It follows that in the empirical class the $r$-norm of $H-P-R_2$ is $\ll_{r,\eta}Y^{-3/2+\eta}$. Taking $\eta=1/8$ and then $r$ sufficiently large proves Lemma 15 by Markov's inequality since $\Delta Y\to\infty$.\hfill$\square$
+
+\lead{A different requirement for pairs.} For $R_2$ an estimate in the whole class alone would lose the small probability of reaching the target. We will bound its second moment with a weight concentrated near the target. It is important that the following unweighted bound has no loss of a power of $Y$ or a logarithm.
+\newpage
+\pdfbookmark[1]{Orthogonality of the pair terms}{fluc.54}
+\heading{A second moment for any subset of pairs}
+\lead{Lemma 16.} In either conditional model of Proposition 14, for any subset $\cA$ of pairs with $Y<p\le q\le J$,
+\begin{equation}\label{fl:pairs}
+                   \left\|\sum_{(p,q)\in\cA}H_{pq}\right\|_2\ll 1/Y .
+\end{equation}
+
+\lead{Proof.} Diagonal terms have total absolute bound $O((\log Y)\sum_{p>Y}p^{-2})=O(1/Y)$. For $p<q$, the estimates on pp.~16--17 give
+\[
+ |H_{pq}|\ll\frac{\log Y}{pq},\qquad
+ |\EE_p H_{pq}|\ll\frac{\log Y}{p^{3/2} q},\qquad
+ |\EE H_{pq}|\ll\frac{\log Y}{(pq)^{3/2}} .
+\]
+Here the middle estimate is uniform in $n\bmod q$, since the cofactor $vq$ can have any common divisor with $n$. The same estimate holds with $p,q$ exchanged. We use $\sum_{p>Y}p^{-\alpha}\ll_\alpha Y^{1-\alpha}/\log Y$ for fixed $\alpha>1$.
+
+The absolute means sum to $O(1/(Y\log Y))$. Collect the centered terms depending on $q$ alone, namely $\EE_p H_{pq}-\EE H_{pq}$ from each other prime $p$ paired with $q$, using symmetric notation. Their sum at this $q$ is $O(1/(q\sqrt Y))$. These sums for distinct $q$ are orthogonal, giving a combined $L^2$ bound $O(1/(Y\sqrt{\log Y}))$.
+
+Finally put
+\[
+         H_{pq}^\circ=H_{pq}-\EE_p H_{pq}-\EE_q H_{pq}+\EE H_{pq}.
+\]
+It has mean zero in each variable separately, hence these terms are orthogonal for distinct unordered pairs. Their combined $L^2$ norm is
+\[
+        \ll(\log Y)\left(\sum_{p,q>Y}p^{-2}q^{-2}\right)^{1/2}
+                                                \ll1/Y .
+\]
+This proves the lemma for every subset.\hfill$\square$
+\newpage
+\pdfbookmark[1]{12. Small balls and Fourier tests}{fluc.55}
+\heading{12. Fourier tests for a shrinking ball}
+Take real Schwartz functions $g,h$ on $\RR^s$ with compactly supported Fourier transforms such that, for the unit ball $\mathcal B$,
+\[
+              g\le\one_{\mathcal B}\le h,\qquad
+              \int g>0,\qquad h\ge |g|.
+\]
+For example take $\psi$ the inverse transform of a nonnegative even smooth compactly supported bump, normalized to have $\psi(0)=1$, so $|\psi|\le1$. For sufficiently large $D$ and small $b>0$ use
+\[
+ \begin{aligned}
+ g(x)&=(1-|x|^2)|\psi(Dx)|^2,\\
+ h(x)&=(1+|x|^2)|\psi(Dx)|^2+4|\psi(bx)|^2 .
+ \end{aligned}
+\]
+The integral of $g$ is positive by scaling. We use $\widehat G(\xi)=\int G(x)\exp(-\ii \xi\cdot x)\dd x$. Fix $C_1$ bounding the support radii of both transforms. For $G=g,h$ put
+\begin{equation}\label{fl:Gtest}
+              G_\Delta=G((P-z)/\Delta),\qquad
+              m_\Delta=\frac{\Delta^s}{\sqrt{\det\Sigma}} .
+\end{equation}
+By \eqref{fl:finitecov}, $m_\Delta=Y^{-s/2+o(1)}$ and $\Delta\|\Sigma^{-1/2}\|=o(1)$.
+
+\lead{Lemma 17.} Under \eqref{fl:near}, in either conditional model,
+\begin{equation}\label{fl:smallball}
+ \EE G_\Delta=(c_G+o(1))m_\Delta,\qquad
+                  c_G=(2\pi)^{-s/2}\int_{\RR^s} G(x)\,\dd x.
+\end{equation}
+Also $\EE h_\Delta\ll m_\Delta$ uniformly in arbitrary translations $z$, and this last bound survives omitting one prime in $P$. We have
+\begin{equation}\label{fl:weighted}
+                          \EE(|R_2|^2 h_\Delta)\ll m_\Delta/Y^2.
+\end{equation}
+In the unit model a real character nontrivial at some new prime in $(Y,J]$ has $\EE(\chi g_\Delta)=o(m_\Delta)$ if its conductor divides $Q\prod_{Y<p\le J}p^2$.
+\newpage
+\pdfbookmark[1]{Fourier estimates on two scales}{fluc.56}
+\heading{The two frequency ranges}
+\lead{Proof of Lemma 17.} Let $\phi(\xi)=\EE\exp(\ii\xi\cdot(P-A))$. We need only $|\xi|\le T=C_1/\Delta$. For $|\xi|\le c_0Y/\log Y$ with small fixed $c_0$, all individual arguments after centering are small by the bound on $V_p$. The independent-copy estimate gives
+\begin{equation}\label{fl:low}
+                  |\phi(\xi)|\le\exp(-c\,\xi^{\mathsf T}\Sigma\xi).
+\end{equation}
+On fixed balls in $\eta=\Sigma^{1/2}\xi$ the transform tends uniformly to $\exp(-|\eta|^2/2)$, by the argument on p.~29 with the finite sum and \eqref{fl:finitecov}.
+
+For $c_0Y/\log Y<|\xi|\le T$ use the primes in $[B_0 U,2B_0 U]$, where $B_0$ is sufficiently large in terms of $C_1$ and the row bounds, assuming $C_*\ge1$. These primes lie in $(Y,J]$ eventually and $|\xi|\,|V_p|\ll C_1/B_0$. Thus on this set alone the same argument and Lemma 6 give
+\[
+           |\phi(\xi)|\le\exp(-c|\xi|^2/(U\log U))\ll_B Y^{-B}
+\]
+for every fixed $B$. The first exponent in magnitude is $\gg U/l^4$ throughout the range.
+
+Fourier inversion gives
+\begin{equation}\label{fl:integral}
+ \EE G_\Delta=\frac{\Delta^s}{(2\pi)^s}
+     \int_{|\xi|\le T}\widehat G(\Delta\xi)
+        \exp(\ii\xi\cdot(A-z))\,\phi(\xi)\,\dd\xi .
+\end{equation}
+Change variables to $\eta$ in the lower range. Its image contains expanding balls. The standardized displacement tends to zero by \eqref{fl:near} and \eqref{fl:finitecov}. Dominated convergence by \eqref{fl:low} proves \eqref{fl:smallball}, since $\widehat G(0)=\int G$ and the higher range is negligible even relative to $m_\Delta$.
+\newpage
+\pdfbookmark[1]{Shifts and character twists}{fluc.57}
+\heading{Uniform shifts and a possible real character}
+Taking absolute values in \eqref{fl:integral} gives the upper bound for $h_\Delta$ at any shift. This is still $O(m_\Delta)$ if one prime is omitted. In fact for
+\[
+             M_p=\Sigma^{-1/2}\Cov(V_p)\Sigma^{-1/2}
+\]
+we have $\sum M_p=I_s$ and
+\begin{equation}\label{fl:smallmatrix}
+          \max_{Y<p\le J}\|M_p\|\ll(\log Y)^3/Y=o(1).
+\end{equation}
+The remaining covariance is therefore at least $\Sigma/2$ for large $Y$. The number of primes left in the higher frequency estimate is also of the same order as before.
+
+In the prime model insert the real character $\chi$ from Lemma 17. The old factors are constant. For a nontrivial local factor at $p>Y$ use orthogonality on units and subtract the constant inside the expectation to get
+\[
+   \left|\EE_p\left(\chi_p(n)
+              \exp(\ii\xi\cdot(V_p-\EE V_p))\right)\right|
+          \ll\min(1,|\xi|\log Y/p).
+\]
+Here we average over units modulo $p^2$ when needed. On each fixed normalized ball this bound is $O((\log Y)^{3/2}/\sqrt Y)=o(1)$. At least one such factor is present.
+
+It remains to justify domination when more than one prime carries a nontrivial factor. In each frequency range use the same set of primes as on p.~56. Choose $c_0$ small and $B_0$ large so that every twisted factor on the relevant set is at most $1/2$. Since $\xi^{\mathsf T}\Cov(V_p)\xi$ is bounded there, these factors also satisfy the individual upper bound $\exp(-c\,\xi^{\mathsf T}\Cov(V_p)\xi)$ for a common small $c>0$. Other factors are bounded by one.
+
+Thus the same integrable majorant and the same higher frequency saving apply. The vanishing on normalized compact sets proves $\EE(\chi g_\Delta)=o(m_\Delta)$, uniformly even when the character changes with $X$.
+\newpage
+\pdfbookmark[1]{A weighted pair estimate}{fluc.58}
+\heading{The pair error inside the small ball}
+To prove \eqref{fl:weighted}, partition the primes in $(Y,J]$ into three groups so that each group has both of the following properties.
+\begin{itemize}
+ \item The covariance of its sum of $V_p$ is at least $\Sigma/6$.
+ \item It contains $\gg U/\log U$ of the primes in $[B_0 U,2B_0 U]$.
+\end{itemize}
+Such a partition exists for every sufficiently large $Y$. Assign the primes independently with equal probabilities. For one group let $I_p$ be the indicator of membership. Then
+\[
+    \EE_{\rm labels}
+       \left\|\sum_p(I_p-1/3)M_p\right\|_{\rm F}^2
+       \le\sum_p\operatorname{tr}(M_p^2)
+       \le s\max_p\|M_p\|=o(1),
+\]
+where $\|\cdot\|_{\rm F}$ is the Frobenius norm. Use \eqref{fl:smallmatrix} and positivity of $M_p$. The second condition holds with probability tending to one by the binomial variance bound. Take a union over the three groups.
+
+Divide $R_2$ into six sums by the unordered pair of group labels, allowing equal labels. Each piece $R'$ misses at least one entire group. Fix all prime coordinates outside that group. Now $R'$ is fixed and the remaining part of $P$ still gives
+\[
+                      \EE_{\rm group} h_\Delta\ll m_\Delta
+\]
+uniformly in the resulting shift. Indeed \eqref{fl:low} holds with a possibly smaller constant by the first condition, and the higher frequency estimate follows from the second. Thus Lemma 16 gives
+\[
+             \EE(|R'|^2 h_\Delta)
+                    \ll m_\Delta\,\EE|R'|^2\ll m_\Delta/Y^2 .
+\]
+Sum over the six pieces using Cauchy--Schwarz. This proves \eqref{fl:weighted} and completes Lemma 17.\hfill$\square$
+
+Only the proof of the model estimate used this partition. The final test for primes uses the full $R_2$ and has no group labels in its definition.
+\newpage
+\pdfbookmark[1]{13. A polynomial with controlled moduli}{fluc.59}
+\heading{13. A polynomial with controlled moduli}
+Fix a small $\kappa>0$, less than $1/10$. We will impose further upper bounds on $\kappa$ using only the prime theorem and the constants $c_g,c_h$ in \eqref{fl:smallball}. Choose $k_0>0$ sufficiently small in terms of $\kappa,M_0$. Put
+\[
+             W_0=k_0 U,\qquad r=2\fl{k_0 U/(2l)},\qquad T=C_1/\Delta .
+\]
+Thus $Y<W_0<J$ eventually. Keep all dependence on primes through $W_0$ exact. For the remaining primes write
+\[
+                   S=\sum_{W_0<p\le J}(V_p-\EE V_p).
+\]
+In the Fourier inversion formula for $G_\Delta$ before taking expectations, split the exponential into the factors belonging to $P-S-z$ and $S$. Replace the latter by its Taylor polynomial. Specifically set
+\[
+ \wt G=\frac{\Delta^s}{(2\pi)^s}\!
+   \int_{|\xi|\le T}\!\widehat G(\Delta\xi)
+      \exp(\ii\xi\cdot(P-S-z))
+           \sum_{j=0}^{r-1}\frac{(\ii\xi\cdot S)^j}{j!}\,\dd\xi .
+\]
+This is real by conjugate symmetry. Pointwise, for $G=g,h$,
+\begin{equation}\label{fl:taylor}
+           |G_\Delta-\wt G|\le E_r,\qquad
+           E_r=C_2\frac{(T|S|)^r}{r!}
+\end{equation}
+with $C_2$ a common bound for $(2\pi)^{-s}\int|\widehat G|$. The even exponent makes $E_r$ itself a nonnegative polynomial in the components of $S$.
+
+We shall transfer each of
+\begin{equation}\label{fl:list}
+                    \wt g,\quad\wt h,\quad |R_2|^2\wt h,\quad E_r .
+\end{equation}
+The error majorant is used both for the model and on actual integers. The degree grows with $X$. The estimates below track its effect explicitly.
+\newpage
+\pdfbookmark[1]{The growing Taylor degree}{fluc.60}
+\heading{Small mean error at growing degree}
+For any coordinate $S_j$ the independent centered terms have ranges of lengths $O(\log Y/p)$. The exponential moment estimate on p.~50 gives
+\[
+              \EE\exp(\lambda S_j)
+                    \le\exp(C\lambda^2 V),\qquad
+                  V=\frac{\log^2 Y}{W_0\log W_0}.
+\]
+This uses $\sum_{p>W_0}p^{-2}\ll1/(W_0\log W_0)$. Hence $\PP(|S_j|>x)\le2\exp(-c x^2/V)$ by optimization. Integrating $r x^{r-1}$ against this bound, or using the factorial at $r/2$, yields
+\[
+                   \|S\|_r\ll_s\sqrt{rV}\ll1 .
+\]
+The last bound uses $r\sim k_0 U/l$ and $\log W_0\sim\log Y\sim l$. It also holds in the unrestricted model after conditionally fixing one extra new coordinate: the possible deterministic shift of a single summand is $O(\log Y/Y)$.
+
+Now $r!\ge(r/e)^r$ and $T/r\sim C_1/(k_0 C_*)$. Take $C_*$ sufficiently large after $k_0$. Then
+\[
+                       \EE E_r\ll 2^{-r}.
+\]
+This is smaller than any fixed inverse power of $Y$. The deterministic bound $|R_2|\ll\log Y$ allows us to multiply the error by $|R_2|^2$ as well. By Lemma 17,
+\begin{align}
+ \EE\wt g&=(c_g+o(1))m_\Delta,
+      &\EE|\wt g|&\le(c_h+o(1))m_\Delta,\label{fl:tested}\\
+ \EE(|R_2|^2|\wt h|)&\ll m_\Delta/Y^2. \notag
+\end{align}
+The constants $c_g>0$ and $c_h$ are independent of $\kappa,k_0,C_*$. Multiplication of the test by any character of absolute value at most one changes the expectation of the approximation error by at most the same absolute bound.
+\newpage
+\pdfbookmark[1]{Factoring the periods}{fluc.61}
+\heading{How many moduli enter?}
+Each expression in \eqref{fl:list} splits into terms that are periodic on the cylinder. The factor involving $P-S-z$ uses only $Q$ and the primes $Y<p\le W_0$. Every degree in the expansion of the polynomial adds at most one prime $\le J$. The two copies of $R_2$ add at most four prime factors, counting multiplicity. In particular each term depends on a divisor of
+\[
+                          N=Q\prod_{Y<p\le J}p^2
+\]
+of size at most
+\begin{equation}\label{fl:conductor}
+                   Q\left(\prod_{Y<p\le W_0}p\right)J^{r+4}
+                                              \le X^\kappa .
+\end{equation}
+Indeed the logarithm on the left is $\le o(U)+(1+o(1))k_0 U+(M_0+o(1))k_0 U$. This explains the choice of $k_0$. If a prime occurs many times take the least common multiple of the individual periods. The largest power needed at a new prime is its square.
+
+For integer sampling we also need a bound on the sum of the suprema of the expanded terms. Keeping the first exponential intact, use p.~52 and the triangle inequality in the integral. For each degree $j$ the Taylor part costs at most
+\[
+                  C_2\frac{(C_{s,M_0} T\log Y)^j}{j!}.
+\]
+The same bound with $j=r$ and a possibly larger constant holds for $E_r$, expanding $(\sum_i S_i^2)^{r/2}$ and using the componentwise bounds. The pair factor costs at most $O(\log^2 Y)$ in this calculation. Thus we may use
+\begin{equation}\label{fl:abssum}
+            C(1+\log^2 Y)\exp(C' T\log Y)\le X^{1/10}
+\end{equation}
+for large $X$, on increasing $C_*$ once more.
+
+For primes the whole modulus $N$ is far too large for the estimate we use. The key is that the conductors of the nonzero Fourier coefficients on its unit group are all bounded by \eqref{fl:conductor}.
+\newpage
+\pdfbookmark[1]{14. Arithmetic transfer for integers}{fluc.62}
+\heading{14. Counting integers and imposing exclusions}
+For the integers of the cylinder use the unnormalized positive measure
+\[
+             \mathcal I(H_0)=\frac QX
+                \sum_{\substack{X<n\le2X\\ n\equiv n_0\ (Q)}} H_0(n).
+\]
+The total mass is $1+O(Q/X)$. For each expression $H_0$ in \eqref{fl:list} its complete average on the cylinder equals the conditional unrestricted model mean. The error from a single incomplete period of a term in the class index is bounded by a constant times $Q/X$ times the period times its supremum. Equations \eqref{fl:conductor} and \eqref{fl:abssum} therefore give
+\[
+                   \mathcal I(H_0)=\EE H_0+O(X^{-1/2}).
+\]
+The bound remains valid if one adds $p^2\mid n$ for a specified $Y<p\le J$, refining the modulus and normalization to $Qp^2$. This costs at most $J^2=X^{o(1)}$ in the same estimate and the model expectation must then also be conditioned on this residue. We keep the original definitions of $P,S$ and the tests inside the new conditioning.
+
+By \eqref{fl:taylor}, p.~60 and the comparison for $E_r$, the errors of replacing $g_\Delta,h_\Delta$ by their approximations, even multiplied by $|R_2|^2$, are smaller in mean than any fixed inverse power of $Y$. Thus
+\begin{align}
+     \mathcal I(g_\Delta)&\ge \tfrac12 c_g m_\Delta,\qquad
+     \mathcal I(|R_2|^2 h_\Delta)\ll m_\Delta/Y^2 .
+                                                        \label{fl:integers}
+\end{align}
+In particular the mass with $|P-z|\le\Delta$ is at least $\tfrac12 c_g m_\Delta$.
+
+For any one extra condition $p^2\mid n$ as above, the new value of $V_p$ is fixed. Apply the arbitrary-shift bound for $h_\Delta$ with one prime omitted, together with the conditional error estimate, to bound the refined mass of that ball by $O(m_\Delta)$.
+\newpage
+\pdfbookmark[1]{Power exclusions in the small ball}{fluc.63}
+\heading{Removing the forbidden powers}
+For power exclusions we choose the cylinder with compatible old digits. For $p>Y$ it suffices to discard multiples of $p^2$, regardless of the specified exponent. By p.~62, with the original normalization the loss \emph{inside the ball} from $Y<p\le J$ is at most
+\[
+                       C m_\Delta\sum_{p>Y}p^{-2}=o(m_\Delta).
+\]
+For the remaining primes we may discard every multiple of $p^2$ in the class. By direct counting and $(Q,p)=1$ this costs
+\[
+           \ll\sum_{J<p\le\sqrt{2X}}(p^{-2}+Q/X)
+            \ll 1/J+Q/\sqrt X=o(m_\Delta).
+\]
+Thus the same order of lower bound remains in all the integer samples.
+
+\lead{Completing Proposition 14 for integers.} On the small ball $h_\Delta\ge1$. The mass there with $|R_2|>\Delta$ is at most
+\[
+               \Delta^{-2}\mathcal I(|R_2|^2 h_\Delta)
+                       \ll \frac{m_\Delta}{(\Delta Y)^2}=o(m_\Delta).
+\]
+By Lemma 15 the mass with $|H(n)-P-R_2|>\Delta$ is $o(m_\Delta)$ as well. The remaining points have $|H(n)-z|\le3\Delta$. Their number is
+\[
+                         \gg m_\Delta X/Q=X^{1-o(1)}.
+\]
+This proves the integer assertion.
+
+\lead{Why localize the discarded points?} The unweighted estimate $O(1/Y)$ for the proportion divisible by some new prime square could exceed the mass $Y^{-s/2+o(1)}$ of the ball. Conditioning on one additional prime square before applying the Fourier estimate gives the required factor $m_\Delta$. The separation of the pair terms into three groups in the model supplies this same factor for the second moment. These arguments allow the number of coordinates to be any fixed finite number.
+\newpage
+\pdfbookmark[1]{15. Arithmetic transfer for primes}{fluc.64}
+\heading{15. A transfer estimate for primes}
+Take $R_0=\fl{X^\kappa}$. We use Gallagher's prime number theorem in the form of [5, Theorems 11.1 and 11.2]. With $\Lambda$ the von Mangoldt function and $\chi$ a primitive character, put
+\[
+ \begin{aligned}
+ E(\chi)&=\sum_{X<n\le2X}\Lambda(n)\chi(n)
+                -[\chi=\one]X+[\chi=\chi_*]\lambda X,\\
+           \lambda&=X^{-1}\int_X^{2X} v^{\beta-1}\,\dd v\ \in[0,1].
+ \end{aligned}
+\]
+Here $\one$ denotes the character of conductor one. The last term is absent unless there is an exceptional primitive real character $\chi_*$ of conductor $d\le R_0$ with a real zero $\beta$ satisfying $1-\beta\ll1/\log R_0$. There is at most one. The estimate is
+\begin{equation}\label{fl:gallagher}
+             \sum_{f\le R_0}\ \sum_{\chi\bmod f}^{*}|E(\chi)|
+                      \le C_3 X\exp(-c_3/\kappa)
+\end{equation}
+for large $X$ and fixed sufficiently small $\kappa$, with absolute $C_3,c_3>0$. The star denotes primitive characters.
+
+Indeed in [5] take $x=2X$, $h=X$ and conductor bound $R_0$. The required inequalities are
+\[
+       \exp(\sqrt{\log x})\le R_0,\qquad R_0^{a_0}\le x/R_0\le h\le x .
+\]
+These hold eventually if $\kappa<1/(a_0+1)$. The possible extra factor $(1-\beta)\log R_0$ is bounded.
+
+\lead{Condition for Proposition 14.} Write $\fij$ as $n\equiv n_0\bmod Q$ with $(n_0,Q)=1$. If the exceptional character exists and $d\mid Q$, require
+\begin{equation}\label{fl:sign}
+                               \chi_*(n_0)=-1.
+\end{equation}
+When $d\nmid Q$, no additional condition on this cylinder is needed. The possibility that $d$ divides $N$ but not $Q$ is addressed by the twisted estimate on p.~57.
+\newpage
+\pdfbookmark[1]{Character support of an integrated test}{fluc.65}
+\heading{One bound over all conductors}
+Use the prime model on the cylinder, and define
+\[
+           \mathcal P(H_0)=\frac{\varphi(Q)}X
+              \sum_{\substack{X<p\le2X\\p\equiv n_0\ (Q)}}
+                           (\log p)H_0(p).
+\]
+Extend any $H_0$ in \eqref{fl:list} by zero outside the class on the group of units modulo $N$ of p.~61. In the expansion in multiplicative characters $\chi$ of that group its coefficients are
+\[
+       b_\chi=\frac1{\varphi(Q)}\EE(H_0\bar\chi),\qquad
+                   |b_\chi|\le\frac{\EE|H_0|}{\varphi(Q)} .
+\]
+Indeed the uniform law on that group gives the cylinder mass $1/\varphi(Q)$ and its conditional law is our prime model on the relevant residues.
+
+Each term of the expansion on p.~61, including the indicator of the class, factors through reduction modulo a divisor of $N$ of size at most $X^\kappa$. Its character coefficients vanish unless the character is trivial on the reduction kernel, by summing over that kernel. Hence every $\chi$ with $b_\chi\ne0$ has conductor at most $R_0$. The whole integrated expression can use many different divisors. Each primitive character whose conductor divides $N$ induces just one character on this group.
+
+All primes in the interval are coprime to $N$, since $J<X$. Thus the character can be replaced there by its primitive inducing character. Removing higher prime powers from \eqref{fl:gallagher} costs $O(\sqrt X\log^2 X)$ per character. There are $O(R_0^2)$ characters to consider, so the total normalized cost is $o(\EE|H_0|)$. Consequently,
+\begin{align}
+ \mathcal P(H_0)&=\EE H_0-[d\mid N]\lambda\,\EE(\chi_*H_0)+E_0,
+                                                        \label{fl:prime}\\
+          |E_0|&\le(C_3 e^{-c_3/\kappa}+o(1))\EE|H_0| .\notag
+\end{align}
+The exceptional term is omitted when absent. The coefficient bound was applied once to the entire test, followed by the sum in \eqref{fl:gallagher}.
+\newpage
+\pdfbookmark[1]{A positive mass of prime hits}{fluc.66}
+\heading{A positive mass of prime hits}
+Choose the small constant $\kappa$ on p.~59 to satisfy the requirements of p.~64 and $C_3e^{-c_3/\kappa} c_h<c_g/8$. The two test functions and their integrals were fixed before this choice. Then choose $k_0$ and finally $C_*$ as on pp.~59--61.
+
+Apply \eqref{fl:prime} first to $E_r$. Nonnegativity and $0\le\lambda\le1$ give $\mathcal P(E_r)\ll\EE E_r\ll 2^{-r}$. Thus \eqref{fl:taylor} permits replacement of the integrated polynomials by the original tests even with the factor $|R_2|^2\ll\log^2 Y$, with cost smaller than any inverse power of $Y$.
+
+For $\wt g$, if $d\mid Q$, \eqref{fl:sign} makes the exceptional term in \eqref{fl:prime} equal to $+\lambda\EE\wt g$. If $d\mid N$ but $d\nmid Q$, then some new prime carries a nontrivial character, and the last assertion of Lemma 17 and \eqref{fl:taylor} make that term $o(m_\Delta)$. In the other cases there is no term to consider. Using \eqref{fl:tested} gives
+\[
+                        \mathcal P(g_\Delta)\ge \tfrac12 c_g m_\Delta .
+\]
+For $|R_2|^2\wt h$, it suffices to bound the possible exceptional term in absolute value by $\EE(|R_2|^2|\wt h|)$. We get
+\[
+                           \mathcal P(|R_2|^2 h_\Delta)\ll m_\Delta/Y^2.
+\]
+The mass with $|P-z|\le\Delta$ but $|R_2|>\Delta$ is $o(m_\Delta)$ as on p.~63.
+
+Lemma 15 loses at most an extra factor $\log(2X)$ on passing from the integer measure to $\mathcal P$, since $\varphi(Q)\le Q$. Take $B>s+3$ there. Thus $\mathcal P(|H(n)-z|\le3\Delta)\gg m_\Delta$, using the measure of an event as shorthand for the integral of its indicator. The prime count is at least a constant times $m_\Delta X/(\varphi(Q)\log(2X))=X^{1-o(1)}$. This proves Proposition 14.\hfill$\square$
+\newpage
+\pdfbookmark[1]{16. Choosing the final residue class}{fluc.67}
+\heading{16. Choosing the final residue class}
+For the vector in Theorem 2 first work in the coordinates of $F$. With $Y$ from \eqref{fl:arpar}, $\log Y\sim\log\log X$ and $\log\log Y\sim\log\log\log X$. Apply Proposition 13 up to $Y^{2/3}$, reducing the constants in the target regions if needed. We obtain the prescribed vector or scalar within $O((\log Y)^2/Y^{2/3})$ of the corresponding center there.
+
+For the power restrictions use unrestricted future means when choosing steps. Choose the fixed local valuations to be allowed and use units at all subsequent primes. This is possible in the excursion constructions as well. All the old digits then meet the exclusions. Without an exceptional sign to arrange, Lemma 12 continues the approximation to $Y$.
+
+\lead{When a sign must be changed.} For the prime sample suppose the exceptional conductor $d$ of p.~64 divides $Q$. Let $p_0$ be its largest odd prime divisor. Along any sequence of such cases,
+\begin{equation}\label{fl:p0}
+                                p_0/\log Y\to\infty .
+\end{equation}
+Indeed Siegel's bound [4, Theorem 11.3] and the defining region give, for every fixed $\eta>0$,
+\[
+                        d^{-\eta}\ll_\eta1-\beta
+                                 \ll1/\log R_0\ll 1/Y.
+\]
+Thus $\log d/\log Y\to\infty$. The odd part of a real primitive conductor is squarefree and its two-part divides eight. At odd primes the kernel of reduction to the prime has odd order. At two every unit congruent to one modulo eight is a square modulo each higher power, by lifting an odd square one digit at a time. This proves the stated restrictions by primitivity. In particular an odd divisor must exist eventually, and the prime number theorem gives $\log d\ll p_0$, proving \eqref{fl:p0}.
+
+The prime $p_0$ therefore eventually avoids the fixed progression. Its local character is nontrivial. Replacing the unit at this prime alone, with other coordinates unchanged, can arrange \eqref{fl:sign}. The stage at which we do this matters for the approximation.
+\newpage
+\pdfbookmark[1]{The early and late changes}{fluc.68}
+\heading{Two times to change one prime}
+At a scale $Z\ge p_0$, changing the digit at $p_0$ and its lifts changes $D_Z$ by at most
+\[
+               C\sum_{\substack{v\mid L(Z)\\p_0\mid v}}\frac1v
+                                       \ll\frac{\log Z}{p_0}.
+\]
+For the change in the means of $V_{q,L(Z)}$ at $q>Z$ only the same divisors need to be included. Equation \eqref{fl:individual} bounds their total effect by $O((\log Z)/(p_0\sqrt Z))$. These assertions compare complete classes agreeing at every prime other than $p_0$.
+
+If $p_0\le Y^{2/3}$, all primes of the conductor are fixed by the stage $Y^{2/3}$, including the two-part to sufficient precision. Make the change at this stage if needed. The error is $o(1)$ by \eqref{fl:p0}. Apply Lemma 12 between $Y^{2/3}$ and $Y^{5/6}$ to return to the small tracking radius. Continue to $Y$. Neither later primes nor the extra digits of $p_0$ affect the character.
+
+If $p_0>Y^{2/3}$, first continue to $Y$ and change the residue there if needed. The error from the change is
+\[
+                 O((\log Y)/Y^{2/3})=o((Y\log Y)^{-1/2}).
+\]
+This is small enough for \eqref{fl:near}, which only requires closeness on the scale of the conditional standard deviation. It need not be as small as the final radius $\Delta$.
+
+For a scalar target $t$ in direction $u$ choose the full target
+\[
+                            z=A_Y+(t-u\cdot A_Y)u .
+\]
+It satisfies \eqref{fl:near} and $u\cdot z=t$. More generally one can lift the error under any fixed surjective map using a right inverse as on p.~48. Apply Proposition 14 in each case. For $W(n)$ apply $D$ and normalize the transpose of $D$ on projected directions. The resulting factors and the radius $3\Delta$ are absorbed in the constant of Theorem 2. This proves the theorem.\hfill$\square$
+\newpage
+\pdfbookmark[1]{Simultaneous excursions in actual samples}{fluc.69}
+\heading{What the simultaneous signs imply}
+\lead{Corollary 18.} In any sample on p.~2, fix a list of indices as in Corollary 11, enlarging the fixed cut vector if necessary. For each prescribed sign pattern, every sufficiently large dyadic interval contains at least $X^{1-o(1)}$ members of the sample satisfying all of
+\[
+            \sigma_i\left(E_{k_i}(n)-\frac n{8k_i}\right)
+                             \ge c\sqrt n\log\log X
+                              \qquad(1\le i\le l)
+\]
+with $c>0$. In the limiting distribution, the event that the same signed normalized errors all exceed $t$ has probability between $\exp(-\exp(Ct))$ and $\exp(-\exp(ct))$ for large $t$, after adjusting the constants.
+
+\lead{Proof.} For the finite assertion take the cylinder of Corollary 11 at the scale \eqref{fl:arpar}. When required by \eqref{fl:sign} change one unit at the final scale. This costs $O(\log Y/p_0)=o(\log Y)$ in every coordinate. Apply Proposition 14 with $z$ equal to the resulting center, using unrestricted means for the integer cases. All the required signs and lower bounds hold by \eqref{fl:ek} and $\log Y\sim\log\log X$.
+
+In the limit model take the same sign construction at $Y=\exp(C_1t)$ with $C_1$ large. A positive fraction of the conditional mass lies within distance one of the center by \eqref{fl:split} and \eqref{fl:sigma}. The cylinder has mass at least $\exp(-CY)$. This proves the lower bound. Any single projected upper tail gives the upper bound.\hfill$\square$
+
+\lead{Scope.} The results fix the sampling rule, progression and number of lengths before taking $X$ to infinity. The threshold in the prime assertions is not effective, in particular because of Siegel's theorem. We do not claim an optimal radius in Theorem 2, an asymptotic equivalent for the extreme probabilities or independence of the limiting errors.
+
+The finite checks accompanying this note verify local formulas, the perturbation bound and sign counts. The convergence, density and approximation arguments are analytic proofs.
+\newpage
+\pdfbookmark[1]{References}{fluc.70}
+\heading{References}
+{\small
+\begin{enumerate}[label={[\arabic*]},leftmargin=2.3em,itemsep=9pt]
+\item \emph{Bias reversals in square-root run counts}, companion manuscript \texttt{RunBias.pdf} for MathDB 371228 (2026), pp.~4--8. The first two sections of the present note specify the normalizations and recover the approximation used here.
+\item Jorge Garcia, \emph{Class Number of the Imaginary Quadratic Field and Quadratic Residues Identities}, \source{https://arxiv.org/abs/2301.02951v1}{arXiv:2301.02951v1} (2023), Conjecture 6.5.
+\item \source{https://github.com/osvo/math-solutions/blob/b9682e3e51faf28fe457ed701c16d2a2186018fc/mathdb/357172/Jumps.pdf}{\emph{Three limit laws for Garcia's quadratic-residue jumps}}, companion manuscript for MathDB 357172 (2026). See especially Lemmas 1--4 for the reduction and quadratic estimates, Sections 7--8 for the single-coordinate test and Section 10 for the use of Gallagher's theorem.
+\item Kiran S. Kedlaya, \emph{Notes on analytic number theory}, \source{https://kskedlaya.org/ant/chapter-11.html}{Chapter 11}, Theorem 11.3 (Siegel) and Theorem 11.5 (Siegel--Walfisz).
+\item Olivier Ramar\'e, \emph{Local models and pseudo-characters}, \source{https://ramare-olivier.github.io/Maths/ChennaiLectures2010.pdf}{IMSc Chennai lectures} (2010), Chapter 11, Theorems 11.1 and 11.2. See also P. X. Gallagher, \source{https://doi.org/10.1007/BF01403187}{\emph{A large sieve density estimate near $\sigma=1$}}, Inventiones Mathematicae \textbf{11} (1970), 329--339.
+\item Robert C. Vaughan, \source{https://personal.science.psu.edu/rcv4/571s25/Class571-01.pdf}{\emph{Math 571, Chapter 1. Elementary Results}}, January 2025, Theorem 20 (Mertens' product formula).
+\item Marc Chamberland and Karl Dilcher, \source{https://cs.uwaterloo.ca/journals/JIS/VOL29/Dilcher/dilcher24.pdf}{\emph{An alternating sum of the floor function of square roots}}, Journal of Integer Sequences \textbf{29} (2026), Article 26.2.1, Conjecture 2.
+\item Principia Math In Progress, \source{https://github.com/PrincipiaMathOrg/math-solutions/blob/a1b33719539381f690f2658716ce496d796bd7c9/site-backup/mathdb-371228/mathdb-371228-solution.tex}{\emph{Explicit disjoint zero blocks for square-root floor differences}}, archived solution and follow-up questions for MathDB 371228, especially Tasks 2 and 3.
+\end{enumerate}}
+
+The companion manuscript \texttt{JointExtremes.pdf} uses the operators of Section 7 and the conditional and arithmetic estimates proved here to study larger simultaneous targets for exact run counts.
+\end{document}

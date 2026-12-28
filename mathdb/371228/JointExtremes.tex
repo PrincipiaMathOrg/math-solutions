@@ -1,0 +1,788 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=26mm,headheight=15pt,headsep=9mm,footskip=13mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=0.95]{sourcesanspro}
+\usepackage{microtype,enumitem,booktabs,fancyhdr,xcolor}
+\definecolor{navy}{HTML}{142E49}
+\definecolor{teal}{HTML}{006B68}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\small\color{teal}\project}
+\fancyhead[R]{\sffamily\small\color{navy}Research note\enspace / \enspace December 2026}
+\fancyfoot[L]{\sffamily\small\color{navy}\shortname}
+\fancyfoot[R]{\sffamily\bfseries\small\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlist{leftmargin=*,itemsep=4pt,topsep=3pt,parsep=0pt}
+\newcommand{\heading}[1]{\par\addvspace{8pt}{\color{navy}\sffamily\bfseries\Large #1\par}\nopagebreak}
+\newcommand{\topline}[1]{{\color{navy}\sffamily\bfseries\fontsize{23}{25}\selectfont #1\par}\vspace{3pt}}
+\newcommand{\lead}[1]{\textcolor{teal}{\sffamily\bfseries #1}\enspace}
+\newcommand{\source}[2]{\href{#1}{#2}}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\fr}[1]{\{#1\}}
+\newcommand{\cl}[1]{\lceil #1\rceil}
+\newcommand{\ds}{\displaystyle}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\project}{FLOOR DIFFERENCES\enspace / \enspace MATHDB 371228}
+\newcommand{\shortname}{Simultaneous extremes of exact run counts}
+\hypersetup{pdftitle={Simultaneous extremes of exact run counts},pdfsubject={A ball of arithmetic targets from sparse local changes}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\primed}{\mathop{\sum}\nolimits^{\prime}}
+\newcommand{\Rel}{\operatorname{Re}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Fref}[1]{\textup{[1, #1]}}
+\linespread{1.16}
+\setlength{\parskip}{7pt plus 1pt minus 1pt}
+\begin{document}
+\pdfbookmark[1]{Simultaneous extremes}{jext.1}
+\topline{Simultaneous extremes\\of exact run counts}
+For an odd integer $n$, let $B_k(n)$ count the maximal runs of exactly $k$ zeros in the list
+\[
+ \fl{\sqrt{2jn}}-\fl{\sqrt{(2j-1)n}},\qquad 1\le j\le(n-1)/2 .
+\]
+Set
+\[
+       b_k(n)=\frac1{\sqrt n}\left(B_k(n)-\frac n{4k(k+1)(k+2)}\right).
+\]
+Fix any $r\ge1$. On the primes in $X<n\le2X$ one can prescribe
+\[
+                         (b_1(n),\ldots,b_r(n))
+\]
+to within $C\log\log X/\log X$ at every point of a ball of radius $c\log\log X$. There are at least $X^{1-o(1)}$ hits per target. The same holds on the odd integers and on the odd squarefree integers.
+
+The limiting joint density is bounded above and below at large distance by double exponentials. These estimates concern the density at each point, including points in directions that vary with the distance.
+
+We prove a second result for arbitrary admissible progressions. It gives the same conclusions for every sufficiently late fixed block of $r$ lengths.
+
+The new step is to prescribe a vector of large means. Taking a different arithmetic class for each direction, as in the scalar problem, would only control a convex hull. We vary a sparse set of primes inside a single construction and show that the resulting vectors themselves fill a ball.
+\newpage
+\pdfbookmark[1]{1. Arithmetic samples and Theorem 1}{jext.2}
+\heading{1. Two simultaneous approximation theorems}
+Take one of the following samples of odd $n$ in $X<n\le2X$.
+\begin{itemize}
+ \item All such integers.
+ \item Integers subject to fixed exclusions $p^{e_p}\nmid n$ for odd primes $p$, with $e_p\ge2$. One can take $e_p=\infty$ to impose no restriction at $p$.
+ \item Primes.
+\end{itemize}
+Allow an additional fixed progression. Combine it with oddness and write the resulting condition as $n\equiv a\bmod q$, with $2\mid q$. We require consistency, no forced forbidden powers in the second case, and $(a,q)=1$ in the prime case. Write $q_o$ for the odd part of $q$. Put
+\[
+                  b_{K,r}=(b_K,\ldots,b_{K+r-1}).
+\]
+
+\lead{Theorem 1.} Fix $r\ge1$. In either of the following settings the conclusions below hold.
+\begin{enumerate}[label=(\roman*),leftmargin=2.1em]
+ \item $K=1$ and $a\equiv-1\bmod q_o$. This includes every sample with conditions at two alone.
+ \item The progression is arbitrary as above. There is a $K_0$ depending on it, the sampling rule and $r$. Take any fixed $K\ge K_0$.
+\end{enumerate}
+There exist $C,c>0$ such that for all sufficiently large $X$ and every $z\in\RR^r$ with $|z|\le c\log\log X$,
+\begin{equation}\label{je:hits}
+ \#\left\{n\text{ in the sample}:
+             |b_{K,r}(n)-z|\le C\frac{\log\log X}{\log X}\right\}
+                                                   \ge X^{1-o(1)}.
+\end{equation}
+We use Euclidean length and natural logarithms. The error in the exponent tends to zero uniformly over the targets. The constants and thresholds may depend on all the fixed data, including $K$. In particular $K$ does not grow with $X$.
+\newpage
+\pdfbookmark[1]{Theorem 2. Joint densities}{jext.3}
+\heading{Densities and simultaneous signs}
+\lead{Theorem 2.} Under the assumptions of Theorem 1 the vector $b_{K,r}(n)$, with equal weights on the sample, converges in distribution and in all mixed moments. Its limiting density $g$ is an everywhere positive Schwartz function on $\RR^r$. For some $C>c>0$,
+\begin{equation}\label{je:density}
+               \exp(-\exp(C|z|))\le g(z)\le\exp(-\exp(c|z|))
+\end{equation}
+for all sufficiently large $|z|$.
+
+For example, in the prime sample without a progression there are many $n$ for which the first $r$ exact lengths exhibit any chosen pattern of large excesses and deficits. More precisely, for every vector $\sigma\in\{-1,1\}^r$ the inequalities
+\[
+       \sigma_j\left(B_j(n)-\frac n{4j(j+1)(j+2)}\right)
+                         \ge c_r\sqrt n\log\log X,\quad 1\le j\le r,
+\]
+hold simultaneously at least $X^{1-o(1)}$ times in every sufficiently large dyadic interval. Take $z$ along the ray through $\sigma$ in Theorem 1. The theorem also allows unequal sizes and errors near zero in any remaining coordinates.
+
+In either setting of Theorem 1 the limiting probability that all the signed coordinates exceed $t$ lies between $\exp(-\exp(C't))$ and $\exp(-\exp(c't))$ for large $t$. Integrate over a unit cube for the lower bound and use any one marginal for the upper bound.
+
+\lead{Comparison with [1].} For the larger vector that also includes the number of zeros and the total number of runs, [1] gives a joint target radius $c\log\log\log X$ and a triple exponential lower bound. It gives the larger radius for any one projection. Here the larger radius is available for \emph{all} the indicated coordinates at once. We do not prescribe the two totals at the same time.
+\newpage
+\pdfbookmark[1]{The cut coordinates}{jext.4}
+\heading{A more general version for linear combinations}
+For $k\ge1$ define the accumulated count and the quadratic sum
+\[
+ \begin{aligned}
+ E_k(n)&=\sum_{\substack{1\le j\le n\\2\mid j}}
+        \big(\fl{\sqrt{nj}}-\fl{\sqrt{n(j-1)}}-k\big)_+,\\
+ S_k(n)&=\sum_{1\le a<n/(2k)}(-1)^{\cl{a^2/n}},
+ \end{aligned}
+\]
+where $x_+=\max(0,x)$. By \Fref{p.~6},
+\begin{equation}\label{je:counts}
+        E_k=\frac n{8k}+\tfrac12 S_k+O_k(1),\qquad
+        B_k=E_k-2E_{k+1}+E_{k+2}.
+\end{equation}
+We call $S_k/\sqrt n$ a cut. Take distinct positive indices $k_1,\ldots,k_s$ and a fixed real matrix $L$ of size $r\times s$, of rank $r$. Write
+\[
+        H(n)=(S_{k_j}(n)/\sqrt n)_{j=1}^s,\qquad
+        M=\lcm_{1\le j\le s}(4k_j).
+\]
+Our conclusions will apply to the vector
+\begin{equation}\label{je:errors}
+         L\left(\frac{E_{k_j}(n)-n/(8k_j)}{\sqrt n}\right)_{j=1}^s
+                            =\tfrac12 L H(n)+O(n^{-1/2}).
+\end{equation}
+Indeed the $r$ consecutive second differences on $s=r+2$ consecutive cuts give exactly $b_{K,r}$ by \eqref{je:counts}. The leading term in $B_k$ follows from $1/k-2/(k+1)+1/(k+2)=2/(k(k+1)(k+2))$.
+
+For odd integers $x$ set
+\[
+              f_k(x)=(-1)^{\fl{x/(2k)}},\quad
+              f(x)=(f_{k_j}(x))_{j=1}^s,\quad F(x)=L f(x).
+\]
+These are functions on the odd classes modulo $M$. Write $U_M$ for the units modulo $M$.
+\newpage
+\pdfbookmark[1]{Theorem 3. Two criteria}{jext.5}
+\heading{Two criteria for the larger ball}
+\lead{Theorem 3.} The conclusions \eqref{je:hits} and \eqref{je:density}, including the convergence and smoothness assertions, hold for \eqref{je:errors} in each of the following cases.
+
+\lead{A. A fixed list.} Suppose
+\begin{equation}\label{je:rank}
+                    \operatorname{span}\{F(u):u\in U_M\}=\RR^r
+\end{equation}
+and some integer $d_0$ coprime to $M q_o$ satisfies
+\begin{equation}\label{je:neutral}
+                      F(d_0)=0,\qquad -d_0^2\equiv a\bmod q_o.
+\end{equation}
+In particular one may take $d_0=1$ whenever $L$ kills constants and $a\equiv-1\bmod q_o$.
+
+\lead{B. A translated list.} Fix distinct integer offsets $h_1,\ldots,h_s$ and suppose $L\sigma=0$ for some $\sigma\in\{-1,1\}^s$. For every admissible progression the conclusions hold for $k_j=K+h_j$ with any sufficiently large fixed $K$.
+
+For B we can choose all signs positive if $L$ kills constants. This includes any linearly independent set of first and second differences with a fixed pattern of offsets. Independence matters. Listing the three expressions $E_1-E_2$, $E_2-E_3$ and $E_1-2E_2+E_3$ together would force a linear identity.
+
+\lead{Deduction.} Case A gives part (i) of Theorem 1 and the corresponding part of Theorem 2 once we prove \eqref{je:rank} for the second differences. We do this next. For part (ii) take $h_j=j-1$ and $s=r+2$ in B. The leftmost $r$ columns of the second difference matrix form a triangular matrix with diagonal one.
+
+The proof for a sign vector in B uses intervals near either end of the circle. The thresholds may depend on the progression, and the constants may depend on $K$.
+\newpage
+\pdfbookmark[1]{2. Rank on reduced residue classes}{jext.6}
+\heading{2. The rank of the square waves}
+\lead{Lemma 4.} On the units of a common period the only relation among the waves $f_k$ is $f_1=f_3$, when both occur.
+
+\lead{Proof.} Except at $k=3$ there is a primitive odd Dirichlet character $\chi$ of conductor $m=4k$. Here odd means $\chi(-1)=-1$.
+
+For details, at a power $p^a$ of an odd prime the unit group is cyclic. The first and second powers of a generating character give both parities and are primitive, except that at $3$ itself only the odd choice is primitive. For $a\ge2$ the exponents $1,2$ are prime to $p$, so the characters are nontrivial on the last reduction kernel. At $4$ the only primitive choice is odd. At $2^a\ge8$ the units are generated independently by $-1$ and $5$ of orders $2$ and $2^{a-2}$. Indeed $\ord_2(5^{2^j}-1)=j+2$ by repeated squaring. Use a faithful character on the second factor and either sign on the first. Combining the local characters gives the assertion. The two forced odd factors at $12$ would give even parity.
+
+Put $e(t)=\exp(2\pi\ii t)$ and $e_m(t)=e(t/m)$. For a primitive $\chi$,
+\[
+   \sum_{x\bmod m}\chi(x)e_m(lx)=\bar\chi(l)\tau(\chi),\qquad
+       \tau(\chi)=\sum_{x\bmod m}\chi(x)e_m(x).
+\]
+For $l$ a unit this is a substitution. Otherwise the additive character factors through a proper divisor of $m$ and multiplication by an element of the reduction kernel cancels the sum by primitivity. Parseval on the additive group now gives $|\tau(\chi)|=\sqrt m$.
+
+In particular the primitive frequency is available for every $k$ other than $3$. We still have to check that its coefficient in $f_k$ is nonzero.
+\newpage
+\heading{Detecting the last wave}
+On the units $f_k(x)=\operatorname{sgn}(\sin(2\pi x/m))$, with no zeros. Use the Fourier series of the square wave and oddness to obtain
+\begin{align*}
+    \sum_{x\bmod m} f_k(x)\chi(x)
+       &=\frac4\pi\lim_{N\to\infty}
+             \sum_{\substack{1\le l\le N\\l\ {\rm odd}}}\frac1l
+                    \sum_{x\bmod m}\chi(x)\sin(2\pi lx/m)\\
+       &=\frac{4\tau(\chi)}{\pi\ii}\,L(1,\bar\chi)\ne0 .
+\end{align*}
+The finite sum over $x$ allows passage to the limit. The even terms of the Dirichlet series are zero and the last inequality uses [2].
+
+Upon lifting to the units modulo $M$, this nonzero sum is multiplied by the size of the reduction kernel. For $j<k$ the function $f_j$ factors through the units modulo $4j$. The lifted character cannot do so, since its conductor $4k$ would have to divide $4j$. Thus its product with $f_j$ sums to zero.
+
+Check $f_1=f_3$ on $1,5,7,11\bmod12$. In a proposed relation replace $f_3$ by $f_1$ if present, adjoining the latter if necessary. On removing this duplication, a largest remaining index with nonzero coefficient contradicts the character calculation. This proves the lemma.\hfill$\square$
+
+\lead{Second differences.} For $k_j=j$ and $s=r+2$, a nonzero row combination of the second difference matrix gives a nonzero vector annihilating both $(1,\ldots,1)$ and $(1,2,\ldots,s)$. It cannot be a multiple of the sole relation $e_1-e_3$, whose dot product with the second vector is $-2$. Here $e_j$ is the $j$th coordinate vector. This proves \eqref{je:rank}.
+
+More generally, for any fixed list containing both $1$ and $3$, the test \eqref{je:rank} just excludes the corresponding relation from the row space. For a list missing either one, full row rank suffices.
+\newpage
+\pdfbookmark[1]{3. Centers of congruence classes}{jext.8}
+\heading{3. The centers to be prescribed}
+Here are the quantities from [1] that enter our proof. At height $Y\ge3$ set
+\[
+       \nu_p=\fl{6\log Y/\log p},\qquad
+       N_Y=\prod_{p\le Y}p^{\nu_p}.
+\]
+A cylinder specifies a class $n=n_0\bmod 4N_Y$ allowed in the sample. It refines the progression once $Y$ is large. We use cylinders with $(n_0,N_Y)$ bounded by a fixed constant. For odd $h$ let $U_h$ have coordinates
+\[
+ U_{h,k}(n)=-\frac4{\pi h^{3/2}}
+   \Im\left(e(1/8)\primed_{0\le j<h/(2k)}
+                                  e\left(-\frac{n j^2}{2h}\right)\right)
+\]
+at the indicated indices, giving half weight to zero. Set $U_h=0$ for even $h$. Use the centers
+\begin{equation}\label{je:center}
+   D_Y=\sum_{h\mid N_Y} U_h(n_0),\qquad
+   A_Y=D_Y+\sum_{p>Y}\EE\left(\sum_{v\mid N_Y}U_{pv}\ \middle|\ n_0\right).
+\end{equation}
+The expectation uses the local sample rule at $p$ and the specified old digits. By \Fref{pp.~7--8, 16},
+\begin{equation}\label{je:bounds}
+                   |U_h|\ll h^{-1},\qquad |A_Y-D_Y|\ll Y^{-1/2}.
+\end{equation}
+The first bound applies to all odd $n$, without a restriction on their common divisors with $h$.
+
+One can include all the cuts from $1$ through $\max(3,k_1,\ldots,k_s)$ and extend $L$ by zero columns when using [1]. We use the same notation for this extension. In the projected center $\tfrac12 L A_Y$ the factor $1/2$ converts cuts to the normalization of \eqref{je:errors}.
+\newpage
+\pdfbookmark[1]{Proposition 5. A bounded error}{jext.9}
+\heading{The intermediate objective}
+\lead{Proposition 5.} Under either hypothesis of Theorem 3 there are constants $c,C>0$ such that, for all sufficiently large $Y$ and each $|z|\le c\log Y$, we can choose an allowed cylinder with
+\begin{equation}\label{je:coarse}
+                      |\tfrac12 L A_Y-z|\le C.
+\end{equation}
+It has bounded common divisor as above, uniformly in $z,Y$. For the power exclusions we may use either their own future means or the unrestricted means.
+
+The bounded error in \eqref{je:coarse} is essential to the proof. An error $o(\log Y)$ could exceed the total guaranteed correction available between $Y$ and any fixed power of $Y$.
+
+\lead{Construction.} Fix a positive odd integer $d$. We take $n=-d^2$ locally at most primes. At the remaining odd primes we use a set $\mathcal S$ containing the odd prime divisors of $d$ and satisfying
+\begin{equation}\label{je:sparse}
+                         \sum_{p\in\mathcal S}\frac{\log p}{\sqrt p}<\infty .
+\end{equation}
+Prescribe $n=Q_p$ at these primes, with $Q_p$ a local integer of finite allowed valuation. We will have units outside a fixed finite set. At two take any compatible odd choice. Such prescriptions mean congruences through the precision used in $4N_Y$.
+
+First we obtain a uniform formula for the center of one such class. We then vary the $Q_p$ on a sparse sequence of primes and show that the leading coefficient fills a neighborhood of zero. The coefficient is described by an absolutely convergent product of simple operators.
+
+The fixed-list and translated-list cases differ only in how they supply a starting value near zero together with enough directions for subsequent changes. Once Proposition 5 is proved we use the smaller steps of [1] to remove the remaining error.
+\newpage
+\pdfbookmark[1]{4. A uniform expansion at a negative square}{jext.10}
+\heading{4. A uniform expansion at a negative square}
+Write $\mathcal T$ for the positive integers supported on $\mathcal S$, including $1$. By the Euler product and \eqref{je:sparse},
+\begin{equation}\label{je:sum}
+                  \sum_{t\in\mathcal T}\frac{\log(2t)}{\sqrt t}<\infty .
+\end{equation}
+Indeed the product $\prod_{p\in\mathcal S}(1-p^{-1/2})^{-1}$ converges, and weighting by $\log t$ adds the factor $\sum_{p\in\mathcal S}\log p/(\sqrt p-1)$.
+
+Let $B$ be the part of $N_Y$ supported on odd primes outside $\mathcal S$. Write
+\[
+                    S_B=\sum_{v\mid B}v^{-1}\asymp_{\mathcal S}\log Y .
+\]
+This follows from Mertens' product theorem [3]. Removing the primes of $\mathcal S$ costs a bounded factor. The truncations cost a bounded factor as well since each omitted local tail starts beyond $Y^6$.
+
+For odd $m$ let $P_m$ act on functions of odd classes by $(P_m f)(x)=f(mx)$. Let $R_l(b)=\varphi(l)^{-1}\sum_{w\bmod l}^{*}e_l(wb)$ denote the normalized Ramanujan sum over the units, with $R_1=1$. For $p\in\mathcal S$, $a\ge0$ put
+\[
+ \begin{aligned}
+ C_p&=(Q_p+d^2)/2,\\
+ H_{p,a}(y)&=p^{-a}\sum_{x\bmod p^a}
+                R_{p^a}(C_p x^2-dxy+y^2/2)
+           =\sum_{j=0}^a h_{p,a,j}[p^j\mid y].
+ \end{aligned}
+\]
+Division by two means modular division, and brackets indicate truth values. The expansion exists by simultaneous unit scaling of $x,y$. Its coefficients are the successive differences in the valuation of $y$, starting from a previous value of zero.
+\newpage
+\pdfbookmark[1]{Lemma 6. The sparse product formula}{jext.11}
+\heading{The local product formula}
+Define the commuting operators
+\begin{equation}\label{je:V}
+             V_p=\sum_{a\ge0}p^{-a}\sum_{j=0}^a h_{p,a,j}P_p^{a-j}.
+\end{equation}
+Since $P_m$ has norm at most one in the supremum norm, $|h_{p,a,j}|\le2$ gives $\|V_p-I\|\ll1/p$. Here this bound is summable over $\mathcal S$. It also bounds the sum of absolute coefficients of the formal series for $V_p-I$ before evaluating any $P_m$.
+
+\lead{Lemma 6.} In the construction on p.~9 one has
+\begin{equation}\label{je:main}
+           \tfrac12 L A_Y
+                =-\frac{S_B}{\pi d}
+                    \left(\prod_{p\in\mathcal S}V_p\,F\right)(d)+O(1).
+\end{equation}
+The constant can depend on $d,\mathcal S$, the indices and $L$. It is uniform in the choices of the $Q_p$, including all the digits not yet imposed at height $Y$.
+
+\lead{Proof.} The corresponding limit formula for finite $\mathcal S$ is \Fref{pp.~32--35}. Here we need an additive bounded error for an infinite set. By \eqref{je:bounds} it suffices to evaluate $D_Y$. Work with one coordinate $k$. Each odd divisor of $N_Y$ is uniquely $tv$ with $t\in\mathcal T$, $t\mid N_Y$ and $v\mid B$.
+
+Put $A=d^2$ and choose $C$ modulo $t$ equal to $C_p$ at each prime power in $t$. For $v$ odd and coprime to $At$, define
+\[
+ G_{t,k}(v)=
+    \primed_{0\le u< At/(2k)}(-1)^u
+        \Rel\left(\frac1t\sum_{x\bmod t}
+            e_{At}\left(-v\left[ACx^2-Axu+\frac{u^2}2\right]\right)\right).
+\]
+Its extension to the units modulo $At$ is well defined, with modular division by two. Only the endpoint $u=0$ has half weight.
+\newpage
+\heading{Controlling the transformed sums}
+For each such $v$ choose any odd $n$ with the required residues modulo $t$ and $n\equiv-A\bmod v$. Then
+\begin{equation}\label{je:dual}
+ U_{tv,k}(n)=-\frac4{\pi d t v}G_{t,k}(v)
+                 +O_{d,k}\left(\frac{t^2}{(tv)^{3/2}}\right).
+\end{equation}
+Indeed the phase in $U_{tv,k}$ splits as
+\[
+       e(Aj^2/(2tv))e_t(-C\bar v j^2).
+\]
+Expand the second factor into modes $e_t(-rj)$ and apply the quadratic transformation of \Fref{p.~8} to the first factor times that mode. With dual integer $l$ set $u=tl+r$. The new range is $0\le u<At/(2k)$. The stationary phase is $e(-v u^2/(2At))$, with prefactor $e(1/8)\sqrt{tv}/d$. Modular division introduces $(-1)^u$. Substitution of $vx$ in the finite Fourier coefficient gives the displayed $G$, as in \Fref{p.~33}.
+
+Each derivative endpoint is either integral or at distance at least $1/(2kt)$ from the integers. The span of the derivatives is $A/(2k)$, fixed. The reciprocal-distance bound for omitted tails in the quadratic transformation costs $O_{d,k}(t)$ per mode, including the integral endpoint convention [4, Lemma 2]. The $t$ coefficients have modulus at most one. This proves the error in \eqref{je:dual}.
+
+\lead{A uniform bound.} For fixed $t$ and each unit class modulo $At$, take $v$ to infinity through odd representatives of this class. Suitable $n$ always exist by the Chinese remainder theorem. Multiplying \eqref{je:dual} by $tv$ and using \eqref{je:bounds} gives
+\begin{equation}\label{je:G}
+                         |G_{t,k}(v)|\ll_{d,k}1
+\end{equation}
+uniformly in $t$ and all prescribed digits. This argument does not require the auxiliary $v$ to divide $B$.
+\newpage
+\heading{Bounding the nonconstant characters}
+The error in \eqref{je:dual} is also $O_{d,k}(1/(tv))$ by \eqref{je:G}. Split its sum at $v=(2t)^4$, using the latter bound below the split and \eqref{je:dual} above it. Even summing the majorants over all positive $v$ gives $O_{d,k}(\log(2t)/t)$. The total is bounded by \eqref{je:sum}.
+
+\lead{Harmonic sums.} If $\chi$ is a nonprincipal character modulo $At$, then
+\begin{equation}\label{je:chi}
+                \left|\sum_{v\mid B}\frac{\chi(v)}v\right|
+                                  \ll_{\mathcal S,d}\log(2t).
+\end{equation}
+To see this, first complete the geometric sums in the product on the left. The truncation factors have product bounded in modulus by $\prod_{p\le Y}(1+p^{-\nu_p-1})\ll1$. Including the missing Euler factors at two and the primes of $\mathcal S$ costs only a bounded factor by \eqref{je:sparse}.
+
+Compare the resulting product through $Y$ with $L(1+1/\log Y,\chi)$. The absolute difference between the logarithms of the moduli is bounded by a constant times
+\[
+       1+\frac1{\log Y}\sum_{p\le Y}\frac{\log p}p
+                         +\sum_{p>Y}p^{-1-1/\log Y}\ll1 .
+\]
+The initial constant accounts for powers of exponent at least two. For the last sum use $\pi(x)\ll x/\log x$ and substitute $u=\log x/\log Y$ in the resulting integral.
+
+For real $s'>1$, the first $At$ terms of $L(s',\chi)$ cost $O(\log(2At))$ in absolute sum. The remaining series is $O(1)$ by partial summation, since the partial sums of a nonprincipal character are bounded by its modulus. This also holds for induced characters and proves \eqref{je:chi}.
+\newpage
+\heading{Averaging over all good divisors}
+Put $\bar G_{t,k}=|U_{At}|^{-1}\sum_{v\in U_{At}}G_{t,k}(v)$, writing $U_{At}$ here for the unit group. The sum of absolute Fourier coefficients of $G_{t,k}$ on this group is $O_{d,k}(\sqrt t)$ by \eqref{je:G}, Parseval with normalized counting measure and Cauchy's inequality. Thus
+\[
+                 \sum_{v\mid B}\frac{G_{t,k}(v)}v
+                     =S_B\bar G_{t,k}+O_{\mathcal S,d,k}(\sqrt t\log(2t))
+\]
+by \eqref{je:chi}. This includes the trivial group at $At=1$.
+
+After the factor $1/t$ in \eqref{je:dual} all these errors have bounded sum by \eqref{je:sum}. In the main term we may extend $t\mid N_Y$, $t\in\mathcal T$ to all of $\mathcal T$. Every omitted $t$ exceeds $Y$. The cost is
+\[
+       O_{d,k}\left(S_B\sum_{\substack{t\in\mathcal T\\t>Y}}1/t\right)
+                                    \ll_{\mathcal S,d,k}Y^{-1/2}\log Y .
+\]
+We have proved
+\begin{equation}\label{je:mean}
+            (D_Y)_k=-\frac{4S_B}{\pi d}
+                           \sum_{t\in\mathcal T}\frac{\bar G_{t,k}}t+O(1).
+\end{equation}
+The subscript denotes the coordinate of cut $k$.
+
+\lead{Why the weighted hypothesis?} Pointwise convergence of each harmonic average as $Y$ increases would only give a relative error after dividing by $S_B$. The summable estimate here retains a bounded error before division. The actual value of $S_B$ is independent of the choices of local residues at the primes of $\mathcal S$. This lets us prescribe the coefficient with the required accuracy without a refined remainder in Mertens' formula.
+\newpage
+\heading{Recovering the product}
+Averaging the exponential in $G_{t,k}$ over the units gives $R_{At}$ of the bracketed argument. At each prime power,
+\[
+              R_{p^b}(w)=\frac{p[p^b\mid w]-[p^{b-1}\mid w]}{p-1}
+                                \quad(b\ge1)
+\]
+by subtracting the nonunits. If $p^e\parallel d$ and $p^e\nmid u$, the valuation of $u^2/2$ is at most $2e-2$, below those of the other terms. The local factor vanishes, by multiplicativity in the modulus. We may thus put $u=dy$ and divide the argument and modulus by $A=d^2$.
+
+The average over $x\bmod t$ now gives the product of $H_{p,a}(y)$ for $p^a\parallel t$. Expand these factors as on p.~10. Each resulting condition is $l\mid y$ with $l=\prod_{p^a\parallel t}p^{j_p}\mid t$. The sum over multiples of $l$ equals
+\[
+                  \primed_{0\le z<dt/(2kl)}(-1)^z
+                                     =\tfrac12 f_k(dt/l),
+\]
+since $d,t,l$ are odd and the upper endpoint is not integral. Consequently
+\[
+       \sum_{t\in\mathcal T}\frac{\bar G_{t,k}}t
+                       =\tfrac12\left(\prod_{p\in\mathcal S}V_p\, f_k\right)(d).
+\]
+Absolute convergence follows from the formal coefficient estimates on p.~11 and \eqref{je:sparse}. This argument applies even when $p\mid M$ and multiplication by $p$ on the odd classes is not invertible.
+
+Substitution in \eqref{je:mean}, followed by $L/2$ and the mean bound in \eqref{je:bounds}, proves Lemma 6.\hfill$\square$
+
+We now seek a fixed $\mathcal S$ for which the possible values of the product applied to $F$ and evaluated at $d$ contain a ball about zero.
+\newpage
+\pdfbookmark[1]{5. Signs of the local perturbations}{jext.16}
+\heading{5. Choosing the local signs}
+Suppose $p\ge5$, $p\nmid d$, and both $Q_p$ and $Q_p+d^2$ are units. Either value of the Legendre symbol
+\[
+                           \lambda_p=\left(\frac{-Q_p}{p}\right)
+\]
+can be chosen. There are at least two units of each sign and only one additional residue to exclude. All lifts of the chosen unit work.
+
+\lead{Lemma 7.} In this case
+\begin{equation}\label{je:simple}
+    V_p=\left(I+\frac{\lambda_p(P_p-I)}{p(p-1)}\right)
+                             (I-p^{-3}P_p)^{-1}.
+\end{equation}
+In particular the error on replacing $V_p$ by the first factor is $O(p^{-3})$ in the sum of absolute formal coefficients.
+
+\lead{Proof.} The formulas of \Fref{pp.~36--37} with both valuations zero reduce to
+\[
+   H_{p,2m}(y)=p^{-m}[p^m\mid y],\quad
+   H_{p,2m+1}(y)=\frac{\lambda_p\,p^{-m}}{p-1}[\ord_p y=m].
+\]
+Here $m\ge0$ and zero has infinite valuation. In the even case the valuation of the argument of the Ramanujan sum is even, so the negative exceptional value cannot occur. In the odd case there is just one annulus. Inserting these expressions into \eqref{je:V}, the even terms give the geometric series in $p^{-3}P_p$. The odd terms give the same series times $\lambda_p(P_p-I)/(p(p-1))$.\hfill$\square$
+
+We will also take $d$ to be a large odd prime with $Q_d=1$. At this one prime the general bound $\|V_d-I\|\ll1/d$ on p.~11 suffices. It can be made as small as needed before starting the approximation in $Y$.
+\newpage
+\pdfbookmark[1]{Lemma 8. A ball of product values}{jext.17}
+\heading{Successive choices on geometric intervals}
+Fix $b=11/10$, $\beta=51/50$ and a sufficiently large $P$. Write $W_i=P b^i$ for $i\ge0$. In each band
+\[
+                           W_i<p<\beta W_i
+\]
+choose distinct primes $p_{i,1},\ldots,p_{i,r}$ satisfying the hypotheses of Lemma 7. The bands are disjoint. Their union of selected primes satisfies \eqref{je:sparse} by geometric summation.
+
+Let $D(x)$ be the result of applying all other factors to $F$ at $x$. These factors are fixed before the signs on the selected primes are chosen. Choose a basis $v_1,\ldots,v_r$ of $\RR^r$, and use $\|\cdot\|_*$ for the maximum absolute coordinate in this basis.
+
+\lead{Lemma 8.} Suppose that for a fixed $C_0$,
+\begin{align}
+ &\sup_x\|D(x)\|_*\le C_0,\qquad \|D(d)\|_*\le P^{-2},\label{je:seed}\\
+ &\|D(dp_{i,j})-v_j\|_*\le \eps_0
+                      \quad(i\ge0,\ 1\le j\le r).\label{je:basis}
+\end{align}
+For $\eps_0$ small enough and $P$ large enough in terms of $r,C_0$, the possible values of
+\[
+                         \left(\prod_{i,j}V_{p_{i,j}} D\right)(d)
+\]
+contain every $z$ with $\|z\|_*\le P^{-2}$.
+
+\lead{Proof.} Write $D_i$ for $D$ acted on by the groups indexed by $0,\ldots,i-1$. For the supremum of $\|\cdot\|_*$ over $x$,
+\[
+                         \|D_i-D\|_\infty\ll_{r,C_0} P^{-2}
+\]
+by Lemma 7 and $\sum_i W_i^{-2}\ll P^{-2}$. The same bound holds for the limit, but for exact approximation we use the smaller bound on each successive change.
+\newpage
+\heading{A contraction in basis coordinates}
+Expanding one group of factors with $p_j=p_{i,j}$ gives
+\begin{align*}
+ D_{i+1}(d)-D_i(d)
+   &=\sum_{j=1}^r \frac{\lambda_{p_j}}{p_j(p_j-1)}
+                (D_i(dp_j)-D_i(d))+O_*(W_i^{-3})\\
+   &=\sum_{j=1}^r \frac{\lambda_{p_j}v_j}{p_j(p_j-1)}
+                   +O_*\big((\eps_0+P^{-2}+W_i^{-1})W_i^{-2}\big).
+\end{align*}
+Here $O_*$ uses the basis norm, with constants depending on $r,C_0$. The remainders of individual factors cost $O_*(W_i^{-3})$ in total and the cross terms $O_*(W_i^{-4})$. Choose $\eps_0$ small, then $P$ large, to bound the final error in the second line by $0.1 W_i^{-2}$.
+
+Maintain
+\begin{equation}\label{je:ind}
+                         \|z-D_i(d)\|_*\le2W_i^{-2}.
+\end{equation}
+This holds initially by \eqref{je:seed}. In each coordinate choose the sign toward the target, either one at zero. For $P$ sufficiently large all scaled step sizes satisfy
+\[
+             0.96<\beta^{-2}<\frac{W_i^2}{p_j(p_j-1)}<1.1 .
+\]
+Starting at a scaled distance in $[0,2]$ gives a distance at most $1.1$ after the indicated main step. Including the perturbation, the next error is at most
+\[
+                   1.2 W_i^{-2}<2W_{i+1}^{-2}.
+\]
+This proves \eqref{je:ind} by induction. The error tends to zero, and the absolutely convergent product realizes $z$.\hfill$\square$
+
+It is important that the sets of primes were fixed independently of $z$. In Lemma 6 only the signs of the local perturbations in the product will depend on the desired point. The scale $S_B$ is the same for the entire ball.
+\newpage
+\pdfbookmark[1]{6. Fixed lengths}{jext.19}
+\heading{6. The construction for fixed lengths}
+Assume A of Theorem 3. Choose units $u_j\bmod M$ such that
+\[
+                        v_j=F(u_j),\qquad j=1,\ldots,r
+\]
+form a basis. This is possible by \eqref{je:rank}. Choose $P$ sufficiently large, in particular larger than the prime divisors of $q$. In every band of p.~17 there are at least two primes in each of the classes
+\[
+                         p\equiv u_j d_0^{-1}\bmod M
+\]
+by the prime number theorem for fixed progressions [5]. The classes are distinct. Take an arbitrarily large prime $d\equiv d_0\bmod\lcm(M,q_o)$, using \eqref{je:neutral} and coprimality. Exclude $d$ from the band choices. Set $Q_d=1$.
+
+At all the unselected odd primes other than $d$ use $n=-d^2$ locally. This meets all the imposed odd congruences. Use a compatible choice at two. The fixed product in Lemma 8 is now $D=V_d F$. The bounds for $V_d-I$ give
+\[
+            D(d)=O_*(d^{-1}),\qquad
+            D(dp_{i,j})=v_j+O_*(d^{-1})
+\]
+because $F(d_0)=0$. The supremum bound is independent of sufficiently large $d$, so the choices can be made in the order required for Lemma 8.
+
+The selected primes together with $d$ form $\mathcal S$. By Lemma 8 the vector in parentheses in \eqref{je:main}, evaluated at $d$, can equal $-\pi d z/S_B$ for every $|z|\le c\log Y$, with a sufficiently small fixed $c>0$. Lemma 6 proves Proposition 5 in case A.
+
+\lead{Example.} For the first $r$ exact lengths, one may impose any odd congruence $n\equiv a\bmod q_o$ coprime to $q_o$ for which $-a$ is a square modulo $q_o$ and $(q_o,M)=1$. Choose a root and impose $d_0\equiv1\bmod M$ simultaneously. This goes beyond the residue $-1$ in Theorem 1.
+\newpage
+\pdfbookmark[1]{7. The fixed part of an arbitrary progression}{jext.20}
+\heading{7. The operator forced by a progression}
+We turn to B of Theorem 3. We first fix the progression, sample, offsets, matrix $L$ and signs $\sigma$ with $L\sigma=0$. Take $\mathcal S_0$ to be the odd prime divisors of $q$. At each $p\in\mathcal S_0$ choose a compatible local integer $Q_p$ of allowed finite valuation with $Q_p\ne-1$. This is always possible by varying a sufficiently late digit, retaining the valuation after it has been fixed.
+
+Choose an integer $B_0$ divisible by $q_o$, by $4$, by $4|h_j-h_l|$ for all $j\ne l$, and by $p^{1+\ord_p(Q_p+1)}$ for $p\in\mathcal S_0$. We will take a prime $d\equiv1\bmod B_0$. Then for $p\in\mathcal S_0$,
+\[
+      \ord_p(C_p)=\ord_p(Q_p+1)<\infty,\qquad p\nmid d .
+\]
+As formal coefficients in the $P_m$, the operators $V_p$ at these primes are independent of $d$. Indeed \Fref{pp.~36--37} shows that for $d$ a unit they use only $\ord_p C_p$, $\ord_p Q_p$ and the Legendre symbol of the negative unit part of $Q_p$. They also do not depend on the periods $4k_j$.
+
+Write
+\[
+             T=\prod_{p\in\mathcal S_0}V_p=\sum_{m\ {\rm odd}} b_m P_m,
+                    \qquad G_0=\sum_{m\ {\rm odd}} b_m.
+\]
+We use $b_m$ for real operator coefficients in this section, distinguished from the errors $b_m(n)$ by the absence of an argument.
+
+\lead{Lemma 9.} The fixed coefficients satisfy
+\begin{equation}\label{je:weighted}
+                  G_0>0,\qquad \sum_{m\ {\rm odd}} |b_m|m^{5/2}<\infty .
+\end{equation}
+These assertions include the empty product, for which $G_0=1$.
+\newpage
+\heading{Weighted summability}
+\lead{Proof.} By \Fref{Lemma 10}, for some $\alpha_p>0$ the operators $V_p/\alpha_p$ differ from the identity by formal series whose absolute coefficient sums are at most $\delta_p$, with $\prod_{p>2}(1+\delta_p)<1.92$. Thus, putting $A_0=\prod_{p\in\mathcal S_0}\alpha_p$,
+\[
+                  |b_1-A_0|+\sum_{m>1}|b_m|<0.92 A_0 .
+\]
+This gives $G_0>0$. The use of a formal coefficient bound avoids any issue of cancellation after evaluating the operators on a particular period.
+
+For the weighted assertion take $p$ fixed in $\mathcal S_0$, $g=\ord_p C_p$, $\kappa=\ord_p Q_p$. Both are finite. For $a>g$ the quadratic evaluation on \Fref{p.~36} restricts to $p^g\mid y$ and uses the valuation
+\[
+                        \kappa-g+2\ord_p y .
+\]
+When $a-g$ is even the value is $p^{-(a-g)/2}$ times a normalized Ramanujan sum. Its changes occur as the valuation displayed above reaches $a-1$ or $a$. When $a-g$ is odd the value has size at most $p^{-(a-g-1)/2}/(p-1)$ and can be nonzero only at valuation $a-1$.
+
+Consequently for large $a$ there are $O_p(1)$ nonzero differences $h_{p,a,j}$, each $O_p(p^{-a/2})$, with $j=a/2+O_p(1)$. Constants here may include the fixed local digits. Weighting the coefficient of $P_{p^{a-j}}$ in \eqref{je:V} by $p^{5(a-j)/2}$ costs in total at level $a$ at most
+\[
+                            O_p(p^{-a-a/2+5a/4})=O_p(p^{-a/4}).
+\]
+Sum over $a$ and multiply over the fixed finite set of primes. This proves \eqref{je:weighted}.\hfill$\square$
+\newpage
+\pdfbookmark[1]{The target boxes}{jext.22}
+\heading{Finding the required directions in a torus}
+For $m_j=4(K+h_j)$ set
+\[
+         G(x)=\sum_{m\ {\rm odd}} b_m(-1)^{\fl{2mx}},\qquad
+         (T f_{k_j})(y)=G(\fr{y/m_j})
+\]
+for odd $y$, where $\fr{\cdot}$ is fractional part. The series is absolutely convergent. At $0$ from the right $G$ tends to $G_0$, and at $1$ from the left to $-G_0$. More precisely, for $0<x<1/2$,
+\begin{equation}\label{je:edge}
+        |G(x)-G_0|+|G(1-x)+G_0|\ll_T x^{5/2}.
+\end{equation}
+All terms with $m<1/(2x)$ give the indicated signs, and Lemma 9 bounds the remaining tail.
+
+Choose $r$ columns of $L$, indexed by $j_1,\ldots,j_r$, forming an invertible minor. The vectors
+\[
+                  v_l=-2G_0\sigma_{j_l}L e_{j_l}\qquad(1\le l\le r)
+\]
+are a basis independent of $K$. Start with the sign vector $\sigma$ and reverse the sign at $j_l$ to obtain $\sigma^{(l)}$. Then $G_0 L\sigma^{(l)}=v_l$.
+
+For each $l$ there is a fixed open box $\mathcal B_l\subset(0,1)^s$ such that
+\[
+    (\fr{y/m_j})_{j=1}^s\in\mathcal B_l
+      \quad\Longrightarrow\quad
+                    \|(T F)(y)-v_l\|_*\le \eps_0/2 .
+\]
+Use intervals near zero for positive signs of $\sigma^{(l)}$ and near one for negative signs. Take them disjoint between signs and of positive fixed length. The boxes are pairwise disjoint. We may take $\eps_0$ as small as required by Lemma 8, since $\|TF\|_\infty$ in basis coordinates is bounded independently of $K$ by absolute summability.
+\newpage
+\pdfbookmark[1]{Lemma 10. A simultaneous choice across bands}{jext.23}
+\heading{A small starting value and all later bands}
+Use $W_i=P b^i$ as on p.~17. Write $D_0=P^{9/10}$ and define closed intervals
+\[
+       I_+=[1/D_0,2/D_0],\qquad
+       I_-=[1-2/D_0,1-1/D_0].
+\]
+We require
+\begin{equation}\label{je:start}
+                           \fr{d/m_j}\in I_{\sigma_j}\quad(1\le j\le s).
+\end{equation}
+Then \eqref{je:edge} and $L\sigma=0$ give
+\[
+                     \|(T F)(d)\|_*\ll D_0^{-5/2}=P^{-9/4}.
+\]
+The gain over $P^{-2}$ allows room for a whole ball about zero.
+
+\lead{Lemma 10.} For sufficiently large fixed $P$ and then every sufficiently large $K$, there is a reduced residue class for $d$ modulo
+\[
+                             N=\lcm(B_0,m_1,\ldots,m_s)
+\]
+satisfying $d\equiv1\bmod B_0$ and \eqref{je:start}, with the following property. For every $i\ge0$ and $1\le l\le r$ there are at least two primes $p$ such that
+\begin{equation}\label{je:band}
+            W_i<p<\beta W_i,\qquad
+                   (\fr{pd/m_j})_{j=1}^s\in\mathcal B_l.
+\end{equation}
+The property depends only on the class of $d$.
+
+The prime number theorem for a single fixed modulus would give the assertion on sufficiently late bands with a threshold depending on $K$. Here the starting scale $P$ must be chosen before $K$. We make a finite random choice of the class of $d$ to cover the earlier bands. For very late bands we use Siegel--Walfisz. This is the only point in obtaining the class where we need information on primes in progressions of varying modulus.
+\newpage
+\pdfbookmark[1]{8. Choosing a residue class}{jext.24}
+\heading{8. Independent choices of the residues}
+\lead{Proof of Lemma 10.} For each $j$ choose $a_j$ uniformly from the units modulo $m_j$ satisfying
+\[
+          0\le a_j<m_j,\quad a_j/m_j\in I_{\sigma_j},\qquad
+                      a_j\equiv1\bmod (B_0,m_j).
+\]
+Make the choices independently. For $j\ne l$,
+\[
+               (m_j,m_l)\mid 4|h_j-h_l|\mid B_0 .
+\]
+Thus they are compatible with each other and with $d\equiv1\bmod B_0$. The Chinese remainder theorem gives a reduced class of $d$ modulo $N$, with $d\equiv a_j\bmod m_j$.
+
+For clarity, if $m=m_j$, $b_0=(B_0,m)$ and $I\subset[0,1]$ is an interval, the number of units in $mI$ congruent to $1\bmod b_0$ is
+\begin{equation}\label{je:ie}
+              \frac{m|I|}{b_0}
+                  \prod_{\substack{p\mid m\\p\nmid b_0}}(1-1/p)
+                              +O(2^{\omega(m)}).
+\end{equation}
+This follows by inclusion-exclusion, counting one progression for each squarefree divisor coprime to $b_0$. For any fixed $\eps>0$ the error is $O_\eps(K^\eps)$ and the product is $\gg_\eps K^{-\eps}$ by the divisor bound.
+
+Since $b_0\le B_0$ and $P$ is fixed, the number $n_j$ of choices at each coordinate is $\gg_{P,B_0,\eps}K^{1-\eps}$. Dividing \eqref{je:ie} for a subinterval of $I_{\sigma_j}$ by the full count shows that the discrepancy relative to normalized length on $I_{\sigma_j}$ is
+\[
+                             O_{P,B_0,\eps}(K^{-1+2\eps}).
+\]
+We take $\eps=1/50$ throughout the remaining proof. Constants may also depend on the fixed offsets.
+\newpage
+\heading{From boxes to a finite set of frequencies}
+Each open box admits a real trigonometric polynomial on the torus bounded above by its indicator, with strictly positive integral. Indeed take a continuous bump between zero and one supported inside the box and of positive integral. Approximate uniformly by a trigonometric polynomial and subtract the uniform error, taking the error smaller than half the integral.
+
+Write $\mathcal H$ for the finite set of nonzero frequencies of all these polynomials. For each band of scale $W=W_i$ let $\mathcal P_W$ be its primes and $M_W$ their number. By the prime number theorem, for $P$ sufficiently large,
+\[
+                            M_W\gg W/\log W.
+\]
+For $h\in\mathcal H$ set
+\[
+     Z_W(h)=\frac1{M_W}\sum_{p\in\mathcal P_W}
+                           e\left(p\sum_{j=1}^s h_j' a_j/m_j\right),
+                 \qquad h=(h'_1,\ldots,h'_s).
+\]
+The primes counted by the box condition in \eqref{je:band} form a fixed positive proportion of the band if $|Z_W(h)|\le\tau$ for every $h\in\mathcal H$, for a sufficiently small fixed $\tau>0$. This follows by averaging each minorant and bounding the nonconstant part by $\tau$ times the sum of absolute nonconstant coefficients. These choices precede the choice of $P$.
+
+For a given $h$ choose one $j$ with $h'_j\ne0$. Independence gives
+\begin{equation}\label{je:moment}
+       \EE|Z_W(h)|^2
+          \le \frac1{M_W^2}\sum_{p,q'\in\mathcal P_W}
+                   \left|\widehat\mu_j(h'_j(p-q'))\right|,\quad
+       \widehat\mu_j(u)=\EE\,e(u a_j/m_j).
+\end{equation}
+All other factors in the expectation have modulus at most one. We estimate the right side in two finite ranges of bands. A different argument will cover all the larger bands without probability.
+\newpage
+\pdfbookmark[1]{The two finite ranges}{jext.26}
+\heading{The first two ranges of bands}
+\lead{Small bands, $P\le W\le K^{1/3}$.} By the discrepancy estimate and integration by parts, for $|u|\ll_h W$,
+\[
+    \widehat\mu_j(u)=D_0\int_{I_{\sigma_j}}e(ux)\,\dd x
+                     +O_{P,B_0,h}\big((1+W)K^{-1+2\eps}\big).
+\]
+For $u\ne0$ the first term is $O(D_0/|u|)$ with absolute constant. The diagonal terms in \eqref{je:moment} contribute $1/M_W$. For each $p$ the sum of $1/|p-q'|$ off the diagonal is $O(\log W)$ even over all integers in the band. Hence
+\[
+          \EE|Z_W(h)|^2
+             \ll D_0\frac{\log^2 W}{W}+O_{P,B_0,h}(K^{-1/2}).
+\]
+The coefficient in the first bound is independent of $P$. Its sum over these geometric bands is $O(P^{-1/10}\log^2 P)$. The second term sums to $o(1)$ for fixed $P$ as $K$ grows.
+
+\lead{Intermediate bands, $K^{1/3}<W\le\exp(K^{1/10})$.} By Parseval,
+\[
+                  \sum_{u\bmod m_j}|\widehat\mu_j(u)|^2
+                           =m_j/n_j\ll_{P,B_0}K^\eps.
+\]
+For fixed $p$, each residue of $h'_j(p-q')\bmod m_j$ occurs $O_h(1+W/K)$ times, by counting even all integer $q'$ in the band. Cauchy's inequality in \eqref{je:moment} gives
+\begin{equation}\label{je:middle}
+          \EE|Z_W(h)|^2\ll_{P,B_0,h}
+             K^{\eps/2}\sqrt{\log W\,(1/W+1/K)}.
+\end{equation}
+Here retaining the denominator $M_W$ from the full band, before any class is imposed, avoids a loss depending on $N$.
+\newpage
+\pdfbookmark[1]{The large bands and Siegel-Walfisz}{jext.27}
+\heading{Completing the choice on every band}
+For $K^{1/3}<W\le K$ the sum of \eqref{je:middle} is $O_{P,B_0,h}(K^{-1/6+\eps/2}\log^{3/2} K)$. Above $K$ there are $O(K^{1/10})$ intermediate bands, each contributing $O_{P,B_0,h}(K^{-9/20+\eps/2})$. Both sums tend to zero.
+
+Markov's inequality bounds the probability of any failure of $|Z_W(h)|\le\tau$ on the first two ranges by the sum of these second moments and the small-band estimates over all frequencies and bands, divided by $\tau^2$. First choose $P$ sufficiently large and then $K$ sufficiently large to make this less than one. The resulting positive proportions guarantee at least two primes per box by increasing the initial $P$ if necessary.
+
+\lead{Large bands, $W>\exp(K^{1/10})$.} Every allowed choice of the $a_j$ now works. For each box use \eqref{je:ie} in its coordinate intervals to choose units $c_j\bmod m_j$ in those intervals after scaling, all $1\bmod(B_0,m_j)$. They specify a unit class $c\bmod N$ together with $c\equiv1\bmod B_0$. All primes
+\[
+                             p\equiv c d^{-1}\bmod N
+\]
+meet this box condition. The modulus satisfies
+\[
+              N\ll_{B_0,h_1,\ldots,h_s} K^s
+                                      \le(\log W)^{10s}
+\]
+up to a fixed factor. Use Siegel--Walfisz [5] with modulus exponent $10s+1$ and an error $O(W/(\log W)^{10s+4})$ in the prime count, by partial summation. It gives $\gg W/(\varphi(N)\log W)$ primes in each such band. This tends uniformly to infinity in the stated range as $K$ increases.
+
+All bands have now been covered. A single successful choice in the two finite ranges therefore gives the claimed class for the infinite collection.\hfill$\square$
+\newpage
+\pdfbookmark[1]{Proposition 5 for translated lists}{jext.28}
+\heading{The large ball for the translated list}
+Take $P$ sufficiently large in Lemma 10, larger than all primes of $\mathcal S_0$ and large enough for Lemma 8. Fix any sufficiently large $K$ and take the class given by Lemma 10. Choose a prime $d$ in it, arbitrarily large, by the prime number theorem for fixed progressions. In particular $d\notin\mathcal S_0$. Use $Q_d=1$.
+
+In every band choose one prime in each box as in \eqref{je:band}, omitting $d$. The boxes are disjoint, and there were at least two choices in each. Use Lemma 7 at these selected primes. The fixed function in Lemma 8 is
+\[
+                                D=V_d T F.
+\]
+Taking $d$ sufficiently large in its class gives $\|D-TF\|_\infty\le P^{-3}$ in basis coordinates. This uses the uniform bound on $TF$ from p.~22. We therefore have
+\[
+      \|D(d)\|_*\ll P^{-9/4}+P^{-3},\qquad
+      \|D(dp_{i,l})-v_l\|_*\le\eps_0/2+P^{-3}.
+\]
+All the bounds used to choose $P$ are independent of $K$. These inequalities imply \eqref{je:seed} and \eqref{je:basis} in the required order of choices.
+
+Take $\mathcal S$ to consist of $\mathcal S_0$, the prime $d$ and the selected primes. At the remaining odd primes impose $n=-d^2$ locally. All nonunit choices are confined to $\mathcal S_0$ and their valuations are fixed. At two impose any compatible odd class.
+
+The product values fill a ball by Lemma 8. Apply \eqref{je:main} with the target coefficient $-\pi d z/S_B$ as on p.~19. This proves Proposition 5 in case B.\hfill$\square$
+
+The size of $d$ can make the constant in the resulting ball very small. Its finiteness suffices, because $d$ is fixed before $Y$ tends to infinity.
+\newpage
+\pdfbookmark[1]{9. Correction at later primes}{jext.29}
+\heading{9. Correcting the bounded error}
+Fix the data in case A or B. Write $T_0=L/2$ with any needed zero columns as on p.~8. Given a large final scale $Z$ we claim that a suitable cylinder has
+\begin{equation}\label{je:track}
+             |T_0 A_Z-z|\ll\frac{\log^2 Z}{Z}
+                         \qquad (|z|\le c_1\log Z).
+\end{equation}
+Here and below we may keep using unrestricted means in the integer cases if desired.
+
+By \Fref{Lemma 6 and pp.~45--47} at a new prime $p$ we may choose a unit whose step for $T_0 A_Y$ in any desired unit direction has projection at least $c_2/p$ and norm at most $C_2\log p/p$. Indeed the transpose of $T_0$ takes a unit direction to a vector of norm bounded above and below by positive constants. Additions of higher digits at old primes have total variation $O(\log^2 M'/M'^5)$ on $[M',2M']$ when valuations are kept fixed.
+
+Let $\rho$ denote the distance to the target just before adding $p$. Taking the direction toward the target gives
+\[
+   |T_0 A_p-z|^2\le\rho^2-2c_2\rho/p+C_2^2\log^2 p/p^2 .
+\]
+Thus for sufficiently large $C_3$ the distance decreases by at least $c_2/(2p)$ whenever $\rho\ge C_3\log^2 p/p$. Once this last threshold is entered the distance can be kept $O(\log^2 Y/Y)$ at every subsequent scale by \Fref{Lemma 12}. A first entrance immediately before a step suffices since that step is smaller than the threshold for large $p$.
+
+All the constants here can be fixed with the common divisor bound from Proposition 5. They are uniform in the target and in the digits chosen to obtain \eqref{je:coarse}. The choices past the initial scale are free. The infinite product in Lemma 6 only prescribes the digits used up to that scale.
+\newpage
+\pdfbookmark[1]{The density bound}{jext.30}
+\heading{A large joint density at each target}
+Let $C$ be the bound in \eqref{je:coarse}. Choose a fixed $0<\theta<1/2$ so small that
+\[
+                    \frac{c_2}2\log\frac{1/2}{\theta}>C+1 .
+\]
+Start with Proposition 5 at $Y=Z^\theta$, taking $c_1\le c\theta$ in \eqref{je:track}. The sum of the available decreases through $Z^{1/2}$ tends to the displayed left side by Mertens' theorem. Higher-digit changes have total variation $o(1)$. It follows that the threshold on p.~29 must be entered by $Z^{1/2}$. The tracking bound proves \eqref{je:track} and also holds at every stage from $Z^{1/2}$ onward.
+
+\lead{Density.} Use the actual sample means in this argument. Theorem 1 of [1] and the invertible transformation there give convergence in distribution and all mixed moments for the cuts. Projection by $T_0$ preserves these properties and gives a Schwartz density $g$, by integrating the full density over the kernel after a fixed change of coordinates. The double exponential upper bound follows from the norm tail of \Fref{p.~50} and the bounded gradient of $g$. A density value $a_0>0$ forces mass $\gg a_0^{r+1}$ within distance $O(a_0)$ of the point.
+
+For a target in \eqref{je:track}, the conditional covariance in the normal approximation of \Fref{Theorem 7} has smallest eigenvalue $\gg1/(Z\log Z)$ and largest eigenvalue $\ll(\log Z)/Z$. A fixed right inverse of $T_0$ lifts the error to a displacement of size $O(\log^2 Z/Z)$, hence to $o(1)$ after standardization. Integrating the positive lower bound on the normalized unit ball over its section as in \Fref{pp.~30, 48} gives a conditional projected density at $z$ bounded below by a positive constant. This is uniform over the specified region.
+\newpage
+\pdfbookmark[1]{The arithmetic transfer}{jext.31}
+\heading{Passing to a finite arithmetic interval}
+The cylinder at $Z$ has probability at least $(4N_Z)^{-1}\ge\exp(-C_4 Z)$ in the sample, by \Fref{p.~48}. By continuity the unconditional density dominates the conditional one times this probability at every point. If the progression has both possible odd classes modulo four, take either component and its fixed positive weight. Choosing $Z=\exp(C_5(1+|z|))$ with $C_5$ large proves positivity and \eqref{je:density}.
+
+\lead{Finite samples.} Take
+\[
+              Z=\frac{\log X}{\sqrt{\log\log X}},\qquad
+              \Delta=\frac{\log\log X}{\log X}.
+\]
+Use unrestricted future means for the integer cases, choosing all digits to meet the required power exclusions. For any $|z|\le c_6\log\log X$ with $c_6$ small, \eqref{je:track} applies since $\log Z\sim\log\log X$.
+
+For primes an exceptional real character may require a sign change in one residue. We recall the procedure from \Fref{pp.~64, 67--68}. It is needed only if the exceptional conductor divides $4N_Z$ and the prescribed class has the wrong sign. The largest odd prime factor $p_0$ of that conductor satisfies $p_0/\log Z\to\infty$ along any such sequence, by Siegel's theorem. Eventually it is outside the fixed progression modulus. Changing the unit at $p_0$ reverses the sign for a suitable choice and displaces the center by $O((\log Z)/p_0)$.
+
+If $p_0\le Z^{2/3}$ make the change at $Z^{2/3}$, when tracking is already in force. All conductor factors have entered, since its odd part is squarefree and its two-part divides eight. The change costs $o(1)$. Use \Fref{Lemma 12} to regain the tracking bound by $Z^{5/6}$. The later choices preserve the sign. If $p_0>Z^{2/3}$ change the unit only at the end. This costs $O((\log Z)/Z^{2/3})$.
+\newpage
+\pdfbookmark[1]{Conclusion and remaining questions}{jext.32}
+\heading{Conclusion and scope}
+In every case the final center, with the required sign if applicable, satisfies
+\[
+                         |z-T_0 A_Z|=o((Z\log Z)^{-1/2}).
+\]
+Choose a fixed right inverse $R_0$ of $T_0$. Then
+\[
+                     z'=A_Z+R_0(z-T_0 A_Z)
+\]
+has $T_0 z'=z$ and lies within $o((Z\log Z)^{-1/2})$ of the center in the full cut space. By \Fref{Proposition 14} at least $X^{1-o(1)}$ elements of the sample have the full cut vector within $O(\Delta)$ of $z'$. That proposition includes imposition of the power exclusions after the unrestricted transfer when the old digits already respect them.
+
+The norms of the fixed maps and the error $O(n^{-1/2})$ in \eqref{je:errors} are absorbed in the constant of \eqref{je:hits}. All the little-oh estimates in the construction are uniform in the target. This proves Theorem 3 and hence Theorems 1 and 2.\hfill$\square$
+
+\lead{What is fixed?} For a translated list, the offsets, matrix, sample and progression are fixed first. Next come the exceptional local factors, the boxes, the initial scale $P$ and a threshold for $K$. For each fixed $K$ beyond that threshold we choose the class for $d$, a prime $d$ in it and the sparse set of primes. The constants in the bounded remainder are then fixed. Only afterwards do we choose $\theta$ and let $Z$ or $X$ grow. The thresholds need not be effective.
+
+\lead{Open points.} The proof does not decide if the first $r$ exact lengths admit the same target radius in every admissible progression. It also leaves open the larger joint problem with both totals prescribed. Even in the cases proved here it gives bounds for the density at the double exponential scale, without a rate function for the direction of escape or a sharp constant in the exponent.
+\newpage
+\pdfbookmark[1]{References and checks}{jext.33}
+\heading{References and checks}
+{\small
+\begin{enumerate}[label={[\arabic*]},leftmargin=2.3em,itemsep=9pt]
+\item \emph{Shrinking targets for square-root runs and quadratic-residue jumps}, companion manuscript \texttt{Fluctuations.pdf} for MathDB 371228 (2026). The main inputs here are the quadratic transformation and local operators in Sections 2 and 7, the directional steps and normal approximation in Sections 5--6, and the approximation and transfer results of Sections 9--16.
+\item Kiran S. Kedlaya, \emph{Notes on analytic number theory}, \source{https://kskedlaya.org/ant/chapter-4.html}{Chapter 4}, Sections 4.3--4.4 on nonvanishing of Dirichlet $L$-functions at $1$.
+\item Robert C. Vaughan, \source{https://personal.science.psu.edu/rcv4/571s25/Class571-01.pdf}{\emph{Math 571, Chapter 1. Elementary Results}}, January 2025, Theorem 20 on Mertens' product.
+\item \source{https://github.com/osvo/math-solutions/blob/b9682e3e51faf28fe457ed701c16d2a2186018fc/mathdb/357172/Jumps.pdf}{\emph{Three limit laws for Garcia's quadratic-residue jumps}}, companion manuscript for MathDB 357172 (2026), Lemma 2 and its proof on pp.~5--6.
+\item Kiran S. Kedlaya, \emph{Notes on analytic number theory}, \source{https://kskedlaya.org/ant/chapter-11.html}{Chapter 11}, Theorem 11.5 (Siegel--Walfisz) and Theorem 11.3 (Siegel).
+\item Marc Chamberland and Karl Dilcher, \source{https://cs.uwaterloo.ca/journals/JIS/VOL29/Dilcher/dilcher24.pdf}{\emph{An alternating sum of the floor function of square roots}}, Journal of Integer Sequences \textbf{29} (2026), Article 26.2.1, Conjecture 2.
+\item Principia Math In Progress, \source{https://github.com/PrincipiaMathOrg/math-solutions/blob/a1b33719539381f690f2658716ce496d796bd7c9/site-backup/mathdb-371228/mathdb-371228-solution.tex}{\emph{Explicit disjoint zero blocks for square-root floor differences}}, follow-up questions for MathDB 371228, Tasks 2 and 3.
+\end{enumerate}}
+
+The accompanying \texttt{check\_joint\_extremes.py} tests finite ranks, the local geometric series and the numerical margins in the successive choices. The existence of classes for an unbounded collection of bands and the density and arithmetic statements use the analytic proof, independently of these checks.
+
+\end{document}

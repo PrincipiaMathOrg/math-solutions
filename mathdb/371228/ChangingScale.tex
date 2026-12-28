@@ -1,0 +1,704 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=26mm,headheight=15pt,headsep=9mm,footskip=13mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=0.95]{sourcesanspro}
+\usepackage{microtype,enumitem,booktabs,fancyhdr,xcolor}
+\definecolor{navy}{HTML}{142E49}
+\definecolor{teal}{HTML}{006B68}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\small\color{teal}\project}
+\fancyhead[R]{\sffamily\small\color{navy}Research note\enspace / \enspace December 2026}
+\fancyfoot[L]{\sffamily\small\color{navy}\shortname}
+\fancyfoot[R]{\sffamily\bfseries\small\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlist{leftmargin=*,itemsep=4pt,topsep=3pt,parsep=0pt}
+\newcommand{\heading}[1]{\par\addvspace{8pt}{\color{navy}\sffamily\bfseries\Large #1\par}\nopagebreak}
+\newcommand{\topline}[1]{{\color{navy}\sffamily\bfseries\fontsize{23}{25}\selectfont #1\par}\vspace{3pt}}
+\newcommand{\lead}[1]{\textcolor{teal}{\sffamily\bfseries #1}\enspace}
+\newcommand{\source}[2]{\href{#1}{#2}}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\fr}[1]{\{#1\}}
+\newcommand{\cl}[1]{\lceil #1\rceil}
+\newcommand{\ds}{\displaystyle}
+\allowdisplaybreaks[1]
+\raggedbottom
+\usepackage{tikz}
+\newcommand{\project}{FLOOR DIFFERENCES\enspace / \enspace MATHDB 371228}
+\newcommand{\shortname}{From typical to exceptional run biases}
+\hypersetup{pdftitle={From typical to exceptional run biases},pdfsubject={A moving threshold theorem for power-free sampling}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\zz}{\widehat{\ZZ}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\avg}{\mathbb E_X}
+\linespread{1.19}
+\setlength{\parskip}{7pt plus 1pt minus 1pt}
+\begin{document}
+\pdfbookmark[1]{From typical to exceptional biases}{bsc.1}
+\topline{From typical to exceptional run biases}
+For an odd integer $n$, consider the differences
+\[
+       \fl{\sqrt{2jn}}-\fl{\sqrt{(2j-1)n}},\qquad 1\le j\le(n-1)/2 .
+\]
+Let $B_k(n)$ count the maximal runs of exactly $k$ zeros. Fix an integer $e\ge2$ and sample odd $n$ for which $p^e\nmid n$ at every prime $p$. The limiting bias at length $k$ is
+\[
+     \nu_k=\lim_{Y\to\infty}\EE_{Y<n\le2Y}
+       \frac{B_k(n)-n/[4k(k+1)(k+2)]}{\sqrt n}
+\]
+with the uniform average in this sample.
+
+\lead{Two scales.} The largest biases have order $k^{-5/2}$. Only a fraction of order $X^{1/e-1}$ reach a fixed small multiple of that size among $X<k\le2X$. We prove that typical biases instead have scale $k^{-3}$ and count the lengths at every intermediate threshold.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small\sffamily]
+\draw[very thick,teal] (0,0)--(10,0);
+\foreach \x/\lab/\name in {0/{k^{-3}}/{Typical scale},10/{k^{-5/2}}/{Exceptional scale}}{
+\fill[navy] (\x,0) circle (2.9pt);
+\node[above=4pt,navy] at (\x,0) {$\lab$};
+\node[below=4pt,navy] at (\x,0) {\name};}
+\node[above=4pt,teal] at (5,0) {Tail exponent $2-2/e$};
+\node[below=4pt,teal] at (5,0) {Opposite signs at adjacent lengths};
+\end{tikzpicture}
+\end{center}
+
+The count works however slowly the threshold separates from both endpoints. At intermediate levels almost every exceedance belongs to an adjacent pair of opposite signs and nearly equal magnitudes. A single Euler product determines the two tail constants and the coefficient of a logarithmic moment.
+\newpage
+\pdfbookmark[1]{1. Moving thresholds}{bsc.2}
+\heading{1. A theorem with moving thresholds}
+Let $h_*=(1-2^{-3/2})\zeta(3/2)/(4\pi)$ and normalize the same bias in two ways,
+\[
+       R_k=\frac{k^{5/2}\nu_k}{h_*},\qquad
+       G_k=\sqrt{2k}\,R_k=\frac{\sqrt2\,k^3\nu_k}{h_*}.
+\]
+We count lengths in $I_X=(X,2X]\cap\ZZ$. All limits below take $X$ to infinity, after the individual means have been formed. Write
+\[
+                   \alpha=2-\frac2e,\qquad w=5-\frac6e .
+\]
+The number $H_e>0$ is the product on p.~4. Put
+\[
+ A_e=\frac{2^{1/e}\cdot2(2^{1/e}-1)}{1-1/e}\,H_e,
+                  \qquad B_e=\frac4{e-1}\,H_e .
+\]
+
+\lead{Theorem 1.} For arbitrary real thresholds in the indicated ranges,
+\begin{align}
+ \#\{k\in I_X:|R_k|>\eps\}&\sim A_e X^{1/e}\eps^{-\alpha},
+        \label{sc:R}\\
+ &\hspace{-7em}\eps\to0,\qquad \eps\sqrt X\to\infty,\notag\\[3pt]
+ \#\{k\in I_X:|G_k|>y\}&\sim B_e X y^{-\alpha},
+        \label{sc:G}\\
+ &\hspace{-7em}y\to\infty,\qquad y/\sqrt X\to0.\notag
+\end{align}
+Each sign contributes asymptotically half in either formula. The constants differ because the factor $\sqrt{2k}$ varies across the interval.
+
+For example, at $e=2$ the two constants satisfy
+\[
+        0.3779151\le A_2\le0.3780017,\qquad
+        0.6451415\le B_2\le0.6452892 .
+\]
+Thus the number of lengths with $|R_k|>X^{-1/4}$ is asymptotic to $A_2 X^{3/4}$. Section 7 gives a certificate for the constants. It gives no numerical cutoff for the asymptotic equivalent.
+\newpage
+\pdfbookmark[1]{Adjacent pairs and limiting laws}{bsc.3}
+\heading{The adjacent pairs and the two limiting laws}
+\lead{Theorem 2.} In either count of Theorem 1, write $U_k$ for the statistic and $t$ for its threshold. Let $N_X$ be the number of exceedances in absolute value. Then
+\[
+ \#\{k,k+1\in I_X:\ U_k>t,\ U_{k+1}<-t\}\sim N_X/4 ,
+\]
+and the reversed order has the same equivalent. All but $o(N_X)$ exceedances lie in isolated pairs. For every fixed $\delta>0$, at most $o(N_X)$ of these pairs have $|U_k+U_{k+1}|>\delta t$.
+
+\lead{Theorem 3.} For uniform $k\in I_X$, $G_k$ converges in distribution to a random variable $G$ with
+\begin{equation}\label{sc:bulk}
+                  \PP(\pm G>y)\sim \tfrac12 B_e y^{-\alpha}
+                         \qquad(y\to\infty)
+\end{equation}
+for each sign. Fixed windows of consecutive $G_k$ also converge in law. The stationary limiting process is described in Section 5.
+
+On the larger scale, the measures $X^{-1/e}\sum_{k\in I_X}\delta_{R_k}$ converge against continuous compactly supported tests on $\RR\setminus\{0\}$ to the measure $\LL$ of [1, Theorem 5], rescaled by $1/h_e$ in the notation there. Its mass near zero satisfies
+\begin{equation}\label{sc:sparse}
+          \LL((t,\infty))=\LL((-\infty,-t))
+                    \sim \tfrac12 A_e t^{-\alpha} \qquad(t\downarrow0).
+\end{equation}
+In particular it has infinite mass. This is compatible with local finiteness on the punctured line.
+
+Section 6 identifies which scale controls each absolute moment. In particular the transition itself has a logarithmic factor. Neither the power laws nor the pairing assertion requires a correlation estimate for Liouville signs on distinct affine forms.
+\newpage
+\pdfbookmark[1]{2. The series and Euler product}{bsc.4}
+\heading{2. The exact series and the constant}
+For each odd prime $p$ use the local weights
+\begin{equation}\label{sc:V}
+ V(p^j)=
+ \begin{cases}
+ (p^{-j/2}-p^{j-e})/(1-p^{-e}),&0\le j<e,\\[2pt]
+ -p^{-(j-e)/2}/(1+p^{-e/2}),&j\ge e.
+ \end{cases}
+\end{equation}
+Extend $V$ multiplicatively on odd integers. We use the exact identity proved in [1, Sections 2--6]. Write
+\[
+     \mathcal A_b=\{a:1\le a<4b,\ a\ {\rm odd},\ (a,b)=1\},\qquad
+     s_{ab}=(-1)^{b+1}\sgn(2b-a).
+\]
+For $r=2bk+a$ and $g(r)=\sqrt r\,V(r)$ the identity is
+\begin{align}
+ R_k&=\sum_{b\ge1}\sum_{a\in\mathcal A_b}s_{ab}
+                  (2k/r)^{5/2} V(r),\label{sc:RR}\\
+ G_k&=\sum_{b\ge1}\sum_{a\in\mathcal A_b}s_{ab}
+                  (2k/r)^3 g(r).\label{sc:GG}
+\end{align}
+Since $|V|\le1$ the first sum is uniformly absolutely convergent. This also justifies the second for each $k$. In particular $|G_k|\ll\sqrt k$.
+
+\lead{The common factor.} The constants in Theorem 1 use
+\begin{equation}\label{sc:H}
+ H_e=\frac1{4(1-2^{-w})}
+     \prod_{p>2}\left(1-\frac1p\right)^2
+        \left(\sum_{u\ge0}\frac{|V(p^u)|^\alpha}{p^{u/e}}
+                                  +\frac1{p^w-1}\right).
+\end{equation}
+Each prime factor is $1+O_e(p^{-3/2})$. Indeed $u=1,e$ contribute $p^{-1}+O_e(p^{-3/2})$ each. For $2\le u<e$ use $|V(p^u)|\le p^{-1}$ and $u/e+\alpha\ge2$. For $u>e$ the sum is geometric starting at $O(p^{-2})$. This gives absolute convergence and positivity.
+\newpage
+\pdfbookmark[1]{Separating the two integer variables}{bsc.5}
+\heading{Separating the two integer variables}
+Write
+\[
+                 r=d m^e,\qquad p^e\nmid d\quad\text{for all primes }p .
+\]
+The representation is unique. In particular $d$ and $m$ may have common factors. Use $\lambda(m)=(-1)^{\sum_p v_p(m)}$ for the Liouville function. For arbitrary positive integers $d,m$ put
+\begin{equation}\label{sc:psi}
+ \Psi(d,m)=\prod_{p>2}
+   \begin{cases}
+       (-1)^t p^{j/2}V(p^{j+et}),& j<e,\\
+       0,&j\ge e,
+   \end{cases}
+ \qquad j=v_p(d),\quad t=v_p(m).
+\end{equation}
+When $r$ is odd, for its unique representation,
+\begin{equation}\label{sc:factor}
+    V(r)=d^{-1/2}\lambda(m)\Psi(d,m),\qquad
+    g(r)=m^{e/2}\lambda(m)\Psi(d,m).
+\end{equation}
+The sign correction in \eqref{sc:psi} is essential. The sign of the local factor at $j=0,t>0$ in $V$ is negative whatever the parity of $t$.
+
+\lead{A square bound.} For $j<e$ and $t\ge1$ the factor in \eqref{sc:psi} has modulus at most one. For $t=0$ its modulus is at most $\max(1,p^{3j/2-e})$ by \eqref{sc:V}. Thus
+\begin{equation}\label{sc:Z}
+ |\Psi(d,m)|^2\le Z(d):=\prod_{p>2}
+              \left(1+\sum_{j=1}^{e-1} p^{3j-2e}\one_{\{p^j\mid d\}}\right).
+\end{equation}
+The same bound holds for every partial product. Expand $Z$ and use $\fl{Y/l}\le Y/l$ for simultaneous divisibilities with least common multiple $l$. This gives
+\[
+        \sum_{d\le Y}Z(d)\le Y\prod_{p>2}
+             \left(1+\sum_{j=1}^{e-1}p^{2j-2e}\right)\ll_e Y .
+\]
+\newpage
+\pdfbookmark[1]{The local model and the sign}{bsc.6}
+\heading{The local model in a growing rectangle}
+We use random variables $D,M$ that are independent uniform elements of $\zz$, the profinite integers. Thus every fixed modulus sees uniform residues, compatible under reduction. The coordinates at distinct primes are independent. Haar probability is the law of these residues. In particular $\PP(p^j\mid D)=p^{-j}$, and \eqref{sc:Z} gives $\EE Z(D)\ll_e1$.
+
+\lead{Lemma 4.} Let $L,N\to\infty$ independently. Count integer pairs $(d,m)$ in a fixed bounded rectangle of positive scaled coordinates $(d/L,m/N)$, dividing by $LN$. The joint limit of
+\[
+              (d/L,m/N,\ d\bmod q,\ m\bmod q,\ \Psi(d,m),\ \lambda(m))
+\]
+for fixed $q$ is Lebesgue measure on the rectangle times the law of
+\[
+                     (D\bmod q,\ M\bmod q,\ \Psi(D,M),\ \xi)
+\]
+with $\xi$ an independent fair sign. The product in $\Psi(D,M)$ converges almost surely. Its $\alpha$th absolute moment is finite.
+
+\lead{Proof.} First restrict \eqref{sc:psi} to $p\le P$ with valuations capped at a fixed height. The resulting function is periodic in both variables. Each residue pair has the asserted limiting mass on subrectangles, with either sign of $\lambda(m)$ taking half. This uses the mean zero of $\lambda$ in each fixed arithmetic progression [1, p.~26]. Equivalently one can use Davenport's estimate [2] for the M\"obius function and $\lambda(m)=\sum_{u^2\mid m}\mu(m/u^2)$. The divisors $u>U$ have mean absolute cost $O(1/U)$.
+
+Letting the cap grow at fixed $P$ costs a vanishing proportion, by counting multiples of the high prime powers. It remains to remove $P$. All estimates on a fixed rectangle can use the containing box from the origin, since the normalization is $LN$.
+\newpage
+\pdfbookmark[1]{Removing the prime cutoff}{bsc.7}
+\heading{Removing the prime cutoff}
+Outside $P$, first exclude the events $p^2\mid d$, $p^2\mid m$ and $p\mid d,\ p\mid m$. Their total mass is $O(\sum_{p>P}p^{-2})$ by counting multiples separately in each coordinate. This also holds for $D,M$.
+
+At the remaining primes, a nontrivial factor in \eqref{sc:psi} occurs in two cases. For $j=1,t=0$ it equals
+\[
+              \frac{1-p^{3/2-e}}{1-p^{-e}}.
+\]
+For $j=0,t=1$ it equals $(1+p^{-e/2})^{-1}$. Both lie in $[0,1]$, and the expected sum of deficits from one on these cases is
+\[
+                 \ll_e\sum_{p>P}p^{-1}(p^{3/2-e}+p^{-e/2})=o(1).
+\]
+This proves almost sure convergence in the local model, since only finitely many of the excluded events occur almost surely. In a box the change, outside the excluded events, is bounded by $\sqrt{Z(d)}$ times the sum of deficits. If that sum is $D_P$, the proportion with change greater than $\delta$ is at most
+\[
+        O_e(1/P)+O_e(1/T^2)+(T/\delta)\EE D_P
+\]
+on a box from the origin, for any $T>0$. Take $T$ large, then $P$ large. Approximation proves the weak convergence. Finally since $\alpha<2$, the $\alpha$th powers are uniformly integrable by the same square bound. \hfill$\square$
+
+\lead{Recovering the constant.} An equivalent formula for \eqref{sc:H} is
+\begin{equation}\label{sc:H2}
+ H_e=\sum_{b\ge1} b^{-w}
+       \EE\!\left[\one_{\{(DM,2b)=1\}}|\Psi(D,M)|^\alpha\right].
+\end{equation}
+Indeed both variables must be odd, contributing $1/4$. The factor at two in the sum over $b$ is $(1-2^{-w})^{-1}$. For odd $p\nmid b$ set $u=j+et$ and use
+\[
+            p^{-j-t+\alpha j/2}=p^{-u/e}.
+\]
+For $p\mid b$ one must have $j=t=0$, and positive valuations of $b$ sum to $1/(p^w-1)$. These calculations first apply to finite products. Uniform integrability and the summable majorant $O_e(b^{-w})$ give \eqref{sc:H2}.
+\newpage
+\pdfbookmark[1]{3. A uniform bound}{bsc.8}
+\heading{3. A bound uniform in the threshold}
+\lead{Lemma 5.} For $Y\ge1$, $u>0$,
+\begin{equation}\label{sc:weak}
+       \#\{1\le r\le Y:\ r\ {\rm odd},\ |g(r)|>u\}
+                              \ll_e Y\min(1,u^{-\alpha}).
+\end{equation}
+For $u\ge1$, the portion with $m<\eta u^{2/e}$ or $m>C u^{2/e}$ in $r=d m^e$, where $0<\eta<1<C$, is at most
+\begin{equation}\label{sc:trunc}
+                    O_e\big((\eta+C^{1-e})Yu^{-\alpha}\big).
+\end{equation}
+
+\lead{Proof.} The bound for $u<1$ is immediate. At a fixed $m$ the number of possibilities is at most $Y/m^e$. By \eqref{sc:factor} and \eqref{sc:Z}, if $|g(d m^e)|>u$ then $Z(d)>u^2/m^e$. Thus the number is also at most
+\[
+           \frac{m^e}{u^2}\sum_{d\le Y/m^e}Z(d)\ll_e\frac Y{u^2}.
+\]
+Use this estimate up to $m=u^{2/e}$ and the first bound thereafter. We get
+\[
+      Y u^{2/e-2}+Y\sum_{m>u^{2/e}}m^{-e}\ll_e Yu^{-\alpha}.
+\]
+Shortening the two ranges as indicated gives \eqref{sc:trunc}. \hfill$\square$
+
+\lead{Why the bound must be summed carefully.} An estimate for a single ratio is insufficient when the denominator $b$ grows. There are up to $2b$ possible numerators, and the individual integers $2bk+a$ live on a range of size $O(bX)$. We use the bounded multiplicity of the map $(k,a)\mapsto 2bk+a$ for each fixed $b$. This also treats the endpoint $\alpha=1$, where an estimate by the first absolute moment could lose a logarithm.
+\newpage
+\pdfbookmark[1]{Summing over the ratios}{bsc.9}
+\heading{A uniform estimate for the omitted ratios}
+Write $G^{>J}_k$ for the part of \eqref{sc:GG} with $b>J$. The bound below holds even with all summands replaced by their absolute values. Fix $2/3<q<1$ and set
+\[
+           \rho_J=\left(\sum_{b>J} b^{1-3q}\right)^{\alpha/q}.
+\]
+Then $\rho_0<\infty$ and $\rho_J\to0$.
+
+\lead{Lemma 6.} For $J\ge0$, $X\ge2$ and $u>0$,
+\begin{equation}\label{sc:weakseries}
+       \frac1X\#\{k\in I_X:|G^{>J}_k|>u\}
+                               \ll_{e,q} \rho_J u^{-\alpha} .
+\end{equation}
+
+\lead{Proof.} Let $E\subset I_X$ have size $\theta X$. For fixed $b$, each integer $r=2bk+a$ occurs at most twice as $k\in E$ and $a\in\mathcal A_b$ vary. Since $r\le6bX$, the number of these pairs with $|g(r)|>t$, divided by $X$, is
+\[
+                          \ll_e b\min(\theta,t^{-\alpha})
+\]
+by Lemma 5 and the number of pairs. Integrating against $q t^{q-1}\dd t$ gives
+\[
+       \frac1X\sum_{k\in E}\sum_{a\in\mathcal A_b}|g(2bk+a)|^q
+                      \ll_{e,q} b\,\theta^{1-q/\alpha}.
+\]
+Take $E$ to be the exceedance set in \eqref{sc:weakseries}. By subadditivity of the $q$th power and $(2k/r)^3\le b^{-3}$,
+\[
+                  u^q\theta\ll_{e,q}
+                      \theta^{1-q/\alpha}\sum_{b>J} b^{1-3q}.
+\]
+Rearranging proves the result. \hfill$\square$
+
+For the analogous remainder of $R_k$ the number exceeding $\eps$ is $O_{e,q}(\rho_J X^{1/e}\eps^{-\alpha})$ by $G_k=\sqrt{2k}R_k$. This is the required scale for both limits in Theorem 1.
+\newpage
+\pdfbookmark[1]{4. The two scales in one proof}{bsc.10}
+\heading{4. Two variables tending to infinity}
+Fix $(a,b)$ in \eqref{sc:RR}. Put $r=2bk+a=d m^e$ with $d$ free of $e$th powers. In the two limits of Theorem 1 choose different scales for $m$ and $d$,
+\begin{center}
+\renewcommand{\arraystretch}{1.65}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Quantity & $N$ & $L$ & $NL$\\
+\midrule
+$R_k/\eps$ & $(2X\eps^2)^{1/e}$ & $\eps^{-2}$ &
+          $2^{1/e}X^{1/e}\eps^{-\alpha}$\\
+$G_k/y$ & $y^{2/e}$ & $2X/y^2$ & $2Xy^{-\alpha}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In both rows $N,L\to\infty$ and $N^e L=2X$. We set
+\[
+                        v=m/N,\qquad z=d/L.
+\]
+The conditions on the pair $(d,m)$ for the length to occur are
+\begin{equation}\label{sc:range}
+     d m^e\equiv a\pmod{2b},\qquad b+\frac a{2X}<z v^e\le2b+\frac a{2X}.
+\end{equation}
+The congruence implies oddness of both coordinates. The zero assigned in \eqref{sc:psi} to a forbidden $d$ allows us to count nonzero exceedances over all such pairs without another sieve.
+
+If the single normalized contribution exceeds a fixed positive threshold in modulus, then $|g(r)|\gg_{a,b}N^{e/2}$ with the implicit constant also depending on the threshold. This follows directly from \eqref{sc:GG} and $k\asymp X$. Thus by \eqref{sc:trunc}, apart from $O((\eta+C^{1-e})NL)$ pairs we may restrict $\eta\le v\le C$ for sufficiently small $\eta$ and large $C$. The allowed $z$ then lie in a fixed compact subinterval of $(0,\infty)$.
+
+All counts in the next three pages are divided by $NL$. We first work on the compact rectangles and then send $\eta\downarrow0,\ C\to\infty$.
+\newpage
+\pdfbookmark[1]{A single contribution}{bsc.11}
+\heading{The contribution of a single ratio}
+Put $W=|\Psi(D,M)|$ and retain the event $\mathcal C=\{DM^e\equiv a\bmod 2b\}$. Since $2k/r=b^{-1}(1+O_{a,b}(1/X))$, the limits of the single normalized summands in the two rows are, respectively,
+\begin{equation}\label{sc:singles}
+       s_{ab} b^{-5/2}\xi\Psi(D,M)/\sqrt z,\qquad
+       s_{ab} b^{-3}v^{e/2}\xi\Psi(D,M).
+\end{equation}
+Use Lemma 4 and the condition $b<zv^e\le2b$. The boundaries in \eqref{sc:range} have Lebesgue measure zero in $(z,v)$. So does equality at any fixed positive threshold for the absolute values in \eqref{sc:singles}, for every realization of the local factors. This justifies using the counting indicators. The real coordinates are independent of the limiting residues and sign in the sense of the product measure of Lemma 4.
+
+For the first row at threshold one, fix $D,M$ on $\mathcal C$ and integrate in $v$ first. The area is
+\[
+       \int_0^{W^2/b^5}(2^{1/e}-1)b^{1/e}z^{-1/e}\dd z
+          =\frac{2^{1/e}-1}{1-1/e} b^{-w}W^\alpha .
+\]
+For the second row integrate in $z$ first. The corresponding area is
+\[
+             \int_{b^{6/e} W^{-2/e}}^\infty b v^{-e}\dd v
+                          =\frac1{e-1} b^{-w}W^\alpha ,
+\]
+read as zero if $W=0$. The areas are integrable by Lemma 4, and the truncation bound on p.~10 justifies the use of the full region. Take expectations with the indicator of $\mathcal C$ included.
+
+For threshold $s>0$, replace $W$ by $W/s$. Thus the limiting masses are multiplied by $s^{-\alpha}$. Each sign contributes half by the independence of $\xi$, also in the presence of the congruence.
+\newpage
+\pdfbookmark[1]{Separating large contributions}{bsc.12}
+\heading{Why two large contributions rarely coincide}
+\lead{Lemma 7.} For fixed distinct reduced ratios $a/b,a'/b'$ and fixed positive thresholds, the number of indices where both normalized summands exceed their respective thresholds in modulus is $o(NL)$ in either row of p.~10.
+
+\lead{Proof.} By the truncation there, it suffices to treat
+\[
+  r=2bk+a=d m^e,\qquad r'=2b'k+a'=d'(m')^e,
+  \qquad m,m'\asymp N,\quad d,d'\ll L .
+\]
+Keep the comparability constants fixed for now. We have
+\[
+                  b r'-b'r=b a'-b'a\ne0.
+\]
+Choose $P$ larger than the prime divisors of $2bb'(b a'-b'a)$ and fix $Q>P$.
+
+If $m'$ has no prime factor in $(P,Q]$, count $m'$ by periodicity and allow all $d'\ll L$. Each pair determines at most one $k$. The count divided by $NL$ is
+\[
+                 \ll \prod_{P<p\le Q}(1-p^{-1})+o(1)
+\]
+for fixed $P,Q$.
+
+Otherwise choose $p\mid m'$ in this range. Then $p^e\mid r'$, forcing $r$ into one unit class modulo $p^e$ by the nonzero determinant. For each $m$ either $p\mid m$, which is impossible, or $d$ is forced into a single residue class. Thus the total in this case is
+\[
+               \ll N\sum_{P<p\le Q}(L/p^e+1).
+\]
+After division by $NL$ the endpoint errors are $O(\pi(Q)/L)$, tending to zero for fixed $P,Q$ since $L\to\infty$. Take the upper limit first, then $Q\to\infty$ to kill the product, then $P\to\infty$ to kill $\sum_{p>P}p^{-e}$. The implicit leading constants are independent of $P,Q$. Finally enlarge the compact ranges as on p.~10. \hfill$\square$
+
+This argument applies to any two fixed nonproportional shifts of the forms as well. It places no restriction on the relative speeds of $N$ and $L$.
+\newpage
+\pdfbookmark[1]{Summing the individual limits}{bsc.13}
+\heading{Summing the individual limits}
+First keep $b\le J$ fixed. If there are $l$ summands, Lemma 7 shows that outside $o(NL)$ indices at most one has modulus greater than $\delta/l$, for any fixed $0<\delta<1/2$. The sum of the others then has modulus at most $\delta$. Thus the exceedance count at threshold one for the sum is bounded above by the sum of the individual counts at $1-\delta$ and below by that at $1+\delta$, up to $o(NL)$. This holds also for each sign. Let $\delta$ tend to zero, using the continuous threshold dependence on p.~11.
+
+To pass from a fixed truncation to the whole sum, compare the two counts at thresholds $1\pm\delta$ again. By Lemma 6 the error due to an omitted part of modulus greater than $\delta$ in the normalized statistic is $O_{e,q}(\rho_J\delta^{-\alpha}NL)$. Let $J\to\infty$ for fixed $\delta$, then let $\delta\downarrow0$.
+
+It remains to sum the constants. At any fixed $b$, for given $D,M$ there are exactly two admissible $a$ with $DM^e\equiv a\bmod 2b$ if $(DM,2b)=1$, and none otherwise. There is one in each of the two halves of the range. Thus, by \eqref{sc:H2}, the absolute counts divided by $NL$ tend to
+\[
+            2\,\frac{2^{1/e}-1}{1-1/e}\,H_e,\qquad
+                           \frac2{e-1}\,H_e ,
+\]
+respectively. Both are positive. Using the two values of $NL$ on p.~10 proves Theorem 1. \hfill$\square$
+
+\lead{A consequence for signs.} The fair sign arises from the distribution of $\lambda(m)$ on the nonexceptional part of a single summand. The two consecutive lengths touched by that summand inherit the very same sign variable, with opposite deterministic coefficients. This dependence persists after taking limits.
+\newpage
+\pdfbookmark[1]{The limiting pattern in a fixed window}{bsc.14}
+\heading{The limiting pattern in a fixed window}
+Use the notation of Theorem 2. Fix $l\ge1$, with coordinates indexed by $i=0,\ldots,l-1$. Let $\mathbf e_i$ denote the coordinate vectors, setting $\mathbf e_{-1}=\mathbf e_l=0$, and define
+\[
+         \mathbf v_j=\mathbf e_j-\mathbf e_{j-1}\quad(0\le j\le l).
+\]
+Let $\Lambda$ be the symmetric measure with density $(\alpha/2)|x|^{-1-\alpha}$ on the punctured line. Its mass on $|x|>1$ is one. For every continuous compactly supported test $f$ away from the origin in $\RR^l$,
+\begin{equation}\label{sc:window}
+ \frac1{N_X}\sum_{k\in I_X} f\!\left((U_{k+i}/t)_{0\le i<l}\right)
+     \ \longrightarrow\ \frac12\sum_{j=0}^l
+           \int f(x\mathbf v_j)\,\dd\Lambda(x).
+\end{equation}
+
+\lead{Proof.} Write each argument as
+\[
+            2b(k+j)+a,\qquad 0<a<2b,\quad (a,2b)=1 .
+\]
+A numerator in the second half becomes a first-half numerator by adding one to the time index. Two such forms are proportional only if $j,b,a$ all agree, by their reduced ratios. Each form thus contributes at coordinate $j$ with one sign and at $j-1$ with the opposite sign, omitting coordinates outside the window. The two coefficient magnitudes differ by a relative $O_l(1/X)$ because only the numerator involving $k+i$ changes.
+
+For fixed $J$, Lemma 7 separates all distinct forms. The limit for one comes from p.~11, with the vector $\mathbf v_j$ multiplying its scalar value. At each $j$ only half the numerators from p.~13 are used. This gives the factor $1/2$. The scalar limits on intervals suffice by uniform approximation on compact sets separated from zero.
+\newpage
+\pdfbookmark[1]{Counting the pairs}{bsc.15}
+\heading{From the window law to an exact pair count}
+Here are the approximation details for \eqref{sc:window}. Extend $f$ by zero at the origin and suppose it vanishes when the largest coordinate in modulus is at most $c>0$. The difference caused by a perturbation of size at most $\delta<c/2$ in the maximum norm is bounded by the modulus of continuity at $\delta$, and vanishes unless the original vector has norm greater than $c/2$. There are $O_{l,c}(N_X)$ such indices by Lemma 6 and Theorem 1. Shifting an interval by any of the fixed offsets changes counts by $O_l(1)$.
+
+For a fixed truncation the same estimate applies to the sum after retaining just one form of significant size. As on p.~13, multiple such forms occur at only $o(N_X)$ indices. For removal of the truncation the number of perturbations larger than $\delta$ is $O_{e,l,q}(\rho_J\delta^{-\alpha}N_X)+O_l(1)$. Taking the limits in the order of p.~13 proves \eqref{sc:window}. It also holds for indicator tests away from zero with null boundary for the limiting measure. To remove a cutoff at radius $C$, the relative mass there is $O_l(C^{-\alpha})$ by Lemma 6.
+
+\lead{Proof of Theorem 2.} In two coordinates only $j=1$ can reach both thresholds. The vector is then $(-x,x)$. The mass of either orientation is $(1/2)(1/2)=1/4$. The pair sum is zero in the limit. Thresholds of modulus one, and a fixed nonzero tolerance for the sum, have null boundary on the contributing lines.
+
+In three coordinates no line permits three consecutive exceedances. There are therefore $o(N_X)$ overlapping pairs. Every string of length at least three contains at least a third as many consecutive triples as entries. Removing such strings and the bounded number of boundary positions, the opposite-sign pairs already account for $N_X+o(N_X)$ entries. This proves all the assertions. \hfill$\square$
+\newpage
+\pdfbookmark[1]{5. The law at the typical scale}{bsc.16}
+\heading{5. The law at the typical scale}
+Let $K$ be a uniform element of $\zz$. For an odd argument $r$ in this ring define the product
+\[
+                 g(r)=\prod_{p>2}p^{v_p(r)/2}V(p^{v_p(r)}).
+\]
+In the following countable family of affine forms all valuations are finite almost surely. Put
+\begin{equation}\label{sc:stat}
+       \mathcal G_i=\sum_{b\ge1}\sum_{a\in\mathcal A_b}
+             s_{ab} b^{-3}g\big(2b(K+i)+a\big),\qquad i\in\ZZ .
+\end{equation}
+The series converge absolutely almost surely. The process is stationary by translation invariance of Haar probability. We will take $G=\mathcal G_0$ in Theorem 3.
+
+\lead{Fixed forms.} For one such form, if $p\mid b$ then $p\nmid r$. Otherwise, at odd $p$, the probability of $p^j\mid r$ is $p^{-j}$. The events $p^2\mid r$ thus occur only finitely often, almost surely. At valuation one the factor is $(1-p^{3/2-e})/(1-p^{-e})$ with deficit $O_e(p^{3/2-e})$. The expected sum of these deficits at the primes occurring once is finite. This proves the product assertion, allowing a zero factor at an exceptional prime power.
+
+With $k$ uniform in $I_X$, fixed-prime truncations of these products converge jointly to their Haar models by counting residues, first capping the valuations. The omitted primes contribute an error tending to zero in probability as the cutoff grows, uniformly as $X\to\infty$. Indeed for fixed $b,a,i$ the integers $r$ are distinct and lie in $[1,C_b X]$ for large $X$. Thus the proportion divisible by any $p^j$ is $O_b(p^{-j})$. We may exclude large prime squares and bound the sum of the other deficits just as in the model.
+\newpage
+\pdfbookmark[1]{Passing to the infinite series}{bsc.17}
+\heading{Passing to the infinite series}
+For completeness, in the product approximation on p.~16 one must also bound the factor multiplying the omitted deficits. Outside an event of arbitrarily small probability no prime beyond a fixed $P_0$ has valuation at least two. The factors there are then at most one. At each $p\le P_0$ the local factor is bounded in modulus for all valuations by \eqref{sc:V}, since it is constant from valuation $e$ on. This proves the asserted approximation.
+
+It follows that the finite sums through $b=J$ converge jointly on every fixed window, since the coefficients in \eqref{sc:GG} tend to those in \eqref{sc:stat}. At each $b$, pass the moment estimate on p.~9 with $E=I_X$ to the limit, first truncating the $q$th powers by a constant and then using monotone convergence. This gives
+\[
+    \sum_{b\ge1} b^{-3q}\!\sum_{a\in\mathcal A_b}
+         \EE|g(2b(K+i)+a)|^q\ll_{e,q}\sum_{b\ge1}b^{1-3q}<\infty.
+\]
+Since $q<1$, summability of the $q$th powers implies absolute convergence almost surely. The omitted terms of the original series tend to zero in probability uniformly by Lemma 6, proving convergence in distribution for the whole window.
+
+\lead{Adjacent differences.} Keeping only the numerators $0<a<2b$ in \eqref{sc:stat} defines a stationary process $\mathcal Y_i$. The other numerators are precisely these shifted by $2b$, with reversed signs. Consequently
+\[
+                       \mathcal G_i=\mathcal Y_i-\mathcal Y_{i+1}.
+\]
+All these random variables use the same $K$. No independence between the different affine forms is assumed.
+
+For a fixed cutoff in the sparse scaling, [1, Theorem 5] applies with the normalization $R_k$. We next use the two moving estimates to derive the tails of both limiting objects.
+\newpage
+\pdfbookmark[1]{The two tails by diagonal limits}{bsc.18}
+\heading{Matching the two tails without a uniform rate}
+Fix a sign. For any sequence $y_j\to\infty$ of continuity thresholds of $\pm G$, choose $X_j$ so large that $y_j/\sqrt{X_j}\le1/j$ and
+\[
+ \left|X_j^{-1}\#\{k\in I_{X_j}:\ \pm G_k>y_j\}
+                         -\PP(\pm G>y_j)\right|\le y_j^{-\alpha}/j .
+\]
+This is possible by the convergence just proved and $|I_X|/X\to1$. Equation \eqref{sc:G} along this sequence proves \eqref{sc:bulk} at continuity thresholds. Sandwiching an arbitrary $y$ between continuity points in $((1-\delta)y,y)$ and $(y,(1+\delta)y)$ and letting $\delta\downarrow0$ gives the full result.
+
+For any $t_j\downarrow0$ we can likewise choose $X_j$ with $t_j\sqrt{X_j}\ge j$ and
+\[
+ \left|X_j^{-1/e}\#\{k\in I_{X_j}:\ R_k>t_j\}
+                               -\LL((t_j,\infty))\right|\le t_j^{-\alpha}/j .
+\]
+Indeed there are no atoms away from zero by [1, Theorem 5], and the $R_k$ are uniformly bounded. The signed version of \eqref{sc:R} now gives \eqref{sc:sparse} since the limiting measure is symmetric. This proves Theorem 3. \hfill$\square$
+
+\lead{Reflection in the limiting process.} In fact the whole distribution of $G$ is symmetric. The map $K\mapsto-K-2$ preserves Haar probability. Replacing $a$ by $4b-a$ preserves $\mathcal A_b$ and reverses $s_{ab}$. Since $g$ depends only on valuations,
+\[
+            \mathcal G_i(-K-2)=-\mathcal G_{-i}(K).
+\]
+This proves symmetry under simultaneous reversal of time and sign, and in particular symmetry of the one-dimensional law.
+
+At $e=2$ the mass of a positive sparse tail grows as $A_2/(2t)$ at zero. The same measure has no atoms and is carried by a set of Hausdorff dimension zero [1, Theorem 11]. The power law concerns the mass of an interval, without presupposing a density.
+\newpage
+\pdfbookmark[1]{Ergodicity and long returns}{bsc.19}
+\heading{A stationary process with long returns}
+The pairing result concerns rare exceedances. Dependence on the typical scale has a different description. In \eqref{sc:stat} the shift $i\mapsto i+1$ acts by adding one to $K$.
+
+\lead{Proposition 8.} The limiting stationary process is ergodic and not mixing. For every sequence of positive integers $n_j$ eventually divisible by each fixed odd integer, for instance $n_j=j!$, and every $0<p<\alpha$,
+\[
+                \EE|\mathcal G_{i+n_j}-\mathcal G_i|^p\longrightarrow0.
+\]
+The same holds simultaneously on every fixed finite window.
+
+\lead{Proof.} By \eqref{sc:bulk} the $p$th absolute moment is finite. Only the coordinates at odd primes enter the product. Functions of a finite odd modulus are dense in $L^p$ of that product space for all $p>0$. Indeed one may first truncate the values and then approximate the level sets of a simple function in measure by finite unions of residue classes. This follows from the generating algebra of cylinder sets. For such a periodic approximation the asserted difference is eventually zero. Translation preserves the approximation error. Use $|x+y|^p\le 2^{\max(0,p-1)}(|x|^p+|y|^p)$ and let the error tend to zero.
+
+Any invariant event pulls back to an event on the odd coordinates invariant almost surely under addition of one. Its conditional probability in the classes modulo any odd integer is constant, since the classes form one cycle. It is therefore independent of the generating algebra, hence of itself. This proves ergodicity.
+
+Choose a continuity threshold $a$ with $0<\PP(G>a)<1$, possible by \eqref{sc:bulk}. The return result in probability implies
+\[
+         \PP(\mathcal G_0>a,\ \mathcal G_{n_j}>a)\longrightarrow\PP(G>a).
+\]
+The limit under mixing would be $\PP(G>a)^2$. \hfill$\square$
+\newpage
+\pdfbookmark[1]{6. Moments on both scales}{bsc.20}
+\heading{6. Which scale determines the moments?}
+Write $\avg$ for uniform averaging over lengths $k\in I_X$. Let $q>0$ be a moment order, now independent of the auxiliary exponent on p.~9.
+
+\lead{Theorem 9.} With $\alpha=2-2/e$,
+\begin{align}
+     \avg|G_k|^q&\longrightarrow \EE |G|^q\in(0,\infty)
+                                     &&(0<q<\alpha),\label{sc:low}\\
+     \avg|G_k|^\alpha&\sim\frac{\alpha B_e}{2}\log X ,
+                                   \label{sc:crit}\\
+     X^{-1/e}\sum_{k\in I_X}|R_k|^q&\longrightarrow
+                M_q:=\int |x|^q\dd\LL(x)\in(0,\infty)
+                                     &&(q>\alpha).\label{sc:high}
+\end{align}
+For every fixed integer $h$,
+\begin{equation}\label{sc:ac}
+  \frac{\sum_{k\in I_X} R_k R_{k+h}}{\sum_{k\in I_X} R_k^2}
+         \longrightarrow
+   \begin{cases}
+                  1,& h=0,\\
+                  -1/2,& |h|=1,\\
+                  0,& |h|\ge2 .
+   \end{cases}
+\end{equation}
+Here $X$ is large enough to make all lengths positive.
+
+\lead{Small orders.} The whole-series bound in Lemma 6 shows that the empirical absolute tails for $G_k$ are $O_e(\min(1,u^{-\alpha}))$ at level $u>0$. Integrating against $q u^{q-1}\dd u$ gives a uniformly negligible contribution above any growing cutoff for $q<\alpha$. Theorem 3 with truncation proves \eqref{sc:low}. Its limit is positive by \eqref{sc:bulk}.
+
+For $q\ge\alpha$, \eqref{sc:bulk} instead implies $\EE|G|^q=\infty$. Thus \eqref{sc:ac} is a limit of finite sums of the biases on their exceptional scale. It is not the covariance function of the process in Proposition 8.
+\newpage
+\pdfbookmark[1]{The logarithmic moment}{bsc.21}
+\heading{At and above the critical order}
+\lead{Critical order.} The estimate \eqref{sc:G} holds with relative error $o(1)$ uniformly on
+\[
+                       \log X\le u\le\sqrt X/\log X .
+\]
+Otherwise a contrary sequence of thresholds in this range would contradict Theorem 1. Integrating $\alpha u^{\alpha-1}\PP_X(|G_k|>u)$ over this interval gives
+\[
+         (1+o(1))\alpha B_e
+                    \left(\tfrac12\log X-2\log\log X\right).
+\]
+Replacing the normalization $1/X$ by $1/|I_X|$ costs a relative $o(1)$. On the part below the interval the integral is $O_e(1+\log\log X)$ by Lemma 6. On the part above, use the same bound and $|G_k|\ll\sqrt X$ to get $O_e(1+\log\log X)$. This proves \eqref{sc:crit}.
+
+\lead{Large orders.} From p.~9 with $J=0$ we have
+\[
+          X^{-1/e}\#\{k\in I_X:|R_k|>u\}\ll_e u^{-\alpha}.
+\]
+Thus for $q>\alpha$, the normalized $q$th absolute contribution at $|R_k|\le\delta$ is $O_{e,q}(\delta^{q-\alpha})$ by integration. The limiting measure has the same property by \eqref{sc:sparse}. Since the $R_k$ are bounded uniformly, convergence away from the origin proves \eqref{sc:high}. The limit is positive, again by \eqref{sc:sparse}.
+
+In particular for the squarefree sample the first absolute moment at the typical scale satisfies
+\[
+       \avg|G_k|\sim 2H_2\log X.
+\]
+The underlying law is symmetric by p.~18. Its positive and negative parts both have infinite mean. In contrast for $e>2$ the typical law has finite mean zero.
+\newpage
+\pdfbookmark[1]{Windows on the exceptional scale}{bsc.22}
+\heading{Windows on the exceptional scale}
+For the vectors $\mathbf v_j$ of p.~14, the fixed-threshold version of \eqref{sc:window} is
+\begin{equation}\label{sc:fixed}
+ X^{-1/e}\sum_{k\in I_X} f\big((R_{k+i})_{0\le i<l}\big)
+       \longrightarrow
+            \frac12\sum_{j=0}^l\int f(x\mathbf v_j)\,\dd\LL(x).
+\end{equation}
+Here $f$ is continuous of compact support away from zero. We spell out why the same pairing holds, since the separation of p.~12 used two variables tending to infinity.
+
+Truncate to $b\le J$ and squarefree or more generally $e$-free parts $d\le D$ in $2b(k+j)+a=d m^e$. By [1, p.~23] the uniform error is $O_e(J^{-1/2}+D^{-1/\max(2,e-1)})$. For distinct reduced ratios after shifting, a simultaneous occurrence implies
+\[
+                      (m')^e=P m^e+Q,\qquad P>0,\quad Q\ne0
+\]
+with fixed rational $P,Q$. Thus $m'=P^{1/e}m+O(m^{1-e})$. If $P^{1/e}$ is rational, this is impossible eventually by the fixed denominator and $Q\ne0$. Otherwise equidistribution of $P^{1/e}m$ modulo one gives $o(X^{1/e})$ coincidences by shrinking a fixed interval around the integers. The same ratio has a unique $d$ at each length.
+
+For a single ratio the scalar limit is the contribution in [1, equation (27)], divided in its argument by $h_e$. The two halves $a$ and $a+2b$ have identical congruence conditions and opposite signs, with limiting coefficient magnitudes equal. Each first-half ratio therefore contributes along $\mathbf v_j$ and accounts for one half of its two scalar terms. Summing proves \eqref{sc:fixed} for the truncations. The modulus-of-continuity argument on p.~15 with the bound on p.~21 removes both cutoffs.
+\newpage
+\pdfbookmark[1]{Linear combinations and lag correlations}{bsc.23}
+\heading{A formula for every linear combination}
+Let $c=(c_0,\ldots,c_{l-1})$ be a fixed nonzero real vector, with $c_{-1}=c_l=0$. Put $d_j=c_j-c_{j-1}$ for $0\le j\le l$. For $q>\alpha$,
+\begin{equation}\label{sc:linear}
+ X^{-1/e}\sum_{k\in I_X}\left|\sum_{i=0}^{l-1}c_i R_{k+i}\right|^q
+                \longrightarrow \frac{M_q}{2}\sum_{j=0}^l|d_j|^q.
+\end{equation}
+Indeed apply \eqref{sc:fixed} and cut off near zero. There the contribution is controlled by the sum of the coordinate $q$th powers and the estimate on p.~21. The shifted endpoints have cost $O_{l,c,q}(X^{-1/e})$.
+
+For $q=2$ expand both sides and compare coefficients, or use polarization. The normalized sum of products for a fixed lag has limit $M_2$ at zero, $-M_2/2$ at lag one in either direction and zero beyond. This gives \eqref{sc:ac} and finishes Theorem 9. \hfill$\square$
+
+The moving threshold has a parallel formula. By \eqref{sc:window}, for $y\to\infty$, $y=o(\sqrt X)$,
+\[
+     \#\left\{k\in I_X:\left|\sum_i c_i G_{k+i}\right|>y\right\}
+       \sim \frac{B_e}{2}\left(\sum_{j=0}^l|d_j|^\alpha\right)Xy^{-\alpha}.
+\]
+The boundary has zero mass on each limiting line. The same proof on p.~21 now gives
+\[
+    \avg\left|\sum_i c_i G_{k+i}\right|^\alpha
+               \sim \frac{\alpha B_e}{4}
+                       \left(\sum_{j=0}^l|d_j|^\alpha\right)\log X .
+\]
+For example, for a sum of any fixed number of consecutive lengths, all interior differences vanish. Its leading critical moment is exactly the same as for one length.
+\newpage
+\pdfbookmark[1]{Products for all large moments}{bsc.24}
+\heading{An Euler product for the large moments}
+For $q>\alpha$ put $w_q=5q/2-1/e$. The moment in \eqref{sc:high} is
+\begin{equation}\label{sc:largeproduct}
+ \begin{aligned}
+ M_q={}&\frac{(2^{1/e}-1)2^{1/e}}{1-2^{-w_q}}\\
+ &{}\times\prod_{p>2}\left(1-\frac1p\right)
+        \left(\sum_{u\ge0}p^{-u/e}|V(p^u)|^q+\frac1{p^{w_q}-1}\right).
+ \end{aligned}
+\end{equation}
+
+To see this, use [1, equation (27)] and integrate the nonnegative function $|x|^q$ by monotone approximation. The scaling by $1/h_e$ cancels the amplitude $h_e$. Summing the numerators $a$ first as on p.~13 gives
+\[
+  M_q=2(2^{1/e}-1)2^{1/e}
+    \sum_{b\ge1} b^{-w_q}
+    \sum_{\substack{d\ge1\ {\rm odd}\\ d\ e\text{-free}}}
+          d^{-1/e}\EE\big[\one_{\{(dM,2b)=1\}} W_d^q\big],
+\]
+where $M$ is a uniform profinite integer and
+\[
+               W_d=\prod_{p>2}|V(p^{v_p(d)+e v_p(M)})|.
+\]
+At two the probability that $M$ is odd cancels the initial two. At $p\nmid 2b$ the exponent $u=j+et$ combines the weight $p^{-j/e}$ of $d$ and the probability $(1-1/p)p^{-t}$ from $M$. At $p\mid b$ both valuations must vanish. This gives \eqref{sc:largeproduct}. One may first sum the terms supported on finitely many primes in $b,d$ and integrate all factors of $M$, then enlarge the finite set. The omitted default factors tend in product to one, since their deficits from one are $O_q(p^{-1-e/2}+p^{-2})$.
+\newpage
+\pdfbookmark[1]{Approaching the critical moment}{bsc.25}
+\heading{The pole at the moment transition}
+Here is a check on the normalization that uses both limiting measures. For $q>\alpha$, the leading positive term after one in the local factor of \eqref{sc:largeproduct} is $p^{-s}$ with $s=1/e+q/2>1$. More precisely for $\alpha\le q\le\alpha+1$, writing $L_p(q)$ for that factor, one has
+\[
+                  L_p(q)=1+p^{-s}+O_e(p^{-3/2}).
+\]
+Indeed $|V(p)|=p^{-1/2}(1+O(p^{-1/2}))$, while the exponent $u=e$ contributes $p^{-1}+O_e(p^{-1-e/2})$ before multiplication by $1-1/p$. The other terms have the bounds on p.~4. For larger $q$ convergence follows as well by $|V|\le1$.
+
+Extract $\prod_{p>2}(1-p^{-s})^{-1}=(1-2^{-s})\zeta(s)$ from the product in \eqref{sc:largeproduct}. The remaining product is continuous at $q=\alpha$ by the uniform bound. There the new factor $1-p^{-s}$ becomes $1-1/p$ and $w_q=w$. Since $(q-\alpha)(1-2^{-s})\zeta(s)\to1$,
+\begin{equation}\label{sc:pole}
+              \lim_{q\downarrow\alpha}(q-\alpha)M_q
+                 =4(2^{1/e}-1)2^{1/e} H_e=\alpha A_e .
+\end{equation}
+This agrees with integrating the small-threshold law \eqref{sc:sparse}.
+
+On the typical side the corresponding statement from \eqref{sc:bulk} is
+\[
+          \lim_{q\uparrow\alpha}(\alpha-q)\EE|G|^q=\alpha B_e .
+\]
+Indeed bound the tail between $(B_e\pm\eta)y^{-\alpha}$ above a fixed sufficiently large $y$, integrate and send $\eta$ to zero. In particular the two moment singularities have a ratio determined solely by the scaling across $I_X$.
+\newpage
+\pdfbookmark[1]{7. Certifying the constants}{bsc.26}
+\heading{7. The squarefree constants}
+For $e=2$ we have $\alpha=1$, $w=2$. In the inner sum in \eqref{sc:H}, the $u=1$ term is $(p^{-1}-p^{-3/2})/(1-p^{-2})$ and the terms with $u\ge2$ sum to $p^{-1}/(1-p^{-2})$. Combining all terms gives
+\[
+  H_2=\frac13\prod_{p>2}c_p,\qquad
+          c_p=\frac{p-1}{p+1}\left(1+\frac2p-p^{-3/2}\right).
+\]
+Hence $A_2=4(2-\sqrt2)H_2$ and $B_2=4H_2$. The factors satisfy
+\[
+              0<1-c_p\le f(p),\qquad f(x)=2x^{-2}+x^{-3/2}.
+\]
+
+\lead{Numerical enclosure.} Take $P=2000^2$. Every prime beyond $P$ is coprime to $210$. On each of the 48 reduced classes, the first term of the sum of $f$ beyond $P$ is bounded by $f(P)$. The rest is bounded by $1/210$ times the integral from $P$ to infinity since $f$ decreases. Thus putting
+\[
+           D=48\left(f(P)+\frac1{210}
+                    \left(\frac2P+\frac2{\sqrt P}\right)\right)
+\]
+we have $1-D\le\prod_{p>P}c_p\le1$.
+
+The program evaluates the 283145 odd prime factors through $P$. It brackets $p^{-1/2}$ between successive multiples of $10^{-18}$ using integer square roots, rounding the cumulative product outwards at the same resolution. Applying the tail bound gives
+\[
+                    0.1612853\le H_2\le0.1613223 .
+\]
+The enclosures on p.~2 use the unrounded ends before display, with $\sqrt2$ bracketed at resolution $10^{-18}$.
+\newpage
+\pdfbookmark[1]{Reproduction and references}{bsc.27}
+\heading{Reproduction and references}
+The program \texttt{check\_bias\_scales.py} uses Python 3.10 or later and the standard library. For the enclosures on pp.~2 and 26 run
+\[
+                  \texttt{python check\_bias\_scales.py -{}-full}.
+\]
+Without the flag it uses a smaller cutoff. In both cases the product enclosures and their tail bounds are computed with rational arithmetic.
+
+\lead{Additional checks.} The same program also runs finite numerical comparisons, separate from the rational enclosure.
+\begin{itemize}[leftmargin=1.6em,itemsep=5pt]
+\item For $2\le e\le10$ and eight odd primes it tests 7776 instances of the local majorant on p.~5. It compares the finite sum over the pair $j,t$ with the corresponding sum over $u=j+et$.
+\item At $e=2$ it also checks the simplified formula for $c_p$ against the general factor with the geometric sum truncated at 18 values of $t$.
+\item On 10000 factorizations it checks the signed formula \eqref{sc:factor} with its Liouville correction, including integers for which $m,d$ have common factors.
+\end{itemize}
+
+\heading{References}
+{\small
+\begin{enumerate}[label={[\arabic*]},leftmargin=2em,itemsep=6pt]
+\item \emph{Bias reversals in square-root run counts}, companion paper \texttt{RunBias.pdf} for MathDB 371228 (2026), especially Sections 6--7 for the primitive-ratio identity and the sparse measure and Section 11 for its support.
+\item Harold Davenport, \source{https://doi.org/10.1093/qmath/os-8.1.313}{\emph{On some infinite series involving arithmetical functions (II)}}, Quarterly Journal of Mathematics \textbf{os-8} (1937), 313--320. For the linear exponential-sum estimate see also Ben Green and Terence Tao, \source{https://arxiv.org/pdf/0807.1736}{\emph{The M\"obius function is strongly orthogonal to nilsequences}}, p.~2.
+\end{enumerate}}
+
+The correspondence with maximal runs and the averaging over odd $n$ enter through [1]. All moving limits here refer to lengths $k$ after that first average.
+\end{document}
