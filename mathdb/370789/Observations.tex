@@ -1,0 +1,1013 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=26mm,headheight=15pt,headsep=9mm,footskip=13mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=0.95]{sourcesanspro}
+\usepackage{microtype,enumitem,booktabs,fancyhdr,xcolor}
+\definecolor{navy}{HTML}{142E49}
+\definecolor{teal}{HTML}{006B68}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\small\color{teal}\project}
+\fancyhead[R]{\sffamily\small\color{navy}Research note\enspace / \enspace December 2026}
+\fancyfoot[L]{\sffamily\small\color{navy}\shortname}
+\fancyfoot[R]{\sffamily\bfseries\small\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlist{leftmargin=*,itemsep=4pt,topsep=3pt,parsep=0pt}
+\newcommand{\heading}[1]{\par\addvspace{8pt}{\color{navy}\sffamily\bfseries\Large #1\par}\nopagebreak}
+\newcommand{\topline}[1]{{\color{navy}\sffamily\bfseries\fontsize{23}{25}\selectfont #1\par}\vspace{3pt}}
+\newcommand{\lead}[1]{\textcolor{teal}{\sffamily\bfseries #1}\enspace}
+\newcommand{\source}[2]{\href{#1}{#2}}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\fr}[1]{\{#1\}}
+\newcommand{\cl}[1]{\lceil #1\rceil}
+\newcommand{\ds}{\displaystyle}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\project}{QUADRATIC RESIDUES\enspace / \enspace MATHDB 370789}
+\newcommand{\shortname}{Predicting the first quadratic moment}
+\hypersetup{pdftitle={Predicting the first quadratic moment from higher orders},pdfsubject={Bernoulli sums, conditional laws, observation error and sharp prediction rates}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Y}{Y}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\SSS}{\mathcal S}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\RRR}{\mathcal R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\V}{\operatorname{Var}}
+\newcommand{\zh}{\widehat{\mathbb Z}}
+\newcommand{\Leg}[2]{\left(\frac{#1}{#2}\right)}
+\newcommand{\sq}{\operatorname{sq}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\supp}{\operatorname{supp}}
+\linespread{1.23}
+\setlength{\parskip}{7pt plus 1pt minus 1pt}
+\begin{document}
+\pdfbookmark[1]{Predicting the first quadratic moment}{obs.1}
+\topline{Predicting the first quadratic moment\\from higher orders}
+Can the higher moments of the square residues tell us the first one? We consider the limiting experiment obtained by choosing a modulus uniformly in a fixed arithmetic progression. The higher observations are normalized Bernoulli sums. The first coordinate is the class-number contribution to the sum of the fractional parts of $k^2/N$.
+
+\lead{Finite and infinite data.} Given any fixed finite list of distinct higher orders, the conditional first coordinate has a law equivalent to Lebesgue measure on the positive axis for almost every observation. Yet any infinite set of higher orders determines the first coordinate almost surely. The joint law is then carried by a measurable graph whose closure on a set of full measure contains the whole product support.
+
+\lead{One observation with error.} As the order $r$ tends to infinity, one measurement with absolute error at most $\delta_r$ permits consistent prediction in mean absolute error exactly when
+\[
+                            \delta_r^{1/r}\longrightarrow0 .
+\]
+We give sharp error rates at a range of precisions. For example, let $K$ tend to infinity, take $r\ge 2(K+1)\log(16K)$ and allow error $K^{-r}/(8\sqrt K)$. For unrestricted moduli the optimal worst-case mean absolute error has order
+\[
+       (K\log K)^{-1/2}\quad\text{for odd }r,\qquad
+       (\log K)^{-1/2}\quad\text{for even }r .
+\]
+Theorem 9 classifies the rate on every fixed progression. In some progressions both parities attain the faster rate.
+
+\lead{Mechanism.} A Dirichlet coefficient has at most one surviving divisor. Its square gives the divisor, and a second coefficient certifies a local unit symbol. For odd orders, these signs can be reused for many other divisors. For even orders, an entire vector of initial coefficients can vanish while the first moment still has substantial variation.
+\newpage
+\pdfbookmark[1]{1. The common modulus}{obs.2}
+\heading{1. The common modulus}
+For $N\ge1$ put
+\[
+ M_r(N)=\sum_{j=0}^{N-1}B_r\big(\fr{j^2/N}\big),\qquad M_0(N)=N,
+\]
+where $B_r$ is the Bernoulli polynomial and $B_1(x)=x-1/2$. Write
+\begin{align*}
+     \sq(N)&=\prod_{p^e\parallel N}p^{\fl{e/2}},
+      &X_N&=\sq(N)/\sqrt N,\\
+     H(N)&=\sum_{\substack{c\mid N\\c\equiv0,3\ (4)}}h^*(-c),
+      &Z(N)&=\pi H(N)/\sqrt N .
+\end{align*}
+Here $h^*(-c)$ is the class number of the quadratic order multiplied by two and divided by its number of units. For $r\ge2$ let
+\[
+        \kappa_r=(-1)^{\fl{r/2}+1}\frac{2r!}{(2\pi)^r},
+        \qquad F_r(N)=\frac{M_r(N)}{\kappa_r\sqrt N}.
+\]
+Use the following finite identities from \emph{Rays} [1, p.~4] and \emph{Moments} [2, Theorem 1], with $s=(-1)^r$:
+\begin{align}
+      M_1(N)/\sqrt N&=-X_N/2-Z(N)/\pi,\label{o:M}\\
+       F_r(N)&=\sum_{\substack{d\mid N\\s N/d\equiv0,1\ (4)}}
+                     d^{1/2-r} L(r,\chi_{sN/d}),\qquad r\ge2 .
+                                                     \label{o:F}
+\end{align}
+The symbol $\chi_D(n)=\Leg Dn$ is the Kronecker character, including the imprimitive cases. The first formula is the complete-residue identity due to Sil [3].
+
+The original powers can be recovered from these coordinates, using
+\[
+ \sum_{j=0}^{N-1}\fr{j^2/N}^{\,k}
+        =\frac1{k+1}\sum_{r=0}^k\binom{k+1}r M_r(N).
+\]
+Our information statements refer specifically to the normalized Bernoulli coordinates $F_r$.
+\newpage
+\heading{A random integer in a progression}
+Fix $m\ge1$ and a residue $u\bmod m$. A profinite integer is a compatible collection of residues modulo every positive integer, or equivalently a point of $\zh=\prod_p\ZZ_p$. Let $W$ be uniform in the coset
+\[
+                        \mathcal W=u+m\zh .
+\]
+Its prime coordinates $W_p$ are independent, with each uniform subject to $W_p\equiv u\bmod p^{v_p(m)}$. For $d\mid W$ the quotient $W/d$ is unique. Divisibility has probability at most $m/d$. For any profinite $D$ the symbol $\Leg Dn$ uses the residues at primes dividing $n$, including the residue modulo eight at two, and is completely multiplicative in $n$.
+
+Define
+\begin{align}
+         L_d&=\prod_p\left(1-\frac1p\Leg{-W/d}{p}\right)^{-1},
+              &Y&=\sum_{\substack{d\mid W\\-W/d\equiv0,1\ (4)}}
+                                      \frac{L_d}{\sqrt d} , \label{o:Y}\\
+ F_r(W)&=\sum_{\substack{d\mid W\\ s W/d\equiv0,1\ (4)}}
+                  d^{1/2-r}\sum_{n\ge1}\frac{\Leg{sW/d}n}{n^r},
+                   &&r\ge2 .\label{o:haar}
+\end{align}
+Products are in increasing prime order. The series for $F_r$ converges absolutely and uniformly on $\zh$. Its value is continuous, since each finite truncation is locally constant. The first line holds almost surely and is interpreted as in [1, pp.~31--33]. We give the bounds we need in Section 2.
+
+\lead{The floor-sum coordinate.} For $a=N\bmod4$, let
+\[
+ E(N)=\sum_{j=1}^{\fl{N/4}}\fl{\sqrt{jN}}-\frac{N^2-1}{12}
+                                             -\frac{1-a}{8}N.
+\]
+By [1], $4E(N)=\sq(N)-2H(N)-\one_{\{a=1,2\}}$. In the random-modulus limit $X_N$ vanishes in probability, so $Y$ determines both limiting errors up to constant factors.
+\newpage
+\pdfbookmark[1]{Theorems 1 and 2. Conditional laws and recovery}{obs.4}
+\heading{Finite observations, infinite observations}
+For $J\subseteq\{2,3,\ldots\}$ use $F_J=(F_r)_{r\in J}$ with the product topology. Write $\nu_J$ for the law of $F_J(W)$, and $\lambda_+$ for Lebesgue measure on $(0,\infty)$.
+
+\lead{Theorem 1.} As $N$ is sampled uniformly up to a growing bound in $N\equiv u\pmod m$,
+\[
+       (N,X_N,Z(N),F_J(N))
+                      \ \Longrightarrow\ (W,0,Y,F_J(W)).
+\]
+The first coordinate here has the profinite topology. For finite $J$ the law of $(Y,F_J(W))$ has a lower semicontinuous density with respect to ordinary Lebesgue measure and is equivalent to $\lambda_+\times\nu_J$. In particular for $\nu_J$-almost every $y$ the conditional law of $Y$ given $F_J=y$ has the same null sets as $\lambda_+$.
+
+For any $J$, finite or infinite, the support is
+\begin{equation}\label{o:prod}
+                   [0,\infty)\times F_J(\mathcal W).
+\end{equation}
+For infinite $J$ the joint law is carried by a measurable graph over $F_J(\mathcal W)$ and is singular relative to $\lambda_+\times\nu_J$.
+
+\lead{Theorem 2.} On a fixed event of probability one, any infinite set of higher orders recovers all prime valuations of $W$, the square class of the unit part at each odd prime, and the odd part at two modulo eight. These data conversely determine every higher order and $Y$ on this event. For each prescribed infinite set the reconstruction can be made Borel measurable.
+
+\lead{Interpretation.} Every open neighborhood of a point in \eqref{o:prod} has positive probability, even in the graph case. Thus conditioning on a finite list and conditioning on the whole list yield fundamentally different laws. Section 3 also determines the finite subsequential limits along individual sequences of moduli, retaining the coordinate $X_N$.
+\newpage
+\pdfbookmark[1]{Theorem 3. Sharp prediction rates}{obs.5}
+\heading{Prediction with a deterministic error bound}
+For an integer $r\ge2$ and $\delta\ge0$, define
+\begin{equation}\label{o:risk}
+ \RRR_{u,m}(r,\delta)=
+       \inf_f\ \sup_{\xi}\ \E\big|f(F_r(W)+\xi(W))-Y\big|.
+\end{equation}
+The infimum runs over Borel functions $f:\RR\to\RR$ and the supremum over measurable perturbations bounded in absolute value by $\delta$. The order, the progression and the error bound are known. Internal calculations are exact and have no prescribed computational cost.
+
+\lead{Theorem 3.} For any sequence $\delta_r\ge0$ and any fixed progression,
+\[
+        \RRR_{u,m}(r,\delta_r)\to0
+                   \quad\Longleftrightarrow\quad
+                           \delta_r^{1/r}\to0 .
+\]
+Let $K\ge2$ be an integer and assume
+\begin{equation}\label{o:prec}
+  r-\tfrac12\ge(K+1)\log(16K),\qquad
+                  \delta=\delta_{r,K}=\frac{K^{-r}}{8\sqrt K}.
+\end{equation}
+For unrestricted moduli ($m=1$), uniformly as $K\to\infty$,
+\begin{equation}\label{o:rates}
+ \RRR_{0,1}(r,\delta_{r,K})\asymp
+       \begin{cases}
+            (K\log K)^{-1/2} & r\ \text{odd},\\
+            (\log K)^{-1/2} & r\ \text{even}.
+       \end{cases}
+\end{equation}
+Both upper bounds, with constants depending on $m$, hold on every fixed progression and for every smaller tolerance. For $m=1$ the same two-sided estimates hold with $K$ replaced by $\rho=\delta^{-1/r}$ when $\rho\to\infty$ and $\rho\le r/(4\log r)$.
+
+At exact precision the risk is positive for every fixed $r$ by Theorem 1, but tends to zero with $r$. The lower bounds in \eqref{o:rates} are for the specified nonzero noise levels.
+
+Theorem 9 on page 36 gives the sharp rates for every progression. Its two arithmetic conditions describe exactly when the even-order loss occurs.
+\newpage
+\pdfbookmark[1]{2. Moment bounds for the first order}{obs.6}
+\heading{2. Bounds for the first coordinate}
+Write $e_p=v_p(W)$ and $\nu=e_2$. All these valuations are finite almost surely. Also infinitely many primes $3\bmod4$ divide $W$ almost surely, by independence and divergence of their reciprocal sum. Given either sign $s=\pm1$ there is then a divisor $d$ with $sW/d\equiv0,1\pmod4$. For instance, remove $2^\nu$ and, if needed, one prime $3\bmod4$ dividing $W$. This proves positivity of all higher coordinates. Each inner series in \eqref{o:haar} is a positive Euler product.
+
+\lead{Conditioning on valuations.} Write $\HH$ for the information consisting of all $e_p$ and the full coordinate $W_2$. This fixes the divisors and all eligibility tests $sW/d\equiv0,1\pmod4$. For fixed $d\mid W$, outside the primes of $2m$ the symbols $\Leg{-W/d}{p}$, conditionally on $\HH$, are independent over $p$. Each is zero if $v_p(d)<e_p$ and is otherwise a fair sign. At the finitely many primes dividing $2m$ the factors have deterministic bounds above and below by positive constants.
+
+The linear terms of the logarithm in \eqref{o:Y} have summable variances outside $2m$, and all terms of degree at least two converge absolutely. Consequently $L_d$ exists and is positive almost surely for every indicated $d$. For every real $b$,
+\begin{equation}\label{o:moment}
+              \E[L_d^b\mid\HH]\ll_{b,m}1\qquad(d\mid W).
+\end{equation}
+The same bound holds if any subset of factors chosen using $\HH$ is omitted. This follows by taking products of local moments $1+O_b(p^{-2})$ outside $2m$ and applying Fatou's lemma.
+
+\lead{Divisor mass.} Put
+\[
+     A(W)=\sum_{d\mid W}d^{-1/2}\le
+                       \prod_{p\mid W}(1-p^{-1/2})^{-1}.
+\]
+The right side has all fixed positive moments. Outside $m$ its local factor raised to any fixed positive exponent has expectation $1+O_b(p^{-3/2})$.
+\newpage
+\heading{Character sums conditional on the valuations}
+From \eqref{o:moment} and the conditional triangle inequality,
+\[
+           \E[Y^b\mid\HH]^{1/b}\ll_{b,m} A(W)\qquad (b\ge1).
+\]
+In particular $Y$ has all positive moments and is strictly positive almost surely. The mean contribution of $d>D$ is $O_m(D^{-1/2})$ since $\PP(d\mid W)\le m/d$.
+
+For later truncation write $\chi_d(n)=\Leg{-W/d}{n}$ on $d\mid W$. For $M\ge1$ and any finite subset $I$ of integers $n>M$, chosen using $\HH$,
+\begin{equation}\label{o:pair}
+ \E\left[\left|\sum_{n\in I}\frac{\chi_d(n)}n\right|^2
+                 \,\middle|\,\HH\right]\ll_m\frac{\log(2M)}M.
+\end{equation}
+Indeed in the square only pairs $n_1,n_2$ with $n_1n_2$ a square outside $2m$ can survive. Write $n_i=bv_i h_i^2$ with common squarefree $b$ coprime to $2m$, and $v_i$ squarefree divisors of $2m$. The sum of absolute weights of such pairs is
+\[
+ \le\sum_{v_1,v_2}\sum_{b\ge1}
+      \frac{1}{b^2 v_1 v_2}
+          \prod_{i=1}^2\sum_{h_i>\sqrt{M/(bv_i)}} h_i^{-2}
+ \ll_m \sum_{b\ge1} b^{-2}\min(1,b/M).
+\]
+This proves \eqref{o:pair}. Including the initial index $1$ gives a uniform second-moment bound for every finite subset of the positive integers.
+
+It follows that $\sum_n\chi_d(n)/n$ converges in conditional mean square to $L_d$. Indeed arbitrary finite exhaustions are Cauchy by \eqref{o:pair}, also for differences of subsets. Restricting to integers supported on an increasing finite list of primes identifies the limit with the product by absolute convergence on each finite list and almost sure convergence of the products.
+\newpage
+\pdfbookmark[1]{3. Joint limits and subsequences}{obs.8}
+\heading{3. Joint limits and subsequences}
+\lead{Proof of the weak convergence in Theorem 1.} The approximation in [1, p.~33] replaces $Z(N)$ by
+\[
+       \sum_{\substack{d\mid N,\ d\le D\\ -N/d\equiv0,1\ (4)}}
+               \frac1{\sqrt d}\sum_{n\le T}\frac1n\Leg{-N/d}{n}
+\]
+with mean absolute error having upper limit
+$O_m(D^{-1/2})+O_{m,D}(\sqrt{\log(2T)/T})$ as the sampling bound tends to infinity. This is an estimate for ordinary integers. For $Y$ the preceding two pages give the same bounds. The truncation is a function of finitely many residues, also in the profinite model.
+
+By uniform convergence each fixed $F_r$ can be approximated uniformly by functions of finitely many residues. The Chinese remainder theorem gives the joint limiting law of these finite approximations and of every fixed finite residue list for $N$. Use bounded Lipschitz tests and take $T$ and then $D$ to infinity. This proves joint convergence for finitely many orders. Since each $F_r$ is bounded on the compact space $\zh$, the product of their compact ranges is compact. Finite-coordinate convergence and tightness in the real coordinate $Z(N)$ therefore give the assertion for all $J$.
+
+Finally, if $N=bq^2$ with $b$ squarefree, $X_N=1/\sqrt b$. For any fixed finite list of $b$ there are $O(\sqrt x)$ such integers through $x$. Thus $X_N\to0$ in probability.
+
+\lead{Two applications.} The original first coordinate $M_1(N)/\sqrt N$ has limiting variable $-Y/\pi$. The centered square-root sum $E(N)/\sqrt N$ has limiting variable $-Y/(2\pi)$. These identities hold jointly with the higher coordinates. Multiplying the error in predicting $Y$ by $1/\pi$ or $1/(2\pi)$ gives the corresponding error for these two limit variables.
+
+The next page records the additional limits that arise when individual arithmetic sequences can be selected.
+\newpage
+\heading{All finite subsequential limits}
+\lead{Proposition 4.} Use the same tuple as in Theorem 1. As $N\to\infty$ in the progression, its finite subsequential limits comprise precisely the following two sets:
+\begin{align}
+ &(w,0,z,F_J(w)),\qquad w\in\mathcal W,\quad 0\le z<\infty ,
+                                                       \label{o:axis}\\
+ &(bv^2,1/\sqrt b,z,F_J(bv^2)),\qquad
+      b\ \text{squarefree},\quad v\in\zh,\quad bv^2\in\mathcal W,
+                                                       \notag\\
+ &\hspace{106pt}
+         \sup_{d\in\NN,\ d\mid v} Z(bd^2)\le z<\infty . \label{o:ray}
+\end{align}
+There is no point in the second set for a pair $(b,v)$ with infinite supremum. These formulas allow all orders simultaneously.
+
+\lead{Proof.} For a limit with positive second coordinate the squarefree part $b$ of $N=bq^2$ is eventually fixed. Pass to a further subsequence with $q\to v$ in $\zh$. For any fixed $d\mid v$ we have $d\mid q$ eventually. The inequality $Z(bq^2)\ge Z(bd^2)$ follows by [1, Lemma 4]. The other coordinates follow by continuity.
+
+Conversely put $M_j=m j!$ and $g_j=\gcd(v,M_j)$, using any residue representative modulo $M_j$. Then $g_j\mid v$. By [1, Theorem 1] the finite limit set of $Z(bq^2)$ on $q\equiv v\pmod{M_j}$ is $[Z(bg_j^2),\infty)$. For each $j$ choose a $q$ larger than all previous choices with $|Z(bq^2)-z|<1/j$. This gives \eqref{o:ray}.
+
+For \eqref{o:axis} work in $N\equiv w\pmod{M_j}$. By [1, Theorem 15] the limiting law of $Z(N)$ there charges every positive interval. Together with $X_N\to0$ in probability this lets us require $|Z(N)-z|<1/j$ and $X_N<1/j$ simultaneously, including at $z=0$. The same diagonal choice suffices. Nonnegativity and continuity give necessity. \hfill$\square$
+\newpage
+\pdfbookmark[1]{4. Smoothing several orders together}{obs.10}
+\heading{4. Smoothing several orders together}
+For the finite-dimensional part of Theorem 1 let $1=r_1<r_2<\cdots<r_k$ be the observed orders, including $Y$ as order one. We adapt the reserved sign argument of [1, pp.~34--37] to distinct powers, using the frequency separation from [2, pp.~10--12].
+
+Choose disjoint sets $\SSS,\mathcal B$ of primes outside $2m$, all $1\bmod8$, such that for every positive integer $d$,
+\[
+       \Leg d p=1\quad\text{eventually on }\SSS\cup\mathcal B,
+\]
+and
+\[
+ \#\big(\SSS\cap(P,2P]\big)\asymp\sqrt P
+              \quad(P\text{ large dyadic}),\qquad
+ \sum_{p\in\mathcal B}\frac1p=\infty .
+\]
+One construction uses successive stages $l$, working in the class one modulo $8\prod_{3\le p\le l}p$. In each sufficiently large dyadic interval put $\fl{\sqrt P}$ primes of this class in $\SSS$ and the rest in $\mathcal B$. Stay at each stage until at least one unit of reciprocal mass has been added to $\mathcal B$ and all later intervals have enough primes for the next stage. The prime number theorem for each fixed progression [4] and quadratic reciprocity suffice.
+
+Reveal all valuations of $W$ and all local coordinates except the units at
+\[
+                   \SSS'=\{p\in\SSS:p\nmid W\}.
+\]
+Almost surely only finitely many primes have been removed since $\sum_{p\in\SSS}1/p<\infty$. Conditionally, $X_p=\Leg Wp$ for $p\in\SSS'$ are independent fair signs. For either parity and any $d\mid W$,
+\[
+                      \Leg{(-1)^{r_i}W/d}p=X_p\Leg d p
+                                      \qquad(p\in\SSS').
+\]
+The divisor and eligibility conditions depend only on the revealed environment. This gives a common source of variation for all $k$ coordinates.
+\newpage
+\heading{A conditional density with continuous dependence}
+For each $i$ let $a_{i,d}$ be the coefficient of the divisor $d$ in \eqref{o:Y} or \eqref{o:haar} after removing the Euler factors in $\SSS'$, and zero if the conditions on $d$ fail. Each row $a_i$ is nonnegative, nonzero and summable almost surely, since the removed products are bounded above and below uniformly by positive constants. The vector has conditional coordinates
+\begin{equation}\label{o:phi}
+       \Phi_i(a,X)=\sum_{d\ge1}a_{i,d}
+          \prod_{p\in\SSS'}(1-X_p\Leg d p/p^{r_i})^{-1}.
+\end{equation}
+
+\lead{Lemma 5.} Fix $\SSS'$ as on page 10. For every array $a$ of $k$ nonnegative nonzero $\ell^1$ rows, $\Phi$ has a smooth density $f_a$ supported in a compact subset of $(0,\infty)^k$. The map $a\mapsto f_a$ is continuous from the product of these cones to the uniform norm.
+
+\lead{Proof.} The support bound is immediate from the product bounds. We prove rapid Fourier decay locally uniformly in $a$. For a large frequency vector $\xi$ take dyadic $P$ such that
+\[
+           P/2<\max_i|\xi_i|^{1/r_i}\le P,\qquad
+           v_i=\xi_i/P^{r_i}.
+\]
+Then $|v_i|\le1$ and $\max_i|v_i|\ge 2^{-r_k}$. Select signs at a finite set of primes to be specified, and absorb the factors of all other primes in $\SSS'$ into $a'_{i,d}$. Regardless of this selection and of the other signs, $a'_{i,d}$ lies between fixed positive multiples of $a_{i,d}$. In particular
+\[
+                 0<c_i\le b_i:=\sum_d a'_{i,d}\le C_i
+\]
+uniformly for arrays in a sufficiently small neighborhood of the given one. These constants are fixed before the choice of the prime intervals.
+\newpage
+\heading{Separating the frequencies}
+Choose a sufficiently large dyadic constant $A$ that $\sum_i C_i A^{-r_i}<1/2$. Consider $k$ disjoint closed intervals
+\[
+                J_j=[4^j A,2\cdot4^j A],\qquad 0\le j<k .
+\]
+For every allowed choice of $v_i,b_i$ on page 11, the polynomial in $1/t$
+\[
+                        Q(t)=\sum_i v_i b_i t^{-r_i}
+\]
+is nonzero and has at most $k-1$ positive roots by Descartes' rule of signs. Thus $\max_j\min_{t\in J_j}|Q(t)|$ is positive. This quantity is continuous on a compact parameter set, so it has a uniform lower bound $2\eta>0$. Reduce $\eta$ to at most $1/4$ if necessary.
+
+In each $P J_j$ take $l=\cl{(\log P)^2}$ primes of $\SSS'$, possible by the dyadic counts. Denote their union by $I$. Condition on all signs outside $I$ as on page 11. In the power series of $\xi\cdot\Phi$, the coefficient of the degree-one term at $p\in I$ is
+\[
+              \lambda_p=\sum_i v_i(p/P)^{-r_i}
+                                     \sum_d a'_{i,d}\Leg d p .
+\]
+For all sufficiently large $P$, $|\lambda_p-Q(p/P)|<\eta$ simultaneously for every selected prime. Indeed choose a finite initial segment of the $d$ so the omitted mass is sufficiently small in all rows after allowing the product bounds. Shrink the array neighborhood to preserve this tail bound. The signs $\Leg d p$ on the initial segment are eventually all one by page 10.
+
+It follows that at least $l$ selected primes have
+\[
+                \eta\le|\lambda_p|\le1,\qquad
+                              |\cos\lambda_p|\le\rho<1
+\]
+for a constant $\rho$ independent of $P$ and the conditioned signs. The interval giving this bound may depend on them. This is why we selected primes in every one of the $k$ intervals.
+\newpage
+\heading{Controlling the nonlinear part of the phase}
+Expand \eqref{o:phi} over the selected signs before reducing powers by $X_p^2=1$. For each degree $j\ge2$ the sum of absolute coefficients in the phase is at most
+\[
+    \sum_i |\xi_i| C_i\left(\sum_{p\in I}p^{-r_i}\right)^j
+               \le \sum_i C_i P^{r_i}(k l/P^{r_i})^j.
+\]
+This follows by the multinomial formula, all multinomial coefficients being at least one. Because the least order is one, the whole part of degree at least two has coefficient norm $O(l^2/P)$. The part above fixed degree $D\ge2$ has norm $O_D(l^{D+1}/P^D)$.
+
+Keep the exponential of the constant and linear terms unchanged. For the remaining phase discard degrees above $D$ and use the Taylor polynomial through degree $J$ in its exponential. The total uniform error is
+\[
+                 O_{D,J}\left(l^{D+1}/P^D+(l^2/P)^{J+1}\right).
+\]
+The resulting polynomial has bounded absolute coefficient sum and degree at most $DJ$, since the coefficient norm is submultiplicative.
+
+When one of its monomials is averaged against the exponential of the linear part, at most $DJ$ of the controlled cosine factors are lost. By independence, the modulus of this average is at most $\rho^{l-DJ}$ for $l>DJ$. The same bound up to a fixed multiplier holds after summing all monomials and removing the additional conditioning.
+
+Choose $D,J$ large in terms of any desired power of decay. Since $l=\cl{(\log P)^2}$ and $\|\xi\|_\infty\le P^{r_k}$, these bounds give arbitrary polynomial decay in $\|\xi\|_\infty$. Fourier inversion and differentiation give the smooth density. Convergence of the arrays in $\ell^1$ gives uniform convergence of the variables in \eqref{o:phi} in the signs. The characteristic functions converge pointwise, and the locally uniform decay permits dominated convergence in Fourier inversion. This proves uniform convergence of the densities. \hfill$\square$
+\newpage
+\heading{Changing the first coordinate alone}
+The remaining set $\mathcal B$ lets us approximate a change of scale on the first row of $a$ while the other rows change arbitrarily little.
+
+Almost surely $\sum_{p\mid W}1/p<\infty$ by expectation. Among primes $p\in\mathcal B$ not dividing $W$, each of the two signs of $\Leg Wp$ has divergent reciprocal sum almost surely. Indeed, condition on the valuations and subtract the means from the two sign indicators. Each centered series with coefficients $1/p$ converges almost surely by summability of the variances.
+
+For finite sets of primes in $\mathcal B$ multiply the corresponding $p$-adic coordinates by fixed nonsquare units. This preserves the law, all divisibility tests, the coordinate at two and $\SSS'$. There are only countably many such transformations, including their inverses and finite compositions. Work on a set of full probability stable under this group where all the conclusions used here hold.
+
+Given $c>1$, use finite sets of negative signs at nondividing primes going to infinity, with reciprocal sums tending to $(\log c)/2$. One can take successive primes until that sum is first reached, since the largest summand tends to zero. On each fixed positive entry $a_{1,d}$ the multiplier per flip is eventually
+\[
+                       \frac{1+1/p}{1-1/p}
+\]
+by alignment of $\Leg d p$. The product tends to $c$ by taking logarithms. For $0<c<1$ use the positive signs instead, with reciprocal sums tending to $|\log c|/2$. At $c=1$ no change is needed.
+
+For $i>1$ the sum of the absolute changes of log factors is $O(\sum_{p>P}p^{-2})=o(1)$ uniformly in $d$, where $P$ is a lower cutoff on the chosen primes. All multipliers are uniformly bounded throughout each approximating sequence. Dominated convergence in each row therefore gives convergence of the altered arrays to
+\[
+                      (c a_1,a_2,\ldots,a_k)
+                              \quad\text{in }(\ell^1)^k.
+\]
+\newpage
+\heading{Positivity in every first-coordinate fibre}
+By Lemma 5 the mixture
+\[
+                h(x,y)=\E f_a(x,y),\qquad
+                g(y)=\int_0^\infty h(x,y)\,\dd x
+\]
+gives densities for the full vector and its higher coordinates respectively. Here $f_a$ also depends on the revealed set $\SSS'$. This set takes only countably many values up to a null event, since only finitely many primes were removed. The conditional densities have measurable versions by Lemma 5 or by truncating the Fourier inversion integrals. Tonelli justifies the formulas. Fatou gives lower semicontinuity of $h$, which may take the value $+\infty$ on a null set.
+
+Fix $y$ with $g(y)>0$. There is positive probability of environments for which $f_a(x_0,y)>0$ at some $x_0>0$. Fix any $x>0$. At the array $(ca_1,a_2,\ldots,a_k)$ with $c=x/x_0$ the density at $(x,y)$ equals $f_a(x_0,y)/c$. By continuity, some finite sign change on page 14 already makes the density at $(x,y)$ positive.
+
+Only countably many transformations are involved and each preserves the environment law. It follows that $f_a(x,y)>0$ with positive probability in the original environment. Thus
+\[
+                        g(y)>0\quad\Longrightarrow\quad
+                           h(x,y)>0\quad(x>0).
+\]
+Where $0<g(y)<\infty$, the density $h(x,y)/g(y)$ gives a version of the conditional law for almost every such $y$. This proves the equivalence in Theorem 1. For no higher orders the first-coordinate assertion is [1, Theorem 15].
+
+The support of $\nu_J$ is $F_J(\mathcal W)$ because $\mathcal W$ is compact, the measure of $W$ has full support there, and $F_J$ is continuous. Equivalence gives \eqref{o:prod} for finite $J$. Every basic open neighborhood for arbitrary $J$ uses finitely many higher coordinates, so the same formula holds for infinite $J$ as well.
+\newpage
+\pdfbookmark[1]{5. One divisor and recovery from infinitely many orders}{obs.16}
+\heading{5. Only one divisor can survive}
+For $s=\pm1$ put
+\begin{equation}\label{o:C}
+  C_j^s(W)=
+      \sum_{\substack{d\mid j,\ d\mid W\\sW/d\equiv0,1\ (4)}}
+                       \sqrt d\,\Leg{sW/d}{j/d}.
+\end{equation}
+The superscript labels the sign. Regrouping the absolutely convergent sum \eqref{o:haar} gives
+\begin{equation}\label{o:dir}
+            F_r(W)=\sum_{j\ge1} C_j^{(-1)^r}(W)\,j^{-r}
+                         \qquad(r\ge2).
+\end{equation}
+
+\lead{Lemma 6.} For $g=\gcd(W,j)$, the ordinary positive divisor of $j$ obtained by taking primewise minimum valuations,
+\begin{equation}\label{o:gcd}
+ C_j^s(W)=
+      \begin{cases}
+       \sqrt g\,\Leg{sW/g}{j/g}&sW/g\equiv0,1\pmod4,\\
+       0&\text{otherwise}.
+      \end{cases}
+\end{equation}
+In the first line the symbol is $+1$ or $-1$. In particular
+\[
+    (C_j^s)^2=j \quad\Longleftrightarrow\quad
+                   j\mid W,\quad sW/j\equiv0,1\pmod4 .
+\]
+
+\lead{Proof.} For any proper divisor $d$ of $g$, take a prime dividing $g/d$. It divides both the numerator and denominator of the symbol in \eqref{o:C}, so the term vanishes. For $d=g$ no prime divides both. This also covers the symbol at two. \hfill$\square$
+
+Call the positive integers on the right of the equivalence the eligible divisors for sign $s$. Their coefficients are $+\sqrt j$. All the other coefficients lie in the same finite alphabet
+\begin{equation}\label{o:alphabet}
+                 \mathcal C_j=\{0\}\cup\{\pm\sqrt d:d\mid j\}.
+\end{equation}
+No linear independence assertion about square roots is needed. The identities hold for every profinite input, including ordinary positive integers.
+\newpage
+\heading{Reading the local data}
+\lead{A certificate at a prime.} Suppose $d$ is an eligible divisor for sign $s$. By \eqref{o:gcd},
+\begin{equation}\label{o:wit}
+ (C_d^s)^2=(C_{pd}^s)^2=d
+   \quad\Longleftrightarrow\quad v_p(d)=e_p .
+\end{equation}
+Indeed, if $e_p>v_p(d)$ the gcd at $pd$ is $pd$, so the second square can only be zero or $pd$. Otherwise both gcds are $d$ and eligibility is unchanged.
+
+When \eqref{o:wit} holds, write $d=p^{e_p}d_0$. We read the unit symbol from
+\begin{equation}\label{o:unit}
+ \frac{C_{pd}^s}{C_d^s}
+       =\Leg{sW/d}p
+       =\Leg s p\Leg{d_0}p\Leg{W/p^{e_p}}p .
+\end{equation}
+At $p=2$ the odd part of $W$ is also $s d_0\bmod4$ by eligibility of the odd quotient. The symbol and this residue together determine the odd part modulo eight. At an odd prime the symbol of the unit determines its square class.
+
+\lead{Existence.} Work on the single full-measure event on page 6. To certify $p=2$, take $d=2^\nu$, multiplying by one odd prime $q\equiv3\pmod4$ dividing $W$ if needed to make the odd quotient eligible. For odd $p$ start with $p^{e_p}$. If $\nu\ge2$ this suffices. For $\nu=0,1$ include the factor $2^\nu$ and, if needed, a prime $q\ne p$, $q\equiv3\pmod4$ dividing $W$. These choices give $v_p(d)=e_p$ in every case, for either sign.
+
+Conversely the valuations determine the gcd in \eqref{o:gcd}. For eligibility we need just the valuation at two and the odd part modulo four after removing the divisor. Each nonzero symbol in the formula uses \eqref{o:unit} at the primes dividing $j/g$. Thus the recovered local data suffice for all coefficients of both signs.
+\newpage
+\heading{Reconstruction from any infinite list}
+\lead{Proof of Theorem 2.} Given an infinite set $J$, choose an infinite subsequence of one parity and let $s$ be its sign. Successively for $j=1,2,\ldots$ use
+\begin{equation}\label{o:uniq}
+       C_j^s=\lim_{\substack{r\to\infty\\r\ \mathrm{in\ the\ subsequence}}}
+               j^r\left(F_r-\sum_{n<j}C_n^s n^{-r}\right).
+\end{equation}
+Indeed $|C_n^s|\le\sqrt n$, and for fixed $j$ the terms with $n>j$ are dominated after scaling by $j^2 n^{-3/2}$. Thus \eqref{o:uniq} holds deterministically.
+
+Use the first witness in \eqref{o:wit} at each prime and apply page 17. This recovers all the stated data, hence every $F_r$. The same data determine each factor in \eqref{o:Y} and therefore $Y$ almost surely. The next page also gives a direct convergent series for $Y$.
+
+For a prescribed $J$ all these operations are measurable. Use a deterministic choice of parity having infinitely many indices. The recursive limits, tests on the finite alphabets, searches over the positive integers and countable products are Borel operations on their sets of validity. Assign any fixed values on failure. The event of finite valuations, infinitely many available primes and convergence in \eqref{o:Y} works simultaneously for every infinite set of orders. \hfill$\square$
+
+\lead{The graph in Theorem 1.} The reconstruction gives a Borel function $g_J$ with $Y=g_J(F_J)$ almost surely. Its graph has zero $\lambda_+\times\nu_J$ measure since each vertical section is a singleton. This proves singularity and completes Theorem 1. The support calculation on page 15 shows that every full-measure subset of the graph in the support is dense there.
+
+If finite lists increase to an infinite list, the mean conditional variance of $Y$ tends to zero by the $L^2$ martingale convergence theorem and page 7. For every fixed finite list it is positive by Theorem 1.
+\newpage
+\heading{The series at order one}
+\lead{Lemma 7.} Put $T_K=\sum_{j\le K}C_j^-/j$. As $K\to\infty$,
+\begin{equation}\label{o:Yapprox}
+          \E|T_K-Y|\ll_m \frac{(\log(2K))^{3/2}}{\sqrt K},
+                        \qquad T_K\longrightarrow Y\ \text{almost surely}.
+\end{equation}
+
+\lead{Proof.} For finite $K$, expanding \eqref{o:C} gives
+\[
+       T_K=\sum_{\substack{d\le K,\ d\mid W\\-W/d\equiv0,1\ (4)}}
+             d^{-1/2}\sum_{n\le K/d}\frac{\chi_d(n)}n .
+\]
+Use the mean tail bound on page 7 for $d>K$. For the remaining terms condition on $\HH$ and use \eqref{o:pair} with $M=K/d$ on the tail, then take expectations. These terms cost at most
+\[
+       \ll_m\sum_{d\le K}\frac1{d^{3/2}}
+             \sqrt{\frac{d\log(2K/d)}K}
+            \ll_m\frac{(\log(2K))^{3/2}}{\sqrt K}.
+\]
+The mean error is summable at $K=j^4$, giving almost sure convergence on this subsequence. For $K'= (j+1)^4$ the absolute variation between these two cutoffs is at most
+\begin{align*}
+ \sum_{K<n\le K'}\frac{|C_n^-|}{n}
+   &\le\sum_{\substack{d\mid W\\ d\le K'}}
+         \frac{\sqrt d}K\left(\frac{K'-K}{d}+1\right)\\
+   &\le\frac{K'-K}{K}A(W)
+          +\sum_{\substack{d\mid W\\ d\le K'}}d^{-1/2}\frac dK .
+\end{align*}
+Both terms tend to zero almost surely. In the last sum each fixed divisor has multiplier tending to zero, bounded by $K'/K\le16$ on the indicated range. Use $A(W)<\infty$ and dominated convergence. \hfill$\square$
+\newpage
+\pdfbookmark[1]{6. A finite experiment with noise}{obs.20}
+\heading{6. One high order with bounded error}
+\lead{Lemma 8.} Assume \eqref{o:prec}, write $s=(-1)^r$ and let an observation of $F_r$ have absolute error at most $\delta_{r,K}$. It determines the exact vector
+\[
+                   \mathcal D_K^s=(C_1^s,\ldots,C_K^s).
+\]
+Conversely a permissible perturbation can replace the observation by $\sum_{j\le K} C_j^s j^{-r}$. Thus the risk \eqref{o:risk} at this tolerance equals the infimum of the mean absolute error using only $\mathcal D_K^s$.
+
+\lead{Proof.} After recovering the terms before $j$, subtract their contribution and multiply the residual by $j^r$. The tail for $1\le j\le K$ is bounded by the first term and an integral,
+\begin{align}
+       j^r\sum_{n>j}n^{1/2-r}
+       &\le\sqrt j\left(\frac{j}{j+1}\right)^{r-1/2}
+                 \left(1+\frac{j+1}{r-3/2}\right)
+          <\frac1{8\sqrt j}.
+                                                 \label{o:tail}
+\end{align}
+Indeed $\log(1+1/j)\ge1/(j+1)$, so the power is at most $1/(16K)$ and the last parenthesis is less than two by \eqref{o:prec}. The scaled measurement error is at most $1/(8\sqrt j)$.
+
+Any two distinct elements of $\mathcal C_j$ are separated by at least $1/(2\sqrt j)$, by taking the difference of their squares for same-sign elements. Rounding to the nearest element is therefore unambiguous. This proves recovery by induction. The procedure extends to a Borel function on the real line, breaking any ties outside the permitted observations by a fixed rule.
+
+At $j=K$, \eqref{o:tail} bounds the unscaled tail by $\delta_{r,K}$. The perturbation deleting it is admissible and leaves only a function of the vector. This gives the reverse inequality for the risk. \hfill$\square$
+\newpage
+\heading{What the finite vector can determine}
+\lead{Ordinary moduli.} At a positive integer $N$, $C_N^+=\sqrt N$ since $N/N=1$. Every other squared coefficient is zero or a divisor of $N$. Consequently
+\[
+        N=\max_{j\ge1}(C_j^+(N))^2 .
+\]
+If $N\le K$ the maximum up to $K$ suffices. One even order at the precision in \eqref{o:prec} therefore identifies an unknown integer in $[1,K]$. An arbitrary infinite list of even orders identifies an arbitrary positive integer by \eqref{o:uniq}.
+
+For odd orders all coefficients vanish when $4\nmid N$ and every odd prime factor of $N$ is $1\bmod4$. There is then no eligible quotient. The almost sure assertion about either parity in Theorem 2 is specific to the probability model. Positive integers form a null subset of it.
+
+\lead{A necessary precision.} Suppose $\delta_r^{1/r}$ does not tend to zero. On a subsequence $\delta_r\ge D^{-r}$ for a fixed $D\ge1$. Take a fixed integer $M>2D$. For large orders in this subsequence,
+\[
+        \sum_{j>M}|C_j^{(-1)^r}| j^{-r}
+                    \le \frac{M^{3/2-r}}{r-3/2}\le\delta_r.
+\]
+The perturbation may delete that entire tail. For each $r$ the resulting observation is a function of the same finite-valued pair $(\mathcal D_M^+,\mathcal D_M^-)$. The minimum mean absolute error using this pair is strictly positive. Indeed $Y$ has a density, so it cannot be constant on a cell of positive probability. A conditional median minimizes mean absolute error on such a cell and has positive loss.
+
+This proves necessity in Theorem 3, even if the orders alternate in parity. It also shows why an estimator with one fixed absolute error tolerance cannot gain arbitrary accuracy from increasingly high orders.
+\newpage
+\pdfbookmark[1]{7. Predicting from even orders}{obs.22}
+\heading{7. Upper bound from even orders}
+Use $\mathcal D_K^+$ as in Lemma 8 and set
+\[
+            H=\fl{K^{1/5}},\qquad B=\fl{K^{1/3}} .
+\]
+It suffices to consider sufficiently large $K$. For each prime $p\le H$ seek an eligible $d$ with $pd\le K$ and $(C_d^+)^2=(C_{pd}^+)^2=d$. This certificate reveals the local data on page 17.
+
+\lead{Estimator.} If two is uncertified or if more than one prime is uncertified, output zero. When all are certified, output $T_H$. If a single odd prime $q$ is missing, output
+\[
+                   \sum_{\substack{j\le H\\ q\nmid j}}\frac{C_j^-}{j}.
+\]
+This uses only the revealed data. The gcds and symbols at primes of $j$ and the residue for eligibility at two require no unit at $q$ when $q\nmid j$. A missing certificate at $q$ by itself does not imply $q\mid W$.
+
+\lead{Error on omission.} All certificate tests depend only on $\HH$. Conditional on $\HH$, the expected absolute sizes of the full sum $T_H$ and the restricted sum are $O_m(A(W))$ by \eqref{o:pair} and its full-sum version. The cost of dropping indices divisible by $q$ is at most
+\begin{equation}\label{o:drop}
+               C_m q^{-1/2} A(W)
+\end{equation}
+in conditional mean absolute error. For $q\mid W$ every surviving such term has $q\mid d$ by \eqref{o:gcd}. Sum the conditional bounds over these divisors and use $\sum_{q\mid d,\ d\mid W}d^{-1/2}\le q^{-1/2} A(W)$. If $q\nmid W$, then $q\nmid d$ and the inner sum in the expansion on page 19 restricted to $q\mid n$ is $\chi_d(q)/q$ times a shorter partial sum. This gives the stronger factor $1/q$ in that case.
+\newpage
+\heading{How often is a certificate missing?}
+First set aside the event $p^{e_p}>B$ for at least one $p\le H$. For a given $p$ its probability is at most $m/B$ by the divisibility bound at the first power exceeding $B$. The union has probability $O_m(H/B)$. By Cauchy--Schwarz and the second moment of $A(W)$, its contribution to the mean difference between our estimate and $T_H$ is $O_m(\sqrt{H/B})$.
+
+Outside this event use
+\[
+           \mathcal Q=\{q\le B:q\text{ prime},\ q\equiv3\pmod4,
+                                                       \ q\nmid m\}.
+\]
+If two distinct members divide $W$, the construction on page 17 certifies every $p\le H$. For each $p$ we may choose a member different from $p$ when required. The witness has $d\le2 B^2$, and $pd\le 2H B^2\le K$ for large $K$. If just one member $q$ divides $W$, all primes through $H$ except possibly $q$ are certified. In particular two is certified in this case.
+
+By independence and Mertens' theorem in progressions [5], the probability that no member divides $W$ is
+\[
+                P_0=\prod_{q\in\mathcal Q}(1-1/q)
+                             \asymp_m(\log B)^{-1/2}.
+\]
+The probability that exactly $q$ divides $W$ among them is $P_0/(q-1)$. Conditional on either pattern, $\E A(W)=O_m(1)$ uniformly. Indeed the absent primes give factors one, the single forced prime has factor bounded by $(1-q^{-1/2})^{-1}$, and the remaining factors have their original means.
+
+Apply the coarse bound for zero members and \eqref{o:drop} for exactly one. Adding the truncation error from Lemma 7, the total risk is
+\[
+ \ll_m \sqrt{H/B}
+      +P_0\left(1+\sum_{q\in\mathcal Q}\frac{q^{-1/2}}{q-1}\right)
+      +\frac{(\log(2H))^{3/2}}{\sqrt H}
+                 \ll_m(\log K)^{-1/2}.
+\]
+The factor $q^{-1/2}$ in the convergent sum is needed to avoid an extra logarithm.
+\newpage
+\heading{The lower bound for even orders}
+Now take $m=1$. By Lemma 8 we may work with estimates based on the finite coefficient vector. Fix a large integer $M$ independent of $K$. Consider the event on which
+\begin{itemize}
+   \item $W\equiv3\pmod4$,
+   \item no prime $q\equiv3\pmod4$ through $K$ divides $W$,
+   \item no odd prime through $M$ divides $W$.
+\end{itemize}
+For $K\ge M$ this has probability $\asymp_M(\log K)^{-1/2}$. Every divisor of $W$ up to $K$ is $1\bmod4$, so $\mathcal D_K^+$ is the zero vector throughout this event.
+
+\lead{Two possibilities at two.} The residues $3$ and $7$ modulo eight are equally probable here. In each, $d=1$ is eligible for $Y$. Its factor at two is $2/3$ in the first residue and $2$ in the second. Conditional on all odd valuations, the mean of the product of its odd factors lies in $[1,\zeta(2)]$ and is identical for the two residues. Each odd factor has mean either one or $(1-p^{-2})^{-1}$ by averaging its unit sign. Uniform second moments justify passage to the limit.
+
+This argument applies to the odd factors of every eligible $d$ as well. The expected sum of the remaining weights after averaging the odd valuations on this event is bounded by
+\[
+         \E[A(W)-1\mid\text{event}]
+                       \le\prod_{p>M}(1-p^{-3/2})^{-1}-1 .
+\]
+This tends to zero as $M\to\infty$, independently of $K\ge M$. The contribution of $d=1$ gives a difference of means of at least $4/3$. All other terms together change that difference by at most $4\zeta(2)$ times the displayed bound. Choose $M$ so the resulting difference is at least one.
+
+Every estimate based on the zero vector has the same value on the two residue cells. By Jensen's inequality and the triangle inequality its conditional mean absolute error is at least $1/2$. Multiplying by the event probability proves the even lower bound in \eqref{o:rates}.
+\newpage
+\pdfbookmark[1]{8. The odd-order prediction algorithm}{obs.25}
+\heading{8. Odd orders and the layers at two}
+For odd orders a direct truncation of $T_K$ would cost the upper bound in \eqref{o:Yapprox}. We obtain the smaller error in \eqref{o:rates} by using the same local signs for many divisors, even for divisors larger than $K$.
+
+Decompose the sum for $Y$ by $d=2^a n$ with $n$ odd, $a\ge0$. Given $W_2$ write $\nu=v_2(W)$ and let $b$ be the residue of $W/2^\nu$ modulo four. In layer $a$, odd $n$ must divide $W$ and satisfy the following test:
+\[
+ \begin{array}{c|l}
+     \text{Layer}&\text{Allowed odd divisors}\\ \hline
+    \rule{0pt}{15pt}a\le\nu-2&\text{all}\\
+    a=\nu-1&\text{none}\\
+    a=\nu& n\equiv-b\pmod4\\
+    a>\nu&\text{none}.
+ \end{array}
+\]
+We call the two nonempty residue tests in the third row type $1$ or type $3$ according to the required residue of $n$. The case of all odd divisors is called unrestricted. This terminology concerns the quotient condition, before imposing $n\mid W$.
+
+\lead{Layer estimate.} Set $B=K/2^a$. We construct a predictor for the sum
+\[
+        Y_a=\sum_{\substack{n\ \mathrm{odd}\\2^a n\ {\rm eligible\ for}\ -}}
+                            n^{-1/2}L_{2^a n},
+          \qquad Y=\sum_{a\ge0}2^{-a/2}Y_a .
+\]
+In this notation eligible always includes divisibility. When $B\ge4$ and $\nu\ge a$, its mean absolute error conditional on $W_2$ will be
+\begin{equation}\label{o:layer}
+                      \ll_m \frac1{\sqrt{B\log(2B)}} .
+\end{equation}
+The estimator itself sees only $\mathcal D_K^-$. Conditioning on $W_2$ is an aid to the proof of the error bound. When $\nu<a$ it will always give zero.
+\newpage
+\heading{Determining the layer and its divisor powers}
+For odd $n\le B$ write $D(n)$ for the observable test $(C_{2^a n}^-)^2=2^a n$. If $D(1)$ holds, take $s=1$ on this layer. The type is $1$ precisely when
+\[
+                           (C_{2^{a+1}}^-)^2=2^a .
+\]
+Indeed by \eqref{o:wit} this detects $\nu=a$. Otherwise the layer is unrestricted.
+
+If $D(1)$ fails, look for the least prime $q\equiv3\pmod4$ with $q\le B$ and $D(q)$. If there is none, or if the least exceeds $B/2$, output zero on the layer. Otherwise the layer is of type $3$, and we put $s=q$. Here $s$ denotes the selected odd divisor, distinct from the sign notation in Section 5. In all retained cases $D(s)$ holds and $s\le B/2$.
+
+\lead{Recoverable prime powers.} For every odd prime $p$ test divisibility $p^j\mid W$ for the powers in these ranges:
+\[
+ \begin{cases}
+       p^j\le B/s &\text{type }3,\ p\equiv1\pmod4,\\
+       p^j\le B   &\text{otherwise}.
+ \end{cases}
+\]
+In the unrestricted layer use $D(p^j)$. For the primes $1\bmod4$ in either of the other layers use $D(s p^j)$ since $p\nmid s$.
+
+It remains to explain $p\equiv3\pmod4$ in a layer of specified type. Test successive exponents, so $p^{j-1}\mid W$ is already known. When $p^j$ has the required residue use $D(p^j)$. Otherwise $p^{j-1}$ has the required residue. By \eqref{o:gcd},
+\[
+       (C_{2^a p^j}^-)^2=
+       \begin{cases}
+           0&p^j\mid W,\\
+           2^a p^{j-1}&p^j\nmid W .
+       \end{cases}
+\]
+Stop at the first failure of divisibility or at the given cutoff. This recovers the indicated prime powers without requiring the full valuation.
+\newpage
+\heading{Reusing a local symbol}
+Form the finite set $\mathcal N_a$ of all positive odd integers $n$ of the required type assembled from the recovered prime powers. That is, for each prime use any exponent from zero through the highest detected exponent. Do not impose $n\le B$ at this step. Every $2^a n$ so obtained is an eligible divisor.
+
+For each $n\in\mathcal N_a$ and each prime $p\le B$, search for odd $h$ satisfying
+\begin{equation}\label{o:local}
+        D(h),\qquad hp\le B,\qquad v_p(h)=v_p(n),
+                  \qquad (C_{2^a hp}^-)^2=2^a h .
+\end{equation}
+By \eqref{o:wit} this certifies that the symbol at $p$ for $2^a h$ is nonzero, and the valuation condition gives the same for $2^a n$. Write $h_0,n_0$ for $h,n$ with all powers of $p$ removed. The required symbol is
+\begin{equation}\label{o:predict}
+  \Leg{-W/(2^a n)}p
+     =\operatorname{sgn}(C^-_{2^a hp})
+                              \Leg{h_0}p\Leg{n_0}p .
+\end{equation}
+Indeed the quotient between the two profinite numerators is accounted for by the unit ratio $h_0/n_0$. Its symbol equals that of $h_0n_0$, also at two.
+
+Use the product of all certified Euler factors in place of $L_{2^a n}$ and sum with weights $n^{-1/2}$ over $\mathcal N_a$. This defines the layer estimator $\widehat Y_a$. A missing factor is replaced by one. For type $1$ or $3$, the factor at two is always certified by $h=s$. For an unrestricted layer the factor at two equals one and cannot be certified.
+
+The sets of retained divisors and certified primes are determined by $\HH$. Only the values of the certified signs require additional unit data. This observation lets us bound the cost of the missing factors by averaging over those units.
+\newpage
+\heading{The cost of omitted divisors}
+All estimates through page 31 are for a fixed layer with $B\ge4$, conditional on $W_2$ with $\nu\ge a$. At the odd primes the progression conditions are unchanged. In particular for positive odd $l$,
+\begin{equation}\label{o:oddmass}
+    \E\left[\sum_{\substack{n\ \mathrm{odd},\ n\mid W\\l\mid n}}
+                        n^{-1/2}\,\middle|\,W_2\right]
+       \ll_m l^{-3/2}.
+\end{equation}
+Indeed sum over multiples $n=lj$ and use $\PP(\{n\mid W\}\mid W_2)\le m/n$. The expected Euler product at each eligible divisor is $O_m(1)$ even after conditioning on $\HH$, by \eqref{o:moment}. Thus divisor weights also bound the mean cost of divisor omissions up to a fixed multiplier.
+
+For $y\ge1$ we use
+\begin{equation}\label{o:pp}
+         \sum_{p^j>y,\ j\ge1} p^{-3j/2}\ll
+                           \frac1{\sqrt y\log(2y)} .
+\end{equation}
+The number of prime powers through $t$ is $O(t/\log(2t))$, by the prime number theorem and the bound $O(\sqrt t\log(2t))$ for higher powers. Sum over dyadic intervals above $y$.
+
+\lead{Skipped layers.} If a nonempty layer is assigned zero on page 26, it is of type $3$ and every eligible odd part has a prime factor $q\equiv3\pmod4$ larger than $B/2$. By \eqref{o:oddmass} and \eqref{o:pp}, the mean cost is $O_m(1/(\sqrt B\log(2B)))$.
+
+\lead{Powers above the layer bound.} For the retained layers, the same two bounds show that all odd divisors containing any $p^j>B$ together cost $O_m(1/(\sqrt B\log(2B)))$. The extra cutoff at $B/s$ in type $3$ needs separate treatment because $s$ depends on the divisors of $W$.
+\newpage
+\heading{The least prime of type three}
+In a retained type $3$ layer condition also on the value of $s$, the least prime $3\bmod4$ dividing $W$. Among primes $3\bmod4$ this forces the presence of $s$ and the absence of all smaller such primes. Larger ones retain their original distributions. All odd prime coordinates in the other class are independent of these conditions.
+
+The expected sum of $n^{-1/2}$ over eligible odd parts in this layer is
+\begin{equation}\label{o:least}
+         \ll_m s^{-1/2}.
+\end{equation}
+In fact every such part contains a prime $q\equiv3\pmod4$, $q\ge s$. For $q=s$ the sum of local weights with positive exponent is at most $s^{-1/2}/(1-s^{-1/2})$. For $q>s$ that sum has expectation $O_m(q^{-3/2})$. All remaining expected divisor factors together are bounded in terms of $m$, also when $s$ is forced. Sum these bounds over $q$. The same argument gives \eqref{o:least} using only factors $3\bmod4$ and dropping the parity restriction except for the requirement of at least one such factor.
+
+Thus for missing powers $p^j>B/s$ with $p\equiv1\pmod4$ independence, \eqref{o:oddmass} on that set of primes and \eqref{o:pp} give the conditional bound
+\[
+       \ll_m s^{-1/2}\sum_{p^j>B/s,\ p\equiv1\ (4)}p^{-3j/2}
+                        \ll_m \frac1{\sqrt B\log(2B/s)} .
+\]
+For $s\le\sqrt B$ this is $O_m(1/(\sqrt B\log(2B)))$. The event that the least such $s$ is larger than $\sqrt B$ has probability $O_m(1/\sqrt{\log(2B)})$ by the Mertens product over $3\bmod4$ outside $m$. This gives the desired bound \eqref{o:layer} after averaging over $s$. For the other retained layer types we use \eqref{o:least} with $s=1$, just the bounded mean of $A(W)$ at odd primes.
+\newpage
+\heading{Omitted signs at primes not dividing the modulus}
+Fix a retained $n$, conditional on $\HH$. If an odd prime $p\nmid W$ satisfies $p\le B/s$, then $h=s$ meets all conditions of \eqref{o:local}. In particular the missing factors at such nondividing primes can occur only above $B/s$.
+
+\lead{A tail estimate.} For any single product, deleting any $\HH$-measurable selection of factors at odd primes above $y\ge1$ costs at most
+\begin{equation}\label{o:signerror}
+           O_m\big((y\log(2y))^{-1/2}\big)
+\end{equation}
+in conditional mean absolute error. To see this, for primes outside $2m$ write $D$ for the product of the deleted factors. By the vanishing or fair sign property and independence,
+\[
+      \E[D\mid\HH]=1+O\left(\sum_{p>y}p^{-2}\right),\qquad
+      \E[D^2\mid\HH]=1+O\left(\sum_{p>y}p^{-2}\right).
+\]
+Indeed expand the local means and use their convergent product, passing to the limit by the uniform fourth-moment bound. Thus $\E[(D-1)^2\mid\HH]\ll\sum_{p>y}p^{-2}\ll1/(y\log(2y))$. Multiplication by the remaining factors costs only a bounded multiplier by conditional Cauchy--Schwarz. The fixed primes dividing $m$ can be absorbed by increasing the constant for bounded $y$. This proves \eqref{o:signerror}.
+
+Take $y=B/s$. After conditioning only on $W_2$ and $s$ in the retained case, the weights of the divisors being estimated have expected sum $O_m(s^{-1/2})$ by \eqref{o:least}. Thus the contribution is
+\[
+                         \ll_m\frac1{\sqrt{B\log(2B/s)}}.
+\]
+Average over $s$ by the same split at $\sqrt B$ as on page 29. This gives \eqref{o:layer} for the missing signs at primes not dividing $W$.
+\newpage
+\heading{Omitted signs at prime divisors}
+Take an odd $p\mid W$ with $e=e_p\ge1$. A missing Euler factor matters only if $v_p(n)=e$. If $p^e$ meets the layer's residue condition, $h=p^e$ is a certificate in \eqref{o:local} whenever $p^{e+1}\le B$. Otherwise $n/p^e\equiv3\pmod4$, so there is another prime $q\equiv3\pmod4$ dividing $n/p^e$. Then $h=p^e q$ is a certificate whenever $p^{e+1}q\le B$.
+
+Deleting one Euler factor at $p$ costs at most $O_m(1/p)$ in conditional mean absolute error for the product, since the remaining factors have bounded conditional mean by \eqref{o:moment}. Telescope these deletions. The set for each $n$ is finite since only primes dividing $n$ can matter in this step.
+
+Sum over $p,e$, using the preceding necessary conditions for an omission. After averaging the weights by \eqref{o:oddmass}, the total cost is bounded by a constant depending on $m$ times
+\begin{align*}
+ &\sum_{p}\sum_{e\ge1}p^{-1-3e/2}
+       \left(\one_{\{p^{e+1}>B\}}+
+                \sum_{q>B/p^{e+1}}q^{-3/2}\right)\\
+ &\hspace{18pt}\ll\frac1{\sqrt B}\sum_p\sum_{e\ge1}
+                           \frac{p^{-e-1/2}}{\log(2+B/p^{e+1})}
+         \ll\frac1{\sqrt B\log(2B)} .
+\end{align*}
+The first inequality follows from \eqref{o:pp} for $B/p^{e+1}\ge1$ and the bounded sum over all primes otherwise. For the last inequality, terms with $p^{e+1}\le\sqrt B$ have a denominator $\gg\log(2B)$. For the rest majorize the indicator by $(p^{e+1}/\sqrt B)^{1/8}$. The resulting sum after removing $B^{-1/16}$ converges since the first exponent on $p$ is $-5/4$ and the subsequent terms decrease geometrically.
+
+Together with the treatment of two on page 27, this completes the proof of the layer estimate \eqref{o:layer}.
+\newpage
+\heading{Combining the layers}
+Use the finite estimator
+\[
+              \widehat Y=\sum_{a:\ 2^a\le K/4}
+                                        2^{-a/2}\widehat Y_a .
+\]
+Each layer vanishes if $\nu<a$, and $\PP(\nu\ge a)\le m\,2^{-a}$. The expected weight of each discarded layer, including $2^{-a/2}$, is $O_m(2^{-3a/2})$ by summing over divisors and using \eqref{o:moment}. Consequently
+\begin{align*}
+ \E|\widehat Y-Y|
+     &\ll_m K^{-3/2}
+           +\sum_{2^a\le K/4}
+                 \frac{2^{-3a/2}}{\sqrt{(K/2^a)\log(2K/2^a)}}\\
+     &\ll_m (K\log K)^{-1/2}.
+\end{align*}
+For the last bound, $2^a\le\sqrt K$ gives $\log(2K/2^a)\ge(\log K)/2$. For $2^a>\sqrt K$ bound the logarithm below by a positive constant and sum the remaining geometric weights $2^{-a}/\sqrt K$. This proves the odd upper bound in \eqref{o:rates}.
+
+\lead{What is gained by reusing signs.} Truncating \eqref{o:Yapprox} at $K$ treats all indices beyond $K$ as unknown. But the coefficient vector has already disclosed many of their local factors. In particular a product of detected prime powers can exceed the original cutoff. In a retained layer the smallest eligible odd divisor supplies the symbols at all nondividing primes up to $B/s$ simultaneously for every retained odd part. The second moment in \eqref{o:signerror} then involves a sum over primes and yields the factor $(\log K)^{-1/2}$.
+
+This is an information bound. Enumerating every product of detected powers can require a large finite list, and the measurement precision in \eqref{o:prec} itself can require many digits. No bound on the running time of an optimal estimator is being asserted.
+\newpage
+\pdfbookmark[1]{9. A universal lower bound}{obs.33}
+\heading{9. A lower bound in every progression}
+We give a lower bound valid for either parity and any fixed $u,m$. By Lemma 8 it suffices to bound the error of any function of $\mathcal D_K^s$. Fix a large integer $M$. Choose the block
+\[
+       \mathcal P_K=\{p\in(K,2K]:p\ \text{prime},\
+                             p\equiv1\bmod 8M!,\ p\nmid m\}
+\]
+and write
+\[
+          \sigma_K^2=\sum_{p\in\mathcal P_K}p^{-2}
+                              \asymp_M\frac1{K\log K}
+\]
+for large $K$ by the prime number theorem in this fixed progression [4]. Let $\mathcal E$ be the event that no prime of the block divides $W$. Its probability tends to one by summing $1/p$ over the block.
+
+Keep every coordinate of $W$ outside the block and, in the block, keep the valuations and resample the unit parts independently. Denote the result by $W'$ with corresponding first coordinate $Y'$. The data $\mathcal D_K^s$ are unchanged since the gcds and the symbols through index $K$ see only the coordinate at two and primes at most $K$. Eligibility and all divisors agree as well.
+
+On $\mathcal E$ write $L_d=U_d V_d$ for the product exterior to the block and the product in the block. Its resampled version is $U_d V'_d$. Given $\HH$, each pair $(V_d,V'_d)$ for eligible $d$ has the law of two independent copies of
+\[
+                   V=\prod_{p\in\mathcal P_K}(1-X_p/p)^{-1}
+\]
+for independent fair signs, and is independent of the exterior. For every $d\le M$ we have $\Leg d p=1$ throughout the block by quadratic reciprocity. Thus for these eligible divisors the pairs are identical across $d$ and the weighted differences all have the same sign.
+
+For larger $d$ the dependence may be different. We bound their total effect using the weight estimate of Section 2.
+\newpage
+\heading{How much variation survives?}
+For two independent copies of the block product,
+\[
+         \log V-\log V'=
+               \sum_{p\in\mathcal P_K}(X_p-X'_p)\operatorname{arctanh}(1/p).
+\]
+This difference has second moment comparable to $\sigma_K^2$ and fourth moment $O(\sigma_K^4)$ by expanding the independent signs. H\"older interpolation between the first and fourth moments gives a first absolute moment $\gg\sigma_K$. Cauchy--Schwarz gives the reverse bound. Both products lie in a fixed compact subinterval of $(0,\infty)$ since the sum of reciprocals in the whole dyadic block is bounded. Thus, with absolute comparison constants,
+\begin{equation}\label{o:fluc}
+                       \E|V-V'|\asymp\sigma_K .
+\end{equation}
+
+Conditional on $\HH$, each mean exterior product at an eligible divisor is bounded above and below by positive constants depending only on $m$. Use \eqref{o:moment} with exponents $1,-1$ and Cauchy--Schwarz. There is a fixed $d_*$ eligible with positive probability, since almost surely at least one eligible divisor exists. Take $M\ge d_*$. For large $K$ the event $\mathcal E$ still leaves a positive probability of eligibility at $d_*$ bounded away from zero. Hence the conditional expected exterior mass through $M$ given $\mathcal E$ is at least $c_{u,m}>0$ independently of $M$.
+
+By the alignment on page 33 and \eqref{o:fluc}, the mean absolute difference from the first $M$ divisors, conditional on $\mathcal E$, is $\gg_{u,m}\sigma_K$. For the remaining divisors the triangle inequality gives at most
+\[
+         C_m\sigma_K\,\E\left[\sum_{\substack{d\mid W\\d>M}}
+                         d^{-1/2}\,\middle|\,\mathcal E\right]
+                       \ll_m \sigma_K M^{-1/2},
+\]
+using $\PP(\mathcal E)\ge1/2$ eventually. Fix $M$ large enough for the former contribution to dominate. The same estimator value is used at $W$ and $W'$. Its mean absolute error is at least $\E|Y-Y'|/2$ by equality of the marginal laws. This proves the lower bound $\gg_{u,m}(K\log K)^{-1/2}$ and completes \eqref{o:rates}.
+\newpage
+\pdfbookmark[1]{Precision and consistency}{obs.35}
+\heading{Other tolerances and the consistency criterion}
+\lead{Completion of Theorem 3.} If $\delta_r^{1/r}\to0$, for every fixed $K$ both the order condition and $\delta_r\le\delta_{r,K}$ hold eventually. Choose $K=K(r)\to\infty$ sufficiently slowly that both hold. Lemma 8 and the upper estimates for both parities give consistency. Necessity was proved on page 21.
+
+For the last assertion take $\rho=\delta^{-1/r}\to\infty$ with $\rho\le r/(4\log r)$. Use
+\[
+                     K_-=\fl{\rho/2},\qquad K_+=\cl{2\rho}.
+\]
+Both satisfy the order condition for large $r$, since
+\[
+   (K_++1)\log(16K_+)
+              \le\left(\frac r{2\log r}+2\right)\log(16r)<r-1/2
+\]
+eventually. Also
+\[
+             \delta_{r,K_+}\le\delta\le\delta_{r,K_-}
+\]
+because $2^r\ge 8\sqrt{K_-}$ for large $r$. The risk is nondecreasing in the tolerance. Applying \eqref{o:rates} at the two bounding values and using $K_\pm\asymp\rho$ proves the assertion. \hfill$\square$
+
+\lead{Precision on a binary scale.} If the error is bounded by $2^{-b_r}$, consistency in this worst-case model is equivalent to $b_r/r\to\infty$. In the range of two-sided estimates one may replace $K$ by $2^{b_r/r}$ up to constant factors. For example, $b_r=\cl{(r/2)\log_2 r}$ yields the respective orders
+\[
+            r^{-1/4}(\log r)^{-1/2},\qquad (\log r)^{-1/2}
+\]
+for odd and even orders with $m=1$. Here $\log_2$ denotes base two.
+
+The lower bounds exploit the permitted perturbation and do not give the rates of the exact-data risks. The next section uses a prime block adapted to the progression and identifies two possible sources of the larger even-order risk.
+\newpage
+\pdfbookmark[1]{10. Classification of all progressions}{obs.36}
+\heading{10. A classification of the progressions}
+Write $g=\gcd(u,m)$ and
+\[
+              Q=\{q\ \text{prime}:q\equiv3\pmod4,\ q\mid g\}.
+\]
+Consider two conditions on the progression.
+
+\lead{A.} We have $4\nmid g$ and either $Q$ is empty or
+\[
+                 Q=\{q\},\qquad u\equiv0\pmod{q^{v_q(m)}} .
+\]
+In the singleton case the progression forces divisibility by $q$ but does not fix the valuation at $q$.
+
+\lead{B.} The set $Q$ is empty and some integer $\nu\ge2$ satisfies
+\[
+          u\equiv3\cdot2^\nu\pmod{2^{\min(v_2(m),\nu+2)}},
+                  \qquad v_2(m)<\nu+3 .
+\]
+This means that $v_2(W)=\nu$ with odd part $3\bmod4$ is permitted, and both lifts of that odd part modulo eight are then possible.
+
+\lead{Theorem 9.} Under \eqref{o:prec}, for every fixed progression and as $K\to\infty$,
+\[
+ \RRR_{u,m}(r,\delta_{r,K})\asymp_{u,m}
+  \begin{cases}
+    (\log K)^{-1/2}
+         &r\text{ even and at least one of A, B holds},\\
+    (K\log K)^{-1/2}&\text{otherwise}.
+  \end{cases}
+\]
+As on page 35 the same estimates apply with $K$ replaced by $\rho=\delta^{-1/r}\to\infty$ if $\rho\le r/(4\log r)$.
+
+\lead{Proof.} Pages 25--34 already give the two bounds for odd orders and the faster lower bound regardless of parity. Pages 22--23 give the slower upper bound for all even orders. It remains to improve the even upper bound when both conditions fail, and to prove the slower lower bound when one holds.
+\newpage
+\heading{Recovering the dyadic coordinate}
+Suppose both A and B fail and use the vector $\mathcal D_K^+$. Write $D(h)$ on these pages for the test $(C_h^+)^2=h$. Let
+\[
+      C=4(1+\max(Q\cup\{1\})),\qquad B_*=K/C .
+\]
+We may discard the event $2^\nu>B_*$ by assigning estimate zero there. Its contribution is $O_m(1/K)$ since $\PP(2^\nu>B_*)\ll_m1/K$ and the conditional mean of $Y$ given $W_2$ is bounded using \eqref{o:moment} and the odd divisor weights. We explain how to detect the event as well.
+
+\lead{Separating the small valuations.} If $4\mid g$ then $\nu\ge2$. Otherwise $Q\ne\varnothing$ since A fails. Choose $q\in Q$. When $\nu=0$, exactly one of $D(1),D(q)$ holds, since the two odd quotients have opposite residues modulo four. When $\nu=1$, neither holds. When $\nu\ge2$, both hold. These tests identify which of the three cases applies.
+
+In the first two cases exactly one of $D(2^\nu),D(2^\nu q)$ holds. It gives the odd part $b$ modulo four and a certificate at two by doubling the successful index. This recovers the odd part modulo eight as on page 17.
+
+\lead{Higher valuations.} For $\nu\ge2$ the first failure of $D(2^a)$ occurs at $a=\nu-1$. Search through $2^a\le B_*$. If no failure occurs or if the resulting $2^\nu$ exceeds $B_*$, discard as described above. Otherwise $D(2^\nu)$ detects $b=1\bmod4$. For this residue use $2^\nu$ as witness at two. For $b=3$ and $Q\ne\varnothing$ use $2^\nu q$ with $q\in Q$. Doubling stays within $K$ by the choice of $C$.
+
+Finally if $b=3$ and $Q$ is empty, failure of B forces $v_2(m)\ge\nu+3$, so the progression already gives the odd part modulo eight.
+\newpage
+\heading{Recovering the odd prime powers}
+Take an odd prime $p$ and an integer $j\ge0$ with $p^j\le B_*$. We construct an integer $h=h(p,j)\le C$ prime to $p$, dividing $W$, such that
+\[
+                       D(hp^j)\quad\Longleftrightarrow\quad p^j\mid W .
+\]
+For $\nu\ge2$ use $h=1$. For $\nu\le1$ put $h=2^\nu$ if $p^j\equiv b\pmod4$. Otherwise multiply $2^\nu$ by a prime in $Q$ distinct from $p$, so the odd part of $hp^j$ is $b\bmod4$.
+
+The sole possible exception to this construction is $\nu\le1$ and $Q=\{p\}$. Since A fails, $u$ has valuation at $p$ strictly below $v_p(m)$. Thus the progression itself fixes $e_p$ and the unit modulo $p$, and no observations there are needed.
+
+This recovers all powers through $B_*$. When $p^{e_p+1}\le B_*$ it also gives a certificate at $p$ by taking $h(p,e_p)p^{e_p}$ and the next multiple by $p$. Indeed the test at the next exponent tells whether the observed valuation is saturated, and the entry at the multiple of the chosen witness gives the required sign. The two tests need not use the same $h$.
+
+\lead{Estimating $Y$.} Combine every product of recovered odd powers with every $2^a$, $0\le a\le\nu$. Keep the negative eligible divisors from all these layers. Use the observed units for all nonzero symbols that are certified or fixed by the progression, including at two. For the other primes use Euler factor one. Convert the recovered units using \eqref{o:unit}, including the factor $\Leg{-1}p$ for the negative sign. A nonzero factor requires the exponent at $p$ in $d$ to equal the known valuation.
+
+All selections can be made using the progression, the available coefficient vector and deterministic rules. The sets of retained divisors and available factors depend only on $\HH$. This allows the same conditional product estimates as in Section 8.
+\newpage
+\heading{Error with neither obstruction}
+For a missing odd prime power $p^j>B_*$, the expected total weight of divisors containing it is $O_m(p^{-3j/2})$ by the argument of \eqref{o:oddmass}, now allowing even divisors too. Thus the mean cost of all missing divisors is $O_m(1/(\sqrt{B_*}\log(2B_*)))$ by \eqref{o:pp} and the uniform conditional mean bound on the products.
+
+For odd $p\nmid W$ the unit is available through $p\le B_*$. The total mean error from the other nondividing primes is therefore
+\[
+                    O_m\big((B_*\log(2B_*))^{-1/2}\big)
+\]
+by \eqref{o:signerror} multiplied by the bounded expected divisor mass. For $p\mid W$ odd, the factor at $d$ matters only when $v_p(d)=e_p=e\ge1$. An unavailable sign then requires $p^{e+1}>B_*$. Telescoping over these factors as on page 31 costs at most a constant times
+\[
+ \sum_p\sum_{e\ge1}p^{-1-3e/2}\one_{\{p^{e+1}>B_*\}}
+                 \ll\frac1{\sqrt{B_*}\log(2B_*)}.
+\]
+This is a sub-sum of the bound on page 31. The dyadic contribution has already been treated on page 37. Since $B_*\asymp_m K$, this proves the faster bound when both A and B fail.
+
+\lead{Where an obstruction can enter.} If A holds, an odd prime can occur to exactly the exponent needed by the negative divisors, yet be invisible at that exponent in the positive ones. If B holds, a lack of small odd primes $3\bmod4$ can hide the last unit bit at two even when the lower dyadic layers reveal many other coefficients.
+
+We next show that each mechanism actually forces a loss of order $(\log K)^{-1/2}$. We must ensure that changes in several terms of $Y$ do not cancel when the hidden unit is changed.
+\newpage
+\heading{A sign that the observed vector misses}
+\lead{Case A.} Here $4\nmid g$, so fix a permitted $\nu\le1$ and odd part modulo eight on an event of positive probability. Let $b$ be this odd part modulo four. If $Q=\{q\}$ use this prime, and if $Q$ is empty choose a fixed prime $q\equiv3\pmod4$ outside $m$. Fix an admissible exponent $e=e_q\ge1$ such that $3^e\equiv-b\pmod4$. This is possible since $e$ can be any sufficiently large integer. The unit at $q$ still has both signs with equal probability.
+
+\lead{Case B.} Fix a permitted $\nu$ as in B, with odd part $3\bmod4$. The lifts $3,7\bmod8$ are equally likely. The unit symbol at two is the hidden sign in this case.
+
+\lead{Common event.} Put $p_*=q$ in A and $p_*=2$ in B. At all other odd primes of $m$ fix compatible finite valuations and unit symbols on positive-probability cells. The product $F$ of the resulting odd prime powers, excluding $q$ in A, is supported on $1\bmod4$ primes. Choose $M$ larger than all these primes and $p_*$. Among the remaining odd primes forbid divisibility of $W$ by every prime through $M$ and every $3\bmod4$ prime through $K$. For $K\ge M$ the resulting event has probability
+\[
+                       \asymp_{u,m,M}(\log K)^{-1/2}
+\]
+by independence and Mertens' theorem in progressions. The two hidden signs are still equally likely.
+
+\lead{Flipping the sign.} In A negate the unit at $q$. In B interchange the two lifts by adding $4$ to the odd part at two when it is $3\bmod8$ and subtracting $4$ when it is $7\bmod8$. These maps preserve the conditional measure and all valuations and eligibility tests. They leave $\mathcal D_K^+$ unchanged. Indeed in A a symbol at $q$ can change only after removing $q^e$. For a positive eligible divisor the dyadic exponent must be $\nu$, but then the odd divisor part has residue $3^e=-b\bmod4$ and fails eligibility. In B no positive eligible divisor through $K$ removes $2^\nu$. All lower eligible layers have factor one at two.
+\newpage
+\heading{Preventing cancellation at the hidden sign}
+Put $D=2^\nu q^e$ in A and $D=2^\nu$ in B. All divisors $d=Dj$, $j\mid F$, are negative eligible. These are precisely the negative eligible divisors supported on the fixed primes whose factors at $p_*$ can change. In B the layers below $\nu$ have zero symbol at two, and in A exponent $e$ at $q$ is necessary.
+
+Compare the means of $Y$ in the two sign cells. For $d=Dj$ the local Euler factor at $p_*$ changes by a fixed nonzero difference times $\Leg j{p_*}$. The other fixed local factors form a positive rational number $R_j$. The mean of the product over the remaining primes is common to all these $j$, and is at least one. Indeed, given their valuations, at each of those primes the mean factor is one or $(1-p^{-2})^{-1}$, independent of the twist by $j$. Uniform second moments justify passing to the infinite product.
+
+Consequently the absolute difference due to these finitely many divisors is bounded below by a fixed positive multiplier times
+\[
+                   \left|\sum_{j\mid F}
+                              \frac{R_j}{\sqrt j}\Leg j{p_*}\right|.
+\]
+This is nonzero. In each squarefree class of $j$ all signs are identical, since $p_*\nmid F$. Each group therefore gives a nonzero rational multiple of the corresponding squarefree radical. These radicals are linearly independent over $\mathbb Q$.
+
+For completeness, adjoin the square roots of the distinct primes in $F$ successively. At each step the field so far has the products of the roots as a basis, with independent sign changes. If a square root of the next prime were present, each sign change would send it to itself or its negative. Such a simultaneous eigenvector is a rational multiple of just one basis element, since the basis characters are distinct. Squaring contradicts unique prime factorization. The next quadratic extension therefore doubles the degree and preserves the induction, starting from $\mathbb Q$. This proves the independence used above.
+\newpage
+\heading{The lower bound and examples}
+Any other varying term uses a divisor involving at least one additional prime larger than $M$. The conditional expected mass of such terms in each sign cell is at most a constant times
+\[
+                  \prod_{p>M}(1-p^{-3/2})^{-1}-1=o_{M\to\infty}(1).
+\]
+Here the fixed primes contribute only a constant independent of $M,K$. The other valuations are either forced absent or retain their original distribution. Conditional on valuations, the remaining unit averages give uniformly bounded expected products as on page 41. Thus the estimate averages over the valuations and holds uniformly for $K\ge M$.
+
+Choose $M$ large enough to retain a fixed positive difference between the two conditional means of $Y$. Under the measure-preserving flip the observed vector is unchanged. Pair a point from the first sign cell with its image in the second. The triangle inequality applied to the paired errors gives a conditional mean absolute loss at least half the difference of the cell means. Multiplication by the event probability on page 40 proves the claimed slower lower bound. This completes Theorem 9. \hfill$\square$
+
+\lead{Examples.} At an even order under \eqref{o:prec}, use \emph{slow} for $(\log K)^{-1/2}$ and \emph{fast} for $(K\log K)^{-1/2}$. All odd orders have the fast rate in this table.
+\[
+ \begin{array}{c|c|l}
+       u\bmod m & \text{Even rate} & \text{Deciding fact}\\ \hline
+       \rule{0pt}{16pt}0\bmod1&\text{slow}&\text{A with no forced odd prime}\\
+       0\bmod3&\text{slow}&\text{A with variable valuation at three}\\
+       3\bmod9&\text{fast}&\text{the unit at three is fixed modulo three}\\
+       0\bmod21&\text{fast}&\text{two forced primes, three and seven}\\
+       4\bmod16&\text{fast}&\text{odd part one modulo four}\\
+       12\bmod16&\text{slow}&\text{B with both lifts possible}\\
+       12\bmod32&\text{fast}&\text{odd part fixed modulo eight}
+ \end{array}
+\]
+The last two rows have the same valuation at two and the same odd part modulo four. One additional bit in the progression changes the optimal rate.
+\newpage
+\pdfbookmark[1]{11. Exact finite checks}{obs.43}
+\heading{11. Exact finite checks}
+\lead{Coefficients and interval arithmetic.} The program \texttt{check\_observations.py} compares \eqref{o:gcd} with all terms of the divisor expansion for $1\le N\le40$, $1\le j\le45$ and both signs. Of the $3{,}600$ coefficients, $1{,}793$ are nonzero. The code represents a nonzero coefficient by its sign and its integer square.
+
+For $K=30$ it encloses a noisy measurement by rational dyadic intervals, including a tail bound after index 60. It recovers all 30 coefficients for $r=300$ on $N=1,\ldots,6$ and for $r=301$ on $N=3,4,6$. The even observations identify the six integers and give 18 local certificates at $2,3,5$. These examples use a noise radius within the bound of Lemma 8.
+
+\lead{Progressions.} The program \texttt{check\_progressions.py} verifies the seven examples on page 42 and tests the recovery procedure on pages 37--38 with $K=512$ for $N\le720$ and progression moduli $m\le64$. Its decoder uses only the given residue, the modulus and the positive vector. Direct access to $N$ is reserved for constructing the data and checking the results.
+\[
+ \begin{array}{lr}
+       \text{Check}&\text{Count}\\ \hline
+       \rule{0pt}{15pt}\text{Retained instances with neither A nor B}&2042\\
+       \text{Discards at the dyadic cutoff}&47\\
+       \text{Odd prime power comparisons}&21{,}313\\
+       \text{Unit sign comparisons}&19{,}956
+ \end{array}
+\]
+In the opposite direction it constructs 13 pairs of integers by the Chinese remainder theorem. The two positive coefficient vectors agree through index 384, yet a prescribed negative coefficient has opposite signs. The constructions exhibit the two hidden signs used in the lower bound.
+
+These finite tests concern the information visible in the coefficient vector. They do not assert that two different moduli have equal exact real observations at finite order.
+\newpage
+\pdfbookmark[1]{References and scope}{obs.44}
+\heading{References and scope}
+{\small
+\begin{enumerate}[label={[\arabic*]},leftmargin=2.5em,itemsep=9pt]
+\item \emph{Joint limits under square dilations}, companion manuscript \texttt{Rays.pdf}, MathDB 370789. We use the scalar ray of Theorem 1, the complete floor-sum reduction on pages 4--6 and the random-modulus argument on pages 31--37.
+\item \source{https://github.com/osvo/math-solutions/tree/86fd0394a869532f52566ac1a6504a9b2eea1cb8/mathdb/370786}{\emph{Extremes and smooth laws for quadratic Bernoulli sums}}, MathDB 370786, manuscript \texttt{Moments.pdf}. See Theorem 1 for the finite Bernoulli evaluation and pages 8--12 for the higher-order model and frequency separation.
+\item Sil, \source{https://math.stackexchange.com/a/5141323}{answer to Math Stack Exchange question 4654032} (2026), with accompanying \source{https://github.com/TheSil/mse_4654032/tree/53060445304b883229d9d3bf3dd05d8b14dfd972}{Lean development}. The quantity $H$ in [1] counts twice the weight in the original \texttt{classSum}.
+\item Hugh L. Montgomery and Robert C. Vaughan, \emph{Multiplicative Number Theory I. Classical Theory}, Cambridge University Press (2007), \source{https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/15.0_pp_358_396_Primes_in_arithmetic_progressions_II.pdf}{Corollary 11.19}. We need the prime number theorem only in fixed progressions in this note.
+\item Kenneth S. Williams, \source{https://people.math.carleton.ca/~williams/papers/pdf/057.pdf}{\emph{Mertens' theorem for arithmetic progressions}}, Journal of Number Theory \textbf{6} (1974), 353--359.
+\end{enumerate}
+}
+
+\lead{Checking the two predictors.} The script \texttt{check\_prediction.py} takes the coefficients of one sign as its only input to the prediction step. Five even-order examples test 13 local certificates and the reconstruction of coefficients for odd orders. For $K=1000$, $N=347$, just the prime $3$ is missing through $H$, despite $3\nmid N$. In six odd-order layers the code recovers 108 divisors, including 35 with odd part above the layer cutoff $B$. It verifies $10{,}457$ local signs and the resulting rational products.
+
+\lead{Meaning of recovery.} The higher observations are normalized Bernoulli sums at a common modulus. The prediction results use the limiting random integer in a specified progression and mean absolute loss with bounded measurement error. The constants for a fixed progression need not be uniform in its modulus. The exact information and the error bound are separate assumptions.
+
+The complete-residue identity has a formal verification in [3], and [1] verifies its use for the centered floor sum. The joint density, reconstruction and risk estimates here are written proofs.
+\end{document}

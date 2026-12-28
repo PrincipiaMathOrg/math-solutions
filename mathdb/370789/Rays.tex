@@ -1,0 +1,1507 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=26mm,headheight=15pt,headsep=9mm,footskip=13mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=0.95]{sourcesanspro}
+\usepackage{microtype,enumitem,booktabs,fancyhdr,xcolor}
+\definecolor{navy}{HTML}{142E49}
+\definecolor{teal}{HTML}{006B68}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\small\color{teal}\project}
+\fancyhead[R]{\sffamily\small\color{navy}Research note\enspace / \enspace December 2026}
+\fancyfoot[L]{\sffamily\small\color{navy}\shortname}
+\fancyfoot[R]{\sffamily\bfseries\small\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlist{leftmargin=*,itemsep=4pt,topsep=3pt,parsep=0pt}
+\newcommand{\heading}[1]{\par\addvspace{8pt}{\color{navy}\sffamily\bfseries\Large #1\par}\nopagebreak}
+\newcommand{\topline}[1]{{\color{navy}\sffamily\bfseries\fontsize{23}{25}\selectfont #1\par}\vspace{3pt}}
+\newcommand{\lead}[1]{\textcolor{teal}{\sffamily\bfseries #1}\enspace}
+\newcommand{\source}[2]{\href{#1}{#2}}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\fr}[1]{\{#1\}}
+\newcommand{\cl}[1]{\lceil #1\rceil}
+\newcommand{\ds}{\displaystyle}
+\allowdisplaybreaks[1]
+\raggedbottom
+\usepackage{tikz}
+\newcommand{\project}{CLASS NUMBERS\enspace / \enspace MATHDB 370789}
+\newcommand{\shortname}{Joint limits under square dilations}
+\hypersetup{pdftitle={Joint limits under square dilations},pdfsubject={Quadratic floor sums, singular distributions and Gaussian fluctuations}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\sq}{\operatorname{sq}}
+\newcommand{\sfk}{\operatorname{sf}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\cone}{\operatorname{cone}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\ZZZ}{\mathbf Z}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Ltwo}{L^2}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Leg}[2]{\left(\frac{#1}{#2}\right)}
+\newcommand{\Lean}[1]{\texttt{\small #1}}
+\newcommand{\HH}{\mathcal H}
+\linespread{1.24}
+\setlength{\parskip}{7pt plus 1pt minus 1pt}
+\begin{document}
+\pdfbookmark[1]{Joint limits under square dilations}{ray.1}
+\topline{Joint limits under square dilations}
+Let $H(n)$ be the sum of the weighted class numbers of the imaginary quadratic orders whose absolute discriminants divide $n$. Put $Z(n)=\pi H(n)/\sqrt n$. What can happen to several values $Z(A_iq^2)$ when the same integer $q$ multiplies all the square roots?
+
+For odd $q$ put $x=Z(q^2)$ and $y=Z(4q^2)-\pi/4$. The finite limit points as $q\to\infty$ fill exactly the region $y\ge x\ge0$. The limiting probability measure for uniformly sampled odd integers is atomless, yet gives full mass to a set of Hausdorff dimension zero inside this region.
+
+\begin{center}
+\begin{tikzpicture}[x=3.01cm,y=.825cm,font=\sffamily\small]
+\fill[teal!7] (0,0)--(4,4)--(4,8)--(0,8)--cycle;
+\foreach \n in {0,1,2,3,4}{
+ \draw[navy!16] (\n,0)--(\n,8);
+ \node[navy,below] at (\n,-.04){$\n$};}
+\foreach \n in {0,2,4,6,8}{
+ \draw[navy!16] (0,\n)--(4,\n);
+ \node[navy,left] at (-.01,\n){$\n$};}
+\draw[teal,line width=1pt] (0,0)--(4,4);
+\node[teal,anchor=west] at (.15,7.27){$y\ge x$};
+\node[navy,anchor=west] at (3,1.15){$y<x$};
+\node[navy,anchor=south] at (0,8.08){$y$};
+\node[navy,right] at (4,0){$x$};
+\foreach \xx/\yy in {
+0.00000/0.00000,0.34907/1.22173,0.00000/0.62832,0.44880/0.67320,0.46542/1.62897,
+0.28560/0.71400,0.00000/0.24166,0.90757/2.54818,0.00000/0.36960,0.16535/0.41337,
+1.09706/2.64293,0.40977/0.47807,0.00000/0.75398,0.50421/1.76472,0.00000/0.32499,
+0.30403/0.35470,0.69813/2.34826,0.80784/1.84008,0.00000/0.08491,0.67128/1.94671,
+0.00000/0.30650,0.07306/0.18265,1.21009/3.18813,0.33421/0.36763,0.51291/0.76937,
+0.51333/1.91986,0.00000/0.17783,0.51408/1.68504,0.62464/2.02091,0.15974/0.34611,
+0.00000/0.15450,1.31315/3.29950,0.00000/1.25664,0.04689/0.11722,0.78919/1.98816,
+0.30973/0.33186,0.00000/0.08607,1.01927/2.81347,0.81600/1.75440,0.19883/0.21872,
+0.51713/1.80997,0.11355/0.24603,0.00000/1.29360,0.58980/1.81153,0.00000/0.21179,
+0.58689/1.12200,0.85577/1.88045,0.42990/1.37238,0.00000/0.06478,0.83564/2.89302,
+0.00000/0.21773,0.15250/0.16775,2.25397/4.86698,0.08808/0.19084,0.00000/0.08647,
+0.57549/1.58966,0.00000/0.11121,0.62832/1.37957,0.89504/2.51506,0.76560/1.35960,
+0.31156/0.77891,0.41718/1.66445,0.00000/0.77911,0.12368/0.13605,0.47083/1.67227,
+0.11991/0.25181,0.66139/1.20467,1.31094/3.40145,0.00000/0.09173,0.06780/0.14691,
+0.69813/1.73048,0.54923/1.26323,0.00000/1.03998,1.20392/2.84596,0.00000/0.14759,
+0.14564/0.15604,0.68444/2.43662,0.38510/1.18570,0.00000/0.06003,0.55982/1.62349,
+0.97565/1.44396,0.01927/0.04818,1.73898/4.44900,0.20693/0.21634,0.00000/0.26025,
+0.77774/2.55675,0.00000/0.12712,0.87965/2.07345,0.52064/1.64475,0.08775/0.18428,
+0.00000/0.08678,0.48640/1.61658,0.00000/0.91701,0.35280/1.21800,1.38518/3.51836,
+0.21383/0.22205,0.00000/0.03256,1.35867/3.91759,0.00000/0.07974,0.14208/0.14998,
+0.42721/1.51088,0.51070/1.21485,0.00000/0.99611,0.91567/2.49152,0.48101/1.35284,
+0.04467/0.09678,0.66863/1.64700,0.30685/1.07399,0.78178/1.12924,0.40645/1.47994,
+0.00000/0.72498,0.09862/0.10566,1.35903/3.49997,0.06920/0.14532,0.00000/0.06859,
+1.69093/4.32706,0.00000/0.08090,0.49463/1.18311,0.68046/1.66580,0.19717/0.20374,
+0.00000/0.07821,0.52144/1.82505,0.92324/2.01318,0.26710/0.78222,0.47103/1.57290,
+0.08761/0.18149,0.76988/1.30382,1.23610/3.77196,0.00000/0.09779,0.49732/0.87940,
+0.78640/2.30704,0.15529/0.16126,0.00000/0.94841,0.38044/1.49628,0.00000/0.12847,
+0.12752/0.13331,1.74149/3.89726,0.55977/1.87924,0.00000/0.03402,1.03969/2.38904,
+0.00000/0.11180,0.03330/0.07216,1.44770/3.81033,0.62394/1.15484,0.00000/0.39134,
+0.39225/1.41606,0.00000/0.09650,0.24494/1.08092,0.88148/3.07460,0.49383/0.90886,
+0.54273/0.94978,0.45966/1.55697,0.00000/0.86523,0.03070/0.06652,0.60324/1.56232,
+0.19193/0.19698,0.00000/0.04015,2.73601/5.87594,0.00000/0.04955,0.40378/1.17687,
+0.44367/1.53328,0.20425/0.89968,0.00000/1.45963,0.46435/1.48113,0.80211/1.18407,
+0.02847/0.06169,0.76732/2.09125,0.23445/0.95186,0.00000/0.03729,0.41085/1.45650,
+0.64490/1.26216,0.52207/0.78311,1.61481/3.72135,0.04527/0.09506,0.00000/0.06301,
+0.96963/2.70451,0.00000/0.07120,0.34513/1.04867,1.64853/3.79866,0.16627/0.17064,
+0.17405/0.43512,0.72986/2.45067,0.00000/0.85210,0.07704/0.08132,0.55624/2.11710,
+0.51654/1.03732,0.00000/0.04211,1.04161/2.86653,0.00000/0.63332,0.02487/0.05388,
+0.55521/1.53094,0.13944/0.14355,1.40352/3.36191,0.60342/2.16881,0.00000/0.08884,
+0.57047/1.00836,0.47430/1.54015,0.26246/0.99020,0.00000/0.02374,1.57736/3.79642,
+0.00000/0.07834,0.36639/0.67431,1.34455/3.47256,0.40910/0.93785,0.00000/0.06145,
+0.40002/1.41537,0.62375/1.11819,0.23467/1.04089,0.46207/1.51178,0.06748/0.13871,
+0.00000/0.03731,0.81944/2.18476,0.00000/1.47840,0.47823/0.87185,1.28398/3.46869,
+0.15307/0.15672,0.00000/0.04353,1.30238/3.47501,0.61825/1.01365,0.10734/0.11092,
+1.43426/3.53815,0.03546/0.07446,0.00000/0.86835,0.45215/1.47709,0.00000/0.06997,
+0.34133/1.13195,0.59179/1.52341,1.11164/2.89648,0.00000/0.02750,0.74148/2.60887,
+0.00000/0.10222,0.04750/0.05089,1.49535/3.49066,0.04709/0.09754,0.50909/0.87750,
+0.45579/1.42850,0.37194/0.96971,0.48281/1.56418,0.74643/2.10537,0.16397/0.16725,
+0.00000/0.40495,1.68029/3.76709,0.00000/0.79673,0.04516/0.04838,0.38119/1.36628,
+0.05759/0.11837,0.00000/0.79655,2.14728/5.37033,0.84703/1.17573,0.01889/0.04092,
+0.56018/1.50286,0.13116/0.13428,0.00000/0.87094,0.69607/2.00248,0.00000/0.09258,
+0.54717/0.85764,0.82878/2.73537,0.25011/0.93028,0.68058/1.18493,0.46206/1.46587,
+0.00000/0.09648,0.03003/0.06307,2.48535/5.31178,0.44710/0.86737,0.42759/0.49885,
+0.64094/2.07763,0.00000/0.64246,0.20552/0.97184,0.44072/1.45477,0.89177/1.90302,
+0.00000/0.02904,0.41849/1.43580,0.00000/0.80701,0.01723/0.03733,0.64854/2.10393,
+0.32499/0.90941,0.70444/0.97713,1.17928/3.21046,0.00000/0.05076,0.16298/0.52547,
+0.95946/3.28533,0.05022/0.10323,0.00000/0.82849,1.40919/3.59132,0.00000/0.08834,
+0.02751/0.05777,0.56655/1.50043,0.67203/1.55987,0.00000/0.02178,0.39247/1.36280,
+0.57316/1.01115,0.32871/0.96727,1.81156/4.80458,0.03746/0.07760,0.48004/0.83740,
+0.46956/1.42550,0.00000/0.06357,1.16688/2.90663,0.58587/1.50326,0.13112/0.13374,
+0.00000/0.05227,0.55399/1.97543,0.56081/1.78110,0.06728/0.06987,1.39970/3.51129,
+0.43705/0.76355,0.00000/0.02562,1.12552/3.27015,0.00000/0.03055,0.02538/0.05329,
+0.95782/2.65931,0.56982/1.00602,0.00000/0.78414,1.02382/3.42302,0.00000/0.57438,
+0.06472/0.06721,0.42351/1.43266,0.22263/0.91279,0.67073/1.24776,0.78827/2.08538,
+0.00000/0.06862,0.01466/0.03176,1.30210/3.35915,0.11168/0.11411,0.47439/1.17144,
+1.69064/3.56707,0.00000/0.03368,0.17746/0.94727,0.54193/1.94457,0.05244/0.10726,
+0.00000/0.04278,0.94927/2.87229,1.39836/2.91011,0.42861/0.86900,0.51342/1.42600,
+0.43542/1.02769,0.00000/0.02801,1.47228/3.72880,0.00000/0.06961,0.54133/0.83051,
+0.42134/1.42394,0.02300/0.04830,0.00000/0.79342,0.40394/1.39093,0.00000/0.51068,
+0.02273/0.04774,1.98257/5.18461,0.17629/0.89275,0.00000/0.74821,0.39701/1.39851,
+0.00000/0.07619,0.23685/0.57871,1.44082/3.34509,0.48435/0.95314,0.00000/0.02216,
+0.84100/2.14815,0.74024/0.91648,0.88316/2.76153,0.54916/1.47075,0.13545/0.13764,
+0.61002/0.88888,0.36645/1.38685,0.00000/1.18297,0.05618/0.05834,0.52288/1.83008,
+0.12463/0.67258,0.00000/0.03000,2.44631/5.19823,0.34101/0.89516,0.02126/0.04464,
+1.15036/3.05963,0.08879/0.09091,0.00000/0.80965,0.59019/2.01519,0.56205/0.98568,
+0.06275/0.06484,0.43946/1.43798,0.19557/0.89255,0.00000/0.02075,1.31762/3.39477,
+0.00000/0.08256,0.46527/0.81731,1.64814/4.59809,0.27443/0.72703,0.00000/0.04085,
+0.37623/1.37385,0.00000/0.05283,0.40131/1.35190,1.40435/3.24537,0.21374/0.81665,
+0.65165/1.14642,0.85193/2.47222,0.00000/0.75238,0.01996/0.04191,0.50701/1.45599,
+0.57589/0.94327,0.00000/0.41201,1.13940/3.16596,0.00000/0.05913,0.39712/0.81587,
+0.50726/1.92444,0.33255/0.89397,1.61568/2.99329,0.40616/1.40989,0.00000/0.06213,
+0.02712/0.05617,0.56160/1.46711,0.14262/0.80756,0.24610/0.63832,2.12636/4.82235,
+0.00000/0.05740,0.03436/0.03626,1.94715/4.86915,0.02659/0.05508,0.00000/0.04169,
+0.45492/1.38429,0.87497/1.50103,0.31228/0.97258,1.10100/2.55857,0.12357/0.12544,
+0.00000/0.33620,0.37391/1.38322,0.00000/1.30497,0.84938/1.85269,0.40457/1.39380,
+0.46884/0.65896,0.00000/0.01841,1.78697/4.62298,0.00000/0.05865,0.02560/0.05303,
+1.36951/3.34836,0.07645/0.07827,0.00000/0.84260,0.52299/1.96093,0.49166/1.00864,
+0.13345/0.45266,0.52300/1.86648,0.89401/2.12013,0.00000/0.01791,0.43008/1.40162,
+0.00000/0.07132,0.01067/0.02313,1.24007/3.21496,0.10271/0.10448,0.60782/0.87639,
+0.89676/3.13513,0.53474/0.86895,0.14392/0.87578,1.22348/2.97231,0.37392/0.79850,
+0.00000/0.58927,1.30929/3.31960,0.00000/0.75676,0.01039/0.02251,0.61288/2.00338,
+0.10690/0.10863,0.40603/0.99788,1.12731/3.13530,0.57556/0.96954,0.06495/0.06666,
+0.40023/1.36670,0.39142/0.68924,0.00000/1.08342,0.75349/2.02718,0.00000/0.06087,
+0.73225/1.31771,0.54324/1.45351,0.68880/2.61911,0.00000/0.03353,0.37583/1.34217,
+0.00000/0.07679,0.46308/0.86452,2.89669/6.21226,0.01659/0.03483,0.00000/0.36746,
+0.43716/1.36158,0.00000/0.05274,0.22698/0.88326,1.12708/3.17661,0.56673/0.90906,
+0.31383/0.36614,0.56220/1.98076,0.00000/0.75203,0.03574/0.03736,0.82782/2.88763,
+0.04853/0.09868,0.52306/0.84917,1.49615/4.31177,0.00000/0.03216,0.31127/1.01564,
+0.61914/1.94602,0.08629/0.08789,0.00000/0.78460,1.50342/3.40313,0.50189/0.74013,
+0.05389/0.05548,0.39652/1.34353,0.16734/0.83513,0.00000/0.02206,0.83126/2.25845,
+1.24283/2.62375,0.17227/0.75329,1.19829/3.10617,0.26518/0.69727,0.00000/0.03114,
+0.38635/1.35846,0.00000/0.04032,0.94403/2.56744,0.54780/1.90493,0.04008/0.08170,
+0.00000/0.03385,1.34610/3.31715,0.00000/1.13404,0.21107/0.49097,1.21919/2.87496,
+0.10665/0.10817,0.00000/0.01825,1.94364/4.50194,0.00000/0.58469,0.06954/0.07106,
+0.39635/1.37816,0.47290/0.91115,0.99809/2.71470,0.39707/1.37476,0.00000/0.06589,
+0.01495/0.03139,0.99449/2.76766,0.15187/0.83825,0.63605/0.89760,0.36884/1.33248,
+0.00000/0.03849,0.05615/0.05763,1.30187/3.17601,0.32093/0.86121,0.00000/0.04408,
+1.94284/4.61168,0.00000/0.46846,0.35361/1.25225,0.51728/1.43418,0.23001/0.62162,
+0.77305/0.90092,0.63915/2.06297,1.26822/2.64936,0.02601/0.02746,0.86930/3.00793,
+0.04895/0.09934,0.00000/0.01437,1.05676/3.05887,0.00000/0.05155,0.47167/0.77325,
+0.47747/1.39721,0.06551/0.06693,0.00000/2.10387,0.60259/2.26798,0.00000/0.07082,
+0.35346/1.00525,1.37556/3.26485,0.16624/0.82977,0.00000/0.01969,0.43891/1.38176,
+0.33069/0.83514,0.01399/0.02937,1.38882/3.56233,1.05649/1.58195,0.00000/0.02226,
+0.95646/2.66984,0.46583/0.95107,0.14670/0.87882,0.39051/1.33916,0.09102/0.58612,
+0.47358/0.76819,0.69905/1.99591,0.00000/0.72984,0.33689/0.48891,0.49033/1.39353,
+0.11191/0.11327,0.00000/0.02180,3.37370/7.53212,0.00000/0.52948,0.20872/0.62751,
+0.64762/2.33432,0.01891/0.03917,0.00000/0.77394,0.41009/1.37338,0.66111/0.96210,
+0.01878/0.03890,1.19272/2.96126,0.52672/1.34621,0.37902/0.93420,0.59243/1.96960,
+0.00000/0.06118,0.59751/1.15652,1.30259/3.18843,0.02382/0.04896,0.00000/0.69490,
+0.41237/1.32460,0.00000/0.04740,0.21820/0.87938,1.88268/4.66034,0.39041/0.91051,
+0.00000/0.02093,0.36648/1.33489,0.00000/0.75868,0.39302/0.78475,1.30272/2.81851,
+0.49031/0.87814,0.00000/0.01295,1.35575/3.49626,0.00000/0.04130,0.44070/0.70228,
+1.08922/2.94776,0.08991/0.09119,1.00531/2.26195,0.35931/1.34463,0.00000/0.04857,
+0.06891/0.07018,0.53337/1.85659,0.59271/2.22964,0.00000/0.01778,1.37513/3.28147,
+0.00000/0.51643,0.29571/0.86564,1.20449/3.16346,0.14360/0.58322,0.00000/0.04024,
+0.59350/1.96674,0.56163/0.95025,0.11765/0.84485,0.41821/1.39126,0.03743/0.07611,
+0.00000/0.34630,0.39881/1.33366,1.27650/2.67718,0.46864/0.79470,0.85987/2.33618,
+0.40290/0.77984,0.21717/0.56761,1.38066/4.14238,0.00000/0.04182,0.05649/0.05772,
+1.32269/3.18982,0.02693/0.05509,0.00000/0.78479,1.52889/4.20384,0.00000/0.04387,
+0.02190/0.04502,0.50376/1.41327,0.95339/2.36650,0.00000/0.01453,0.36841/1.33298,
+0.00000/0.06037,0.02652/0.02773,1.73650/4.28669,0.02644/0.05408,1.25760/2.67119,
+1.17500/2.98144,0.00000/0.48811,0.23174/0.88036,0.52797/1.43045,0.10718/0.10837,
+0.00000/0.02854,1.51104/3.76888,0.00000/1.10252,0.03551/0.03670,0.38610/1.34426,
+0.31392/0.78481,0.39123/0.57741,1.02680/2.97020,0.72372/0.98689,0.17127/0.45165,
+0.60286/1.92025,0.30176/0.69124,0.00000/0.77547,0.36461/1.32280,0.47974/0.82208,
+0.50461/0.77086,0.85293/2.98293,0.15534/0.82191,0.58341/0.87279,0.74051/1.97920,
+0.00000/0.06925,0.37109/0.74333,3.22982/7.06034,0.05745/0.05860,0.00000/0.08720,
+0.37656/1.32255,0.00000/0.02059,0.56891/1.91809,0.76049/2.66629,0.48525/0.84862,
+0.00000/0.02957,0.39147/1.36787,0.00000/0.73493,0.17441/0.52662,0.42823/1.33821,
+0.18746/0.53640,0.59539/0.84798,1.86544/4.25898,0.41378/0.88828,0.06063/0.06175,
+0.39765/1.35590,0.45456/0.70871,0.00000/0.76695,1.25113/3.13973,0.00000/0.04013,
+0.12246/0.64235,0.60772/1.88466,0.12211/0.80260,0.00000/0.36360,0.85975/2.92942,
+0.58366/1.34198,0.01987/0.02097,1.61232/4.16821,0.03302/0.06715,0.00000/0.02418,
+0.80863/2.26600,0.00000/0.03946,1.07055/2.50561,0.51449/1.42031,0.08514/0.08624,
+0.40987/1.00723,0.96737/2.53236,0.00000/1.33273,0.04994/0.05102,1.91516/4.54147,
+0.02815/0.05738,0.00000/0.01513,1.01985/2.93251,0.65980/0.77192,0.02369/0.04845,
+0.42433/1.33247,1.13596/2.62730,0.00000/0.78486,0.50183/1.80565,0.00000/0.41275,
+0.04912/0.05019,0.40807/1.37494,0.26198/1.22788,0.50623/0.81464,0.81638/2.70225,
+0.00000/0.05515,0.01483/0.03072,2.28338/5.67743,0.07817/0.07923,0.00000/0.02110,
+1.53041/3.29365,0.00000/0.02315,0.76281/2.26426,0.38054/1.31092,0.02725/0.05554,
+0.36837/0.66767,0.67793/1.93171,1.15227/2.45483,0.29394/0.83908,0.48161/1.40251,
+0.10188/0.10292,0.00000/0.59800,1.09558/3.02996,0.00000/0.44111,0.85003/1.23988,
+0.92809/2.58322,0.01444/0.02991,0.00000/1.00737,0.37924/1.34586,0.35751/0.92460,
+0.02257/0.04617,1.33478/3.13066,0.12075/0.79717,0.00000/0.51917,0.84579/2.79491,
+0.46889/0.64626,0.03868/0.03970,1.30815/3.09618,0.98492/2.06833,0.00000/0.01825,
+1.17548/3.07509,0.00000/0.04046,0.20001/0.84550,0.61608/1.91213,0.10277/0.10378,
+0.55144/0.81710,0.36247/1.34501,0.00000/0.71664,0.03007/0.03108,0.39912/1.35488,
+0.03400/0.06899,0.59916/1.35610,3.02058/6.39123,0.29085/0.71318,0.01791/0.03681,
+1.19490/2.80114,0.06549/0.06648,0.00000/0.72544,0.80833/2.02148,0.52195/0.87585,
+0.12045/0.31890,0.68104/2.22193,0.67953/2.31335,0.00000/0.01377,0.81798/2.57804,
+0.00000/0.05494,0.46448/0.76923,1.17704/3.08809,0.05278/0.05376,0.00000/0.02734,
+0.55838/1.87826,0.00000/0.04090,0.56218/2.29443,1.83276/4.60974,0.02911/0.05918,
+0.00000/0.01744,0.40326/1.32432,0.00000/1.50023,0.01352/0.02800,0.55799/1.88547,
+0.53355/0.86196,0.74644/0.85417,1.08435/2.97667,0.00000/0.03646,0.33160/0.91143,
+0.37778/1.32607,0.33462/0.58224,1.33685/2.57630,0.70258/2.26638,0.00000/0.49534,
+0.13891/0.41197,1.05543/2.83497,0.11200/0.77733,0.00000/0.01517,1.53829/3.26689,
+0.43502/0.92489,0.03211/0.03306,1.57237/3.97495,0.02450/0.04994,0.00000/0.02447,
+0.42176/1.34644,0.70230/0.96520,0.27196/1.11878,0.94291/2.58084,0.50707/0.66892,
+0.00000/0.31397,1.16169/3.97444,0.00000/0.73273,0.48604/0.78866,0.40053/1.36278,
+0.20250/0.69947,0.00000/0.02041,1.00889/2.93617,0.00000/0.02592,0.02034/0.04160,
+1.41720/3.61563,0.17156/0.54881,0.96920/2.48748,0.36870/1.34933,0.00000/0.03860,
+0.21115/0.73353,0.39492/1.35103,0.93973/2.03791,0.00000/0.60197,0.68412/1.92656,
+0.00000/0.04746,0.00912/0.01914,1.77993/4.06798,0.35109/0.85043,0.93030/1.83154,
+0.36359/1.28707,0.00000/0.03082,0.11045/0.80667,0.52330/1.80622,0.37034/0.52842,
+0.00000/0.02346,1.28031/3.16893,0.00000/0.72734,0.00899/0.01888,1.01906/2.93802,
+0.23862/0.63065,0.00000/0.01792,1.96253/5.10024,0.53999/0.88508,0.04822/0.04912,
+0.38772/1.32134,0.09444/0.54617,0.00000/0.74935,1.20603/2.85920,0.00000/0.55764,
+1.45283/2.71142,0.62607/1.87409,0.35221/1.19204,0.00000/0.02122,0.36790/1.32298,
+0.00000/0.41100,0.02995/0.03083,3.04010/6.74548,0.01231/0.02549,0.00000/0.02283,
+0.73380/1.95436,0.30838/0.80248,0.18027/0.83047,0.48135/1.38053,0.53961/0.86180,
+0.00000/0.02442,0.36301/1.33673,0.45253/1.41154,0.08867/0.41291,0.59625/2.13029,
+0.03990/0.08066,0.56836/0.99290,1.81457/4.62180,0.61898/0.74347,0.11572/0.61571,
+0.46120/1.36924,0.07755/0.07841,0.00000/1.00531,1.69604/4.27677,0.47407/0.75749,
+0.03260/0.03346,1.12318/2.64399,0.12498/0.77470,0.49595/0.95941,0.41740/1.33277,
+0.64845/0.91466,0.17898/0.50542,1.50070/4.02816,0.07314/0.07399,0.07476/0.18690,
+0.37396/1.30207,0.00000/0.50354,0.92978/2.42775,0.39136/1.32747,0.56951/1.30548,
+0.00000/0.03207,0.97188/2.71524,0.00000/0.73107,0.00841/0.01767,1.26291/3.09229,
+0.07556/0.07640,0.00000/0.01006,1.04608/2.87714,0.00000/0.02845,0.04514/0.04598,
+1.20475/4.11308,0.47549/0.85172,0.00000/1.78829,0.77971/2.46094,0.00000/0.05987,
+0.33061/0.55240,0.45694/1.35035,0.10444/0.76509,0.57963/0.82473,0.54979/1.87795,
+0.00000/0.03470,0.32522/0.88404,1.25224/3.06518,0.02142/0.04366,0.53320/0.75866,
+1.89438/4.17591,0.00000/0.02956,0.20506/0.84733,0.82814/2.23151,0.23738/0.72605,
+0.00000/0.53314,0.36649/1.32520,1.52102/3.68342,0.37986/0.71978,0.37350/1.29746,
+0.03417/0.06914,0.00000/0.01463,1.63384/4.12087,0.00000/0.45413,0.46176/0.74287,
+0.46182/1.35904,0.09863/0.50366,0.00000/0.73008,0.91381/2.95469,0.00000/0.05642,
+0.05314/0.05394,1.99359/4.37968,0.82758/2.26982,0.32106/0.60199,0.41749/1.32490,
+0.00000/0.28837,0.17764/0.43931,1.13726/3.03394,0.50630/0.87444,0.38931/0.94774,
+0.58709/2.09944,0.00000/0.03344,0.27519/1.14449,0.40256/1.36130,0.03651/0.07382,
+0.48527/0.76597,0.37441/1.31837,0.00000/0.69637,0.01107/0.02293,1.26569/3.58806,
+0.37396/0.90492,0.00000/0.01892,3.13739/6.75429,0.00000/0.03304,0.04243/0.04322,
+1.08226/2.74229
+}{\fill[navy,opacity=.62] (\xx,\yy) circle (1.05pt);}
+\end{tikzpicture}
+\end{center}
+{\small\color{navy}Each point comes from one of the 1,001 odd integers $1\le q\le2001$. Some coincide. The shaded part of the plot shows the support within this rectangle.}
+
+\lead{Three laws.} Sampling all moduli in a progression gives a limiting distribution with a positive density. Sampling square dilations gives the singular law above. Products of primes in fixed classes yield Gaussian fluctuations. We determine the joint limits for several bases and apply them to a square-root floor sum.
+\newpage
+\pdfbookmark[1]{1. Main results}{ray.2}
+\heading{1. Two ways of sampling the same sum}
+Throughout, all bases $A_i$ are positive integers and their number $k$ is finite. For a negative discriminant $\Delta$ let $h(\Delta)$ count proper classes of primitive positive definite binary quadratic forms. Let $w(\Delta)$ be the number of units of the order. Use the normalization
+\[
+ h^*(\Delta)=2h(\Delta)/w(\Delta),\qquad
+ H(n)=\sum_{\substack{c\mid n\\c\equiv0,3\ (4)}}h^*(-c),\qquad
+ Z(n)=\frac{\pi H(n)}{\sqrt n}.
+\]
+Thus $h^*(-3)=1/3$, $h^*(-4)=1/2$, and $h^*(\Delta)=h(\Delta)$ otherwise. The sum runs over all eligible divisors, including orders of different fields. Write
+\[
+             \ZZZ_A(q)=\big(Z(A_iq^2)\big)_{1\le i\le k}.
+\]
+
+\lead{Theorem 1. Natural sampling.} Choose $q$ uniformly among the positive integers up to $X$ with $q\equiv r\pmod m$, where $m\ge1$ and $r$ are fixed. As $X\to\infty$, $\ZZZ_A(q)$ converges in distribution and in all mixed moments. Each marginal has no atoms. The joint law gives probability one to a set of Hausdorff dimension zero. Its support is exactly the set of finite subsequential limits in that progression.
+
+For a single base $A$ and $g=\gcd(r,m)$ the support is
+\begin{equation}\label{r:ray}
+                         [Z(Ag^2),\infty).
+\end{equation}
+In particular the distribution function is continuous and strictly increasing on that half-line, with derivative zero almost everywhere.
+
+\lead{Selecting primes instead.} Take products of prescribed numbers of distinct primes from $(P,2P]$, with sample sizes proportional to $\sqrt P$. By prescribing finitely many residue classes before sending $P$ to infinity we can approximate every point of the joint support after a suitable fixed local factor and a final congruence adjustment. At limiting local valuations the construction uses a diagonal sequence. With just the two complete classes modulo four the fluctuations about a finite center have size $P^{-1/4}$ and a joint normal limit, possibly singular. We give the covariance and its rank in Section 8.
+\newpage
+\pdfbookmark[1]{The finite cone}{ray.3}
+\heading{The joint limit set for unit classes}
+Fix a multiple $M$ of $8$ divisible by every prime dividing any base. Let $T$ be its prime divisors. For a positive integer $c$, let $\sfk(c)$ be its squarefree kernel, so that $c/\sfk(c)$ is a square. Put $\rad(c)=\prod_{p\mid c}p$ and use the Kronecker symbol, including at $2$.
+
+\lead{Directions.} Take $b$ a squarefree product of primes in $T$, allowing $b=1$. Choose $\sigma\in\{+1,-1\}$ and signs $\tau_\ell\in\{+1,-1\}$ for $\ell\in T$. Set
+\[
+ \delta_{c\sigma}=\one_{\{\sigma c\equiv0,3\ (4)\}},\qquad
+ R_c(\tau)=\prod_{\substack{\ell\mid c\\ \ell\nmid\sfk(c)}}
+         \left(1-\Leg{-\sfk(c)}{\ell}\frac{\tau_\ell}{\ell}\right).
+\]
+Define a vector $W_{b,\sigma,\tau}$ by
+\begin{equation}\label{r:W}
+ W_{i,b,\sigma,\tau}=
+       \sum_{\substack{c\mid A_i\\\sfk(c)=b}}
+              \sqrt{c/A_i}\ \delta_{c\sigma}R_c(\tau).
+\end{equation}
+Let $\CC_A$ consist of all nonnegative linear combinations of these finitely many vectors. Extra primes in $T$ add only repetitions or zero vectors.
+
+\lead{Theorem 2. Joint support.} Along every fixed unit class $q\equiv a\pmod M$, the set of finite subsequential limits of $\ZZZ_A(q)$ is exactly
+\begin{equation}\label{r:cone}
+                 \boxed{\ZZZ_A(1)+\CC_A.}
+\end{equation}
+Every individual value with $(q,M)=1$ belongs to this translate. Every point is approached by squarefree $q$ in the required class with least prime factor tending to infinity. The same limit set thus holds with just the condition $(q,M)=1$.
+
+For arbitrary progressions, Section 4 gives a union of translated cones indexed by local prime exponents, including exponents tending to infinity. In Section 7 we give explicit inequalities for a family of bases. For instance, in the example on page 1 one may prescribe also $z=Z(16q^2)-5\pi/8$. The only further restriction on the limiting triple is $2z\ge3y-x$.
+\newpage
+\pdfbookmark[1]{The signed errors}{ray.4}
+\heading{The four square-root errors}
+The motivating question is about a floor sum in Chamberland and Dilcher [1]. Let $s=N\bmod4$ and define
+\begin{align*}
+ S_N&=\sum_{j=0}^{N-1}\fr{j^2/N},&
+ \sq(N)&=\prod_{p^j\parallel N}p^{\fl{j/2}},\\
+ f(N)&=\sum_{j=1}^{\fl{N/4}}\fl{\sqrt{jN}}-\frac{N^2-1}{12},&
+ E(N)&=f(N)-\frac{1-s}{8}N .
+\end{align*}
+The quadratic limits in [2] give $E(N)=o(N)$. Tasks 3 and 4 there ask about a sharper scale and about the relative size of the boundary and remainder terms. The exact identities of [3, 4] give
+\begin{equation}\label{r:errors}
+ \frac N2-S_N=\frac{\sq(N)}2+H(N),\qquad
+ 4E(N)=\sq(N)-2H(N)-\one_{\{s=1,2\}}.
+\end{equation}
+
+\lead{Theorem 3. Signed errors.} On each of the four classes the set of finite subsequential limits of $E(N)/\sqrt N$ is $(-\infty,U_s]$, where
+\[
+ \begin{array}{c|cccc}
+ s&0&1&2&3\\ \hline
+ \rule{0pt}{16pt}U_s&1/8&1/4&1/(4\sqrt2)&1/(12\sqrt3).
+ \end{array}
+\]
+Equality with the endpoint occurs only at $N=4$ and $N=3$ in their respective classes, as proved in the companion note \emph{Peaks}. The liminf is $-\infty$ in each class. The scale $\sqrt N$ resolves the finite upper endpoint and all lower finite values. There is no uniform two-sided bound at that scale.
+
+In every fixed progression for $N$, the limits of $(N/2-S_N)/\sqrt N$ fill $[0,\infty)$. Theorems 15 and 18 distinguish the limiting law of the two errors from their full set of subsequential limits. In particular $E(N)/\sqrt N$ exceeds any fixed positive threshold only on a set of density zero.
+
+The boundary term and the raw remainder error are linked by the first identity in \eqref{r:errors}. Along odd squares the achievable limiting ratios range from a factor of one half to arbitrarily large values. The distinction between the raw error and the part left after removing the effect of exact squares is important here.
+\newpage
+\pdfbookmark[1]{Strategy and related results}{ray.5}
+\heading{How the three limit problems are connected}
+\lead{A finite decomposition.} For $(q,M)=1$, factor each eligible divisor of $A_iq^2$ as $ce$ with $c\mid A_i$ and $e\mid q^2$. Separate the square values of $e$. They account for the base vector in \eqref{r:cone} and give a nonnegative correction. Each other $e$ contributes along the directions \eqref{r:W}. This proves the necessary inequalities.
+
+\lead{Realizing a direction.} The converse requires the \emph{same} $q$ in every coordinate. We choose a product of primes in prescribed classes. Biasing their quadratic symbols at finitely many auxiliary primes amplifies one squarefree kernel and makes all other kernels negligible in comparison. We lower the sampling intensity as this amplification increases. The combined contribution of subsets with at least two primes then tends to zero. Taking limits in this order produces arbitrary nonnegative combinations of the directions.
+
+\lead{Three laws.} Long gaps between prime divisors concentrate the law of square dilations on a set of dimension zero. For unrestricted moduli, random quadratic symbols at a sparse set of primes yield conditional smooth densities. For prime products the fluctuations come from a linearization. When the two complete classes modulo four are both used, the rank of the limiting covariance equals the dimension of the cone in \eqref{r:cone}.
+
+\lead{Context.} Holmin, Jones, Kurlberg, McLeman and Petersen [8] study $L$-values at prime discriminants using a random Euler product and obtain moment formulas under a generalized Riemann hypothesis. Lamzouri [9] gives unconditional distribution estimates involving prime discriminants. We need joint second moments for finitely many fixed twists and a truncation estimate for products of a growing number of distinct primes. We prove the estimates used here in Sections 3 and 8.
+
+The singular laws for additive arithmetical functions studied by Erd\H{o}s [10] provide context for Section 5. Our observable couples prime factors through class numbers. We prove its singularity directly using a tail estimate for the full sum. The identities in \eqref{r:errors} are inputs from earlier work. The limit problems considered here concern their joint behavior under dilation.
+\newpage
+\pdfbookmark[1]{2. Arithmetic identities}{ray.6}
+\heading{2. Local identities for the class sum}
+\lead{Arithmetic inputs.} Write $\DD(n)=\{c\mid n:c\equiv0,3\pmod4\}$ and put $\chi_{-c}(a)=\Leg{-c}{a}$ for eligible $c$, that is, $c\equiv0,3\pmod4$. We use the class number formula for orders, with the imprimitive character when necessary:
+\begin{equation}\label{r:L}
+ \pi h^*(-c)=\sqrt c\,L(1,\chi_{-c}),\qquad
+ Z(n)=\sum_{c\in\DD(n)}\sqrt{c/n}\,L(1,\chi_{-c}).
+\end{equation}
+For this normalization one can also compare the Fourier evaluation of the first moment with the first identity in \eqref{r:errors}, due to Sil [3], and invert over divisors as in [5, p.~6]. Multiplication by a square deletes Euler factors. Indeed, $\chi_{-ch^2}(a)=\chi_{-c}(a)\one_{(a,h)=1}$. Finite inclusion and exclusion in the convergent series gives
+\begin{equation}\label{r:conduct}
+ h^*(-ch^2)=h\,h^*(-c)\prod_{p\mid h}(1-\chi_{-c}(p)/p).
+\end{equation}
+We only apply the formula with $c$ already eligible. A factor with $p\mid c$ equals one.
+
+\lead{Recovering the second identity in \eqref{r:errors}.} Put $l=\fl{N/2}$ and $v=\fl{N/4}$. For $1\le k\le l$, the number of $1\le j\le v$ with $k^2\le jN$ is $v-\fl{k^2/N}+\one_{N\mid k^2}$. All contributing $k$ are in this range. The last term sums to $\fl{\sq(N)/2}$ since it counts multiples of $N/\sq(N)$. Pairing $k$ with $N-k$ gives
+\[
+ \sum_{j=1}^v\fl{\sqrt{jN}}
+ =lv-\frac{l(l+1)(2l+1)}{6N}+\frac{S_N}{2}
+        +\fl{\sq(N)/2}+\frac{\one_{s=2}}4.
+\]
+The last correction comes from the unpaired midpoint for even $N$. Insert $S_N$ from \eqref{r:errors} and $2\fl{\sq(N)/2}=\sq(N)-1+\one_{4\mid N}$. Subtraction of the two main terms gives the stated formula for $4E(N)$ in the four cases, as in [4, p.~7].
+\newpage
+\heading{Monotonicity with its equality case}
+\lead{Lemma 4.} For $n,q\ge1$ one has
+\begin{equation}\label{r:mon}
+ H(nq^2)\ge qH(n),\qquad Z(nq^2)\ge Z(n).
+\end{equation}
+Equality holds precisely when $q=1$ or $H(nq^2)=0$. Moreover,
+\begin{equation}\label{r:zero}
+ H(n)=0\ \Longleftrightarrow\ 4\nmid n\ \text{ and every odd prime dividing } n
+                                       \text{ is }1\bmod4.
+\end{equation}
+
+\lead{Proof.} For a prime $p$, the target set $\DD(np^2)$ contains the two disjoint sets
+\[
+        \{p^2c:c\in\DD(n)\},\qquad
+        \{c\in\DD(n):p\nmid c\}.
+\]
+By \eqref{r:conduct} their combined contribution to $H(np^2)$ is
+\[
+     pH(n)+\sum_{\substack{c\in\DD(n)\\p\nmid c}}
+                  (1-\chi_{-c}(p))h^*(-c)\ \ge\ pH(n).
+\]
+This proves the prime step. To prove strictness suppose $H(np^2)>0$. If $H(n)=0$ we are done. Otherwise it suffices to exhibit one more eligible divisor.
+
+For $p=2$ take $4$, for $p\equiv3\pmod4$ take $p$. When $p\equiv1\pmod4$, choose the least $d\in\DD(n)$. We have $p^2\nmid d$, since division by $p^2$ would preserve eligibility. Take $d$ if $p\mid d$ and $pd$ otherwise. It has $p$-adic valuation one, so it is outside both sets. All these extra terms are strictly positive.
+
+Iterate the weak inequality and, for $q>1$ with positive target, use strictness in the last prime step. A zero target forces a zero initial value. Finally \eqref{r:zero} follows because $4$ and every prime $3\bmod4$ are eligible, whereas without them all divisors are $1$ or $2\bmod4$. \hfill$\square$
+
+The proof of the inequality and the equality case is also checked in Lean. The strictness statement will be used both for the support and for the lower tail.
+\newpage
+\heading{A recurrence with a correction at two}
+\lead{Lemma 5.} For $n\ge1$ and every prime $p$ we have
+\begin{align}
+ H(np^4)+pH(n)&=(p+1)H(np^2)+J_p(n),\label{r:rec}\\
+ J_p(n)&=\begin{cases}
+           \ds\sum_{d\mid n}h^*(-8d)&p=2,\ n\ \text{odd},\\
+           0&\text{otherwise}.
+          \end{cases}\notag
+\end{align}
+In particular if $z_a=Z(np^{2a})$, then
+\begin{equation}\label{r:second}
+ z_{a+2}-(1+p^{-1})z_{a+1}+p^{-1}z_a
+           =\frac{\pi J_p(np^{2a})}{p^{a+2}\sqrt n}.
+\end{equation}
+
+\lead{Proof.} Let $v=v_p(n)$. The new divisors in $\DD(np^2)\setminus\DD(n)$ have $p$-adic valuation $v+1$ or $v+2$. Multiplication by $p^2$ sends them into $\DD(np^4)\setminus\DD(np^2)$ and multiplies each weight by $p$ by \eqref{r:conduct}. For odd $p$ the map is onto since $p^2\equiv1\pmod4$. For $p=2$ with $v\ge1$ it is onto as well, since the preimages are still divisible by four.
+
+When $p=2$ and $v=0$ the divisors $8d$, $d\mid n$, have ineligible preimages $2d$. All the other new divisors are $16d$ and have preimages $4d$. The missed mass is exactly $J_2(n)$. This proves
+\[
+ H(np^4)-H(np^2)=p\big(H(np^2)-H(n)\big)+J_p(n),
+\]
+which gives both assertions. \hfill$\square$
+
+\lead{Example.} At $n=1$ we have $H(1)=0$, $H(4)=1/2$ and $H(16)=5/2$. Dropping the correction would instead give $H(16)=3/2$. The extra unit $h^*(-8)$ accounts for a third independent coefficient in the simultaneous interpolation of Section 7.
+\newpage
+\heading{The square contribution and a strict increment}
+Suppose $(q,2n)=1$. Write $c e$ for a divisor of $n q^2$ with $c\mid n$, $e\mid q^2$. For the square values $e=h^2$ eligibility is equivalent to $c\in\DD(n)$. By \eqref{r:conduct}, the total from these squares in $Z(nq^2)$ is
+\begin{align}
+ &\sum_{c\in\DD(n)}\sqrt{c/n}\,L(1,\chi_{-c})\,K_q(c),\label{r:squares}\\
+ K_q(c)&=\sum_{h\mid q}\frac hq\prod_{p\mid h}(1-\chi_{-c}(p)/p)
+ =\prod_{p^a\parallel q}\left(1+(1-\chi_{-c}(p))
+                                      \sum_{j=1}^a p^{-j}\right).\notag
+\end{align}
+The last equality follows by summing over the exponent of $h$ at each prime. Each factor is at least one. The equality for $K_q(c)$ itself holds for every $q$ and every eligible $c$, without coprimality.
+
+\lead{Lemma 6.} Suppose $p$ is an odd prime, $p\nmid An$, $c\mid A$, and $cp$ is eligible. Then
+\begin{equation}\label{r:inc}
+ Z(An^2p^2)-Z(An^2)\ \ge\
+       \frac{\pi h^*(-cp)}{p\sqrt A}
+       =\sqrt{\frac c{Ap}}\,L(1,\chi_{-cp}).
+\end{equation}
+
+\lead{Proof.} The square contribution for multiplying $An^2$ by $p^2$ is at least the initial value. Among the remaining terms take all $cph^2$ for $h\mid n$. They contribute exactly the middle expression in \eqref{r:inc} times $K_n(cp)\ge1$, even when $n$ has a prime factor in common with $A$ or is even. \hfill$\square$
+
+The important feature of \eqref{r:inc} is uniformity in $n$. For every $p\equiv3\pmod4$ outside the primes of $A$ we can use $c=1$. For $p\equiv1\pmod4$ such a $c$ exists exactly when $H(A)>0$. The bound survives passage to a limit over other prime factors.
+\newpage
+\heading{The necessary cone inequalities}
+\lead{Lemma 7.} If $(q,M)=1$ then $\ZZZ_A(q)-\ZZZ_A(1)\in\CC_A$.
+
+\lead{Proof.} Fix $e\mid q^2$ and a squarefree kernel $b$ as on page 3. Take $\sigma\equiv e\pmod4$ and $\tau_\ell=\Leg{e}{\ell}$ for $\ell\in T$. For every $c$ with $\sfk(c)=b$, $c\mid A_i$ for some $i$, and $\delta_{c\sigma}=1$, the ratio
+\begin{equation}\label{r:ratio}
+                     \frac{L(1,\chi_{-ce})}{R_c(\tau)}
+\end{equation}
+is a common positive number, say $L_{b,e}$. To compare two such $c$, pass to their least common multiple $d$. The quotients $d/c$ are squares. At a prime $\ell$ newly introduced into $c$, the character value is $\Leg{-b}{\ell}\tau_\ell$, since $\ell$ is prime to $ce$ and $c/b$ is a square. The deletion formula thus multiplies numerator and denominator by the same factors. This argument works at $2$ and uses only actual discriminants. Groups without an eligible $c$ give zero.
+
+For nonsquare $e$ the contribution for this kernel is exactly
+\[
+                  \frac{\sqrt e}{q}\,L_{b,e}\,W_{b,\sigma,\tau}.
+\]
+For all square $e$ together use \eqref{r:squares}. The factor $K_q(c)$ is common to $c$ with the same kernel $b$ since $(q,M)=1$. After subtraction of the base, the contribution is
+\[
+                 \big(K_q(c)-1\big)L_{b,1}\,W_{b,+,\boldsymbol1}
+\]
+whenever the group is nonempty. All coefficients are nonnegative. \hfill$\square$
+
+\lead{Closedness.} The nonzero generators have nonnegative entries, so their coordinate sums are bounded below by a positive constant. If a sequence of combinations converges, all coefficients of nonzero generators stay bounded. A convergent subsequence of coefficients gives a representation of the limit. This proves one inclusion in Theorem 2.
+\newpage
+\pdfbookmark[1]{3. Prime products and estimates}{ray.11}
+\heading{3. Products of primes in fixed classes}
+Choose a modulus $L$ divisible by $4$, a finite list of distinct reduced classes $\rho\bmod L$ and fixed intensities $\lambda_\rho\ge0$. Let $\sigma_\rho=+1$ or $-1$ according as $\rho$ is $1$ or $3$ modulo four. For each class take a uniform subset $S_\rho$ of
+\[
+ \PP_\rho=\{p\text{ prime}: P<p\le2P,\ p\equiv\rho\pmod L\},
+ \qquad |S_\rho|=k_\rho=\fl{\lambda_\rho\sqrt P}.
+\]
+Selections in different classes are independent. Write $S=\bigcup_\rho S_\rho$ and $Q=\prod_{p\in S}p$. Empty products equal one. The prime number theorem in fixed progressions gives $|\PP_\rho|\asymp_L P/\log P$, so the samples exist for large $P$.
+
+\lead{Which symbols are fixed?} Let $\FF$ consist of the odd primes dividing $L$, together with $2$ if $8\mid L$. Define
+\[
+ \mathcal U=\{n\ge1:\ell\mid\sfk(n)\Rightarrow\ell\in\FF\},\qquad
+ \omega_\rho(n)=\prod_{\ell\mid\sfk(n)}\Leg{\rho}{\ell}
+                                     \quad(n\in\mathcal U).
+\]
+For $n<p$ in $\mathcal U$ we have $\Leg p n=\omega_\rho(n)$ throughout the class. Only the primes occurring to odd exponent enter this definition. In particular an arbitrary representative of $\rho$ need not be prime to the square part of $n$. We have
+\begin{equation}\label{r:harm}
+     \sum_{n\in\mathcal U}\frac1n
+           =\zeta(2)\prod_{\ell\in\FF}(1+\ell^{-1})<\infty.
+\end{equation}
+
+For $L=4$, $\mathcal U$ consists of the squares. For $L=8$ it also contains twice a square. This distinction affects both the mean and the limiting covariance. In this section $A,L$ and all intensities are fixed as $P\to\infty$, and constants in estimates may depend on them.
+\newpage
+\heading{The deterministic limit}
+Write $w(p)=\sqrt{P/p}$, $\mu=\int_1^2 t^{-1/2}\dd t=2(\sqrt2-1)$. For every $n\in\mathcal U$ put
+\[
+ \xi_\sigma(n)=\mu\sum_{\rho:\sigma_\rho=\sigma}\lambda_\rho\omega_\rho(n),
+ \qquad \xi(n)=(\xi_+(n),\xi_-(n)).
+\]
+These are the limiting sample sums of the symbols weighted by $p^{-1/2}$. The contribution of a subset depends on the parity of its number of primes from the negative classes. To encode the two parities let
+\begin{equation}\label{r:F}
+ F_c(x,y)=\delta_{c+}(e^x\cosh y-1)+\delta_{c-}e^x\sinh y .
+\end{equation}
+
+\lead{Theorem 8.} As $P\to\infty$, $Z(AQ^2)$ converges in mean square to
+\begin{equation}\label{r:mean}
+ \mathcal M_A=Z(A)+\sum_{c\mid A}\sqrt{c/A}
+       \sum_{n\in\mathcal U}\frac1n\Leg{-c}{n} F_c(\xi(n)).
+\end{equation}
+The inner series is absolutely convergent. The convergence holds jointly for any fixed list of bases.
+
+\lead{Example.} Take $L=4$, $s_\pm=\mu\lambda_\pm$ for the classes $1,3$, with absent classes assigned intensity zero. Set
+\[
+ K(c)=\prod_{\ell\nmid c}(1-\ell^{-2})^{-1},\qquad
+ B_{A,\sigma}=\sum_{c\mid A}\sqrt{c/A}\,\delta_{c\sigma}K(c).
+\]
+Then
+\[
+ \mathcal M_A=Z(A)+B_{A,+}(e^{s_+}\cosh s_--1)
+                       +B_{A,-}e^{s_+}\sinh s_- .
+\]
+Indeed the sum is over $n=h^2$ with $(h,c)=1$. The term $c=1$ gives $B_{A,-}>0$. With $s_+=0$, varying $s_-$ from zero to infinity already traces the whole half-line for one base. For $A=1$ this reduces to $\zeta(2)\sinh s_-$. For several bases we will need the freedom to take much finer residue classes.
+\newpage
+\heading{Removing the square factors}
+For $J\subseteq S$ put $q_J=\prod_{p\in J}p$, $\sigma_J=\prod_{p\in J}\sigma(p)$, where $\sigma(p)=\sigma_\rho$ in the class $\rho$. Take $P>A$. Every divisor of $AQ^2$ has a unique expression $c q_J h^2$ with $c\mid A$ and $h\mid Q/q_J$. Its eligibility is exactly $\delta_{c\sigma_J}=1$. Summing over $h$ first as in \eqref{r:squares} gives
+\begin{equation}\label{r:subset}
+ Z(AQ^2)=\sum_{J\subseteq S}\frac1{\sqrt{q_J}}
+  \sum_{\substack{c\mid A\\\delta_{c\sigma_J}=1}}
+          \sqrt{c/A}\,L(1,\chi_{-c q_J})K_{Q/q_J}(c q_J).
+\end{equation}
+Here $1\le K_{Q/q_J}(c q_J)\le\exp(2|S|/P)=1+O(P^{-1/2})$.
+
+\lead{Uniform loss.} For an eligible $D$ the character $\chi_{-D}$ is nonprincipal and periodic modulo $D$. Summing to $D$ and using periodicity on the tail gives $L(1,\chi_{-D})\ll\log(2D)$. For $j=|J|$ this is $O_A(1+j\log P)$ in \eqref{r:subset}. Write $\Lambda=\sum_\rho\lambda_\rho$. Then
+\[
+ \sum_{|J|=j}q_J^{-1/2}\le\binom{|S|}{j}P^{-j/2}\le\Lambda^j/j!.
+\]
+It follows that replacing every $K_{Q/q_J}$ by one costs $O(P^{-1/2}\log P)$ for every selection. The empty subset now contributes $Z(A)$ exactly.
+
+\lead{Truncation goal.} For all other terms replace each $L$-value by its series through $X=P^{4/5}$. We require the \emph{total} error to be $o(P^{-1/4})$ in $\Ltwo$ of the sampling space, including products with a growing number of primes. This stronger estimate will allow us to retain the fluctuations in Section 8. We first give a block bound valid before restricting to primes.
+\newpage
+\heading{An elementary second-moment bound}
+\lead{Lemma 9.} For $1\le M<M'\le2M$, $T\ge1$ and complex $|\beta_n|\le1/n$,
+\begin{equation}\label{r:block}
+ \frac1T\sum_{a\le T}\left|
+    \sum_{M<n\le M'}\beta_n\Leg{a}{n}\right|^2
+     \ll\frac{\log(2M)}M+\frac{M^{13/12}}T .
+\end{equation}
+All outer sums here start at $1$.
+
+\lead{Character bound.} A nonprincipal Dirichlet character modulo $d$ has sum over every interval bounded by $O_\eta(d^{1/2+\eta})$ for every $\eta>0$. To recall the argument, for a primitive character modulo $d_0$ its finite Fourier transform vanishes at nonunits and has constant absolute value $\sqrt{d_0}$ at units. At frequency $h$ with $(h,d_0)>1$, multiplication by a unit congruent to one modulo $d_0/(h,d_0)$ with character value different from one proves vanishing. Such a unit exists by primitivity. At units use a change of variables and Parseval. Fourier inversion and the geometric sum bound $\ll d_0/\min(h,d_0-h)$ give $O(\sqrt{d_0}\log(2d_0))$. Excluding the extra primes of $d$ by inclusion and exclusion costs at most $2^{\#\{p:p\mid d\}}\ll_\eta d^{\eta/2}$, by separating the finitely many small primes. This proves the claimed form of the P\'olya--Vinogradov bound.
+
+\lead{Proof of the lemma.} Expand the square. A pair $n_1,n_2$ with $n_1n_2$ square has common squarefree kernel $b$. There are at most $\sum_{b\le2M}2M/b\ll M\log(2M)$ such pairs. Each costs at most $M^{-2}$ after averaging.
+
+Otherwise $a\mapsto\Leg{a}{n_1n_2}$ is a nonprincipal character of modulus at most $8n_1n_2$. Indeed an odd exponent at any prime gives a nontrivial symbol on units, including the symbol modulo eight at $2$. Apply the character bound with $\eta=1/24$ and sum the absolute coefficient products, whose sum is bounded. This proves \eqref{r:block}. \hfill$\square$
+\newpage
+\heading{Truncating products with many prime factors}
+\lead{Lemma 10.} The truncation on page 13 costs $o(P^{-1/4})$ in $\Ltwo$.
+
+\lead{Proof.} Regard each sample as an ordered draw without replacement, ignoring the order after selection. For fixed positions of $j\ge1$ draws, put $D=c\prod_{i=1}^j p_i$ with eligibility fixed by their classes. If $j=1$, partial summation and the character bound with $\eta=1/48$ give the uniform tail $O_A(P^{1/2+1/48}/X)=o(P^{-1/4})$.
+
+For $2\le j\le J_0=\fl{\log P/(3\log\log P)}$, set $T=c(2P)^j$. We have
+\[
+           \max_a\Prob(D=a)\le T^{-1}(Cj\log P)^j .
+\]
+In fact there are at most $j!$ ordered representations for a given $D$ and each draw, even after the others at these positions, has at least a constant times $P/\log P$ choices. Absorb the fixed $c$ into $C$.
+
+Beyond $T^{2/3}$ the uniform tail bound is $O(T^{-1/6+1/48})$. From $X$ to $T^{2/3}$ use \eqref{r:block} with $a=D$ and $\beta_n=\Leg{-1}{n}/n$. The probability bound and the triangle inequality over dyadic blocks give an $\Ltwo$ norm at most a constant times
+\begin{equation}\label{r:cut}
+ (Cj\log P)^{j/2}
+       \left(\sqrt{\frac{\log(2X)}X}+T^{-5/36}\right).
+\end{equation}
+The decreasing part sums from the first block. For the increasing part the last block gives $(T^{(2/3)(13/12)}/T)^{1/2}=T^{-5/36}$. Short final blocks are allowed.
+
+The weights of all $j$-element position sets can be bounded by $\Lambda^j/j!$ using $q_J^{-1/2}\le P^{-j/2}$ before taking norms. After multiplication, the prefactor in \eqref{r:cut} is bounded by $(C'\sqrt{\log P/j})^j=P^{o(1)}$ uniformly in this range. Its logarithm is at most $O(J_0(1+\log(\log P/J_0)))=o(\log P)$.
+\newpage
+\heading{From subset parity to exponentials}
+Since $j\ge2$ we have $T^{-5/36}\le P^{-5/18}$. All the bounds on page 15 therefore sum to $o(P^{-1/4})$ for $j\le J_0$. For larger $j$ bound the full and truncated series by $O_A(j\log P)$. The remaining loss is
+\[
+       \ll \log P\sum_{j>J_0}j\Lambda^j/j!
+       \le P^{-1/3+o(1)}
+\]
+by the ratio of successive terms and Stirling's formula. This completes the proof of Lemma 10. \hfill$\square$
+
+\lead{The finite functional.} For $n\le X$, put
+\[
+ t_{p,n}=w(p)\Leg p n,\qquad
+ x_{\sigma n}=P^{-1/2}\sum_{\rho:\sigma_\rho=\sigma}
+                                  \sum_{p\in S_\rho}t_{p,n},
+ \qquad b_{\sigma n}=\E x_{\sigma n}.
+\]
+For arrays $z=(z_{+n},z_{-n})_{n\le X}$ write $z_n=(z_{+n},z_{-n})$ and set
+\begin{equation}\label{r:finite}
+ T_A(z)=Z(A)+\sum_{c\mid A}\sqrt{c/A}
+                    \sum_{n\le X}\frac1n\Leg{-c}{n}F_c(z_n).
+\end{equation}
+Then
+\begin{equation}\label{r:approx}
+                  \|Z(AQ^2)-T_A(x)\|_2=o(P^{-1/4}).
+\end{equation}
+
+Indeed at each $n$ the two generating products for the subsets are
+\[
+     \prod_{\sigma(p)=+}(1+t_{p,n}/\sqrt P)
+     \prod_{\sigma(p)=-}(1\pm t_{p,n}/\sqrt P),
+                   \qquad p\in S .
+\]
+Their half-sum minus one picks out the nonempty subsets with even negative count. Their half-difference selects odd count. The two products equal $\exp(x_{+n}\pm x_{-n})+O(P^{-1/2})$ by expanding the logarithms, since $|S|\le\Lambda\sqrt P$. Thus \eqref{r:F} gives the required parity sum, up to a total loss $O(P^{-1/2}\log P)$. Combine with Lemma 10 and the square-factor estimate.
+\newpage
+\heading{Linearizing the finite functional}
+For each class $\rho$ let $\E_\rho$ denote the average over $\PP_\rho$. Set
+\[
+ a_{\rho n}=\E_\rho t_{p,n},\qquad
+ b_{\sigma n}=\sum_{\rho:\sigma_\rho=\sigma}
+                            \frac{k_\rho}{\sqrt P}\,a_{\rho n}.
+\]
+For a prime in $\PP_\rho$ define
+\begin{equation}\label{r:G}
+ G_{A,\rho,P}(p)=\sum_{c\mid A}\sqrt{c/A}\sum_{n\le X}
+   \frac1n\Leg{-c}{n}\,\partial_{\sigma_\rho}F_c(b_n)\,t_{p,n},
+\end{equation}
+where $\partial_+$ acts on the first argument and $\partial_-$ on the second. For readability we write $G_\rho$ when $A,P$ are fixed.
+
+\lead{Lemma 11.} With the above conventions,
+\begin{equation}\label{r:linear}
+ Z(AQ^2)=T_A(b)+\frac1{\sqrt P}\sum_\rho\sum_{p\in S_\rho}
+       (G_\rho(p)-\E_\rho G_\rho)+o_{\Ltwo}(P^{-1/4}).
+\end{equation}
+
+\lead{Proof.} For a population of $H$ real numbers of absolute value at most one take $k<H$ ordered draws without replacement. The martingale of conditional expectations of the final total has increments bounded by two. Indeed at draw $j$ the increment equals $(H-k)/(H-j)$ times the deviation of the observation from the mean just before drawing.
+
+For the centered martingale $M_j$, $\E M_j^2\le4j$ by orthogonality. Expanding $(M_{j-1}+\Delta_j)^4$, the term linear in $\Delta_j$ has expectation zero. The remaining increase in fourth moment is at most $24\E M_{j-1}^2+32\E|M_{j-1}|+16=O(j)$. Thus $\E M_k^4\ll k^2$.
+
+For each sign and $n$, this gives $\E|x_{\sigma n}-b_{\sigma n}|^4\ll P^{-1}$ by the triangle inequality in $L^4$ over the fixed list of classes. All arguments of $F_c$ lie in a fixed compact square. Its bounded second derivatives give a Taylor remainder of $\Ltwo$ norm $O(P^{-1/2})$ per $n$. Sum with the weights $1/n$ and use \eqref{r:approx}. The linear term is exactly that of \eqref{r:linear}. \hfill$\square$
+\newpage
+\heading{Averaging the unfixed symbols}
+\lead{Lemma 12.} For every fixed $B>0$ and class $\rho$,
+\begin{equation}\label{r:cancel}
+  \sum_{\substack{n\le X\\n\notin\mathcal U}}\frac{|a_{\rho n}|}{n}
+                  \ll_{B,L}(\log P)^{-B}.
+\end{equation}
+The same estimate holds if $w(p)$ is replaced throughout by one.
+
+\lead{Proof.} Put $Y=(\log P)^{2B+6}$. For $n\le Y$ outside $\mathcal U$, the symbol $\Leg p n$ averages to zero over the reduced lifts of $\rho$ modulo $\operatorname{lcm}(8n,L)$. If the squarefree kernel contains an odd prime outside $\FF$, varying that component gives cancellation. Otherwise $2$ occurs to odd exponent and $4\parallel L$. The two lifts of the class modulo eight give opposite signs. In both cases use the Chinese remainder theorem.
+
+The Siegel--Walfisz theorem [6] and partial summation then give $a_{\rho n}\ll_{C,B,L}(\log P)^{-C}$ for every fixed $C$. Indeed the modulus and the number of lifts grow at most as fixed powers of $\log P$, and division by the population size costs only the usual factor $O_L(\log P/P)$.
+
+For arbitrary coefficients $|\beta_n|\le1/n$ extend the nonnegative square over the prime population to all integers up to $2P$. By \eqref{r:block}, the triangle inequality over dyadic intervals gives
+\begin{align}
+ &\left\|w(p)\sum_{Y<n\le X}\beta_n\Leg p n\right\|_{2,\rho}\notag\\[-2pt]
+ &\hspace{10mm}\ll_L \sqrt{\log P}
+       \left(\sqrt{\frac{\log(2Y)}Y}+
+                         \sqrt{\frac{X^{13/12}}P}\right)
+        \ll_{B,L}(\log P)^{-B}.\label{r:pooltail}
+\end{align}
+Here the factor $w$ can also be omitted, since it was bounded by one before extending the sum. Take $\beta_n=\sgn(a_{\rho n})/n$ outside $\mathcal U$ and zero otherwise. The absolute value of the mean is at most the displayed norm, which proves \eqref{r:cancel}. \hfill$\square$
+\newpage
+\heading{Completing the mean-square limit}
+\lead{Proof of Theorem 8.} For $n\in\mathcal U$, $n\le X$, we have exactly $a_{\rho n}=\mu_{\rho,P}\omega_\rho(n)$ with $\mu_{\rho,P}=\E_\rho w(p)\to\mu$ by the prime number theorem in progressions. Thus $b_n-\xi(n)\to0$ uniformly on this set. The bound \eqref{r:harm} and continuity give convergence to the series in \eqref{r:mean}. For the remaining $n$, use $F_c(0,0)=0$, the bounded first derivatives on a fixed compact square and \eqref{r:cancel}. This proves $T_A(b)\to\mathcal M_A$.
+
+Since $G_\rho=O(\log P)$, the centered linear term in \eqref{r:linear} has $\Ltwo$ norm $O(P^{-1/4}\log P)$ by the second-moment estimate in the proof of Lemma 11. The error tends to zero in the same norm. The argument applies to each fixed coordinate and hence to their vector. \hfill$\square$
+
+\lead{A useful cofactor.} To impose a residue class after sampling we may multiply $Q$ by any prime $l$ in $(P^4,2P^4]$. In fact for $N=AQ^2$ and $l\nmid 2N$, splitting off the divisors divisible by $l$ to odd exponent gives
+\begin{equation}\label{r:adjust}
+ 0\le Z(Nl^2)-Z(N)\ll
+ \frac{Z(N)}l+\frac{\log(2Nl)}{\sqrt l}\sum_{d\mid N}d^{-1/2}.
+\end{equation}
+For the squares use \eqref{r:squares}. For the other terms use \eqref{r:L}, $L(1,\chi_{-cl})\ll\log(2cl)$ and set $d=N/c$.
+
+Here $\sum_{d\mid N}d^{-1/2}\le(\sum_{d\mid A}d^{-1/2})(1+P^{-1/2}+P^{-1})^{|S|}=O(1)$ and $\log(2N)=O(\sqrt P\log P)$. The crude bound from \eqref{r:L} also gives $Z(N)\ll\log(2N)$. The change is $O(P^{-3/2}\log P)$ uniformly in the selection and in $l$. A prime $l$ in any specified unit class for a fixed modulus exists in the interval for all sufficiently large $P$.
+\newpage
+\pdfbookmark[1]{4. Realization and progressions}{ray.20}
+\heading{4. Building every direction}
+\lead{Proof of Theorem 2, converse.} Return to the base list $A$ and modulus $M$ on page 3. Write a target displacement as $\sum_j t_j W_{b_j,\sigma_j,\tau_j}$ with $t_j\ge0$. The list is finite. A new parameter $R$ will tend to infinity after the sampling limit. Put
+\[
+ L=M\!\!\!\prod_{\substack{\ell\le R\\\ell\notin T}}\ell,\qquad
+ D_R=\prod_{\substack{\ell\le R\\\ell\notin T}}(1-1/\ell)^{-1},\qquad
+ E_R=\prod_{\ell\nmid L}(1-\ell^{-2})^{-1}.
+\]
+Products indexed by $\ell$ here and below are over primes. We have $D_R\to\infty$, $E_R\to1$ and, by \eqref{r:harm}, $\sum_{n\in\mathcal U}1/n\ll_M D_R$.
+
+For each $j$ choose a unit class $\rho_j\bmod L$ such that
+\begin{align*}
+ \rho_j&\equiv\sigma_j\pmod4,&
+ \Leg{\rho_j}{\ell}&=\tau_{j,\ell}&&(\ell\in T),\\
+ &&\Leg{\rho_j}{\ell}&=\Leg{-b_j}{\ell}&&(\ell\le R,\ \ell\notin T).
+\end{align*}
+The two conditions at $2$ are independent, since the four odd residues modulo eight realize all pairs of signs. Each prescribed odd symbol has a unit lift. Apply the Chinese remainder theorem. Define
+\[
+ D_j^*=\prod_{\ell\in T}
+          \left(1-\Leg{-b_j}{\ell}\frac{\tau_{j,\ell}}\ell\right)^{-1},
+ \qquad \lambda_j=\frac{t_j}{\mu D_R D_j^*}.
+\]
+All $D_j^*$ are fixed and positive. Add intensities if classes coincide.
+
+\lead{Cost of higher terms.} Write $\Lambda_R=\sum_j\lambda_j\ll D_R^{-1}$. For each $n\in\mathcal U$ and each $c$, replace $F_c(\xi(n))$ by $\delta_{c+}\xi_+(n)+\delta_{c-}\xi_-(n)$. The uniform Taylor error is $O(\Lambda_R^2)$. Its total cost in each coordinate of \eqref{r:mean} is $O(D_R\Lambda_R^2)=o(1)$.
+\newpage
+\heading{Isolating a squarefree kernel}
+For a fixed class $j$ the linear contribution in coordinate $i$ is $\mu\lambda_j$ times
+\begin{equation}\label{r:linearW}
+ \sum_{c\mid A_i}\sqrt{c/A_i}\,\delta_{c\sigma_j}\,
+      E_R\prod_{\ell\mid L}
+       \left(1-\Leg{-c}{\ell}\Leg{\rho_j}{\ell}\frac1\ell\right)^{-1}.
+\end{equation}
+This follows by expanding the absolutely convergent series in \eqref{r:mean}. Primes outside $L$ occur only to even exponent and are prime to every $c$.
+
+If $\sfk(c)=b_j$, the product over $\ell\mid L$ is exactly
+\[
+                         D_R D_j^* R_c(\tau_j).
+\]
+The factors at primes of $c$ outside the kernel have been deleted from $D_j^*$. All auxiliary primes up to $R$ outside $T$ give the large factor $D_R$.
+
+For a different kernel $b'$, the ratio of the product to $D_R$ is bounded by a fixed constant times
+\[
+        \prod_{\substack{\ell\le R,\ \ell\notin T\\
+                       (\frac{b'b_j}{\ell})=-1}}
+                      \frac{\ell-1}{\ell+1}\ \longrightarrow\ 0 .
+\]
+Indeed $b'b_j$ is nonsquare. Its quadratic character on odd primes outside $T$ is nonprincipal, so the negative signs contain a reduced residue class of a fixed modulus. The sum of reciprocals there diverges by the prime number theorem in progressions.
+
+Thus \eqref{r:linearW} times $\mu\lambda_j$ tends to $t_j W_{i,b_j,\sigma_j,\tau_j}$. For each fixed $R$ Theorem 8 supplies simultaneous approximants $Q$ at arbitrarily large $P$. Append a prime $l\equiv aQ^{-1}\pmod M$ as in \eqref{r:adjust}. This works also with $Q=1$. Letting $R\to\infty$ and taking $P$ sufficiently large at each step gives squarefree $q=Ql$ with least prime factor tending to infinity in the specified class. Lemma 7 proves the reverse inclusion. \hfill$\square$
+\newpage
+\heading{Arbitrary progressions of the multiplier}
+For $q\equiv r\pmod m$ put $g=(r,m)$. Choose a finite set $T$ containing $2$ and the prime divisors of $m$ and of every $A_i$. For each $p\in T$ allow $\alpha_p\in\NN_0\cup\{\infty\}$, with the ordinary one-point compactification of the nonnegative integers. Call the tuple admissible when
+\begin{equation}\label{r:admis}
+          \min(\alpha_p,v_p(m))=v_p(g)\qquad(p\mid m).
+\end{equation}
+For finite entries define $D_\alpha=\prod_{p\in T}p^{\alpha_p}$, $A_i^\alpha=A_iD_\alpha^2$. Use the fixed index set from page 3 for $Z_\alpha=\ZZZ_A(D_\alpha)$ and for the columns $W^\alpha$ of the bases $A_i^\alpha$, allowing zero columns.
+
+\lead{Theorem 13.} The entries of $Z_\alpha$ and $W^\alpha$ extend continuously to infinite exponents. In the progression $q\equiv r\pmod m$ the set of finite limits is
+\begin{equation}\label{r:compact}
+    \bigcup_{\alpha\ {\rm admissible}}
+       \left(Z_\alpha+\cone\{W^\alpha_{b,\sigma,\tau}\}_{b,\sigma,\tau}\right).
+\end{equation}
+The union is countable. We do not need it to be a single polyhedron.
+
+\lead{The finite case.} Fix a finite admissible $\alpha$. Write $q=D_\alpha u$ with $u$ prime to every member of $T$. The required class for $u$ is
+\[
+       u\equiv (r/g)(D_\alpha/g)^{-1}\pmod{m/g}.
+\]
+This is a unit class by \eqref{r:admis}, with no restriction if $m/g=1$. It lifts to a unit class for a common multiple of $8$, $m$ and $\prod_{p\in T}p$ supported on $T$. By Theorem 2 exactly the indicated translate is attainable for this fixed tuple. The pointwise inclusion for each $q$ with this tuple follows from Lemma 7.
+
+To pass to infinite exponents we must check that a generator cannot shrink to zero while its coefficient grows without bound and produces an additional direction.
+\newpage
+\heading{Continuity and vanishing columns}
+\lead{Proof of Theorem 13.} Group the summands of \eqref{r:W} for $A_i^\alpha$ according to their kernel $b$ and set of prime divisors $R\subseteq T$. Within each group the factor $R_c(\tau)$ is constant. For $\sigma=+$ and eligible $c$, the character $\chi_{-c}$ is also constant within the group. Thus the same analysis applies to $Z_\alpha$ by \eqref{r:L}.
+
+Write $a_p=v_p(A_i)$, $m_p=a_p+2\alpha_p$. When $2\notin R$ require $\sigma b\equiv3\pmod4$, otherwise the group is zero. The sum of the weights $\sqrt{c/A_i^\alpha}$ for the group with the eligibility restriction is the product over $p\in T$ of
+\[
+             \sum_j p^{(j-m_p)/2},\qquad
+ 0\le j\le m_p,\quad j\equiv v_p(b)\pmod2,\quad
+ j>0\Longleftrightarrow p\in R,
+\]
+with $j\ge2$ additionally required at $2\in R$. Only $R$ containing the prime divisors of $b$ need be considered. As $\alpha_p\to\infty$, the local factor tends to zero if $p\notin R$, and otherwise tends to
+\[
+              p^{-((a_p-v_p(b))\bmod2)/2}/(1-p^{-1}).
+\]
+This proves continuity.
+
+Consider a convergent sequence of tuples. If a given column is nonzero infinitely often, pass to a subsequence with a common contributing row and group. Enlarge $R$ by every prime whose exponent tends to infinity. Adding even powers preserves the kernel. At two, making an odd eligible term divisible by four preserves eligibility. All finite exponents are eventually constant, and the enlarged group has strictly positive limiting weight. Thus every column with limit zero is eventually zero.
+
+For a convergent sequence of observed vectors extract a convergent subsequence of tuples. The coefficients of nonvanishing columns stay bounded by nonnegativity, and the others can be discarded. Taking limits proves necessity. Conversely approximate any admissible tuple by finite admissible ones, retain the same coefficients, and apply the finite case with $q$ arbitrarily large at each step. \hfill$\square$
+\newpage
+\heading{The scalar ray and the probability model}
+\lead{Proof of \eqref{r:ray}.} Since $g=(r,m)$ divides every $q$ in the progression, Lemma 4 gives $Z(Aq^2)\ge Z(Ag^2)$. Take $D_\alpha=g$ in Theorem 13. The column with $b=1$ and $\sigma=-1$ is positive because it includes $c=1$. Its nonnegative multiples fill the ray. We can equally use the last example on page 12 and a cofactor prime. \hfill$\square$
+
+\pdfbookmark[1]{5. Natural density and small deviations}{ray.24}
+\heading{5. Natural sampling and a singular limit law}
+It is convenient to remove $g$ at the start. Put
+\[
+        B_i=A_i g^2,\quad h=m/g,\quad q=gu,\quad
+        u\equiv r/g\pmod h.
+\]
+Then $u$ ranges over a unit class. Let $V_p$ be independent random variables with
+\[
+ V_p=0\quad(p\mid h),\qquad
+ \Prob(V_p\ge a)=p^{-a}\quad(p\nmid h,\ a=0,1,2,\ldots).
+\]
+Define $U_y=\prod_{p\le y}p^{V_p}$. By Lemma 4 the extended limits
+\begin{equation}\label{r:natural}
+                  Y_i=\lim_{y\to\infty}Z(B_i U_y^2)
+\end{equation}
+exist almost surely. We show that they are finite and that $Y=(Y_i)$ has the law of Theorem 1.
+
+For fixed $y$, the joint law of the valuations up to $y$ under uniform integer sampling tends to this product law. Indeed, any exact finite list of valuations amounts to congruences, and the Chinese remainder theorem gives the stated probabilities. They sum to one on the countable space of tuples, giving convergence in total variation there.
+
+The main issue is the tail. The class number formula couples distinct prime divisors, so independence alone does not imply that truncation gives a good approximation. We next prove bounds uniform in the multiplicities of all the primes.
+\newpage
+\heading{A majorant independent of multiplicities}
+Let $w_p=(1+\log p)/\sqrt p$, $D(n)=\prod_{p\mid n}(1+Cw_p)$ with $C$ sufficiently large. Use $n_y=\prod_{p\le y}p^{v_p(n)}$. Fix a positive base $B$.
+
+\lead{Lemma 14.} Uniformly in $n$, for $y\ge2$ containing all prime divisors of $B$ below or at the cutoff,
+\begin{align}
+  Z(Bn^2)&\ll_{B}D(n),\label{r:domin}\\
+ 0\le Z(Bn^2)-Z(Bn_y^2)
+       &\ll_{B}D(n)\sum_{\substack{p\mid n\\p>y}}w_p.\label{r:tail}
+\end{align}
+
+\lead{Proof.} For eligible $c$ put $b=\sfk(c)$. The primitive field discriminant has absolute value $b$ if $b\equiv3\pmod4$ and $4b$ otherwise. In either case $c$ is that value times a square. The elementary logarithmic bound on page 13 and Euler factor deletion give
+\[
+       L(1,\chi_{-c})\ll \log(2b)\prod_{p\mid c}(1+1/p)
+          \ll \prod_{p\mid b}(1+\log p)\prod_{p\mid c}(1+1/p).
+\]
+Sum this majorant in \eqref{r:L} over all divisors, dropping eligibility. For $p^a\parallel n$, $p\nmid B$, the local sum before the last factor is
+\[
+      \sum_{j=0}^{2a}p^{(j-2a)/2}(1+\log p)^{j\bmod2}
+                \le\frac{1+w_p}{1-1/p}.
+\]
+It remains $1+O(w_p)$ after multiplication by $1+1/p$. The primes of $B$ cost a bounded factor uniformly in $a$, by the same geometric sums. This proves \eqref{r:domin}.
+
+Now write the divisor as $de$ with $d\mid Bn_y^2$, $e\mid(n/n_y)^2$. Nonsquare $e$ requires an odd exponent at some $p>y$, costing $O(w_p)$ at that prime. Sum over these choices of $p$. For square $e$, use \eqref{r:squares} with $q=n/n_y$. Each factor is between one and $1+2/(p-1)$. Telescoping the product minus one bounds the excess by $O(D(n/n_y)\sum_{p\mid n,\,p>y}w_p)$ times $Z(Bn_y^2)$. This proves \eqref{r:tail}. \hfill$\square$
+\newpage
+\heading{Convergence in law and in moments}
+For large $X$, let $u$ be uniform among the positive integers up to $X/g$ in the specified unit class. For every positive integer $d$,
+\begin{equation}\label{r:divprob}
+                \Prob(d\mid u)\ll_m 1/d .
+\end{equation}
+Count multiples among all integers before conditioning on the class. For the product model, the same bound holds for $U_z$ uniformly in $z$, directly from the valuation laws.
+
+\lead{Uniform integrability.} Write $n$ for either $u$ or $U_z$. For every fixed positive integer $k$,
+\[
+ \E D(n)^k\ll_{m,k}1,\qquad
+ \E\big[\one_{p\mid n}D(n)^k\big]\ll_{m,k}1/p.
+\]
+Indeed expand $D(n)^k$ over squarefree divisors with local coefficients $d_p=(1+C_\eta w_p)^k-1=O_{k}(w_p)$. By \eqref{r:divprob} the expectation is bounded by a constant times $\prod_p(1+d_p/p)<\infty$. Imposing $p\mid n$ replaces its factor by $(1+d_p)/p$ in this bound.
+
+Combining with Lemma 14 yields, uniformly in the two sampling models,
+\begin{equation}\label{r:tailmean}
+ \E\big[Z(Bn^2)-Z(Bn_y^2)\big]\ll_{B,m}
+               \sum_{p>y}w_p/p\ll y^{-1/2}\log(2y).
+\end{equation}
+For a mixed monomial in the coordinates the same bound holds with a constant depending on its degree and the bases. Telescope the product and use the corresponding power of $D(n)$.
+
+\lead{Passage to the limit.} Monotone convergence in the product model proves finiteness of \eqref{r:natural}, the tail estimate for $Y$, and finite moments of all orders. For fixed $y$, every truncated monomial is bounded by \eqref{r:domin}, so finite-prime convergence on page 24 suffices. Letting $y\to\infty$ proves convergence of mixed moments. The same argument for bounded Lipschitz test functions using \eqref{r:tailmean} proves weak convergence, independently of any question of moment determinacy.
+\newpage
+\heading{Every attainable point lies in the support}
+\lead{Support.} Fix an integer $q_0=gu_0$ in the progression. Prescribe all valuations up to $y$ to equal those of $u_0$, taking $y$ larger than every prime dividing $u_0$ or any $B_i$. This event has positive probability. Conditional on it, the remaining valuations retain their laws. The proof of \eqref{r:tailmean} applies with a fixed extra factor $D(u_0)$, so that
+\[
+      \E\big[\|Y-\ZZZ_A(q_0)\|_\infty\mid U_y=u_0\big]
+                                    \ll_{A,m,u_0} y^{-1/2}\log(2y).
+\]
+Here and below the norm is the largest coordinate magnitude. By choosing $y$ sufficiently large, every open ball about this integer value has strictly positive probability.
+
+Conversely, for a fixed realization of $U_y$ we may append arbitrarily large primes $l$ with $U_y l\equiv r/g\pmod h$. Since $(U_y,h)=1$, the required class is a unit class. Formula \eqref{r:adjust} for fixed $N=B_iU_y^2$ shows that $\ZZZ_A(g U_y l)\to\ZZZ_B(U_y)$ as $l\to\infty$ in this class. Thus almost surely $Y$ is in the closure of the integer values.
+
+The support is closed and hence equals that closure. Weak convergence shows that the relative lower density in the progression of the inverse image of any open neighborhood of a support point is at least its positive limiting mass. Taking successively smaller neighborhoods proves that every support point is a subsequential limit with $q\to\infty$.
+
+\lead{Why strictness is needed.} The preceding argument alone would allow point masses, even on a half-line. To rule them out, fix one base $B_i=B$ and use the primes $p\equiv3\pmod4$ outside $2Bh$. For each of these primes, changing $V_p$ from zero to any positive value increases this coordinate by at least
+\[
+                          \frac{\pi h^*(-p)}{p\sqrt B}>0 .
+\]
+Apply Lemmas 4 and 6 with $c=1$ to finite products over the other primes, then pass to the limit. The lower bound is independent of the other valuations.
+\newpage
+\heading{No atoms, even in a single coordinate}
+For each of the indicated primes $p\equiv3\pmod4$ use the following independent experiment. Activate it with probability $2/p$. Draw a proposed positive exponent with the law of $V_p$ conditional on $V_p>0$. If activated, toss a fair coin to decide whether to use the proposed exponent or zero. Otherwise use zero. This has the required geometric law, since $\Prob(V_p>0)=1/p$.
+
+The reciprocal sum of these primes diverges by the prime number theorem in progressions. Thus infinitely many are activated almost surely. Condition on the activations, all proposed exponents, the other primes, and all coins except the first $j$ activated ones. With probability one the coordinate is finite for all $2^j$ choices, since each has positive conditional probability.
+
+At any fixed level the permissible subsets of the $j$ coins form an antichain. In fact adding even a single index increases the coordinate strictly by the bound on page 27. A chain obtained by adjoining the elements in random permutation order can meet this family at most once. Each subset of size $l$ occurs on that chain with probability $\binom jl^{-1}$. Hence the conditional level probability is at most
+\[
+             2^{-j}\binom{j}{\fl{j/2}}=O(j^{-1/2}).
+\]
+Letting $j\to\infty$ proves atomlessness of the marginal, and therefore also of the joint distribution.
+
+\lead{More than continuity.} The same reasoning works if we fix a positive base $B$ with $H(B)>0$ and retain randomness only at primes $1\bmod4$ outside any fixed finite set. Take one $c\in\DD(B)$ in Lemma 6. This observation will matter when finding the local mass of the law at a nonzero value starting from bases with no eligible divisors.
+
+The antichain bound treats all the chosen primes on the same footing. It ignores the size of a change. In the companion note \emph{Concentration} we use separated ranges of primes to obtain the leading term for small balls, including the maximum over their centers. On the next two pages we give a direct dimension argument and describe this sharper conclusion.
+\newpage
+\heading{A full-measure set of dimension zero}
+Take $y=2^j$ throughout this page. By \eqref{r:tailmean}, Markov's inequality and the Borel--Cantelli lemma,
+\begin{equation}\label{r:bc}
+             \|Y-\ZZZ_B(U_y)\|_\infty\le y^{-1/4}
+             \quad\text{eventually, almost surely}.
+\end{equation}
+Indeed the failure probabilities are $O(j2^{-j/4})$. We also have
+\begin{equation}\label{r:gap}
+            \liminf_{j\to\infty}\frac{\log U_y}{\log y}=0
+                          \quad\text{almost surely}.
+\end{equation}
+
+To prove this, note that $\E\log U_t\le\sum_{p\le t}(\log p)/(p-1)\ll\log(2t)$ by partial summation and the prime number theorem. For any fixed $\eps>0$ choose $0<\delta<1$ sufficiently small. Markov's inequality gives $U_{y^\delta}\le y^\eps$ with probability at least $1/2$ for all large $y$. Independently, the probability of no prime divisor in $(y^\delta,y]$ tends to $\delta$ by Mertens' product theorem.
+
+It follows that $U_y\le y^\eps$ has probability bounded away from zero, so the event of infinitely many such inequalities has positive probability. The event that the liminf in \eqref{r:gap} is at most $\eps$ is a tail event, since changing finitely many valuations has a vanishing effect on the quotient. Kolmogorov's zero-one law makes its probability one. Take a countable sequence of $\eps$ decreasing to zero.
+
+Together \eqref{r:bc} and \eqref{r:gap} place $Y$ almost surely in infinitely many of the unions
+\[
+              \bigcup_{1\le l\le y^\eps}
+                 \{z:\|z-\ZZZ_B(l)\|_\infty\le y^{-1/4}\}.
+\]
+For $s>4\eps$ the sum of the $s$-powers of the diameters is bounded by a constant times $\sum_j2^{j(\eps-s/4)}<\infty$. The limsup has zero $s$-dimensional Hausdorff measure. Intersect over $\eps\downarrow0$. This proves Theorem 1, including singularity of every marginal by projection and the almost-everywhere derivative assertion by differentiation of measures. \hfill$\square$
+\newpage
+\heading{A sharper local statement}
+Here is the consequence of the small-ball theorem proved in the companion manuscript \emph{Concentration}. We use the reduced bases $B_i=A_i g^2$ and $h=m/g$ from page 24. Put
+\[
+ \begin{array}{c|c|c}
+ &\mathcal P_*&\theta\\ \hline
+ \rule{0pt}{15pt}\text{some }H(B_i)>0&\{p:p\nmid h\}&1\\
+ \rule{0pt}{15pt}\text{all }H(B_i)=0&
+       \{p:p\nmid h,\ p=2\text{ or }p\equiv3\ (4)\}&1/2 .
+ \end{array}
+\]
+Let $P_*(x)=\prod_{p\le x,\,p\in\mathcal P_*}(1-1/p)$. By Mertens' theorem in progressions [7], $P_*(x)\sim c_*(\log x)^{-\theta}$ for a positive constant $c_*$. For $z\in\RR^k$ put
+\[
+ a(z)=\begin{cases}
+   \ds\sum_{\substack{u\ge1,\ (u,h)=1\\\ZZZ_B(u)=z}}\frac1u&
+                                       \text{if }\theta=1,\\
+   \one_{z=0}&\text{if }\theta=1/2.
+ \end{cases}
+\]
+
+\lead{Local law.} For any fixed norm and any $z$,
+\begin{align*}
+ \lim_{\eps\downarrow0}\frac{\Prob(\|Y-z\|\le\eps)}{P_*(\eps^{-2})}&=a(z),\\
+ \lim_{\eps\downarrow0}\frac{\sup_v\Prob(\|Y-v\|\le\eps)}{P_*(\eps^{-2})}
+          &=\max_v a(v).
+\end{align*}
+Each positive superlevel set of $a$ is finite. At the lower endpoint $z=\ZZZ_B(1)$ the constant is one, by Lemma 4. This gives two different decay rates even with a single base.
+
+For example take odd $q$ and $A=1$. The probability of a value within $\eps$ of zero is asymptotic to $P_*(\eps^{-2})$ with exponent $1/2$. At every fixed positive center it is of smaller order. Adding the coordinate $Z(4q^2)$ changes the joint exponent to one. These formulas concern the limiting measure. Theorems 2--3 and 5--6 of \emph{Concentration} treat shrinking balls in integer samples and the finer scale at nonzero centers.
+\newpage
+\pdfbookmark[1]{6. Natural moduli and signed errors}{ray.31}
+\heading{6. Sampling the modulus itself}
+Now choose $N$ uniformly up to $X$ in a fixed progression $N\equiv u\pmod m$. In this sampling model neither the squarefree part nor the square part is fixed. The normalized error has a different limiting law.
+
+\lead{Theorem 15.} There is a positive random variable $Y_{u,m}$ such that
+\begin{equation}\label{r:Nprob}
+ \left(Z(N),\frac{N/2-S_N}{\sqrt N},\frac{E(N)}{\sqrt N}\right)
+   \ \Longrightarrow\
+ \left(Y_{u,m},\frac{Y_{u,m}}\pi,-\frac{Y_{u,m}}{2\pi}\right).
+\end{equation}
+Its distribution is equivalent to Lebesgue measure on $(0,\infty)$. It has a lower semicontinuous density there, strictly positive at every point and bounded below by a positive constant on each compact subinterval. This version of the density may take the value $+\infty$ on a null set.
+
+\lead{Random integers.} Write $W$ for a uniform profinite integer in $u+m\widehat{\ZZ}$. Concretely, choose the $p$-adic coordinates independently, uniformly subject to $W\equiv u\pmod{p^{v_p(m)}}$. Thus every compatible residue modulo a fixed positive integer occurs with its usual limiting frequency in the progression. Write $d\mid W$ if every coordinate is divisible by the corresponding part of $d$. Then $W/d$ is defined uniquely in $\widehat{\ZZ}$. A quotient is eligible if it is $0$ or $3$ modulo four.
+
+For $d\mid W$ put $\chi_d^W(l)=\Leg{-W/d}{l}$, using residues modulo $l$ for odd primes and modulo eight at $2$, extended completely multiplicatively in the positive argument. Define
+\begin{equation}\label{r:randomN}
+  L_d^W=\prod_{l\ {\rm prime}}(1-\chi_d^W(l)/l)^{-1},\qquad
+  Y_{u,m}=\sum_{\substack{d\mid W\\ W/d\ {\rm eligible}}}\frac{L_d^W}{\sqrt d}.
+\end{equation}
+Every product uses increasing prime order. Different $d$ use the same local coordinates. Their dependence is important for the density argument.
+\newpage
+\heading{Convergence of the random series}
+Condition on $d\mid W$ and eligibility of $W/d$ when this event has positive probability. At primes $p\nmid 2m$ the quotient is still uniformly distributed in $\ZZ_p$, independently. This holds even at primes dividing $d$, by first conditioning on the required divisibility. The symbol is zero with probability $1/p$, and otherwise equally likely to be $1$ or $-1$. The finitely many remaining primes have factors between $(1+1/p)^{-1}$ and $(1-1/p)^{-1}$.
+
+The first-order terms of the logarithm are independent and centered outside $2m$, with summable variances. The higher terms converge absolutely. Thus the products converge almost surely and are strictly positive. For every real $s$ the local moment at $p\nmid 2m$ is $1+O_s(p^{-2})$ by Taylor expansion. Independence and Fatou give
+\begin{equation}\label{r:allmom}
+                  \E\big[(L_d^W)^s\mid d\mid W,\ W/d
+                                \ {\rm eligible}\big]\ll_{m,s}1 .
+\end{equation}
+Since $\Prob(d\mid W)\le m/d$, the expectation of the tail of \eqref{r:randomN} beyond $d>D$ is $O_m(D^{-1/2})$. Almost surely infinitely many primes $3\bmod4$ divide $W$, by independence and divergence of their reciprocal sum. Removing the finite power of two from $W$ and, if needed, one such prime produces an eligible quotient. Thus $0<Y_{u,m}<\infty$ almost surely.
+
+\lead{Dirichlet sums in the model.} The same product is the $\Ltwo$ limit of $\sum_{n\le T}\chi_d^W(n)/n$ under this conditioning. Indeed in a product of two terms only pairs with $n_1n_2$ square outside $2m$ can survive averaging. The sum of $1/(n_1n_2)$ over these pairs is finite. Write $n_i=bv_i h_i^2$ with $b$ the common squarefree kernel away from $2m$ and each $v_i$ a squarefree divisor of $2m$. The bound follows by summing $1/b^2$ and $1/h_i^2$.
+
+This gives a Cauchy criterion in $\Ltwo$ for arbitrary finite truncations exhausting the integers. Restricting first to integers supported on a finite list of primes gives the finite Euler products by absolute convergence, identifying the limit.
+\newpage
+\heading{Passing from ordinary integers to the model}
+For eligible $c$ let $L_c=L(1,\chi_{-c})$ on this page. For $x\ge2$ use $X_0=x^{4/5}$. From the character bound on page 14, the series beyond $X_0$ is $O(x^{1/2+1/48}/X_0)$ uniformly for $c\le x$. Over $T<n\le X_0$ use \eqref{r:block} for all $1\le c\le x$, with coefficients $\Leg{-1}{n}/n$, before restricting the nonnegative square to eligible $c$. Summing dyadic norms gives
+\begin{align}
+ &\left(\frac1x\sum_{\substack{c\le x\\c\ {\rm eligible}}}
+       \left|L_c-\sum_{n\le T}\frac1n\Leg{-c}{n}\right|^2\right)^{1/2}
+       \ll \sqrt{\frac{\log(2T)}T}+o_{x\to\infty}(1)
+       \label{r:ordinary}
+\end{align}
+for fixed $T\ge1$. The increasing part is $O((X_0^{13/12}/x)^{1/2})$. Taking $T=1$ also yields $\sum_{c\le x,\ c\ {\rm eligible}} L_c\ll x$ for all $x\ge1$.
+
+Write $N=cd$ in \eqref{r:L}. For $N$ sampled in the progression, the mean contribution of $d>D$ is bounded by
+\[
+       \ll_m\frac1X\sum_{D<d\le X}\frac1{\sqrt d}
+           \sum_{\substack{c\le X/d\\ c\ {\rm eligible}}}L_c
+       \ll_m D^{-1/2}.
+\]
+For each of the finitely many $d\le D$ use \eqref{r:ordinary} at $x=X/d$ and Cauchy--Schwarz. With $T$ also fixed, the truncated observable depends only on finitely many residues of $N$, so its limiting law is exactly the corresponding truncation for $W$. Sending $T$ and then $D$ to infinity proves the first convergence in \eqref{r:Nprob} by bounded Lipschitz tests.
+
+Finally $\sq(N)/\sqrt N=1/\sqrt b$ for $b=\sfk(N)$. Each fixed $b$ yields at most $\sqrt X$ integers $N\le X$. Thus this ratio tends to zero in probability. Formula \eqref{r:errors} proves the joint convergence.
+\newpage
+\heading{Two sets of primes for the density argument}
+We construct disjoint sets $\mathcal S,\mathcal R$ of odd primes outside $m$ so that for every fixed positive integer $d$,
+\begin{equation}\label{r:alignment}
+ \Leg d p=1\quad\text{eventually on }\mathcal S\cup\mathcal R.
+\end{equation}
+For every sufficiently large dyadic $P=2^j$ require in addition
+\[
+   \#\big(\mathcal S\cap(P,2P]\big)\asymp\sqrt P,\qquad
+   \sum_{p\in\mathcal R}\frac1p=\infty .
+\]
+Thus $\sum_{p\in\mathcal S}1/p<\infty$.
+
+At stage $l$ restrict to primes $1\bmod 8\prod_{3\le p\le l}p$. For fixed $l$, every sufficiently large dyadic interval contains at least $2\sqrt P$ such primes. Reserve $\fl{\sqrt P}$ for $\mathcal S$ in each interval and use the others for $\mathcal R$. Continue until the reciprocal sum added to $\mathcal R$ in this stage is at least one and all subsequent intervals have the required abundance for stage $l+1$. This is possible by the prime number theorem in each fixed progression and summability of the reserved reciprocals. Quadratic reciprocity gives \eqref{r:alignment}.
+
+\lead{Conditioning.} Reveal all valuations of $W$, and all local coordinates except the units at the primes $\mathcal S'=\{p\in\mathcal S:p\nmid W\}$. Almost surely this excludes only finitely many members of $\mathcal S$. At the unrevealed primes $X_p=\Leg{-W}{p}$ are independent fair signs. For every $d\mid W$ we have $\chi_d^W(p)=X_p\Leg d p$ at those primes. Hence the conditional variable is
+\begin{equation}\label{r:Phi}
+        \Phi_a(X)=\sum_{d\ge1}a_d
+                    \prod_{p\in\mathcal S'}(1-X_p\Leg d p/p)^{-1}.
+\end{equation}
+Here $a_d$ is the summand in \eqref{r:randomN} omitting the $\mathcal S'$ factors, or zero when the divisor or eligibility condition fails. The removed products are uniformly bounded above and below by positive constants. Consequently $a$ is nonnegative, nonzero and summable almost surely.
+\newpage
+\heading{Smoothing with the reserved signs}
+\lead{Lemma 16.} For fixed $\mathcal S'$ as above and every nonnegative nonzero $a\in\ell^1$, the law in \eqref{r:Phi} has a smooth density $f_a$ supported on a compact subinterval of $(0,\infty)$. As a function of $a$, the density is continuous in the uniform norm.
+
+\lead{Proof.} The support bound follows from the uniform product bounds. We prove rapid decay of the characteristic function, locally uniformly in $a$. For frequency $|t|$ large take a dyadic $P\asymp |t|^{6/5}$ and $I=\mathcal S'\cap(P,2P]$. Condition on the signs outside $I$ and absorb their factors into coefficients $a'_d$, each between fixed positive multiples of $a_d$. The constant and linear terms of the power series in the remaining signs are
+\[
+     A_0+\sum_{p\in I} b_p X_p/p,\qquad
+                b_p=\sum_d a'_d\Leg d p.
+\]
+There are constants $0<c<C$ with $c\le b_p\le C$ for all large $P$, uniformly in the conditioned signs and in a small relative neighborhood of $a$ in the nonnegative cone of $\ell^1$. Choose a finite initial segment with positive mass and sufficiently small remaining mass compared with the product bounds. Now use \eqref{r:alignment} on that segment.
+
+The sum of absolute coefficients of terms of total degree $r$ is bounded by
+\[
+               \|a'\|_1\left(\sum_{p\in I}\frac1p\right)^r
+                     \le C_1(C_2 P^{-1/2})^r .
+\]
+Indeed the multinomial coefficients in the indicated power are at least one. This bound is taken before any reductions using $X_p^2=1$. In particular all terms of degree at least two have total norm $O(P^{-1})$.
+
+Fix a desired power of decay $|t|^{-M}$. First truncate the series at a fixed degree $H$. The error in its complex exponential at frequency $t$ is $O_H(|t|P^{-(H+1)/2})$. Retain the exponential of the constant and linear terms exactly. On the remaining polynomial use the Taylor series of the exponential to order $K$, with error $O_K((|t|/P)^{K+1})$. Choose $H,K$ so that both errors are $O(|t|^{-M})$.
+\newpage
+\heading{A density positive at every positive argument}
+The retained polynomial has bounded absolute coefficient sum and degree at most $HK$. In the expectation of any one of its monomials times the linear exponential, all but at most $HK$ signs still yield factors $\cos(tb_p/p)$. Since $|t|/P\to0$ and $|I|\asymp\sqrt P$, their product in absolute value is
+\[
+          \le\exp(-c_1 t^2 P^{-3/2})\le\exp(-c_2 |t|^{1/5}).
+\]
+The bounds are uniform in the outside signs. Fourier inversion gives a smooth density with the asserted support. Convergence of coefficient vectors in $\ell^1$ gives uniform convergence of \eqref{r:Phi} in the signs, hence pointwise convergence of characteristic functions. The locally uniform decay gives uniform convergence of densities by dominated convergence in the inversion integral. \hfill$\square$
+
+\lead{Scaling by finite changes.} Almost surely the primes dividing $W$ have finite reciprocal sum, by expectation outside the primes of $m$. Among $p\in\mathcal R$ with $p\nmid W$, each of the two signs of $\Leg{-W}{p}$ has divergent reciprocal sum almost surely. Condition on valuations and center the independent sign indicators. The weighted centered series converges by summability of variances.
+
+At any finite selection of these primes we can flip the signs by multiplying the corresponding coordinates by fixed nonsquare units. These transformations preserve the law and leave all divisibility and eligibility conditions unchanged. Intersect the full-measure set of validity with its images under the countable group they generate. For any $c>0$ we can approximate $ca$ in $\ell^1$ by coefficients obtained from $a$ by such flips. For $c>1$ flip negative signs at primes tending to infinity in finite sets whose reciprocal sums tend to $(\log c)/2$. For $c<1$ reverse the signs used and take $|\log c|/2$.
+
+Indeed for every fixed $d$ of positive weight, \eqref{r:alignment} eventually gives the ratio $(1+1/p)/(1-1/p)$ per flip, or its inverse. Taking logarithms gives the desired limit $c$ for the total ratio. For every $d$ the ratio is bounded above by the product of the larger factors, uniformly bounded along the sequence. Dominated convergence proves the claim.
+\newpage
+\heading{Behavior at the origin}
+\lead{Completion of Theorem 15.} For almost every revealed environment, $f_a$ is positive at some $x_0>0$. Fix $x>0$. Since $f_{ca}(x)=c^{-1}f_a(x/c)$, the choice $c=x/x_0$ and Lemma 16 imply positivity at $x$ after some finite sign change on $\mathcal R$. There are only countably many finite changes and each preserves measure. Hence $f_a(x)>0$ with positive probability even before the changes.
+
+Fourier inversion gives measurable versions of the conditional densities, for example by integrals over increasing finite frequency intervals. Thus $\E f_a(x)$ is a density by Tonelli, positive at every $x>0$. It is lower semicontinuous by Fatou's lemma and therefore bounded below by a positive constant on compact subintervals. This proves Theorem 15. \hfill$\square$
+
+\lead{Proposition 17.} Put $g=(u,m)$ and $\rho_0=\Prob(W\bmod8\in\{1,2,5\})$. If $4\mid g$, or a prime $3\bmod4$ divides $g$, or $\rho_0=0$, then $\Prob(Y_{u,m}\le\eps)\ll_{s,m}\eps^s$ for every fixed $s>0$. Otherwise, as $\eps\downarrow0$,
+\begin{equation}\label{r:origin}
+        \Prob(Y_{u,m}\le\eps)\ \sim\
+       \rho_0\prod_{\substack{p\le\eps^{-2},\ p\equiv3\ (4)\\p\nmid m}}
+                                  (1-1/p).
+\end{equation}
+For the four classes $0,1,2,3$ modulo four, the values of $\rho_0$ are $0,1,1/2,0$, respectively.
+
+\lead{Proof.} Outside the three indicated residues modulo eight there is an eligible quotient with $d=1$ or $2$. In those residues $t=v_2(W)$ is zero or one and $W/2^t\equiv1\pmod4$. Every eligible quotient then requires $2^t\mid d$ and at least one prime $3\bmod4$ dividing $d$. Conversely for each such prime $p\mid W$ the choice $d=2^t p$ works. Whenever this supplies a bounded choice, the inverse moments in \eqref{r:allmom} give the asserted power bounds.
+\newpage
+\heading{The complete joint subsequential limits}
+In the remaining case all primes $3\bmod4$ dividing $m$ are excluded from $W$. Fix $0<\eta<1$ and write $y_\pm=\eps^{-(2\pm\eta)}$. Independently of $W\bmod8$, the probability of no prime $3\bmod4$ dividing $W$ up to $y$ is the product in \eqref{r:origin} with cutoff $y$. In the specified residues, absence up to $y_+$ forces all contributing $d>y_+$. By the mean tail bound on page 32 and Markov's inequality, the lower bound is $\rho_0$ times the product to $y_+$ minus $O_m(\eps^{\eta/2})$.
+
+Conversely a prime $p\le y_-$ of this type dividing $W$ would force $L_{2^t p}^W\le\eps\sqrt{2^t p}\le\sqrt2\,\eps^{\eta/2}$ if $Y_{u,m}\le\eps$. By \eqref{r:allmom}, including the probability of divisibility, this costs $O_{m,s}(\eps^{s\eta/2}/p)$ for each $p,t$. Sum these bounds, add the negligible cases with $d=1,2$, and use the product to $y_-$ for an upper bound. By [7] the products decay as a constant times $(\log y)^{-1/2}$. Let $\eta\downarrow0$. \hfill$\square$
+
+\lead{Theorem 18.} Put $X_N=\sq(N)/\sqrt N$. For $N\equiv u\pmod m$ the complete set of finite subsequential limits of $(X_N,Z(N))$ is the union of
+\begin{align}
+ &\{0\}\times[0,\infty),\label{r:axis}\\
+ &\{1/\sqrt b\}\times[Z(b(r,m)^2),\infty)
+       \qquad(b\text{ squarefree},\ br^2\equiv u\pmod m).\notag
+\end{align}
+In the second line $b(r,m)^2$ means $b$ times the square of $\gcd(r,m)$.
+
+\lead{Proof.} The entire first line follows by weak convergence, Theorem 15 and $X_N\to0$ in probability. Every neighborhood on the axis has positive lower frequency. For a positive first-coordinate limit, $N=bq^2$ forces the squarefree $b$ to be eventually constant. Pass to a fixed residue $q\equiv r\pmod m$. Apply \eqref{r:ray} for necessity and sufficiency. \hfill$\square$
+\newpage
+\heading{The four upper endpoints}
+\lead{Proof of Theorem 3.} Consider the pair $((N/2-S_N)/\sqrt N,E(N)/\sqrt N)$. By \eqref{r:errors} its finite limits are the image of the set in Theorem 18 under the invertible linear map
+\[
+             (x,z)\longmapsto
+       \left(x/2+z/\pi,\quad x/4-z/(2\pi)\right).
+\]
+Thus the first error fills $[0,\infty)$ and the second fills a half-line up to its largest limiting value. Each vertical ray for squarefree $b$ and multiplier class $r$ starts the second error at
+\begin{equation}\label{r:top}
+                    \frac{1-2H(bg^2)/g}{4\sqrt b},
+                  \qquad g=\gcd(r,m),
+\end{equation}
+and then goes downward without bound.
+
+For $m=4$ it is convenient to take $q$ in a parity class when that suffices.
+
+\begin{itemize}
+ \item $N\equiv0$. Then $q$ is even. Lemma 4 gives $H(bq^2)/q\ge H(4b)/2\ge1/4$ from the divisor $4$. The resulting upper bound $1/8$ is attained as a limit with $b=1$, $q$ even.
+ \item $N\equiv1$. Trivially $1/(4\sqrt b)\le1/4$. Take $b=1$ and odd $q$, using $H(1)=0$.
+ \item $N\equiv2$. Here $b$ is even, $q$ odd. Thus $1/(4\sqrt b)\le1/(4\sqrt2)$. Take $b=2$, using $H(2)=0$.
+ \item $N\equiv3$. Then $b\equiv3\pmod4$ and $q$ is odd. If $b>3$ then $H(b)\ge h^*(-b)\ge1$, so the endpoint is negative. For $b=3$ we have $H(3)=1/3$, giving $1/(12\sqrt3)$.
+\end{itemize}
+
+All stated limits follow from the scalar ray with the indicated parity of $q$. Since arbitrarily negative finite limits occur, a diagonal sequence gives divergence to $-\infty$. \hfill$\square$
+\newpage
+\heading{Upper endpoints and the scale of the error}
+\lead{Any fixed progression.} An upper bound for $E(N)/\sqrt N$ follows from $X_N\le1$ and $Z(N)\ge0$. On $N\equiv u\pmod m$ the limsup is the supremum of zero and all the numbers \eqref{r:top}. Indeed the first coordinate in Theorem 18 stays bounded, so a finite limit of the second error always has a subsequence on which both components converge.
+
+For a positive integer cutoff $B$ take the maximum $U(B)$ of zero and the numbers \eqref{r:top} for $b\le B$ squarefree and $0\le r<m$ satisfying $br^2\equiv u\pmod m$. If $U$ denotes the limsup, then
+\[
+           U(B)\le U\le\max\{U(B),1/(4\sqrt{B+1})\}.
+\]
+This permits arbitrarily accurate approximation by a finite computation. If $U(B)\ge1/(4\sqrt{B+1})$, the value is certified exactly. The test does not require an effective threshold in the prime construction.
+
+\lead{Size along exceptional sequences.} Formula \eqref{r:L} and the elementary bound on page 13 give
+\[
+       |E(N)|\ll\sqrt N\left(1+\log(2N)\sum_{d\mid N}d^{-1/2}\right)
+                 \ll_\eta N^{1/2+\eta}
+\]
+for every $\eta>0$, using the elementary divisor bound. By Theorem 3 the exponent $1/2$ is best possible, and the ratio to $\sqrt N$ is unbounded in magnitude even in each residue class.
+
+For comparison, the sharper uniform estimate proved in the companion note \emph{Fibres} [5, pp.~16--17] gives in every fixed progression
+\[
+ \max_{\substack{X/2<N\le X\\N\equiv u\ (m)}}\frac{|E(N)|}{\sqrt N}
+      =\exp\left((2+o(1))\frac{\sqrt{\log X}}{\log\log X}\right).
+\]
+Indeed the first normalized error equals $-2E(N)/\sqrt N+O(1)$ by \eqref{r:errors}. The growth at the maximum is compatible with the tight limiting law in Theorem 15.
+\newpage
+\heading{When the two terms cancel}
+Let $B_N$ be the number called $Z_N$ in [2], namely the count of $1\le k\le2\fl{N/4}$ with $N\mid k^2$. To keep it distinct from $Z(N)$ write $d=\sq(N)$. Then
+\begin{equation}\label{r:boundary}
+ B_N=\fl{\frac{(N-s)d}{2N}}=\fl{d/2},\qquad
+ E(N)=B_N-\frac{N/2-S_N}{2}+O(1).
+\end{equation}
+The first equality counts multiples of $N/d$. If $d$ is even, $s=0$. Otherwise $N/d\ge s$: for $N/d\ge3$ this is immediate, and $N/d=1,2$ with odd $d$ gives $N=1,2$. Indeed $d^2\mid N$ forces $d=1$ in those two cases. This proves the second equality of counts. The error identity follows from \eqref{r:errors}.
+
+\lead{Task 4 of [2].} The raw remainder term has magnitude $d/4+H(N)/2$. Hence the endpoint count cannot dominate it by order. Their relative magnitudes, including the cancellation regime, are determined on every fixed squarefree kernel $b$ by
+\[
+ \frac{(N/2-S_N)/2}{B_N}
+       =\frac{q}{2\fl{q/2}}
+            \left(\frac12+\frac{\sqrt b}{\pi}Z(bq^2)\right),
+              \qquad N=bq^2,\quad q\ge2.
+\]
+In particular along odd squares the finite limiting ratios fill exactly $[1/2,\infty)$ by \eqref{r:ray}. We can force a ratio tending to one with both terms of order $\sqrt N$ and $E(N)=o(\sqrt N)$.
+
+For odd $q$ all of whose prime factors are $1\bmod4$, $H(q^2)=0$ and $E(q^2)=(q-1)/4=B_{q^2}/2$ exactly. After extracting the square contribution from the remainder the remaining class sum vanishes. In the reverse direction Theorem 18 gives $X_N\to0$, $Z(N)\to z$ for any $z>0$ in every fixed progression. Then $B_N=o(\sqrt N)$ and the remainder term alone gives $E(N)\sim-z\sqrt N/(2\pi)$. These families distinguish the raw discrepancy from its class number component.
+\newpage
+\pdfbookmark[1]{7. Interpolation and all square multipliers}{ray.42}
+\heading{7. Interpolation on square dilations}
+For $p$ prime set $U_p(a)=\sum_{j=0}^{a-1}p^{-j}$ for $a\ge0$, with empty sum zero. Iterating \eqref{r:second} gives, for $z_a=Z(np^{2a})$,
+\begin{equation}\label{r:gridrec}
+ z_a=z_0+U_p(a)(z_1-z_0)
+                +U_p((a-1)_+)\,\frac{\pi J_p(n)}{p^2\sqrt n}.
+\end{equation}
+Indeed the correction can occur only at the first step. After that each first difference is $1/p$ times the preceding one. Here $x_+=\max(x,0)$.
+
+\lead{Theorem 19.} Take $A$ odd and $\mathcal P$ a finite set of odd primes not dividing $A$. Let $t=2^a\prod_{p\in\mathcal P}p^{e_p}$ have arbitrary nonnegative exponents. As $q\to\infty$ through a fixed unit class modulo a multiple of $8A\prod_{p\in\mathcal P}p$, consider the functions
+\[
+                         Z(At^2q^2)-Z(At^2).
+\]
+Their finite pointwise limits are precisely the functions
+\begin{equation}\label{r:grid}
+     \sum_{j=0}^2 f_j(a)\sum_{J\subseteq\mathcal P}
+              h_{j,J}\prod_{p\in J}U_p(e_p),\qquad h_{j,J}\ge0,
+\end{equation}
+where $f_0=1$, $f_1(a)=U_2(a)$ and $f_2(a)=U_2((a-1)_+)$. Every individual function is of this form. The coefficients are unique and arbitrary. Convergence on the $3\cdot2^{|\mathcal P|}$ points with $a=0,1,2$ and all $e_p=0,1$ implies uniform convergence over the full grid. All limits can be realized with $q$ squarefree and its least prime factor tending to infinity.
+
+The recurrence implies linear interpolation. Nonnegativity of the coefficients of a \emph{difference} and simultaneous attainability require additional arguments. We obtain both from the explicit cone.
+\newpage
+\heading{Factoring a column on the grid}
+\lead{Proof.} On a finite list of $t$ use Theorem 2 with the bases $At^2$. Keep the same prime set $T$ throughout, adding extra primes of the modulus if needed. Consider a column \eqref{r:W} with kernel
+\[
+                   b=b_0\,2^\nu\prod_{p\in J}p,
+   \qquad b_0\mid\rad(A),\quad \nu\in\{0,1\},\quad J\subseteq\mathcal P .
+\]
+All other kernels give zero. Since $A$ is odd, eligibility at odd $c$ depends only on the kernel and sign. At even $c$ it requires $4\mid c$. Thus the factors from primes of $A$ give an overall nonnegative scalar independent of the exponents of $t$.
+
+For $p\in J$ the odd exponents in the divisor contribute
+\[
+                      p^{-1/2}U_p(e_p).
+\]
+For $p\in\mathcal P\setminus J$ let $\gamma_p=\Leg{-b}p\tau_p$. Summation over the even exponents gives
+\[
+ p^{-e_p}+(1-\gamma_p/p)U_p(e_p)
+                      =1+(1-\gamma_p)U_p(e_p)/p.
+\]
+The first term on the left corresponds to a missing prime in the divisor.
+
+At two the three possible local factors are
+\[
+ \begin{cases}
+  1+(1-\gamma_2) f_1(a)/2&
+          \nu=0,\ \sigma b\equiv3\pmod4,\\
+  (1-\gamma_2/2) f_1(a)&
+          \nu=0,\ \sigma b\equiv1\pmod4,\\
+  2^{-1/2} f_2(a)&\nu=1,
+ \end{cases}
+ \qquad \gamma_2=\Leg{-b}{2}\tau_2.
+\]
+In the middle case the exponent zero is forbidden. In the last case the odd exponent one is forbidden, so the sum begins with three. Each factor has nonnegative coefficients in the indicated functions. Multiplication proves that every column is a nonnegative combination of the modes in \eqref{r:grid}. Lemma 7 now gives the necessary inequalities on every finite list.
+\newpage
+\heading{Isolating each coefficient}
+Evaluate \eqref{r:grid} at exponents zero and one at every odd prime. Since $U_p(0)=0$ and $U_p(1)=1$, successive differences in those variables recover each coefficient function of $a$. From its values $v_0,v_1,v_2$ at $a=0,1,2$ the three coefficients are
+\[
+                v_0,\qquad v_1-v_0,\qquad
+                         v_2-\tfrac32v_1+\tfrac12 v_0 .
+\]
+Thus the finite grid in Theorem 19 determines all coefficients uniquely. Append any further point to that grid and apply page 43. Uniqueness shows that the original coefficients work at every point. Their nonnegativity passes to limits. Boundedness of every $U_p$ gives uniform convergence when these finitely many coefficients converge.
+
+\lead{Sufficiency.} Choose a mode indexed by $j,J$. Set $b_0=1$ and take the odd part of $b$ equal to $\prod_{p\in J}p$. For every odd $p\in\mathcal P\setminus J$ choose $\tau_p=\Leg{-b}p$. These factors become one. To select the desired behavior at two, use
+\begin{itemize}
+ \item $j=0$: $b$ odd, $\sigma b\equiv3\pmod4$, $\tau_2=\Leg{-b}2$,
+ \item $j=1$: $b$ odd, $\sigma b\equiv1\pmod4$,
+ \item $j=2$: $b$ even, either sign.
+\end{itemize}
+In these prescriptions the parity of $b$ is chosen before the symbols at the odd primes. The primes of $A$ contribute a positive scalar since the divisor one on that part is allowed. We have obtained a positive multiple of precisely the desired mode.
+
+Theorem 2 now realizes any prescribed nonnegative coefficients on the finite grid by squarefree $q$ in the given class, avoiding all bounded primes in the limit. The uniform convergence just proved extends the conclusion to all $t$ on this grid. \hfill$\square$
+
+The assumption that $A$ is odd matters. For $A=2$ the correction in \eqref{r:gridrec} vanishes both before and after odd dilation, so no independent $f_2$ coefficient can occur.
+\newpage
+\heading{All finite sets of odd primes}
+\lead{Example on the cover.} For $A=1$ and no odd primes in the grid, $Z(1)=0$, $Z(4)=\pi/4$, $Z(16)=5\pi/8$. For odd $q$ set
+\[
+  x=Z(q^2),\qquad y=Z(4q^2)-\pi/4,\qquad z=Z(16q^2)-5\pi/8.
+\]
+The exact closed set of finite limiting triples is
+\begin{equation}\label{r:example}
+                   x\ge0,\qquad y\ge x,\qquad 2z\ge3y-x .
+\end{equation}
+These are the three tests on page 44. The set is unchanged in any one odd class modulo eight. Conversely every such odd $q$ lies in the set. Projecting to the first two coordinates gives the shaded region on page 1. Theorem 1 identifies this region with the support under natural sampling of the odd multipliers.
+
+\lead{Corollary 20.} Fix an odd $A$ and let $t$ run through \emph{all} positive integers prime to $A$. Let $q\to\infty$ in any prescribed unit class modulo a fixed integer, with its least prime factor tending to infinity. Then the finite pointwise limits of $Z(At^2q^2)-Z(At^2)$ are given by arbitrary coefficients $h_{j,J}\ge0$ for every finite set $J$ of odd primes outside $A$. To evaluate at $t$, use \eqref{r:grid} with $\mathcal P$ equal to the odd primes dividing $t$.
+
+\lead{Proof.} On any finite grid, eventually $q$ is prime to every base, which is enough for the necessity argument. The interpolation coefficients are consistent on enlarging the grid because setting a new exponent to zero removes all terms containing that prime. Conversely exhaust the allowed primes by finite lists. Lift the required unit class to a compatible unit class for the larger modulus on each list. Use Theorem 19 with uniform error tending to zero and all prime factors of $q$ tending to infinity. This gives a single sequence for every fixed $t$, with $q$ squarefree. \hfill$\square$
+
+The result is pointwise in $t$. Uniform convergence on one fixed prime set does not assert uniform convergence over growing prime sets.
+\newpage
+\heading{Keeping all the local valuations}
+For $A=1$ we can classify the entire limiting function $t\mapsto Z(t^2q^2)$ without requiring any prime factors to escape. Fix $q\equiv r\pmod m$. For each finite prime set $T$ containing $2$ and the primes of $m$ put
+\[
+        D_T(e)=\prod_{p\in T}p^{e_p},\qquad G_T(e)=Z(D_T(e)^2).
+\]
+Let $\mathcal K_T$ be the functions \eqref{r:grid} for $\mathcal P=T\setminus\{2\}$, $a=e_2$. Every such function extends continuously to infinite exponents by the geometric sums. So does $G_T$, by Theorem 13.
+
+\lead{Theorem 21.} A finite real-valued function $z$ on the positive integers is a pointwise limit if and only if there is one tuple $\alpha=(\alpha_p)_p$ over all primes with entries in $\NN_0\cup\{\infty\}$ satisfying \eqref{r:admis} such that for every $T$ as above there is $K_T\in\mathcal K_T$ with
+\begin{equation}\label{r:all}
+          z(D_T(e))=G_T(e+\alpha|_T)+K_T(e+\alpha|_T)
+\end{equation}
+for all finite tuples $e$. Here $j+\infty=\infty$. The shifted representations need not be unique.
+
+\lead{Proof.} Extract a subsequence on which all valuations of $q$ converge, by diagonal selection. For fixed $T$ write $q=D_T(v)u$ with $u$ prime to $T$. Apply the individual assertion of Theorem 19 to $u$ and evaluate at $e+v$. The coefficients stay bounded since all modes are at least one for $e_2=2$ and $e_p=1$ at the odd primes, even after shifting. A convergent subsequence of coefficients and continuity give \eqref{r:all}.
+
+Conversely exhaust the primes by finite $T$. On each list approximate infinite exponents by finite admissible ones on a growing finite set of test arguments. As on page 22 choose a compatible unit class for the remaining factor $u$. Theorem 19 approximates $K_T$ uniformly by the excess from such a factor, with $u$ arbitrarily large. Taking errors tending to zero and test arguments exhausting the positive integers gives the required sequence. \hfill$\square$
+\newpage
+\pdfbookmark[1]{8. Joint fluctuations and covariance rank}{ray.47}
+\heading{8. Joint fluctuations in the prime model}
+Return to the sampling model of Section 3 and the notation on pages 11--12 and 16--17. All classes and intensities remain fixed. We give a joint central limit theorem and a criterion for all linear dependencies in its covariance.
+
+\lead{The variables in one class.} For each $\rho$ use independent random signs $X_\ell$ at the primes $\ell\notin\FF$. At primes $\ell\in\FF$ put $X_\ell=\Leg{\rho}{\ell}$ deterministically. Write $X(n)=\prod_{\ell^j\parallel n}X_\ell^j$. For fixed $c$ define
+\begin{equation}\label{r:randomL}
+  \LL_{c,\rho}=\sum_{n\ge1}\Leg{-c}{n}\frac{X(n)}n
+      =\prod_\ell\left(1-\Leg{-c}{\ell}\frac{X_\ell}{\ell}\right)^{-1}.
+\end{equation}
+The series is taken in $\Ltwo$ and the product in increasing prime order. The proof on page 32 applies with the finite exceptional set $\FF$ and fair signs elsewhere. The variables are positive and the same signs are used for all $c$ in a class. For a base $A$ write
+\[
+ V_{A,\rho}=\sum_{c\mid A}\sqrt{c/A}\,\delta_{c\sigma_\rho}\LL_{c,\rho},
+ \qquad B_{A,\rho}=\E V_{A,\rho}.
+\]
+Also put
+\begin{equation}\label{r:D}
+ D_{A,\rho}=\sum_{c\mid A}\sqrt{c/A}
+     \sum_{n\in\mathcal U}\Leg{-c}{n}\frac{\omega_\rho(n)}n\,
+                           \partial_{\sigma_\rho}F_c(\xi(n)).
+\end{equation}
+The same expression with $\delta_{c\sigma_\rho}$ in place of the derivative gives $B_{A,\rho}$. Both converge absolutely by \eqref{r:harm}. The derivative of $\mathcal M_A$ with respect to $\lambda_\rho$ is $\mu D_{A,\rho}$.
+
+Use the corresponding bold vectors $\mathbf V_\rho,\mathbf B_\rho,\mathbf D_\rho$ for the bases $A_1,\ldots,A_k$. Finally put $W_0=U^{-1/2}$ for a uniform $U$ on $[1,2]$, independent of the signs. Its mean is $\mu$ and $\E W_0^2=\log 2$.
+\newpage
+\heading{The scale, the centering and the covariance}
+\lead{Theorem 22.} Write $\mathbf T(b)=(T_{A_i}(b))_i$ for the finite functional in \eqref{r:finite} at the array of actual pool means. Then
+\begin{equation}\label{r:CLT}
+     P^{1/4}\big(\ZZZ_A(Q)-\mathbf T(b)\big)
+                   \ \Longrightarrow\ \mathcal N_k(0,\Sigma)
+\end{equation}
+with convergence of all entries of the second moment matrix, where
+\begin{equation}\label{r:cov}
+ \Sigma=\sum_\rho\lambda_\rho
+       \left[(\log 2)\Cov(\mathbf V_\rho)
+                 +(\log 2-\mu^2)\,\mathbf D_\rho\mathbf D_\rho^{\mathsf T}\right].
+\end{equation}
+One may center by the exact expectation. One may also append the cofactor prime of page 19 and retain the original centering. Singular covariance matrices are allowed, including the zero matrix.
+
+\lead{Why use a finite center?} The sampling weights $\sqrt{P/p}$ have means in each population which tend to $\mu$. This convergence need not occur on the fluctuation scale. Theorem 8 by itself gives no license to replace the center in \eqref{r:CLT} by the limiting vector of means.
+
+\lead{Computing the second moments.} The product for $\E(\LL_{c,\rho}\LL_{d,\rho})$ has at $\ell\in\FF$ the two deterministic local factors in \eqref{r:randomL}. At every other prime let $a=\Leg{-c}{\ell}$ and $b'=\Leg{-d}{\ell}$. Its local factor is
+\[
+       \frac12\left(\frac1{(1-a/\ell)(1-b'/\ell)}
+                  +\frac1{(1+a/\ell)(1+b'/\ell)}\right)
+                 =1+O(\ell^{-2}).
+\]
+The product converges absolutely, by independence and $\Ltwo$ convergence of the individual products. In general the $L$-values in one class are correlated.
+
+\lead{Proof of Theorem 22.} We first evaluate the limiting distribution of a single prime's contribution to the linear part in Lemma 11. We then sum the centered contributions, accounting for sampling without replacement.
+\newpage
+\heading{Evaluating one prime's contribution}
+For each class $\rho$ and $p\in\PP_\rho$, we claim the uniform approximation
+\begin{align}
+ G_{A,\rho,P}(p)=w(p)\Big(&
+       \sum_{\substack{c\mid A\\\delta_{c\sigma_\rho}=1}}
+             \sqrt{c/A}\,L(1,\chi_{-cp})
+                  +D_{A,\rho}-B_{A,\rho}\Big)+o(1).
+ \label{r:Gapprox}
+\end{align}
+Indeed subtract the constant derivative $\partial_{\sigma_\rho}F_c(0,0)=\delta_{c\sigma_\rho}$ in \eqref{r:G}. Outside $\mathcal U$, the absolute sum of the resulting differences with weights $1/n$ is $o(1)$ by bounded second derivatives and \eqref{r:cancel}. On $\mathcal U$, the symbols of $p$ are fixed through $X$ and $b_n-\xi(n)\to0$ uniformly. By \eqref{r:harm} the resulting correction inside the parentheses tends to $D_{A,\rho}-B_{A,\rho}$. Restoring the constant derivative gives character sums through $X$, with uniform $o(1)$ tails by the single-prime bound on page 15. All the discriminants in \eqref{r:Gapprox} are eligible.
+
+\lead{Joint convergence at fixed truncation.} For $p$ uniform in $\PP_\rho$ and any fixed finite list of eligible twists $-cp$, the vector
+\[
+          \left(w(p),\ (L(1,\chi_{-cp}))_c\right)
+               \ \Longrightarrow\ \left(W_0,\ (\LL_{c,\rho})_c\right)
+\]
+with convergence of second moments. The same holds after multiplying any of the $L$-coordinates by $w(p)$ and its limit by $W_0$.
+
+First restrict each series to $n\le H$ with fixed $H$. The prime number theorem in reduced classes and the Chinese remainder theorem give the stated joint sign model for every prime up to $H$. For $2\notin\FF$ the two unit lifts modulo eight have equal weight. Applying the same counts in subintervals of $(P,2P]$ shows that $p/P$ tends to a uniform random variable on $[1,2]$, independent of these signs. With fixed truncations all variables are bounded. It remains to remove the cutoff.
+\newpage
+\heading{Removing the cutoff and the dependence of draws}
+Between $H$ and $Y=(\log P)^8$ expand the second moment over $p\in\PP_\rho$. Pairs with $n_1n_2\notin\mathcal U$ have mean $O_{B,L}((\log P)^{-B})$ for every $B$, by the argument of Lemma 12 at modulus $\operatorname{lcm}(8n_1n_2,L)$. The sum of absolute weights is $O((\log Y)^2)$. The other pairs have reciprocal sum bounded by
+\[
+                \sum_{\substack{n_1,n_2>H\\n_1n_2\in\mathcal U}}
+                         \frac1{n_1n_2}=o_{H\to\infty}(1)
+\]
+by the common-kernel argument on page 32. From $Y$ to $X$ use \eqref{r:pooltail}, and beyond $X$ the single-prime estimate. All these norm bounds persist on multiplying the sum by $w(p)\le1$. This proves the claimed joint convergence including second moments, by $\Ltwo$ approximation.
+
+It follows from \eqref{r:Gapprox} that the centered vector for a single draw in class $\rho$ converges in law and second moments to
+\begin{equation}\label{r:influence}
+        W_0(\mathbf V_\rho-\mathbf B_\rho)
+                          +(W_0-\mu)\mathbf D_\rho .
+\end{equation}
+The two terms have zero cross-covariance by independence and centering, giving precisely the bracket in \eqref{r:cov}.
+
+\lead{Coupling.} For a population of size $H_\rho$ make $k_\rho$ independent draws. Whenever a draw has already been used in the adjusted sequence, replace it by a fresh uniform unused member. By symmetry this produces sampling without replacement. The number of changes has $\Ltwo$ norm $O(\log P)$: at draw $j$ its conditional probability of increasing is exactly $(j-1)/H_\rho$, so its mean is $O(k_\rho^2/H_\rho)=O(\log P)$ and its variance is at most the mean.
+
+Each change alters the centered linear sum before normalization by $O(\log P)$. The scale in \eqref{r:CLT} leaves a multiplier $P^{-1/4}$ on that sum. Thus the entire replacement error has norm $O(P^{-1/4}\log^2 P)=o(1)$.
+\newpage
+\heading{The normal limit and an exact rank test}
+\lead{Independent draws.} On each fixed linear projection, the independent centered summands after scaling are uniformly $O(P^{-1/4}\log P)=o(1)$. Their total variance tends to the corresponding quadratic form in $\Sigma$ by \eqref{r:influence} and $k_\rho/\sqrt P\to\lambda_\rho$. For a positive limit use the Lindeberg central limit theorem. For a zero limit use the second moment. Applying this to all projections proves the vector limit. The coupling and \eqref{r:linear} cost $o(1)$ in $\Ltwo$ after rescaling, so the second moments converge as well. The linear term is centered, and the cofactor error on page 19 is uniform. This proves Theorem 22. \hfill$\square$
+
+\lead{Theorem 23.} Choose a finite $T$ containing $\FF$, $2$ and the prime divisors of every $A_i$. For each class $\rho$ with $\lambda_\rho>0$, each squarefree $b$ supported on $T$ and each $R\subseteq T\setminus\FF$, define a column with entries
+\begin{align}
+ C_{i,b,R,\rho}={}&
+ \sum_{\substack{c\mid A_i,\ \sfk(c)=b\\
+                   \{\ell\mid c:\ell\notin\FF\}=R}}
+       \sqrt{c/A_i}\,\delta_{c\sigma_\rho}
+       \prod_{\substack{\ell\in\FF,\ \ell\mid c\\\ell\nmid b}}
+       \left(1-\Leg{-b}{\ell}\Leg{\rho}{\ell}\frac1\ell\right).
+ \label{r:rankC}
+\end{align}
+The set in the subscript is the set of \emph{prime} divisors outside $\FF$. Then
+\[
+             \rank\Sigma=\dim\operatorname{span}
+              \{\mathbf C_{b,R,\rho},\mathbf D_\rho:\lambda_\rho>0\}.
+\]
+When $L=4$ and both classes have positive intensity, this is exactly $\dim\CC_A$, computable as the rank of an integer matrix. A linear combination in this case has zero limiting variance if and only if it is identically zero on $\ZZZ_A(q)$ for all $q$ prime to $2\prod_i A_i$.
+
+The extra $\mathbf D_\rho$ directions account for fluctuations in the sizes of the sampled primes. With finer congruence conditions these directions can be necessary.
+\newpage
+\heading{Independence of the centered Euler products}
+\lead{Proof.} For each fixed active class, separate the frozen prime factors. Write
+\begin{align*}
+ D^*_{b,\rho}&=\prod_{\ell\in\FF}
+        \left(1-\Leg{-b}{\ell}\Leg{\rho}{\ell}\frac1\ell\right)^{-1},\\
+ L^\circ_{b,R}&=\prod_{\ell\notin\FF\cup R}
+        \left(1-\Leg{-b}{\ell}\frac{X_\ell}{\ell}\right)^{-1}.
+\end{align*}
+Then $\mathbf V_\rho=\sum_{b,R}\mathbf C_{b,R,\rho} D^*_{b,\rho}L^\circ_{b,R}$. We retain only occurring pairs. In particular $R$ contains every prime of $b$ outside $\FF$.
+
+Suppose that $\sum_{b,R}a_{b,R}(L^\circ_{b,R}-\E L^\circ_{b,R})=0$ in $\Ltwo$. Take any squarefree $d$ supported on $T\setminus\FF$ and any prime $p\notin T$. Multiply by $X(dp)$ and take expectations. In each product only the squarefree kernel $dp$ survives. On multiplying by $dp$ the resulting equation is
+\[
+  \sum_b\Leg{-b}p\Leg{-b}d
+       \sum_{R:\ R\cap\supp(d)=\varnothing}
+                a_{b,R} K_R=0,\qquad
+     K_R=\prod_{\ell\notin\FF\cup R}(1-\ell^{-2})^{-1}.
+\]
+Here $\supp(d)$ is the set of prime divisors of $d$. The product outside $R$ gives $K_R$ because the primes of $b$ were already removed.
+
+As $p$ ranges over primes outside $T$, the functions $\Leg{-b}p$ are distinct quadratic characters on the units modulo $8\prod_{\ell\in T}\ell$. For two distinct kernels the quotient corresponds to a nonsquare positive integer, hence is nonprincipal by quadratic reciprocity. Every reduced class contains a prime outside $T$. Orthogonality separates the equation for each $b$.
+
+Now choose $\supp(d)$ arbitrarily in $T\setminus(\FF\cup\supp(b))$. Then $\Leg{-b}d\ne0$. The remaining equations give all subset sums of $a_{b,R}K_R$ indexed by $R\setminus\supp(b)$, with missing entries set to zero. Inverting these sums proves $a_{b,R}=0$ for all pairs.
+\newpage
+\heading{From the covariance to the cone}
+Since all $D^*_{b,\rho}$ are positive, the kernel of $\Cov(\mathbf V_\rho)$ is the common annihilator of the columns $\mathbf C_{b,R,\rho}$. The terms of \eqref{r:cov} are positive semidefinite, with $\log2-\mu^2=\Var(W_0)>0$. Thus $\Sigma$ has the asserted rank.
+
+\lead{Both complete classes modulo four.} Here $\FF$ is empty and $\xi(n)=(s_+,s_-)$ throughout $\mathcal U$. Hence $\mathbf D_\rho$ is a linear combination of $\mathbf B_+$ and $\mathbf B_-$, and these are combinations of the columns in \eqref{r:rankC}, since $K(c)$ depends only on the prime divisors of $c$. No further direction is needed.
+
+For fixed $b,\sigma$, \eqref{r:W} is a sum of the columns in \eqref{r:rankC} for that sign with multipliers
+\[
+              \prod_{\ell\in R\setminus\supp(b)}
+                    (1-\gamma_\ell\tau_\ell),
+          \qquad \gamma_\ell=\Leg{-b}{\ell}/\ell\ne0
+                      \quad(\ell\nmid b).
+\]
+These products are linearly independent as functions of the signs for distinct $R$. Expand in squarefree monomials in the signs, which are orthogonal on the sign cube. The coefficient of the full monomial of each subset is nonzero and the transformation is triangular under inclusion. Thus the span of the columns in \eqref{r:W} equals that of the columns in \eqref{r:rankC}.
+
+Multiplying row $i$ by $\sqrt{A_i}$ and each column by $1/\sqrt b$ produces integers, since $c/b$ is a square. This proves the integer rank test. Finally the base vector $\ZZZ_A(1)$ belongs to the same span, by \eqref{r:L} grouped by $b,R$ for the positive sign. Lemma 7 therefore gives the asserted exact identities. Conversely every such identity annihilates all the differences in the limit set of Theorem 2 and so lies in the covariance kernel. \hfill$\square$
+
+For the full grid of Theorem 19 the dimension is $3\cdot2^{|\mathcal P|}$. Thus in the two-class model the limiting covariance of all interpolation coefficients is nonsingular on the determining grid.
+\newpage
+\heading{An extra direction from one residue class}
+Take the three bases $1,4,16$ of \eqref{r:example}. Sample only primes $\rho=3\bmod8$ at intensity $\lambda>0$. Here $\FF=\{2\}$, $\sigma_\rho=-1$ and $\Leg32=-1$. The only nonzero columns of \eqref{r:rankC} correspond to $b=1,2$, with $R=\varnothing$.
+
+Write $f_j$ for the three evaluation vectors from page 42, so that
+\[
+    f_0=(1,1,1)^{\mathsf T},\qquad
+    f_1=(0,1,3/2)^{\mathsf T},\qquad
+    f_2=(0,0,1)^{\mathsf T}.
+\]
+For $b=1$ the column is $f_0+f_1$ and for $b=2$ it is $2^{-1/2} f_2$. These follow from the factors on page 43. The first part of the covariance in \eqref{r:cov} therefore has rank two.
+
+Now put $s=\mu\lambda$. In \eqref{r:D}, the arguments are $(0,s\omega_\rho(n))$. Since $\omega_\rho(n)=\pm1$ on $\mathcal U$ and $\partial_- F_c(0,y)=\delta_{c+}\sinh y+\delta_{c-}\cosh y$, the remaining column is
+\[
+                 \mathbf D_3=(\cosh s)\mathbf B_3
+                                  +(\sinh s)\mathbf B_1 .
+\]
+Here $\mathbf B_1$ is the mean vector of a hypothetical class $1\bmod8$, whose signs at two are positive. It is formed with the same $\mathcal U$. Its first coordinate vanishes, while its second is positive because $c=4$ contributes. Hence it lies outside the span of $f_0+f_1$ and $f_2$. Since $\sinh s>0$, the total limiting covariance has rank three.
+
+This calculation explains why the symbol model for the two complete classes modulo four cannot be reused unchanged after fixing a class modulo eight. In this example a frozen symbol removes variation from the centered Euler products. The derivative term in the sampled sum restores the missing direction.
+\newpage
+\pdfbookmark[1]{9. Verification}{ray.55}
+\heading{9. What is checked in Lean}
+The file \Lean{Ray.lean} works with Lean and Mathlib 4.34.1. It builds on the complete-residue formula and conductor theorem in Sil's \Lean{Proof.lean} [3] and on the finite quarter-sum reduction in [11]. The accompanying guide gives the exact revisions and commands.
+
+\lead{Normalization.} Sil's \Lean{classRatio} is $h/w$. Thus \Lean{classSum} in [11] is $H/2$ in our notation. To make the translation explicit, the last part of \Lean{Ray.lean} defines \Lean{rayH}, \Lean{rayZ} and \Lean{rayJ} using twice each class ratio. The following declarations use the weights of the present paper.
+
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Statement & Declaration in \Lean{Ray.lean}\\
+\midrule
+Weights and scale & \Lean{rayH\_eq}, \Lean{rayZ\_eq}, \Lean{rayJ\_eq}\\
+Lemma 4, monotonicity & \Lean{rayH\_mono}, \Lean{rayZ\_mono}\\
+Lemma 4, equality condition & \Lean{rayZ\_eq\_iff}\\
+Lemma 5, both recurrences & \Lean{rayH\_grid}, \Lean{rayZ\_grid}\\
+All exponents in \eqref{r:gridrec} & \Lean{rayZ\_closed}\\
+Exact quarter error in \eqref{r:errors} & \Lean{rayError\_exact}\\
+The four upper bounds & \Lean{literal\_upper\_zero}, \Lean{literal\_upper\_one},\\
+ & \Lean{literal\_upper\_two}, \Lean{literal\_upper\_three}\\
+Equality only at $4$ and $3$ & \Lean{literal\_upper\_zero\_eq\_iff}\\
+ & \Lean{literal\_upper\_three\_eq\_iff}\\
+Strict in the other classes & \Lean{literal\_upper\_one\_strict}\\
+ & \Lean{literal\_upper\_two\_strict}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The bounds and equality statements refer to the centered floor sum divided by $\sqrt N$. The floors are represented by natural-number square roots. The integer called \Lean{Nat.floorRoot 2 N} in the finite reduction represents the largest $d$ with $d^2\mid N$.
+
+\lead{Scope.} The audit \Lean{AuditRay.lean} checks the dependencies of all 48 public theorems. Only \Lean{propext}, \Lean{Classical.choice} and \Lean{Quot.sound} occur. All five proof modules passed independent kernel replay with \Lean{leanchecker}. The proofs of the analytic estimates, attainability as limits, probability laws and covariance assertions are given in the text. The formal upper bounds alone would not imply that the endpoints are sharp.
+\newpage
+\heading{Finite comparisons}
+The three verifiers use integers and rational numbers for the comparisons below. The sample plot on page 1 uses floating point only to convert the final coordinates to drawing positions. The guide lists the commands.
+
+\lead{Class sums and floors.} The script \Lean{check\_rays.py} enumerates primitive reduced forms, uses the conductor formula in a separate calculation and compares the results with direct remainders and the literal floor sum for $1\le N\le2000$. It checks \eqref{r:mon} with its equality condition on $4{,}096$ pairs. The $900$ prime recurrences include $75$ nonzero corrections. The interpolation test recovers $480$ nonnegative coefficients and checks $3{,}200$ evaluations. The figure uses all $1{,}001$ positive odd $q\le2001$, of which $236$ give $x=0$.
+
+\lead{Cone and rank.} The script \Lean{check\_cones.py} verifies the common multipliers and reconstructs the excess in $725$ coordinates. Scaling by $\sqrt{A_i/b}$ makes each column entry rational. The tests compare the spans before and after grouping by the prime divisors of $c$.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+List & Rows & Sign columns & Rank\\
+\midrule
+Mixed bases &29&128&18\\
+Dyadic levels &3&8&3\\
+Also the prime 3 &6&32&6\\
+Also 3 and 5 &12&128&12\\
+Also 3, 5 and 7 &24&512&24\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The same verifier checks finite character matrices used in the proof on page 52, the rank increase on page 54, and $2{,}960$ averages over reduced lifts.
+
+\lead{Probability calculations.} The script \Lean{check\_natural.py} compares $546$ event and moment calculations on a period of $7{,}200$ with the products of the local averages. It also checks coincidences of integer values and a finite conditioning identity from \emph{Concentration}. These tests concern finite formulas. They do not test convergence of an infinite series or the existence of a density.
+\newpage
+\pdfbookmark[1]{References}{ray.57}
+\heading{References and source versions}
+{\small
+\begin{enumerate}[label={[\arabic*]},leftmargin=2.5em,itemsep=9pt]
+\item Marc Chamberland and Karl Dilcher, \source{https://arxiv.org/abs/2510.04387v1}{\emph{Sums of the floor function related to class numbers of imaginary quadratic fields}} (2025), Section 7.
+\item Principia Math In Progress, \source{https://github.com/PrincipiaMathOrg/math-solutions/blob/a1b33719539381f690f2658716ce496d796bd7c9/site-backup/mathdb-370789/mathdb-370789-solution.tex}{\emph{The four limiting values of a square-root floor sum}}, MathDB 370789 (2026), especially Tasks 3 and 4.
+\item Sil, \source{https://math.stackexchange.com/a/5141323}{answer to Math Stack Exchange question 4654032} (2026). See TheSil, \source{https://github.com/TheSil/mse_4654032/tree/53060445304b883229d9d3bf3dd05d8b14dfd972}{\emph{Sum of squares modulo n}}, including the Lean proofs of the complete-residue and conductor formulas.
+\item \source{https://github.com/osvo/math-solutions/tree/70fcbe3e0b8006ab48adda10ca7cf115384e9687/mathdb/370785}{\emph{A sharp sign correction for quadratic remainder sums}} (2026), companion note and Lean files for MathDB 370785, especially p.~7.
+\item \source{https://github.com/osvo/math-solutions/tree/86fd0394a869532f52566ac1a6504a9b2eea1cb8/mathdb/370786}{\emph{Extremes and smooth laws for quadratic Bernoulli sums} and \emph{Square residues by denominator and by multiplier}} (2026), cited as \emph{Moments} and \emph{Fibres}, respectively. See \emph{Moments}, pp.~6--12, and \emph{Fibres}, pp.~16--17.
+\item Hugh L. Montgomery and Robert C. Vaughan, \emph{Multiplicative Number Theory I. Classical Theory}, Cambridge University Press (2007), \source{https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/15.0_pp_358_396_Primes_in_arithmetic_progressions_II.pdf}{Corollary 11.19}.
+\item Kenneth S. Williams, \source{https://people.math.carleton.ca/~williams/papers/pdf/057.pdf}{\emph{Mertens' theorem for arithmetic progressions}}, Journal of Number Theory \textbf{6} (1974), 353--359.
+\item S. Holmin, N. Jones, P. Kurlberg, C. McLeman and K. Petersen, \source{https://people.kth.se/~kurlberg/eprints/mssngclssgrpsn.pdf}{\emph{Missing class groups and class number statistics for imaginary quadratic fields}}, Section 5.1.
+\item Youness Lamzouri, \source{https://arxiv.org/abs/2212.03227}{\emph{The distribution of large quadratic character sums and applications}}, Section 6 (2024 version).
+\item Paul Erd\H{o}s, \source{https://www.renyi.hu/~p_erdos/1939-11.pdf}{\emph{On the smoothness of the asymptotic distribution of additive arithmetical functions}}, American Journal of Mathematics \textbf{61} (1939), 722--725.
+\item \source{https://github.com/osvo/math-solutions/tree/dcc58d55f3cf238700bd496d03c13600c0abd67a/mathdb/357173}{\emph{Class numbers and two square-root sums}} (2026), finite reductions and the file \texttt{GarciaClass.lean} for MathDB 357173.
+\end{enumerate}
+}
+\lead{Scope and attribution.} The archived solution [2] gives the original linear-scale limits. We use the complete-sum identity [3] and the finite reduction [4, 11]. The companion note \emph{Concentration} proves the local law on page 30.
+\end{document}

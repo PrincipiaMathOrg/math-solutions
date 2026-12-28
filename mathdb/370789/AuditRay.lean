@@ -1,0 +1,52 @@
+import Ray
+
+open Principia.MathDB.Problem357173
+
+#print axioms classSum_prime_step
+#print axioms classSum_square_mono
+#print axioms classSum_two_step_strict
+#print axioms classSum_three_mod_four_step_strict
+#print axioms classSum_one_mod_four_step_strict_of_coprime
+#print axioms classSum_prime_step_strict_of_single_factor
+#print axioms classSum_prime_step_strict_of_nonempty
+#print axioms classSum_square_strict_of_nonempty
+#print axioms classSum_square_strict_of_positive_target
+#print axioms normalizedClassSum_square_mono
+#print axioms normalizedClassSum_square_strict_of_positive_target
+#print axioms classSum_square_eq_iff
+#print axioms normalizedClassSum_square_eq_iff
+#print axioms classSum_odd_prime_grid
+#print axioms classSum_two_even_grid
+#print axioms classSum_two_odd_grid
+#print axioms classSum_prime_grid
+#print axioms gridZ_eq
+#print axioms gridZ_recurrence
+#print axioms gridU_zero
+#print axioms gridU_succ
+#print axioms gridZ_closed
+#print axioms gridKick_eq
+#print axioms gridZ_closed_explicit
+#print axioms rayH_eq
+#print axioms rayZ_eq
+#print axioms rayJ_eq
+#print axioms rayH_mono
+#print axioms rayZ_mono
+#print axioms rayZ_eq_iff
+#print axioms rayH_grid
+#print axioms rayZ_grid
+#print axioms rayZ_closed
+#print axioms rayError_exact
+#print axioms endpointNumerator_exact
+#print axioms endpoint_upper_zero
+#print axioms endpoint_upper_one
+#print axioms endpoint_upper_two
+#print axioms endpoint_upper_three
+#print axioms endpointError_eq_literal
+#print axioms literal_upper_zero
+#print axioms literal_upper_one
+#print axioms literal_upper_two
+#print axioms literal_upper_three
+#print axioms literal_upper_one_strict
+#print axioms literal_upper_two_strict
+#print axioms literal_upper_zero_eq_iff
+#print axioms literal_upper_three_eq_iff
