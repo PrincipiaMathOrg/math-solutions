@@ -1,0 +1,1328 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=26mm,headheight=15pt,headsep=9mm,footskip=13mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=0.95]{sourcesanspro}
+\usepackage{microtype,enumitem,booktabs,fancyhdr,xcolor}
+\definecolor{navy}{HTML}{142E49}
+\definecolor{teal}{HTML}{006B68}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\small\color{teal}\project}
+\fancyhead[R]{\sffamily\small\color{navy}Research note\enspace / \enspace December 2026}
+\fancyfoot[L]{\sffamily\small\color{navy}\shortname}
+\fancyfoot[R]{\sffamily\bfseries\small\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlist{leftmargin=*,itemsep=4pt,topsep=3pt,parsep=0pt}
+\newcommand{\heading}[1]{\par\addvspace{8pt}{\color{navy}\sffamily\bfseries\Large #1\par}\nopagebreak}
+\newcommand{\topline}[1]{{\color{navy}\sffamily\bfseries\fontsize{23}{25}\selectfont #1\par}\vspace{3pt}}
+\newcommand{\lead}[1]{\textcolor{teal}{\sffamily\bfseries #1}\enspace}
+\newcommand{\source}[2]{\href{#1}{#2}}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\fr}[1]{\{#1\}}
+\newcommand{\cl}[1]{\lceil #1\rceil}
+\newcommand{\ds}{\displaystyle}
+\allowdisplaybreaks[1]
+\raggedbottom
+\usepackage{tikz}
+\newcommand{\project}{FLOOR DIFFERENCES\enspace / \enspace MATHDB 371228}
+\newcommand{\shortname}{Bias reversals in square-root run counts}
+\hypersetup{pdftitle={Bias reversals in square-root run counts},pdfsubject={Limiting means, two-sided oscillation and criteria for the Riemann hypothesis}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\sq}{\operatorname{sq}}
+\newcommand{\sfq}{\mathrm{sf}}
+\newcommand{\prq}{\mathrm{pr}}
+\newcommand{\allq}{\mathrm{all}}
+\newcommand{\odd}{\mathrm{o}}
+\newcommand{\primed}{\mathop{\sum}\nolimits^{\prime}}
+\newcommand{\Rel}{\operatorname{Re}}
+\linespread{1.17}
+\setlength{\parskip}{7pt plus 1pt minus 1pt}
+\begin{document}
+\pdfbookmark[1]{Bias reversals}{bias.1}
+\topline{Bias reversals in square-root run counts}
+For an odd integer $n$, form the list
+\[
+ d_n(j)=\fl{\sqrt{2jn}}-\fl{\sqrt{(2j-1)n}},
+               \qquad 1\le j\le (n-1)/2 .
+\]
+Write $B_k(n)$ for the number of maximal runs of exactly $k$ consecutive zeros. Its leading term for fixed $k$ is $n/[4k(k+1)(k+2)]$. What is the sign of the average error on the scale $\sqrt n$?
+
+\lead{Answer.} The limiting mean error is positive at every length if all odd $n$ are sampled. For odd squarefree $n$ and for odd prime $n$, it changes sign infinitely often as the length varies.
+
+\begin{center}
+\begin{tikzpicture}[x=.78cm,y=.86cm,font=\sffamily\small]
+\foreach \k in {1,...,12}{\node[navy] at (\k,-.12) {\k};}
+\node[navy,anchor=east] at (.28,-.12) {Length};
+\foreach \j/\lab in {1/Odd,2/Squarefree,3/Prime}{
+ \node[navy,anchor=east] at (.28,-\j) {\lab};}
+\foreach \j/\vals in {1/{1,1,1,1,1,1,1,1,1,1,1,1},
+2/{1,1,1,-1,-1,1,-1,-1,1,-1,1,-1},
+3/{-1,-1,-1,1,-1,-1,1,-1,-1,1,-1,-1}}{
+ \foreach \v [count=\k from 1] in \vals {
+   \ifnum\v=1\def\colorcell{teal}\def\labelcell{$+$}\else
+      \def\colorcell{navy!91}\def\labelcell{$-$}\fi
+   \fill[\colorcell] (\k-.455,-\j-.405) rectangle (\k+.455,-\j+.405);
+   \node[white] at (\k,-\j) {\labelcell};}}
+\end{tikzpicture}
+
+{\small Signs of the first twelve limiting means. Section 5 gives certified bounds.}
+\end{center}
+
+For both restricted samples the largest biases have order $k^{-5/2}$. We construct consecutive lengths with opposite biases of this size. In $X<k\le2X$, their number has order $X$ for the prime sample and $\sqrt X$ for the squarefree sample. For squarefree sampling the large biases have a symmetric, singular continuous limiting measure. We certify individual lengths extending more than $27\%$ beyond each endpoint.
+
+The proof of sign changes uses integer congruences. Smooth averages lead to a different question. In either restricted sample a specific decay estimate for these averages is equivalent to the Riemann hypothesis.
+\newpage
+\pdfbookmark[1]{1. Limiting means}{bias.2}
+\heading{1. Limiting means}
+Write $Z(n)$ for the total number of zeros in the list on p.~1 and $B(n)$ for its total number of maximal zero runs. Work with any one of the samples
+\[
+ \allq:\ n\text{ odd},\qquad
+ \sfq:\ n\text{ odd and squarefree},\qquad
+ \prq:\ n\text{ an odd prime}.
+\]
+Let $\EE_X$ denote uniform averaging over members of the chosen sample in $X<n\le 2X$. Define the biases by
+\begin{align*}
+ \mu_Z&=\lim_{X\to\infty}\EE_X\frac{Z(n)-n/8}{\sqrt n},
+ &\mu_B&=\lim_{X\to\infty}\EE_X\frac{B(n)-n/16}{\sqrt n},\\
+ \nu_k&=\lim_{X\to\infty}\EE_X
+     \frac{B_k(n)-n/[4k(k+1)(k+2)]}{\sqrt n},\qquad k\ge1 .
+\end{align*}
+
+\lead{Theorem 1.} These limits exist in all three samples. They have the same values using the range $n\le X$. The means of the zero count satisfy
+\[
+                  \mu_{Z,\prq}<\mu_{Z,\sfq}<\mu_{Z,\allq}<0.
+\]
+The bias $\mu_B$ of the total block count is positive in the unrestricted and squarefree samples and negative for primes.
+
+For the unrestricted sample, $\nu_k>0$ for every $k\ge1$ and
+\[
+             \nu_k\sim \frac{C_{\allq}\pi^2}{16k^4},
+ \qquad C_{\allq}=\frac1{\sqrt2\,\pi}
+                 \prod_{p>2}(1+p^{-3/2}),
+\]
+where $p$ ranges over primes. In each restricted sample $|\nu_k|\ll k^{-5/2}$. For some $c>0$, separately for either sign,
+\begin{equation}\label{bi:infinite}
+ \#\{X<k\le2X:\ \pm\nu_k\ge c k^{-5/2}\}
+       \asymp \begin{cases} \sqrt X&\sfq,\\ X&\prq.\end{cases}
+\end{equation}
+Counting adjacent pairs of opposite signs at this scale, with both orders pooled, gives the same bounds. The constants may depend on the sample. Sections 6--8 give the corresponding results for all fixed power exclusions.
+\newpage
+\pdfbookmark[1]{2 criteria for the Riemann hypothesis}{bias.3}
+\heading{Two criteria using the same weight}
+In either restricted sample let the length scale $Y$ be a positive real variable and define
+\begin{equation}\label{bi:smooth}
+       \mathcal M(Y)=\frac1Y\sum_{k\ge1}\nu_k
+                     \left(\frac{k}{Y}\right)^4 e^{-k/Y}.
+\end{equation}
+
+\lead{Theorem 2.} Each of the following statements is equivalent to the Riemann hypothesis.
+\begin{enumerate}[leftmargin=2em]
+ \item For the squarefree sample, $\mathcal M(Y)\ll_\eps Y^{-17/4+\eps}$ for every $\eps>0$ as $Y\to\infty$.
+ \item For the prime sample, $\mathcal M(Y)\ll_\eps Y^{-4+\eps}$ for every $\eps>0$ as $Y\to\infty$.
+\end{enumerate}
+The two tests are separate. Either estimate alone would imply the hypothesis. We prove the equivalences independently of the recent preprint [8] on Dedekind zeta functions. Its asserted result for the rational field would give both estimates.
+
+\lead{Order of limits.} We first average over $n$ at each fixed length. Only then do we study the resulting sequence of means. A rate uniform in the length would be needed to substitute finite-sample means in \eqref{bi:smooth} for a growing $Y$. Even the passage from counts to a weighted total can lose a constant after taking limits, as Section 5 shows.
+
+\lead{Background.} Chamberland and Dilcher [1] proved an alternating-sum identity and asked for disjoint blocks of zeros. The solution archived in [2] gives the reflected blocks. Its follow-up questions concern the number of zeros and the number of blocks of each length. We recall the reflection argument, including maximality, so the calculation of means is independent of any convention for splitting a string of zeros.
+
+The quadratic transformation and estimates for rational frequencies below are related to those in [3] for a different statistic. Here the half-square phase, the family of rational cuts and the arithmetic of the limiting biases produce the Dirichlet series used in both theorems. We write $e(x)=\exp(2\pi\ii x)$ and $\|x\|$ for distance to the nearest integer.
+\newpage
+\pdfbookmark[1]{2. From runs to signed cuts}{bias.4}
+\heading{2. From maximal runs to signed cuts}
+Put $R_j=\fl{\sqrt{nj}}$, $D_j=R_j-R_{j-1}$ and
+\[
+             E_k(n)=\sum_{\substack{1\le j\le n\\ j\ {\rm even}}}
+                              (D_j-k)_+,\qquad k\ge1 .
+\]
+Here $(x)_+=\max(x,0)$. Then
+\begin{equation}\label{bi:counts}
+ \begin{aligned}
+ Z(n)&=E_1(n),& B(n)&=E_1(n)-E_2(n),\\
+ B_k(n)&=E_k(n)-2E_{k+1}(n)+E_{k+2}(n).
+ \end{aligned}
+\end{equation}
+
+\lead{Reflection.} In $c(a)=\cl{a^2/n}$, $0\le a\le n$, the level $j\ge1$ occurs exactly at $R_{j-1}<a\le R_j$. Thus an even missing level gives one zero of the list. The increments of $c$ lie in $\{0,1,2\}$ and
+\[
+                         c(n-a)=n-2a+c(a).
+\]
+Consequently a flat edge $c(a-1)=c(a)=j$ reflects to a jump by two across $n+j+1-2a$. This is a bijection onto missing levels, by reflecting the jump back. The missing level and $j$ have the same parity since $n$ is odd.
+
+Each even $j$ with $D_j\ge2$ therefore gives $D_j-1$ consecutive zeros. Two missing levels two apart must arise from adjacent jumps. Indeed the intervening edges would have to be flat, and a jump by two requires a real step larger than one, after which all real steps are larger than one. Thus adjacent zeros come from a common level and each list is maximal.
+
+A block of size $m$ contributes $(m+1-k)_+$ to $E_k$. The first difference at $k=1$ counts blocks, and the second difference at $k$ counts blocks of length $k$. This gives \eqref{bi:counts}, with equality at an upper square endpoint included throughout.
+\newpage
+\pdfbookmark[1]{Normalization and square endpoints}{bias.5}
+\heading{The normalization at one cut}
+For a fixed positive integer $k$ define
+\[
+             S_k(n)=\sum_{1\le a<n/(2k)}(-1)^{\cl{a^2/n}} .
+\]
+In the notation of p.~4,
+\begin{equation}\label{bi:Ek}
+            E_k(n)=\frac n{8k}+\frac12 S_k(n)+O_k(1).
+\end{equation}
+Indeed for $n\ge k^2$ the real step $\sqrt{nj}-\sqrt{n(j-1)}$ is at least $k$ precisely through
+\[
+                J=\fl{\frac{(n+k^2)^2}{4nk^2}}
+                   =\frac{n}{4k^2}+O_k(1) .
+\]
+On this prefix $D_j\ge k$ and outside it $D_j\le k$. Summing $D_j$ on the even indices in the prefix counts the $a$ with $1\le a\le R_J$ and $c(a)$ even. Thus
+\[
+     E_k(n)=\frac{R_J}2+\frac12\sum_{a=1}^{R_J}(-1)^{c(a)}
+                                         -k\fl{J/2}.
+\]
+Now $R_J=n/(2k)+O_k(1)$ proves \eqref{bi:Ek}.
+
+Let $\mu_k$ denote the limiting mean of $S_k(n)/(2\sqrt n)$ in the chosen sample. It follows from \eqref{bi:counts}--\eqref{bi:Ek} that once these means exist,
+\begin{equation}\label{bi:map}
+ \mu_Z=\mu_1,\qquad \mu_B=\mu_1-\mu_2,\qquad
+           \nu_k=\mu_k-2\mu_{k+1}+\mu_{k+2}.
+\end{equation}
+
+\lead{At exact squares.} Write $n=b^2d$ with $d$ squarefree. Then $n\mid a^2$ exactly when $a=bdj$. The values $(-1)^{a^2/n}=(-1)^j$ on this subsequence have partial sums bounded by one. We may therefore replace the sign in $S_k(n)$ by $-\sgn(\sin(\pi a^2/n))$, taking zero at a discontinuity, with total error at most one.
+\newpage
+\pdfbookmark[1]{3. Periodic approximation}{bias.6}
+\heading{3. A periodic approximation}
+For odd $h\ge1$ define
+\begin{equation}\label{bi:U}
+ U_{h,k}(n)=-\frac{4}{\pi h^{3/2}}
+       \Im\left(e(1/8)\primed_{0\le j<h/(2k)}
+                               e\left(-\frac{n j^2}{2h}\right)\right),
+\end{equation}
+where the prime gives weight $1/2$ at zero. For odd $n$ this depends only on $n\bmod h$. All height sums below are over odd integers.
+
+\lead{Lemma 3.} For $H\ge2$ and $X<n\le2X$,
+\begin{equation}\label{bi:approx}
+ \frac{S_k(n)}{\sqrt n}=\sum_{h\le H} U_{h,k}(n)+
+   O_{k,\eps}\left(\frac{X^{1/2+\eps}}{H}
+                            +\frac{\log^2(2H)}{\sqrt X}\right).
+\end{equation}
+Uniformly in odd $n$, $|U_{h,k}(n)|\ll h^{-1}\log(2h)$.
+
+\lead{Fourier truncation.} Off the integers the expansion of $-\sgn(\sin(\pi x))$ through odd $h\le H$ is
+\[
+          -\frac4\pi\sum_{h\le H}\frac{\sin(\pi h x)}h
+                  + O\left(\frac1{H\|x\|}\right)
+\]
+by partial summation of the geometric progression. At the integers all sine terms vanish. Write $\sq(m)=\max\{b:b^2\mid m\}$. For odd $m$ the number of square roots of $r\bmod m$ satisfies
+\begin{equation}\label{bi:roots}
+      \#\{j\bmod m:j^2\equiv r\pmod m\}
+                \ll_\eps m^\eps\sq(\gcd(m,r)).
+\end{equation}
+Indeed, at $p^a$ the residue zero has $p^{\fl{a/2}}$ roots. A nonzero residue must have even valuation $2b<a$, giving at most $2p^b$ roots by division by $p^{2b}$ and the unit-root count. Multiply the bounds and apply the elementary divisor estimate.
+\newpage
+\pdfbookmark[1]{Quadratic transformation}{bias.7}
+\heading{Transforming the finite sums}
+Since
+\[
+ \sum_{1\le r\le n/2}\frac{\sqrt{\gcd(r,n)}}r
+       \le(1+\log n)\sum_{d\mid n}d^{-1/2}\ll_\eps n^\eps,
+\]
+\eqref{bi:roots} bounds the total error of truncation, after division by $\sqrt n$, by $O_\eps(n^{1/2+\eps}/H)$. The replacement on p.~5 costs at most $n^{-1/2}$.
+
+For each odd $h$ the needed quadratic transformation is
+\begin{equation}\label{bi:transform}
+ \sum_{0<a<n/(2k)} e\left(\frac{h a^2}{2n}\right)
+ =e(1/8)\sqrt{\frac nh}\primed_{0\le j<h/(2k)}
+             e\left(-\frac{n j^2}{2h}\right)+O_k(\log(2h)).
+\end{equation}
+This is the separated-endpoint case of [3, Lemma 2]. Here are details for this application. The derivative runs from $0$ to $D=h/(2k)$, which has distance at least $1/(2k)$ from every integer. Symmetric Poisson summation, including a half at zero at cost $O(1)$, gives the symmetric sum of
+\[
+              I_j=\int_0^{n/(2k)}
+                         e\left(\frac{h x^2}{2n}-jx\right)\dd x .
+\]
+This form follows by periodizing the truncated function and using the midpoint values of its Fourier series.
+
+For $0\le j<D$ complete the square and extend the integral to the full line, or at $j=0$ to the positive half-line. The Gaussian integral, equivalently its limit with positive damping tending to zero, gives the main term in \eqref{bi:transform}. The missing tails are bounded by a constant times the reciprocal distance to the corresponding derivative endpoint, by integration by parts. At $j=0$ there is no left tail.
+
+For $j$ outside the stationary range, the same bound holds using distance to $[0,D]$. Thus for $|j|\le 2D+4$ the combined error is $O_k(\log(2h))$.
+\newpage
+\pdfbookmark[1]{Uniform bounds and local sampling}{bias.8}
+\heading{Uniform bounds and local sampling}
+For $|j|>2D+4$, integration by parts gives
+\[
+ I_j=\left[\frac{e(h x^2/(2n)-jx)}{-2\pi\ii j}\right]_{0}^{n/(2k)}
+                           +O(D/j^2).
+\]
+The symmetric sums of $e(-jx)/j$ are uniformly bounded, by splitting the resulting sine sum at $1/\|x\|$ and summing by parts thereafter. This proves \eqref{bi:transform}. Summing its errors against $1/(h\sqrt n)$ proves \eqref{bi:approx}.
+
+For the last bound of Lemma 3 write $g=\gcd(n,h)$ and $d=h/g$. The phase in \eqref{bi:U} changes sign on translation by $d$ because $n/g$ and $d$ are odd. After deleting periods of $2d$, complete the remaining interval modulo $2d$. Each complete twisted sum is $O(\sqrt d)$, as squaring and summing at fixed differences leaves only differences $0,d$. The normalized Fourier coefficients of the interval have sum of moduli $O(\log(2d))$ by the geometric sum. This proves the bound. \hfill$\square$
+
+\lead{The three periodic averages.} For each odd prime $p$, choose a uniform compatible sequence of residues of $n$ modulo its powers. Make these choices independently at the different primes. In the squarefree model condition the choice at $p$ on $p^2\nmid n$. In the prime model condition it on $p\nmid n$. Write $\EE$ for averaging in the chosen model. Each fixed periodic function of the odd argument with odd period in $(n-1)/2$ has the predicted limiting mean from these odd coordinates.
+
+For unrestricted integers this is immediate. In the squarefree sample first exclude squares of finitely many primes and use the Chinese remainder theorem. Squares of primes $p>R$ discard a proportion $O(R^{-1}+X^{-1/2})$ of the odd integers in the interval, by counting up to $\sqrt{2X}$. The squarefree proportion tends to $\prod_{p>2}(1-p^{-2})>0$. For primes apply the prime number theorem in fixed progressions.
+\newpage
+\pdfbookmark[1]{The rational frequency estimate}{bias.9}
+\heading{Heights growing with the sample}
+We need to pass from fixed periods to the long sum in \eqref{bi:approx}. For a subset of the odd $h$ in $[K,2K)$ put $P_K(n)=\sum_h U_{h,k}(n)$. As a Fourier polynomial in $z=(n-1)/2$, its coefficients $b_{u/d}$ at reduced frequencies modulo one satisfy
+\begin{equation}\label{bi:coef}
+             d\le2K,\qquad |b_{u/d}|\ll_\eps K^{-1/2+\eps}/d .
+\end{equation}
+Represent zero by $0/1$. Indeed $h=dv$ and $j^2\equiv\pm uv\bmod h$. By \eqref{bi:roots} at most $O_\eps(K^\eps\sq(v))$ terms can contribute at that $h$, since $\gcd(dv,uv)=v$. Moreover
+\[
+       \sum_{v\le V}\sq(v)\le\sum_{b\le\sqrt V} b\fl{V/b^2}
+                                  \ll V\log(2V).
+\]
+Multiplying by $O(K^{-3/2})$ proves \eqref{bi:coef}, with a change of $\eps$.
+
+\lead{A mean-square bound.} Averaging first over all odd integers of the interval, we obtain
+\begin{equation}\label{bi:sieve}
+          \EE_{X,\allq}|P_K|^2
+          \ll_\eps K^{-1+\eps}\left(1+\frac{K^2\log(2K)}X\right).
+\end{equation}
+In fact $\sum |b_{u/d}|^2\ll_\eps K^{-1+\eps}$. Distinct frequencies are separated on the circle by at least $1/(4K^2)$. A frequency difference $\lambda\ne0$ contributes a geometric average of modulus $O(1/(X\|\lambda\|))$. Thus the off-diagonal row sums of absolute averages are $O(K^2\log(2K)/X)$. Use $2|ab|\le |a|^2+|b|^2$.
+
+Restriction to any of the samples costs at most $O(\log X)$ in \eqref{bi:sieve} by their relative sizes. The use of the square part is important in \eqref{bi:coef}.
+\newpage
+\pdfbookmark[1]{Rates of convergence}{bias.10}
+\heading{Three mean approximations}
+We will see below that $\sum_h|\EE U_{h,k}|$ converges with tail $O_\eps(H^{-1/2+\eps})$. Here we prove
+\begin{equation}\label{bi:actual}
+  \EE_X \frac{S_k(n)}{\sqrt n}
+           =\sum_{h\ge1}\EE U_{h,k}
+                +\begin{cases}
+                O_{k,\eps}(X^{-1/4+\eps}) &\allq,\\
+                O_{k,\eps}(X^{-1/6+\eps}) &\sfq,\\
+                O_{k,A}((\log X)^{-A}) &\prq\quad(A>0).
+                \end{cases}
+\end{equation}
+
+\lead{Odd integers.} Take $H=\fl{X^{3/4}}$. Period averaging at height $h$ has error $O(h\|U_{h,k}\|_\infty/X)$. The sum is $O(H\log(2H)/X)$ by Lemma 3, as required by \eqref{bi:approx}.
+
+\lead{Squarefree integers.} Use $H=\fl{X^{2/3}}$ and insert the identity for the squarefree indicator $\sum_{d^2\mid n}\mu(d)$ with the M\"obius function $\mu$. Truncate at $R=\fl{X^{1/6}}$. The omitted absolute contribution in the odd average is
+\[
+ \ll\log^2(2H)\!\!\sum_{R<d\le\sqrt{2X}}
+       (d^{-2}+X^{-1})\ll \log^2(2H)/R .
+\]
+The local model has the same estimate using $\PP(d^2\mid n)=1/d^2$ for odd $d$ in the unrestricted law.
+
+For $d\le R$ odd, write $n=d^2m$ with $m$ odd. The row has period dividing $h$ in $(m-1)/2$. Comparing the sum with its complete-period mean times $1/d^2$ costs $O(h\|U_{h,k}\|_\infty/X)$ in the original odd average, including the endpoints. Summing gives $O(RH\log(2H)/X)$. Apply the same argument to the constant one for the normalizing proportion, whose limit is positive. This proves the second estimate.
+\newpage
+\pdfbookmark[1]{4. Averaging the cut}{bias.11}
+\heading{Prime sampling and the local factors}
+\lead{Odd primes.} Use $H=\fl{X^{2/3}}$ and $Y=(\log X)^D$ with $D$ large in terms of $A$. By summing the square roots of \eqref{bi:sieve} over dyadic ranges, the part $Y<h\le H$ has empirical mean absolute value at most
+\[
+       O_\eps\left(\sqrt{\log X}\left(
+                     Y^{-1/2+\eps}+X^{-1/6+\eps}\right)\right).
+\]
+For $h\le Y$ the Siegel--Walfisz theorem [4, Theorem 11.5] permits replacement by the mean over units modulo $h$ with any prescribed logarithmic saving. Indeed one can use modulus $2h$, sum over at most $Y$ classes per height and normalize by the prime count. Apply partial summation if the theorem is stated with logarithmic weights. After summing heights this proves the last estimate in \eqref{bi:actual}.
+
+\heading{4. Averaging the cut}
+By the Chinese remainder theorem
+\[
+ \EE e(-n j^2/(2h))=(-1)^j C_h(j),\qquad
+ C_h(j)=\sum_{v\mid h} b_h(v)\one_{\{v\mid j^2\}}.
+\]
+Indeed, the odd-modulus factor has a unit multiplier on $j^2$, immaterial in any of the local models. The coefficients are multiplicative over the prime factors of $h$, with $b_1(1)=1$. For $h=p^l$, $l\ge1$, the unrestricted factor is $\one_{\{p^l\mid j^2\}}$. In the two restricted samples use
+\begin{equation}\label{bi:local}
+ C_{p^l}(j)=\frac{\one_{\{p^l\mid j^2\}}-
+                   p^{-e}\one_{\{p^{\max(l-e,0)}\mid j^2\}}}
+                         {1-p^{-e}},
+ \qquad e=\begin{cases}2&\sfq,\\1&\prq.\end{cases}
+\end{equation}
+This follows by subtracting the average on the excluded multiples of $p^e$ from the full average before normalizing. In particular
+$\sum_{v\mid h}|b_h(v)|\le\prod_{p\mid h}(p+1)/(p-1)\ll_\eps h^\eps$.
+\newpage
+\pdfbookmark[1]{The step series for the limiting means}{bias.12}
+\heading{An absolutely convergent step series}
+Set $\ell(v)=v/\sq(v)$. Then $v\mid j^2$ exactly when $\ell(v)\mid j$. For $r$ odd and $t>0$ put
+\[
+                    f_t(r)=(-1)^{\fl{r/(2t)}} .
+\]
+Since $\ell(v)$ is odd and $h/\ell(v)$ is odd, the weighted alternating count in \eqref{bi:U} satisfies
+\[
+       \primed_{\substack{0\le j<h/(2k)\\\ell(v)\mid j}} (-1)^j
+                         =\tfrac12 f_k(h/\ell(v)).
+\]
+In particular $|\EE U_{h,k}|\ll_\eps h^{-3/2+\eps}$. This supplies the asserted tail bound on p.~10. The mean exists, and \eqref{bi:actual} gives
+\begin{equation}\label{bi:raw}
+ \mu_k=-\frac1{\sqrt2\,\pi}
+   \sum_{h\ {\rm odd}}h^{-3/2}\sum_{v\mid h} b_h(v)f_k(h/\ell(v)).
+\end{equation}
+The factor includes division by two on p.~5. Splitting the range through $X$ into dyadic intervals gives the same limit. Indeed all sufficiently large intervals have averages within any given tolerance, and a bounded initial range has negligible mass.
+
+Group terms in \eqref{bi:raw} by $r=h/\ell(v)$. In each sample define local real numbers $A_p$ and $B_{p,j}$ by the table on p.~13, and write
+\begin{align}
+ C&=\frac1{\sqrt2\,\pi}\prod_{p>2}A_p,\qquad
+ w(r)=r^{-3}\prod_{p^j\parallel r}B_{p,j},\qquad w(1)=1,\label{bi:weight}\\
+ F(t)&=\sum_{r\ {\rm odd}} w(r) f_t(r).\notag
+\end{align}
+Here $p^j\parallel r$ means that the valuation is exactly $j\ge1$.
+We will obtain
+\begin{equation}\label{bi:mean}
+                       \boxed{\ \mu_k=-C F(k).\ }
+\end{equation}
+The constant $C$ is positive, since $A_p>0$ and $A_p=1+O(p^{-3/2})$. All regroupings above are absolutely convergent.
+\newpage
+\pdfbookmark[1]{Prime-power coefficients}{bias.13}
+\heading{The first coefficient at a prime}
+Write $x=p^{-3/2}$ and $b=1+x-p^{-2}$ for an odd prime $p$. The entries in \eqref{bi:weight} are
+\begin{center}
+\renewcommand{\arraystretch}{2.1}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & $A_p$ & $B_{p,1}$ & $B_{p,j}$ for $j\ge2$\\
+\midrule
+$\allq$ & $1+x$ & $1$ & $1$\\
+$\sfq$ & $\dfrac b{1-p^{-2}}$ &
+ $\dfrac{1+x-p^{-1/2}}b$ & $\dfrac{(1-p)(1+x)}b$\\
+$\prq$ & $1+\dfrac{p x}{p-1}$ &
+ $\dfrac{1-(p+1)/\sqrt p}{A_p}$ & $\dfrac{1-(p+1)/\sqrt p}{A_p}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{Derivation.} Take $p^l\parallel h$ and put $j=\operatorname{ord}_p(h/\ell(v))$. In the unrestricted case the exponent is $\fl{l/2}$, so $l=2j,2j+1$ give $p^{-3j}(1+x)$ together.
+
+In \eqref{bi:local}, for $l\ge1$ the positive term gives the same exponent. The subtracted term instead gives
+\[
+                       j=l-\cl{\max(l-e,0)/2}.
+\]
+For $e=1$ it gives $\cl{l/2}$. At $j\ge1$ combine the positive terms $l=2j,2j+1$ and negative terms $l=2j-1,2j$. After removing $p^{-3j}$ their sum is $1-(p+1)/\sqrt p$.
+
+For $e=2$ the subtracted term gives $\fl{l/2}+1$ for $l\ge1$. At $j\ge2$ it uses both $l=2j-2,2j-1$. At $j=1$ it uses only $l=1$, since the row $l=0$ contributes the constant one with no subtraction. This gives the two different entries for $\sfq$.
+
+In all cases the coefficient at $j=0$ is $A_p$. At $j\ge1$ it is $A_p B_{p,j}p^{-3j}$. Multiplication proves \eqref{bi:mean}.
+\newpage
+\pdfbookmark[1]{Arithmetic ordering of the zero biases}{bias.14}
+\heading{Ordering the biases of the zero count}
+The table gives $|B_{p,j}|\le p$ in every case. In the prime sample the sharper $|B_{p,j}|\le\sqrt p$ holds. Indeed the prime numerator has modulus $\sqrt p+1/\sqrt p-1<\sqrt p$. In the squarefree case $0<B_{p,1}<1$ and $(p-1)(1+x)<p b$. Hence
+\[
+      |w(r)|\le r^{-2},\qquad
+      \sum_{r\ge3,\ r\ {\rm odd}}|w(r)|
+                      \le\pi^2/8-1<1/4 .
+\]
+Since $f_k(1)=1$, all $\mu_k$ are strictly negative in all samples. In particular this holds for $\mu_Z$.
+
+For $k=1$, $f_1(r)=\chi(r)$ is the nonprincipal character modulo four. Thus $-\sqrt2\,\pi\mu_Z$ is a product of local factors $L_p$ including $A_p$. For $p\equiv1\bmod4$ all three are $1/(1-x)$, with $x=p^{-3/2}$. For $p\equiv3\bmod4$ they satisfy
+\begin{align*}
+ L_{p,\allq}&=\frac{1+x}{1+x^2},\\
+ L_{p,\sfq}-L_{p,\allq}
+     &=\frac{2(x-x^2)}{(p^2-1)(1+x^2)},\\
+ L_{p,\prq}-L_{p,\allq}
+     &=\frac{2x}{(p-1)(1+x^2)} .
+\end{align*}
+To check this directly, the unrestricted row at $p^l$ gives $\chi(p)^{\fl{l/2}}$. At $l\ge1$ the squarefree subtraction in \eqref{bi:local} increments the exponent by one, multiplying the resulting unrestricted row by $(p^2+1)/(p^2-1)$ after normalization. For primes only odd $l$ get the multiplier $(p+1)/(p-1)$.
+
+The three factors are positive and strictly increasing in the displayed order at each prime congruent to three. This proves the claimed strict ordering of $\mu_Z$, including the reversal of inequalities from the minus sign.
+\newpage
+\pdfbookmark[1]{5. The unrestricted sign and asymptotic}{bias.15}
+\heading{5. Unrestricted lengths have positive bias}
+In the unrestricted sample $w(r)=r^{-3}$. For each integer $k\ge1$,
+\begin{equation}\label{bi:integral}
+             F(k)=\frac14\int_0^\infty
+                         \frac{u^2\tanh(ku)}{\sinh u}\,\dd u .
+\end{equation}
+Indeed use $1/r^3=\frac12\int_0^\infty u^2 e^{-ru}\dd u$. On odd $r$ the signs $f_k(r)$ form alternating blocks of $k$ terms. Their exponential sum is
+\[
+       \frac{e^{-u}}{1-e^{-2u}}\frac{1-e^{-2ku}}{1+e^{-2ku}}
+                          =\frac{\tanh(ku)}{2\sinh u}.
+\]
+
+Let $G(t)$ be the integral in \eqref{bi:integral} with $k$ replaced by real $t>0$. We only identify $G$ and $F$ at positive integers. The function $G$ is strictly increasing and strictly concave, since $\tanh(tu)$ has these properties for every $u>0$. By \eqref{bi:map} and \eqref{bi:mean},
+\[
+     \frac{\mu_B}{C}=G(2)-G(1)>0,\qquad
+     \frac{\nu_k}{C}=2G(k+1)-G(k)-G(k+2)>0 .
+\]
+Differentiation twice and the substitution $v=tu$ give
+\[
+ t^4(-G''(t))=
+    \frac12\int_0^\infty v^3\frac{v/t}{\sinh(v/t)}
+                        \tanh v\,\operatorname{sech}^2v\,\dd v
+                 \longrightarrow\frac{\pi^2}{16}.
+\]
+The fraction is at most one. In the limit integration by parts gives $\frac34\int_0^\infty v^2\operatorname{sech}^2v\,\dd v$. The last integral is $\sum_{j\ge1}(-1)^{j-1}j^{-2}=\pi^2/12$ by expanding the squared hyperbolic secant into exponentials. The integrated absolute series converges. Averaging $-G''(k+u+v)$ over the unit square proves the equivalent for $\nu_k$ in Theorem 1.
+\newpage
+\pdfbookmark[1]{Summing the fixed-length means}{bias.16}
+\heading{What summing over the lengths recovers}
+In all three samples let
+\[
+           F_\infty=\sum_{r\ {\rm odd}}w(r),\qquad
+           A(t)=F_\infty-F(t).
+\]
+By p.~14, $F_\infty>3/4$ and $F(k)\to F_\infty$ by dominated convergence. Put $\zeta_\odd(s)=(1-2^{-s})\zeta(s)$. In fact
+\begin{equation}\label{bi:universal}
+    C F_\infty=\frac{\zeta_\odd(3/2)}{\sqrt2\,\pi}
+\end{equation}
+in every sample. In \eqref{bi:raw} the sum over $v$ with $f_k$ replaced by one is exactly one by \eqref{bi:local}. We also have
+\begin{equation}\label{bi:sum}
+             \sum_{k\ge1}\nu_k=\mu_B,\qquad
+             \sum_{k\ge1} k\nu_k=\mu_Z+C F_\infty .
+\end{equation}
+In particular the second sum differs from the bias of the total zero count. In the unrestricted sample, every summand of this second series is positive while $\mu_Z$ is negative.
+
+To prove the identities, note first that
+\[
+                  F(k+1)-F(k)\ll k^{-2}\log(2k).
+\]
+The tail $r>k^2$ contributes $O(k^{-2})$ by the uniform bound $|w(r)|\le r^{-2}$. For smaller $r$ a change requires $2kj\le r\le2(k+1)j$ for some integer $1\le j\le k$. There are $O(j)$ such integers per interval, giving the stated logarithm. This also shows absolute convergence of the unweighted sum in \eqref{bi:sum}.
+
+The first identity follows by telescoping \eqref{bi:map}. For the second, summing in increasing order,
+\[
+     \sum_{k=1}^N k\nu_k
+           =\mu_1-\mu_{N+1}+N(\mu_{N+2}-\mu_{N+1}).
+\]
+The last term tends to zero by the preceding bound, proving \eqref{bi:sum}.
+
+For each individual $n$, both $Z(n)=\sum k B_k(n)$ and $B(n)=\sum B_k(n)$ hold exactly. The corresponding main terms also sum to $n/8$ and $n/16$, respectively. The nonzero offset in \eqref{bi:sum} therefore measures a failure of interchanging the limit of the means with the length-weighted sum.
+\newpage
+\pdfbookmark[1]{Certified signs at short lengths}{bias.17}
+\heading{Certified signs at short lengths}
+Here are values of the biases \emph{divided by $C$ in their own sample}. Every displayed entry is within $10^{-6}$ of the exact value.
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Bias & Odd & Squarefree & Prime\\
+\midrule
+$\mu_Z/C$ & $-0.968946$ & $-0.978398$ & $-1.030027$\\
+$\mu_B/C$ & $+0.058776$ & $+0.032626$ & $-0.053284$\\
+\midrule
+$\nu_1/C$ & $+0.045779$ & $+0.017165$ & $-0.034429$\\
+$\nu_2/C$ & $+0.008232$ & $+0.011335$ & $-0.009264$\\
+$\nu_3/C$ & $+0.002518$ & $+0.011505$ & $-0.007933$\\
+$\nu_4/C$ & $+0.001015$ & $-0.008320$ & $+0.001636$\\
+$\nu_5/C$ & $+0.000485$ & $-0.000655$ & $-0.000929$\\
+$\nu_6/C$ & $+0.000261$ & $+0.001496$ & $-0.003608$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{Enclosures.} Use $N=65536$. For $r\le N$ the program \texttt{check\_bias.py} brackets $1/\sqrt p$ between successive multiples of $10^{-15}$ by integer square roots. Each factor on p.~13 is fractional linear in this argument with positive denominator. Evaluate at the endpoints and multiply intervals. Round each full weight outwards at the same resolution, then sum integer endpoints with the prescribed signs.
+
+For $r>N$ the absolute tails in the unrestricted and prime samples are at most $1/(2N^2)$ and $2/(3N^{3/2})$ respectively. In the squarefree sample write $r=d t^2$, $d$ squarefree. The table gives $|w(r)|\le d^{-3}t^{-5}$, since $\prod_{p^2\mid r}p\le t$. For $t\le\sqrt N$, sum first over $d>N/t^2$ using $\sum_{d>u}d^{-3}\le2/u^2$ for $u\ge1$. For larger $t$ use $\zeta(3)<2$. Thus the tail is at most
+\[
+            \frac{2\sum_{t\le\sqrt N}1/t+8}{N^2}.
+\]
+Apply these bounds to each cut before differencing. In particular they prove the assertion about $\mu_B$ in Theorem 1.
+\newpage
+\pdfbookmark[1]{6. All fixed power exclusions}{bias.18}
+\heading{6. Every fixed power exclusion}
+For an integer $e\ge2$ take all odd $n$ for which $p^e\nmid n$ at every odd prime $p$. We call these integers $e$-free. For $e=1$ use the odd primes, whose limiting residue law excludes multiples of $p$ at each fixed prime. Thus $e=1,2$ recover the two restricted samples. Write $C_e$ for $C$ in this convention. In each sample let
+\[
+       \beta_k=\frac{\nu_k}{C_e},\qquad
+       h_e=2^{-3/2}F_\infty,\qquad T_k=k^{5/2}\beta_k .
+\]
+The weight $w$ and the functions $F,A$ refer to this sample. The threshold in the original units is independent of $e$ by \eqref{bi:universal},
+\[
+             C_e h_e = h_*:=\frac{\zeta_\odd(3/2)}{4\pi}.
+\]
+
+\lead{Theorem 4.} For every fixed $e\ge1$ one has $h_e>0$ and $T_k=O(1)$. For each $0<c<h_e$,
+\[
+ \#\{X<k\le2X:\ \pm T_k>c\}\asymp_{e,c} X^{1/e}
+\]
+separately for the two signs. The count of pairs $k-1,k$ in that interval with opposite signs and both absolute values exceeding $c$ has this same order. If $e\ge3$ then
+\[
+             \limsup_{k\to\infty}T_k=h_e,\qquad
+             \liminf_{k\to\infty}T_k=-h_e.
+\]
+For $e=2$ we will instead locate the endpoints of the limiting measure of large values. Section 10 bounds the exceptional lengths beyond those endpoints. Section 11 describes the support for all $e\ge2$.
+
+\lead{Means in the larger family.} For $e\ge2$ the proof on pp.~8--12 goes through with $d^e$ in the sieve. Indeed the omitted divisors in the unrestricted odd average cost
+\[
+            O\big(\log^2(2H)(R^{1-e}+X^{1/e-1})\big),
+\]
+and the finite-period errors are unchanged. The limiting proportion is $\prod_{p>2}(1-p^{-e})>0$, so the squarefree rate in \eqref{bi:actual} still suffices. Equation \eqref{bi:local} holds with this $e$. All leading terms on p.~2 remain the same.
+\newpage
+\pdfbookmark[1]{Local weights and their tails}{bias.19}
+\heading{A local tail that simplifies the weights}
+Fix an odd prime $p$ and put $x=p^{-3/2}$, $y=p^{-e}$ and $D_p=1+x-y$. Grouping \eqref{bi:raw} by $r=h/\ell(v)$ gives \eqref{bi:weight} with
+\[
+ A_p=\frac{D_p}{1-y},\quad
+ B_{p,j}=
+ \begin{cases}
+       (1+x-p^{3j/2-e})/D_p,&1\le j<e,\\
+       (1+x)(1-p^{e/2})/D_p,&j\ge e .
+ \end{cases}
+\]
+To see this, at $l\ge1$ the subtracted term of \eqref{bi:local} gives exponent $l$ if $l<e$ and $e+\fl{(l-e)/2}$ otherwise. Thus a positive exponent $j<e$ arises in the subtraction just at $l=j$, while $j\ge e$ uses $l=2j-e,2j-e+1$. The positive term has not changed. This also reproduces the exceptional first entry for $e=2$ on p.~13.
+
+We have $|w(r)|\le r^{-5/2}$. Indeed $|B_{p,j}|\le p^{j/2}$ for $j\ge e$ since $(1+x)(1-p^{-e/2})<D_p$. For $j<e$ a positive entry is at most one, while a negative one has modulus at most $p^{3j/2-e}$ since then $D_p>1$. In particular $F_\infty>0$.
+
+For odd $R$ define
+\begin{equation}\label{bi:visible}
+        V(R)=\frac{R^{5/2}}{F_\infty}\sum_{t\ {\rm odd}} w(tR).
+\end{equation}
+This is multiplicative by absolute convergence. Its factor at $p^j$ is $p^{5j/2}$ times the ratio of the local tail from $j$ to the full local sum. For $0\le j\le e$,
+\[
+       \sum_{i\ge j}w(p^i)=\frac{x^{2j}-y x^j}{D_p(1-x)} .
+\]
+Indeed the right sides have successive differences $w(p^j)$ for $j<e$, including $j=0$. The equality at $j=e$ is the geometric tail.
+\newpage
+\pdfbookmark[1]{The reduced ratios}{bias.20}
+\heading{Grouping all changes at a common ratio}
+We obtain the simple formula
+\begin{equation}\label{bi:V}
+ V(p^j)=
+ \begin{cases}
+ (p^{-j/2}-p^{j-e})/(1-p^{-e}),&0\le j\le e,\\[3pt]
+ -p^{-(j-e)/2}/(1+p^{-e/2}),&j\ge e .
+ \end{cases}
+\end{equation}
+The lines agree at $e$. For $j\le e$ the modulus is at most $\max(p^{-j/2},p^{j-e})$, since the smaller term is at least $p^{-e}$ times the larger. Thus $|V|\le1$. For $R=d m^e$ with $d$ $e$-free, allowing common prime factors of $d$ and $m$, we have
+\begin{equation}\label{bi:core}
+ |V(R)|\le d^{-\kappa},\qquad \kappa=1/\max(2,e-1).
+\end{equation}
+For $e=1$ set $d=1$. For other $e$, apply the bounds prime by prime to the remainder of each valuation modulo $e$.
+
+\lead{Regrouping.} A change of the step function between $k$ and $k+1$ gives
+\[
+ \Delta_k=F(k+1)-F(k)=
+    2\sum_{j\ge1}(-1)^{j+1}\!
+         \sum_{\substack{2kj<r<2(k+1)j\\r\ {\rm odd}}}w(r).
+\]
+This counts each crossed integer with its sign, including when several are crossed. Absolute convergence follows since the inner interval contains $j$ odd integers. In $\beta_k=\Delta_k-\Delta_{k+1}$ write $r=2kj+c$, with $c$ odd and $0<c<4j$. Reduce $c/j=a/b$. Then $c=at$, $j=bt$ with $t$ odd and $r=(2bk+a)t$. Summing over $t$ yields
+\begin{equation}\label{bi:group}
+ T_k=2 F_\infty\sum_{b\ge1}
+   \sum_{\substack{1\le a<4b,\ a\ {\rm odd}\\(a,b)=1}}
+   (-1)^{b+1}\sgn(2b-a)\left(\frac{k}{2bk+a}\right)^{5/2} V(2bk+a).
+\end{equation}
+The tail $b>J$ is $O(J^{-1/2})$ uniformly in $k$. In particular $T_k$ is bounded.
+\newpage
+\pdfbookmark[1]{Counting and isolating adjacent lengths}{bias.21}
+\heading{Counting exceptional lengths}
+\lead{Upper bound.} Fix $c>0$. In \eqref{bi:group} take $J$ large enough that the omitted tail costs at most $c/2$. For $|T_k|>c$, one of the finitely many retained terms must have $|V(2bk+a)|$ bounded below in terms of $c,J$. By \eqref{bi:core},
+\[
+                   2bk+a=d m^e
+\]
+for a bounded $d$ and $m\ll_{c,J} X^{1/e}$ when $X<k\le2X$. Each $a,b,d,m$ gives at most one $k$, proving the upper bound. This works also for the pair count.
+
+\lead{Isolating two adjacent lengths.} Choose a small $\eta>0$. We will make $2k+1=m^e$ for a large odd $m$. In $T_k$ this distinguishes $(a,b)=(1,1)$, and in $T_{k-1}$ it distinguishes $(3,1)$. The signs of these two terms in \eqref{bi:group} are opposite.
+
+Fix $J$ so that the two tails each cost at most $\eta$. For every other retained term in either sum the argument of $V$ has the form
+\[
+              b m^e+c',\qquad c'\ne0 .
+\]
+Indeed $c'=a-b$ or $a-3b$, and reduction of the ratio excludes a second representation with zero offset.
+
+Choose a large $L>J$. For each of the finitely many distinct polynomials just obtained choose a different prime $q>L$ at which it has a simple nonzero root. Such primes are arbitrarily large. If only finitely many primes divided its nonzero integer values, take $m$ a multiple of $c'$ and of all these primes. The quotient of $bm^e+c'$ by $c'$ is then an integer congruent to one at all these primes and can have modulus greater than one, a contradiction. Excluding primes dividing $bec'$ gives simplicity and a nonzero root.
+
+Lift each root to a residue modulo $q^{e+1}$ by successively solving the linear congruence for the next digit. These choices will suppress all the retained terms except the distinguished pair.
+\newpage
+\pdfbookmark[1]{The adjacent-pair lower bound}{bias.22}
+\heading{An elementary construction with positive density}
+Impose on $m$ each lifted residue and $m\equiv1\bmod p$ at every prime $p\le L$. These conditions give a single unit class modulo a fixed $Q$. Since $q^{e+1}$ divides the argument of every suppressed term for its assigned $q$, \eqref{bi:V} bounds the corresponding $|V|$ by $q^{-1/2}$. Choose all these primes large enough that their total cost in each sum is at most $\eta$.
+
+Let $N=X^{1/e}$ and restrict $m$ to $5X/2<m^e<7X/2$, so both lengths lie in the required interval for large $X$. There are $\asymp_e N/Q$ choices in the class. Of these the proportion divisible by a prime square is
+\[
+       O_e\left(\sum_{p>L}p^{-2}+\frac Q{\sqrt N}\right).
+\]
+Indeed primes dividing $Q$ are impossible and at each other prime the count is bounded by the expected count up to an absolute endpoint error. Likewise the mean of $\sum_{p\mid m} p^{-1/2}$ is
+\[
+ \ll_e \sum_{p>L}p^{-3/2}+\frac QN \sum_{p\le4N}p^{-1/2}
+                \ll_e L^{-1/2}+Q/\sqrt N .
+\]
+First choose $L$ large in terms of $\eta,e$, then fix $Q$, then take $X$ large. A positive proportion of the class is squarefree with $\sum_{p\mid m}p^{-1/2}\le\eta$ by Markov's inequality. For these $m$,
+\[
+       |V(m^e)|=\prod_{p\mid m}(1+p^{-e/2})^{-1}\ge1-\eta .
+\]
+
+We conclude that for $\gg_{e,\eta} X^{1/e}$ distinct choices,
+\begin{equation}\label{bi:pair}
+        (T_{k-1},T_k)=h_e V(m^e)(-1,1)+O(\eta)+O_e(X^{-1}).
+\end{equation}
+The last cost is from replacing $(k-1)/m^e$ and $k/m^e$ by $1/2$. For any fixed $0<c<h_e$ take $\eta$ sufficiently small. This proves both count estimates, and completes Theorem 1.
+\newpage
+\pdfbookmark[1]{Intersections and the sharp constant}{bias.23}
+\heading{When two large terms can coincide}
+For fixed $e\ge2$, restrict \eqref{bi:group} to $b\le J$ and to $d\le D$ in the unique decomposition $2bk+a=d m^e$ with $d$ $e$-free. The total error is uniformly
+\begin{equation}\label{bi:uniform}
+                     O_e(J^{-1/2}+D^{-\kappa})
+\end{equation}
+by \eqref{bi:core} and the convergent sum of the coefficient bounds.
+
+For two different reduced ratios in this finite set, simultaneous contributions require
+\[
+        d m^e=2bk+a,\quad d' n^e=2b'k+a',
+        \qquad n^e=P m^e+Q_0
+\]
+with fixed rationals $P>0$, $Q_0\ne0$. In particular, for $\alpha=P^{1/e}$,
+\[
+               n=\alpha m+O(m^{1-e}).
+\]
+If $\alpha$ is rational the distance to an integer is either zero or bounded away from zero. Equality $n=\alpha m$ is excluded by $Q_0\ne0$. If $\alpha$ is irrational, equidistribution of $\alpha m$ modulo one shows that these coincidences occur for $o(X^{1/e})$ indices in $X<k\le2X$. Indeed the required distances tend to zero, so one can first use any fixed neighborhood of zero and then shrink it.
+
+For $e\ge3$ there are only finitely many coincidences. In the irrational case $|n/m-\alpha|\ll m^{-e}$ contradicts Roth's theorem [5] for all sufficiently large $m$. Reduction of the fraction can only decrease the denominator, and no finite set of rational numbers approaches the irrational $\alpha$ arbitrarily closely.
+
+Consequently for $e\ge3$ the truncated expression eventually has at most one term, of modulus at most $h_e b^{-5/2}\le h_e$. Letting $J,D$ tend to infinity gives $\limsup |T_k|\le h_e$. Both endpoint bounds from the other side follow from \eqref{bi:pair}. This proves Theorem 4. \hfill$\square$
+
+For $e=2$ the approximation exponent in this argument is only two. The estimate for the number of coincidences is sufficient for the next result.
+\newpage
+\pdfbookmark[1]{7. A symmetric limiting measure}{bias.24}
+\heading{7. Distribution of the large biases}
+For $e\ge2$ there is a precise asymptotic for the counts in Theorem 4. We use a measure on $\RR\setminus\{0\}$. Write $\delta_x$ for a unit mass at $x$, with the convention that $\delta_0$ gives zero on this space.
+
+\lead{Theorem 5.} For each fixed $e\ge2$ the measures
+\[
+             X^{-1/e}\sum_{X<k\le2X}\delta_{T_k}
+\]
+converge against all continuous tests of compact support away from zero to a locally finite symmetric measure $\mathcal L_e$. It has no atoms. Its support has extreme points $\pm h_e$, and for each $0<c<h_e$,
+\begin{equation}\label{bi:countslarge}
+ \#\{X<k\le2X:\ \pm T_k>c\}
+        \sim X^{1/e}\mathcal L_e((c,\infty)).
+\end{equation}
+The right hand constant is positive. For $c\ge h_e$ the count is $o(X^{1/e})$.
+
+\lead{Formula.} Choose $m$ by independent uniform compatible residues at all primes. Let $v_p(m)$ be its valuation, finite almost surely. For $d$ odd and $e$-free put
+\[
+           W_d(m)=\prod_{p>2}
+                    |V(p^{v_p(d)+e v_p(m)})| .
+\]
+Take an independent fair sign $\xi$. With the same reduced pairs $(a,b)$ as in \eqref{bi:group}, the measure is
+\begin{equation}\label{bi:law}
+ \mathcal L_e=(2^{1/e}-1)
+   \sum_{b,a,d}\left(\frac{2b}d\right)^{1/e}
+    \EE\left[\one_{\{d m^e\equiv a\bmod 2b\}}\,
+           \delta_{\xi h_e b^{-5/2} W_d(m)}\right].
+\end{equation}
+Only finitely many triples contribute outside a given neighborhood of zero, since $W_d\le d^{-\kappa}$ by the same local bounds as in \eqref{bi:core}. The infinite product exists in $[0,1]$ by monotonicity of its partial products.
+\newpage
+\pdfbookmark[1]{Local approximation of the signed factors}{bias.25}
+\heading{Local factors and the sign of an integer}
+Fix a triple $(a,b,d)$ in \eqref{bi:law}. Its contribution is possible exactly when $d m^e\equiv a\bmod 2b$ and
+\[
+        \left(\frac{2bX+a}d\right)^{1/e}
+              <m\le\left(\frac{4bX+a}d\right)^{1/e}.
+\]
+This interval has length asymptotic to $(2^{1/e}-1)(2b/d)^{1/e}X^{1/e}$. The congruence implies $m$ is odd.
+
+We first explain why, subject to the indicated congruence, $V(d m^e)$ can be replaced in the limiting average by $\xi W_d(m)$ with the probability measure of p.~24. Put $\lambda(m)=(-1)^{\sum_p v_p(m)}$. For $L>2bd$, approximate $V(d m^e)$ for the odd integers by
+\begin{equation}\label{bi:localapprox}
+ \lambda(m)\prod_{2<p\le L}
+       \left[(-1)^{v_p(m)}
+                   V(p^{v_p(d)+e v_p(m)})\right].
+\end{equation}
+Outside $L$, at a prime occurring once, the local error in this approximation is at most $p^{-e/2}$ by \eqref{bi:V}. A prime occurring at least twice costs at most two. All factors have modulus at most one, so the total error is bounded by the sum of these costs.
+
+On the displayed interval the mean error, with the congruence indicator included, is
+\[
+         \ll_{a,b,d,e}\sum_{p>L}(p^{-1-e/2}+p^{-2}).
+\]
+Indeed the number of multiples of a positive integer $r$ is bounded by the upper endpoint divided by $r$, and the interval has length comparable to that endpoint. This bound tends to zero with $L$. The same argument for the limiting product uses the exact local probabilities. At the finitely many small primes, truncating valuations above $A$ gives a periodic function with a mean error tending to zero as $A\to\infty$.
+\newpage
+\pdfbookmark[1]{Symmetry and convergence}{bias.26}
+\heading{The asymptotic symmetry}
+The Liouville function $\lambda(m)$ has mean zero in every fixed arithmetic progression. For clarity, Davenport's bound for M\"obius sums against linear phases [6] implies by finite Fourier inversion that $\mu(m)$ has this property, also for nonunit classes. Use
+\[
+                  \lambda(m)=\sum_{r^2\mid m}\mu(m/r^2),
+\]
+which follows by checking prime powers. For each fixed $r$, the imposed progression on $m=r^2j$ gives a union of classes in $j$, so its contribution is $o(X^{1/e})$. The mean absolute cost of the omitted divisors $r>R$ is $O(\sum_{r>R}r^{-2})$, as on p.~25. This proves the assertion on our intervals.
+
+For a periodic function of $m$, its joint limit with $\lambda(m)$ therefore uses an independent fair sign. Indeed the sign has asymptotically equal frequencies in each residue class for a common period. Apply this to the finite product in \eqref{bi:localapprox} after truncating valuations and including the congruence condition. Let the valuation cutoff, then the prime cutoff, tend to infinity. The error bounds and uniform continuity on compact intervals justify this for every continuous test of the signed product. Any remaining local sign is absorbed by the independent fair sign.
+
+In \eqref{bi:group} we may replace $(k/(2bk+a))^{5/2}$ by $(2b)^{-5/2}$ for this fixed triple, with error $O_{a,b}(1/X)$. The fixed sign of the summand is again immaterial. This proves its claimed contribution in \eqref{bi:law}.
+
+\lead{Putting the triples together.} Let $g$ be a continuous test of compact support vanishing on $|x|\le c$ for some $c>0$. Extend it by zero at zero. For fixed $J,D$ the truncated sum of p.~23 has at most one nonzero term except for $o(X^{1/e})$ lengths, since distinct $d$ for the same ratio are mutually exclusive and different ratios obey the coincidence bound there. Thus the limiting average of $g$ of the truncated sum is the sum of the individual integrals.
+\newpage
+\pdfbookmark[1]{No atoms off the origin}{bias.27}
+\heading{Convergence and absence of atoms}
+Take the error bound in \eqref{bi:uniform} below $\delta<c/2$. The original and truncated tests can differ only where $|T_k|>c/2$. There are $O_{e,c}(X^{1/e})$ such indices by p.~21, with constant independent of $J,D$. After normalization the error is therefore at most a constant times the modulus of continuity of $g$ at $\delta$. Send $\delta$ to zero. On the right side of \eqref{bi:law} the integral of $g$ already stabilizes at finite cutoffs by local finiteness. This proves the measure convergence.
+
+\lead{No atom away from zero.} In an individual term condition first on the primes at most $2bd$, settling the congruence. Among larger primes only finitely many have valuation at least two, almost surely, since $\sum p^{-2}<\infty$. Condition on this finite set and its valuations. At the other primes the remaining valuations are independent, with probabilities $1/(p+1)$ of valuation one and $p/(p+1)$ of zero. This follows directly by conditioning each coordinate on valuation at most one. The infinite product of these conditioning probabilities is positive.
+
+Realize valuation one by first activating a prime with probability $2/(p+1)$, then tossing a fair coin at each active prime. Almost surely infinitely many are active, by independence and divergence of the reciprocal prime sum. Given the activations, choose any $N$ active primes and condition on all other coins. Each of these $N$ choices multiplies the modulus by either one or
+\[
+                        (1+p^{-e/2})^{-1}<1.
+\]
+The subsets giving a prescribed nonzero value form an antichain, since a further factor strictly decreases a positive product. At most $\binom N{\fl{N/2}}$ subsets can occur. Indeed a uniformly random maximal chain contains at most one, and it meets any fixed subset of size $j$ with probability $1/\binom Nj$. Dividing by $2^N$ and letting $N\to\infty$ rules out the atom.
+
+The formula is symmetric and supported on $|x|\le h_e$. The variables $T_k$ are uniformly bounded. Approximation of interval indicators therefore gives \eqref{bi:countslarge} whenever the limiting mass is positive and the stated little-oh bound when it is zero. Theorem 4 gives positivity for every $0<c<h_e$. \hfill$\square$
+\newpage
+\pdfbookmark[1]{Mass near the endpoint}{bias.28}
+\heading{How much mass reaches the endpoints?}
+\lead{Corollary 6.} For $e\ge2$ and $\epsilon\downarrow0$,
+\begin{equation}\label{bi:edge}
+ \mathcal L_e(((1-\epsilon)h_e,\infty))
+     \sim \frac{(e/2)\exp(-\gamma)\,(2^{1/e}-1)2^{1/e}}
+                  {\log(1/\epsilon)},
+\end{equation}
+where $\gamma$ is Euler's constant. The lower tail has the same equivalent.
+
+\lead{Proof.} Only $b=d=1$ can contribute once $\epsilon$ is sufficiently small, by the bounds on p.~24. The two possible numerators are $a=1,3$, both requiring just that $m$ be odd. Their two sign probabilities of $1/2$ combine to one. It remains to compute
+\[
+                 \PP(m\text{ odd},\ W_1(m)>1-\epsilon).
+\]
+At a prime of positive valuation the largest possible factor is $(1+p^{-e/2})^{-1}$. Thus we must avoid every prime through
+\[
+                  y=\left((1-\epsilon)/\epsilon\right)^{2/e},
+\]
+including two by oddness. This has probability
+\[
+                    \prod_{p\le y}(1-1/p)
+                               \sim \exp(-\gamma)/\log y
+\]
+by Mertens' product theorem [9].
+
+The remaining coordinates are independent of these exclusions. The probability of a prime square divisor beyond $y$ is $O(1/y)$. Outside such an event the loss from one is at most the sum of $p^{-e/2}$ over the larger prime divisors. The expectation of this sum is
+\[
+        \sum_{p>y}p^{-1-e/2}
+                       \ll_e \frac{y^{-e/2}}{\log y}
+                       \ll_e \frac{\epsilon}{\log y}
+\]
+by the prime counting bound and dyadic summation. Markov's inequality leaves conditional probability $1-o(1)$ of meeting the threshold, proving \eqref{bi:edge}. \hfill$\square$
+
+For the squarefree sample the numerator in \eqref{bi:edge} reduces to $(2-\sqrt2)\exp(-\gamma)$. This result first takes the length limit at each fixed threshold. It does not address a threshold moving with $X$.
+\newpage
+\pdfbookmark[1]{8. Smooth averages and zero-free regions}{bias.29}
+\heading{8. Smooth averages and zero-free regions}
+The pointwise oscillation in Section 6 came from isolated large summands. Smooth averages reflect cancellation between the lengths. We now prove Theorem 2 as part of a more general test.
+
+Fix $e\ge1$. Put $\zeta_\odd(s)=(1-2^{-s})\zeta(s)$ as before and define
+\[
+ \theta_e(\tau)=\frac52-\frac{\tau}{e},\qquad
+ \theta_e=\theta_e(1/2),\qquad
+ L_e=\frac{\pi^2}{16}\frac{G_e(2)}{\zeta_\odd(e/2)} ,
+\]
+where $G_e$ is the convergent product on p.~31. We use the reciprocal value zero at the pole, so $L_2=0$. We have $L_1<0$ and $L_e>0$ for $e\ge3$. Write
+\[
+     a_k=\beta_k-L_e k^{-4},\qquad
+     M_e(Y)=\frac1Y\sum_{k\ge1}a_k(k/Y)^4\exp(-k/Y).
+\]
+
+\lead{Theorem 7.} Suppose $1/2\le\tau<1$, with the additional restriction $\tau\le e/(2(e-1))$ if $e\ge3$. The following conditions are equivalent.
+\begin{enumerate}[leftmargin=2em,itemsep=4pt]
+\item There is no nontrivial zero of $\zeta$ with real part greater than $\tau$.
+\item For every $\eps>0$, $|M_e(Y)|\ll_\eps Y^{-2-\theta_e(\tau)+\eps}$ as $Y\to\infty$.
+\item For one fixed sign $\sigma_0\in\{-1,1\}$ and every $\eps>0$, there is a constant $C_\eps$ such that $\sigma_0 M_e(Y)\le C_\eps Y^{-2-\theta_e(\tau)+\eps}$ for $Y\ge1$.
+\end{enumerate}
+All constants may depend on $e,\tau$. In particular at $\tau=1/2$ either one-sided estimate alone implies the Riemann hypothesis. For $e\ge3$ we also prove unconditionally that the smooth average of the original biases is asymptotic to $C_e L_e Y^{-4}$.
+\newpage
+\pdfbookmark[1]{The Dirichlet series}{bias.30}
+\heading{The Dirichlet series of the biases}
+Write $\sigma=\Rel s$, $\eta(s)=(1-2^{1-s})\zeta(s)$ and set
+\[
+ H_e(s)=\sum_{r\ {\rm odd}}w(r) r^s,\qquad
+ D_e(s)=\sum_{k\ge1}\beta_k k^{s+1}.
+\]
+Put $\delta=3/2$ if $e=1$ and $\delta=2$ if $e\ge2$. For $u<\delta$ one has
+\begin{equation}\label{bi:abs}
+                     \sum_{r\ {\rm odd}}|w(r)|r^u<\infty .
+\end{equation}
+For $e=1$ this follows from $|w(r)|\le r^{-5/2}$. For $e\ge2$ the local absolute sums at positive exponents on p.~19 are
+\[
+ \ll_e \sum_{j\ge1}p^{j(u-3)}
+       +\sum_{1\le j<e} p^{-e+j(u-3/2)}
+       +\frac{p^{e(u-5/2)}}{1-p^{u-3}}.
+\]
+These are summable over odd primes for $u<2$. Consequently $A(t)=O_\eps(t^{-\delta+\eps})$ as $t\to\infty$, since only $r\ge2t$ contribute.
+
+\lead{Proposition 8.} The series $D_e$ extends meromorphically to $\sigma<5/2$. On $0<\sigma<5/2$ one has
+\begin{align}
+ D_e(s)&=2^{1-s}(s+1)\eta(s) H_e(s)+E_e(s),
+                       \label{bi:dirichlet}\\
+ H_e(s)&=\frac{\zeta_\odd(3-s)}{\zeta_\odd(e(5/2-s))}G_e(s).
+                       \label{bi:He}
+\end{align}
+The error $E_e$ is holomorphic and has at most polynomial growth in $|\Im s|$ on each closed vertical substrip. The function $G_e$ is holomorphic for $\sigma<5/2$ and is bounded above and away from zero for $\sigma\le\theta_e$.
+
+The proof uses two discrete differences and a Mellin integral. For $e\ge2$, controlling the variation between successive integers lets us continue beyond $\sigma=2$.
+\newpage
+\pdfbookmark[1]{The Euler product for every exponent}{bias.31}
+\heading{The Euler product at an arbitrary exponent}
+At an odd prime $p$ put $x=p^{-3/2}$, $y=p^{-e}$ and $z=p^{s-3/2}$. From the coefficients on p.~19, the factor of $H_e$ is
+\[
+ \frac{N_{p,e}(s)}{1-xz},\qquad
+ N_{p,e}(s)=1-\frac{y}{1+x-y}
+                      \left(z^e+(1-x)\sum_{j=1}^{e-1} z^j\right).
+\]
+Indeed for the unrestricted local expectation the series before extracting $A_p$ is $(1+x)/(1-xz)$. For the expectation on the multiples of $p^e$ it is
+\[
+                  \sum_{j=0}^{e-1}z^j+z^e\frac{1+x}{1-xz}.
+\]
+Subtract $y$ times the latter and divide by $(1-y)A_p$. Since $xz=p^{s-3}$, equation \eqref{bi:He} follows with
+\[
+                  G_e(s)=\prod_{p>2}
+                  \frac{N_{p,e}(s)}{1-p^{e(s-5/2)}} .
+\]
+The factors differ from one by a summable bound, locally uniformly on $\sigma<5/2$. In fact on $\sigma\le5/2-\epsilon$ the error is
+\[
+       \ll_{e,\epsilon} p^{-1-e\epsilon}
+                         +\sum_{j=1}^{e-1} p^{j-e-j\epsilon}.
+\]
+This proves holomorphy there.
+
+To bound the product away from zero take $\sigma\le\theta_e$. For $e=1$ we have $|N_{p,1}-1|\le p^{-1/2}/(1+x-1/p)<1$ for $p\ge3$. For $e=2$ use $p^{-1/2}+p^{-5/4}<1$. For $e\ge3$, $1+x-y>1$ and
+\[
+ |N_{p,e}-1|\le p^{-1/2}\sum_{l\ge0}p^{-l(1-1/(2e))}
+                     \le\frac{3^{-1/2}}{1-3^{-5/6}}<1 .
+\]
+Together with the uniform tail estimate this proves both bounds. All the factors are positive on the real axis up to $\theta_e$.
+\newpage
+\pdfbookmark[1]{Variation across the integer grid}{bias.32}
+\heading{The Mellin integral and its discretization}
+For $0<\sigma<\delta$, \eqref{bi:abs} permits integration term by term, with
+\begin{equation}\label{bi:mellin}
+       \int_0^\infty A(t)t^{s-1}\dd t
+                   =\frac{2^{1-s}\eta(s)}s H_e(s).
+\end{equation}
+In a summand of $A(t)$ put $u=r/(2t)$. The factor $1-(-1)^{\fl u}$ vanishes below one and equals two on the intervals $[2j+1,2j+2)$. Integration of $u^{-s-1}$ gives $2\eta(s)/s$ by pairing consecutive terms, and the substitution supplies $(r/2)^s$.
+
+We compare this integral with $\sum_{k\ge1}A(k)k^{s-1}$. The integral on $(0,1)$ is holomorphic for $\sigma>0$ since $A$ is bounded. To handle the other intervals, first observe that on any closed substrip of $0<\sigma<1+\delta$,
+\begin{equation}\label{bi:var}
+ \sum_{k\ge1}k^{\sigma-1}
+               \int_k^{k+1}|A(k)-A(t)|\,\dd t\ll 1 .
+\end{equation}
+Each jump for a fixed $r$ occurs at $r/(2j)$ for a positive integer $j$. None is an integer because $r$ is odd. A jump at height at least one belongs to an interval with $k\asymp r/j$. Counting every jump separately gives an upper bound
+\[
+ \ll \sum_r |w(r)|\sum_{1\le j\le r/2}(r/j)^{\sigma-1}
+ \ll_\eps \sum_r |w(r)|
+                (r^{1+\eps}+r^{\sigma-1+\eps}).
+\]
+This is finite by \eqref{bi:abs}, choosing $\eps$ according to the substrip.
+
+Finally $|t^{s-1}-k^{s-1}|\ll(1+|s|)k^{\sigma-2}$ on each interval, and $|A(t)|\ll_\eps k^{-\delta+\eps}$. This proves that the difference of the sum and \eqref{bi:mellin} extends holomorphically to $0<\sigma<1+\delta$, with at most linear vertical growth on closed substrips.
+\newpage
+\pdfbookmark[1]{The second difference}{bias.33}
+\heading{The second difference and the real axis}
+For $\sigma<-1$ shift the index separately in the three sums defining $D_e(s)$. The result is $\sum_{k\ge1} A(k)Q_k(s)$, where
+\[
+ Q_k(s)=k^{s+1}-2\one_{\{k\ge2\}}(k-1)^{s+1}
+                       +\one_{\{k\ge3\}}(k-2)^{s+1}.
+\]
+Terms excluded by an indicator are omitted before evaluation. For $k\ge3$, Taylor's formula gives, uniformly on any fixed vertical strip,
+\[
+         Q_k(s)=s(s+1)k^{s-1}
+                  +O\big((1+|s|)^3 k^{\sigma-2}\big).
+\]
+The third derivative on $[k-2,k]$ gives the stated bound. The first two terms of the series can be treated individually.
+
+It follows that
+\[
+             D_e(s)=s(s+1)\sum_{k\ge1} A(k) k^{s-1}+R_e(s)
+\]
+first for $\sigma<-1$, with $R_e$ holomorphic on $\sigma<1+\delta$ and of polynomial growth on closed substrips. The sum converges absolutely for $\sigma<\delta$. This continues $D_e$ up to a region overlapping the Mellin strip on p.~32. Substituting \eqref{bi:mellin} and its holomorphic correction there proves Proposition 8. \hfill$\square$
+
+\lead{The real pole.} In \eqref{bi:He} the numerator has residue $-1/2$ at $s=2$. In \eqref{bi:dirichlet} its multiplier apart from $G_e$ and the reciprocal denominator is $3\eta(2)/2=\pi^2/8$. Thus $D_e$ has residue $-L_e$ there, interpreting this as zero when $e=2$, where the two zeta poles cancel. The stated signs of $L_e$ follow from p.~31 and $\zeta_\odd(1/2)<0$, the latter by the alternating series.
+
+It follows that
+\begin{equation}\label{bi:P}
+           P_e(s)=D_e(s)-L_e\zeta(3-s)
+                        =\sum_{k\ge1} a_k k^{s+1}
+\end{equation}
+with the series used initially for $\sigma<-1$, is holomorphic at every real $s<5/2$. Indeed the Riemann zeta function has no zeros on the positive real axis.
+\newpage
+\pdfbookmark[1]{9. Detecting zeros without cancellation}{bias.34}
+\heading{9. Detecting a zero with no cancellation}
+We use the usual functional equation, symmetry of nontrivial zeros about the critical line, and nonvanishing on $\Rel s=1$ [4, Chapters 6 and 9].
+
+\lead{Lemma 9.} For $\tau$ in Theorem 7, there is no nontrivial zero of $\zeta$ with real part greater than $\tau$ if and only if $P_e$ is holomorphic on $\sigma<\theta_e(\tau)$.
+
+\lead{Proof.} Assuming the zero-free condition, the denominator in \eqref{bi:He} has argument with real part greater than $\tau$ throughout this region. Its pole gives a zero of its reciprocal. The subtraction in \eqref{bi:P} removes the possible real pole. This proves the forward implication.
+
+Conversely suppose there is a zero $\rho$ with $\Rel\rho>\tau$. Among such zeros choose one of least positive imaginary part, possible by conjugation, discreteness and the absence of real zeros in $(0,1)$. Take
+\[
+                     s_0=\frac52-\frac{\rho}{e}.
+\]
+Then $1<\Rel s_0<\theta_e(\tau)\le\theta_e$. The denominator in \eqref{bi:He} vanishes. Its numerator has argument
+\[
+                        3-s_0=\frac12+\frac{\rho}e .
+\]
+For $e=1$ this is to the right of one. For $e\ge2$ its real part is greater than $\tau$ since $1/2+\tau/e\ge\tau$ in the asserted range, and its positive imaginary part is smaller than that of $\rho$. In either case the numerator is nonzero.
+
+The factors removing the prime two are nonzero there and $\eta(s_0)\ne0$ by $\Rel s_0>1$. By p.~31 the product $G_e(s_0)$ cannot vanish. The subtracted zeta term in \eqref{bi:P} is regular at this nonreal point. Thus $P_e$ has a pole at $s_0$, proving the lemma. \hfill$\square$
+
+The restriction on $\tau$ for $e\ge3$ is used to rule out a zero of the numerator at the smaller height. It always permits $\tau=1/2$.
+\newpage
+\pdfbookmark[1]{Vertical bounds for inversion}{bias.35}
+\heading{Growth away from the zero boundary}
+Suppose $\zeta$ has no nontrivial zeros to the right of $\tau$. For fixed $0<\epsilon<(1-\tau)/2$ and each $\kappa>0$, at large $|t|$ we have
+\begin{equation}\label{bi:RHbound}
+      |\zeta(\sigma+\ii t)|^{\pm1}\ll_{\epsilon,\kappa,\tau}|t|^\kappa
+                \qquad(\tau+\epsilon\le\sigma\le2).
+\end{equation}
+Here are details of the bound. For $z$ of positive real part and an integer $N\ge1$, first Euler summation gives
+\[
+      \zeta(z)=\sum_{j\le N} j^{-z}+\frac{N^{1-z}}{z-1}
+                    -z\int_N^\infty\fr u\,u^{-z-1}\dd u .
+\]
+The identity follows by integrating the integer-counting function and continuing away from the pole. Taking $N\asymp |t|$ gives polynomial growth in each fixed closed vertical strip inside the positive half-plane at large heights.
+
+Take the analytic logarithm of $\zeta$ on the disk of center $2+\ii t$ and radius $2-\tau-\epsilon/4$, agreeing at the center with the Euler product. This disk avoids zeros and the pole. The real part of the logarithm is bounded above by $O_\epsilon(\log |t|)$ and its central value is bounded. Borel--Carath\'eodory bounds the modulus of the logarithm by $O_{\epsilon,\tau}(\log|t|)$ on radius $2-\tau-\epsilon/2$. On radius $1/2$ it is bounded by an absolute constant by the Euler product.
+
+Hadamard's three-circles theorem at radius $2-\tau-\epsilon$ now bounds the modulus throughout that disk by $O_{\epsilon,\tau}((\log |t|)^a)$ for some $a<1$. Exponentiation gives both estimates in \eqref{bi:RHbound}.
+
+It follows that $P_e$ has at most polynomial vertical growth on $-2\le\sigma\le\theta_e(\tau)-\epsilon$. Up to $\sigma=1/2$ use the absolutely convergent representation on p.~33. Beyond it use Proposition 8, the bounds just proved for the reciprocal denominator, and the Euler product further right. The remaining zeta arguments in the numerator have real parts bounded below by a positive constant.
+\newpage
+\pdfbookmark[1]{Inversion and the main term}{bias.36}
+\heading{From a zero-free region to a smooth average}
+For $\sigma<-1$, absolute convergence and the substitution $u=k/Y$ give
+\begin{equation}\label{bi:gamma}
+         \int_0^\infty M_e(Y)Y^{s+1}\dd Y
+                           =\Gamma(3-s)P_e(s).
+\end{equation}
+Indeed the integral for a single $k$ after removing $a_k$ is $k^{s+1}\Gamma(3-s)$. The series defining $M_e$ decays exponentially in $1/Y$ at zero since the $a_k$ are bounded.
+
+Assume condition 1 in Theorem 7. Mellin inversion on $\sigma=-2$ gives
+\[
+        M_e(Y)=\frac1{2\pi\ii}\int_{-2-\ii\infty}^{-2+\ii\infty}
+                   \Gamma(3-s)P_e(s)Y^{-s-2}\dd s .
+\]
+Equivalently one can invert the exponential in each term, using the absolute convergence of \eqref{bi:P} on this line. Move the line to $\theta_e(\tau)-\epsilon$ for small fixed $\epsilon>0$. Lemma 9 and the absence of gamma poles justify the shift, since Stirling's formula gives exponential decay on this strip and the remaining growth is at most polynomial by p.~35. The resulting estimate is condition 2, which implies condition 3.
+
+\lead{An unconditional main term.} For $e\ge3$ the same shift to any fixed line $2<\sigma_0<5/2-1/e$ is unconditional. The zeta denominator has real part of its argument greater than one, so its reciprocal is bounded by the Euler product. Hence $M_e(Y)=O(Y^{-2-\sigma_0})$. To restore the unadjusted smooth mean, use
+\[
+ \begin{aligned}
+ \frac1Y\sum_{k\ge1}\nu_k(k/Y)^4 e^{-k/Y}
+   &=C_e M_e(Y)+\frac{C_e L_e}{Y^5(e^{1/Y}-1)}\\
+   &\sim C_e L_e Y^{-4}.
+ \end{aligned}
+\]
+In the squarefree case the corresponding real pole has canceled exactly, leaving $L_2=0$.
+\newpage
+\pdfbookmark[1]{One-sided tests}{bias.37}
+\heading{Why a one-sided estimate suffices}
+Assume condition 3 of Theorem 7 for a sign $\sigma_0$. For fixed small $\epsilon>0$ put $\Theta=\theta_e(\tau)-\epsilon$ and
+\[
+                  g(Y)=C_\epsilon Y^{-2-\Theta}-\sigma_0 M_e(Y)
+                           \qquad (Y\ge1).
+\]
+Thus $g\ge0$. For $\sigma<-1$ its Mellin integral is
+\begin{align*}
+   \int_1^\infty g(Y)Y^{s+1}\dd Y
+   ={}&\frac{C_\epsilon}{\Theta-s}
+              -\sigma_0\Gamma(3-s) P_e(s)\\
+      &+\sigma_0\int_0^1 M_e(Y)Y^{s+1}\dd Y .
+\end{align*}
+The last integral is entire. By p.~33 the right side extends holomorphically through every real point below $\Theta$.
+
+Landau's argument for nonnegative coefficients [4, Theorem 3.4] works here for an integral. If the real abscissa of convergence were $b<\Theta$, take a real center $s_1<b$ sufficiently close to $b$ that the Taylor disk of the continuation extends past $b$. This is possible using a disk of regularity at $b$ and a center in its left half. At $s_1$ the $j$th coefficient is
+\[
+               \frac1{j!}\int_1^\infty
+                      g(Y) Y^{s_1+1}(\log Y)^j\dd Y .
+\]
+Differentiation is justified by convergence slightly to the right of $s_1$. These coefficients are nonnegative. At any real point just beyond $b$ in the disk, monotone convergence identifies the finite Taylor sum limit with the integral there, a contradiction.
+
+Thus the integral is holomorphic for $\sigma<\Theta$. Since $\Gamma(3-s)$ has no zeros or poles there, $P_e$ is holomorphic there as well. Let $\epsilon\downarrow0$ and apply Lemma 9. This proves Theorem 7. For $e=2$ no subtraction is needed. For $e=1$ the term restored on p.~36 is $O(Y^{-4})$, harmless since $\theta_1(1/2)=2$. Taking $\tau=1/2$ and using the symmetry of the zeros proves Theorem 2. \hfill$\square$
+\newpage
+\pdfbookmark[1]{10. Pointwise exceptions for squarefree sampling}{bias.38}
+\heading{10. A pointwise bound for squarefree sampling}
+Here and through p.~44 let $e=2$. Write
+\[
+             R_k=\frac{T_k}{h_2}=\frac{k^{5/2}\nu_k}{h_*}.
+\]
+Theorem 5 puts the endpoints of the limiting measure of $R_k$ at $\pm1$.
+
+\lead{Proposition 10.} For each sign,
+\[
+       1\le\limsup_{k\to\infty}(\pm R_k)\le 1+\frac{3(\sqrt3-1)}8=1.274519\ldots .
+\]
+For every fixed $\epsilon>0$,
+\begin{equation}\label{bi:rare}
+          \#\{X<k\le2X:\ |R_k|>1+\epsilon\}\ll_\epsilon 1 .
+\end{equation}
+There are individual lengths with $R_k>1.27$ and with $R_k<-1.27$. We do not know whether $\limsup |R_k|>1$.
+
+\lead{Proof of the count.} Use the fixed cutoffs $J,D$ on p.~23 so the discarded sum after division by $h_2$ has modulus less than $\epsilon$. Each retained term has modulus at most $b^{-5/2}$. Exceeding $1+\epsilon$ therefore requires two distinct ratios. For each fixed pair we have, in the notation there,
+\[
+             n^2=P m^2+Q_0,\quad m\asymp\sqrt X,\quad
+             |n-\alpha m|\ll X^{-1/2},\qquad \alpha=\sqrt P .
+\]
+The rational case gives finitely many solutions. For irrational $\alpha$ there is a constant $c>0$ such that $\|\ell\alpha\|\ge c/\ell$ for every integer $\ell\ge1$. Indeed for the nearest integer $j$, the nonzero number $P\ell^2-j^2$ has bounded denominator, and $\ell\alpha+j\ll\ell$. Subtracting the approximations for two distinct solutions gives $|m_1-m_2|\gg\sqrt X$. There are $O(1)$ possibilities in the interval. This proves \eqref{bi:rare} after summing over the fixed pairs.
+
+The same argument sharpens the $o(\sqrt X)$ estimate on p.~23 for any fixed truncation at $e=2$. The bound depends on the cutoffs and gives no uniformity as $\epsilon$ decreases.
+\newpage
+\pdfbookmark[1]{At most two terms in a fixed truncation}{bias.39}
+\heading{Why a third large term cannot persist}
+For three different reduced ratios in the truncation let $2b_i k+a_i=d_i m_i^2$. Their simultaneous occurrence gives an integral point
+\[
+ Y^2=d_1d_2d_3\prod_{i=1}^3(2b_i k+a_i),
+ \qquad Y=d_1d_2d_3m_1m_2m_3 .
+\]
+The polynomial on the right has three different roots. Siegel's theorem [7] gives only finitely many such points. To use the short Weierstrass form, if the cubic is $A k^3+B k^2+Ck+D$, set $x=Ak$, $y=AY$. Then $y^2=x^3+Bx^2+ACx+A^2D$. Now use $x'=9x+3B$, $y'=27y$ to remove the quadratic term while retaining integral coefficients and coordinates.
+
+For each fixed truncation the set of triples is finite. Eventually at most two terms remain. If one has $b\ge2$, the combined modulus is at most $1+2^{-5/2}$. The only other pair has $b=1$ twice and arguments $2k+1$ and $2k+3$. On a nonsquare one odd prime has odd valuation. For odd $j\ge1$,
+\[
+             |V(p^j)|\le A_p':=\frac{\sqrt p}{p+1}\le\frac{\sqrt3}4 .
+\]
+Indeed the maximum is at $j=3$, while $V(p)=A_p'\sqrt p/(\sqrt p+1)$.
+
+If neither argument is square, their combined modulus is below one. They cannot both be squares modulo eight. Write the square as $m^2$ and the other argument as $dn^2$ with $d>1$ squarefree. We have
+\[
+                d\equiv 3\ \text{or}\ 7\pmod8,\qquad
+             |V(dn^2)|\le\prod_{p\mid d} A_p' .
+\]
+For composite $d$ this is at most $3/16$, and for a prime $d\ge13$ it is at most $\sqrt{13}/14$. Both bounds are strictly below $V(3)=3(\sqrt3-1)/8$. Only $d=3,7,11$ remain.
+
+Here and below the coefficient multiplying each of the two $V$ factors in $R_k$ has modulus at most one and tends to one as $k$ increases.
+\newpage
+\pdfbookmark[1]{Three Pell equations}{bias.40}
+\heading{The three remaining squarefree parts}
+\lead{The case $d=7$.} Here $m^2-7n^2=2$. Reduction modulo three forces $3\mid m$, so $|V(m^2)|\le3/4$ by \eqref{bi:V}. Even adding $\sqrt3/4$ gives a strict saving against $1+V(3)$.
+
+\lead{The case $d=11$.} Now $m^2-11n^2=-2$. Every positive odd solution has $3\mid m$. Indeed for $n\ge5$ the map
+\[
+                  (m,n)\longmapsto (10m-33n,\,10n-3m)
+\]
+preserves the equation and oddness. Since $33/10<m/n<\sqrt{11}<10/3$, both coordinates remain positive and the second decreases. The first coordinate is preserved modulo three. For $n=1,3$ only $(3,1)$ works. Descent proves the claim, giving the same saving as before.
+
+\lead{The case $d=3$.} We have $m^2-3n^2=-2$. All positive solutions with odd coordinates are
+\[
+          m+n\sqrt3=(1+\sqrt3)(2+\sqrt3)^j,\qquad j\ge0 .
+\]
+Indeed $(m,n)\mapsto(2m-3n,2n-m)$ decreases the positive second coordinate for $n\ge3$ and preserves positivity and oddness. The initial solution is $(1,1)$.
+
+If $3\nmid n$ then $|V(3n^2)|\le V(3)$ as desired. If $3\mid n$ then $5\mid m$. To see this, the first three pairs are $(1,1),(5,3),(19,11)$. Advancing three steps sends
+\[
+               (m,n)\longmapsto(26m+45n,15m+26n),
+\]
+preserving $m\bmod5$ and negating $n\bmod3$. Thus in this last case the sum of the moduli is at most $5/6+\sqrt3/4<1+V(3)$.
+
+Letting the truncation error tend to zero proves the upper bounds in Proposition 10. The lower bounds are in Theorem 4.
+\newpage
+\pdfbookmark[1]{An equality criterion for each sign}{bias.41}
+\heading{What attaining the upper bound would require}
+Put $\omega(u)=\#\{p:p\mid u\}$. For $\sigma\in\{1,-1\}$, equality
+\[
+                   \limsup_{k\to\infty}\sigma R_k=1+V(3)
+\]
+holds if and only if there is an infinite sequence of distinct pairs from the $d=3$ equation on p.~40 with
+\begin{gather*}
+  3\nmid n,\qquad mn\text{ squarefree},\qquad
+         (-1)^{\omega(m)}=\sigma,\qquad (-1)^{\omega(n)}=-\sigma,\\
+                     \sum_{p\mid mn}1/p\ \longrightarrow\ 0 .
+\end{gather*}
+
+\lead{Proof.} Every other case in the upper bound has a uniform strict gap, so choose the truncation error less than half the smallest of those gaps. Along any sequence approaching equality we must eventually have
+\[
+                     2k+1=m^2,\qquad 2k+3=3n^2,\qquad 3\nmid n.
+\]
+On all such pairs with $k\to\infty$ the two displayed terms already occur in every truncation with $J\ge1,D\ge3$. By p.~39 any fixed truncation then has no other terms eventually. Hence
+\[
+                         R_k=V(m^2)-V(3n^2)+o(1).
+\]
+The two integers $m,n$ are coprime by oddness and the equation. A repeated prime of either costs at least a factor $1/p$ in modulus compared with its first occurrence in $m$ or $n$. Thus equality requires squarefreeness eventually. For squarefree $mn$ the two main factors are
+\[
+       (-1)^{\omega(m)}\prod_{p\mid m}\frac p{p+1},\qquad
+       V(3)(-1)^{\omega(n)}\prod_{p\mid n}\frac p{p+1}.
+\]
+Their moduli approach the two maxima exactly when the stated reciprocal sum tends to zero, by taking logarithms. The required signs and the converse follow. \hfill$\square$
+
+This equivalence leaves a simultaneous squarefreeness and sign problem along a Pell sequence. We use only individual solutions below.
+\newpage
+\pdfbookmark[1]{Prime indices and explicit examples}{bias.42}
+\heading{Prime indices and two concrete lengths}
+There is a simplification when $\ell=2j+1$ is a prime larger than three. The product $mn$ is coprime to six by p.~40 and the equation. For each $p\mid mn$,
+\begin{equation}\label{bi:rough}
+                           p\ge2\ell-1 .
+\end{equation}
+Indeed choose a square root of three in $\mathbb F_{p^2}$ and put $u=2+\sqrt3$. Then $u^p$ is $u$ or $u^{-1}$. Also
+\[
+                2u^\ell=(m+n\sqrt3)^2\equiv\pm2\pmod p.
+\]
+Here $p\mid n$ gives $-2$ and $p\mid m$ gives $2$. As $p>3$, $u\ne\pm1$. Thus the order of $u$ is $\ell$ or $2\ell$, dividing $p-1$ or $p+1$. Either of the latter integers divisible by $\ell$ must be divisible by $2\ell$, proving \eqref{bi:rough}. Since $\log(mn)=O(\ell)$, this gives
+\[
+             \sum_{p\mid mn}1/p\ll1/\log\ell.
+\]
+Thus on prime indices the reciprocal condition on p.~41 is automatic. Squarefreeness and the two signs are still needed.
+
+\lead{The two examples.} We use $\ell=47,71$. For $\ell=47$ the pair is
+\[
+ \begin{aligned}
+ m&=19509779867759=1129\cdot20399\cdot847129,\\
+ n&=11263976658481=4793\cdot2350089017.
+ \end{aligned}
+\]
+For $\ell=71$ it is
+\[
+ \begin{aligned}
+ m&=142437039878091970439=1277\cdot111540360123799507,\\
+ n&=82236063316189858921=283\cdot192553\cdot1509126298579.
+ \end{aligned}
+\]
+The displayed factorizations are into distinct primes. Set $k=(m^2-1)/2$ in each case. Both terms at $b=1$ in $R_k$ are negative in the first example and positive in the second.
+\newpage
+\pdfbookmark[1]{Bounding the entire remainder}{bias.43}
+\heading{Bounding the rest of the infinite series}
+The modulus of the combined $b=1$ contribution in either example exceeds
+\[
+    \left(\frac{2k}{m^2}\right)^3\prod_{p\mid m}\frac p{p+1}
+    +\left(\frac{2k}{3n^2}\right)^3
+      \frac{3\cdot73205}{800000}\prod_{p\mid n}\frac p{p+1}
+      >1.27276 .
+\]
+This uses $5/2<3$, bases strictly between zero and one, and $\sqrt3>173205/100000$. We bound the other terms of \eqref{bi:group} after division by $h_2$. Each has modulus at most $b^{-5/2}/\sqrt d$ if $d$ is the squarefree part of $2bk+a$. Take $J=2^{13}$, $H=2^{26}$.
+
+\lead{Large denominators.} For $J<b\le k/4$, the squarefree parts belonging to the same $b$ are distinct. Two consecutive numbers $d t^2$ in $(2bk,2bk+4b)$ would be more than $2\sqrt{2bk}>4b$ apart. There are at most $2b$ odd parts and
+\[
+       \sum_{i=1}^{2b}\frac1{\sqrt{2i-1}}
+          \le \int_0^{2b}\frac{\dd x}{\sqrt{2x}}=2\sqrt b
+\]
+by the midpoint inequality for a convex function. These denominators cost at most $2\sum_{b>J} b^{-2}\le2/J$. For $b>k/4$ simply sum $2b^{-3/2}$, giving at most $4/\sqrt{\fl{k/4}}<10^{-8}$.
+
+\lead{Smaller denominators.} For $2\le b\le J$, the terms with $d>H/b$ cost at most
+\[
+            \frac2{\sqrt H}\sum_{2\le b\le J}\frac1b
+                     \le \frac{2\log J}{\sqrt H}<\frac{20}{8192}.
+\]
+Here $\log2<3/4$ follows already from the quadratic Taylor polynomial of $\exp(3/4)$. We now certify that no other terms remain.
+\newpage
+\pdfbookmark[1]{The finite certificate}{bias.44}
+\heading{One square-root test per integer}
+If $2bk+a=dt^2$ with $z=bd\le H$, then
+\[
+                   2kz<(dt)^2=2kz+ad<(2k+4)z.
+\]
+There is at most one square in this open interval, since $2\sqrt{2kz}>4z$ throughout $1\le z\le H$. Thus we may forget the factorization of $z$. For each example on p.~42 the following full enumeration gives
+\[
+\begin{array}{c|rr}
+   \ell &\text{intervals containing a square}&
+           \text{offsets outside }\{z,3z\}\\ \hline
+      47&12921&0\\
+      71&12921&0
+\end{array}
+\]
+Here the offset is the square minus $2kz$. The algorithm is
+\begin{quote}\ttfamily\small
+for z in range(1, H+1):\\
+\hspace*{1em}u = isqrt((2*k+4)*z - 1)\\
+\hspace*{1em}offset = u*u - 2*k*z\\
+\hspace*{1em}if offset > 0:\\
+\hspace*{2em}count += 1\\
+\hspace*{2em}require(offset in (z, 3*z))
+\end{quote}
+The two offsets force $a=b$ or $a=3b$, contradicting $(a,b)=1$ for $b\ge2$. As a check, $z$ square and $z$ three times a square produce exactly the recorded count, $\fl{\sqrt H}+\fl{\sqrt{H/3}}$.
+
+Hence the complete sum retains the indicated sign and has modulus
+\[
+          |R_k|>1.27276-\frac{2+20}{8192}-10^{-8}>1.27.
+\]
+This completes the finite assertion of Proposition 10. \hfill$\square$
+
+The two examples are statements about the entire series. Neither makes a claim about the frequency of such values farther along the sequence.
+\newpage
+\pdfbookmark[1]{11. Singularity and support}{bias.45}
+\heading{11. A singular law with intervals of support}
+\lead{Theorem 11.} For every $e\ge2$, the measure $\mathcal L_e$ in Theorem 5 is singular continuous. It gives full measure to a Borel set of Hausdorff dimension zero. Its support, after adjoining zero, is a finite union of nondegenerate closed intervals and contains a neighborhood of zero.
+\begin{itemize}[leftmargin=1.5em,itemsep=4pt]
+\item For $e=2$ this union is exactly $[-h_2,h_2]$.
+\item For $e\ge3$ the positive support omits the nonempty interval
+\[
+                    \left(\frac{h_e}{\sqrt3},\
+                        h_e\prod_{p>2}(1+p^{-e/2})^{-1}\right).
+\]
+There is a reflected gap on the negative side.
+\end{itemize}
+Here full measure means that the complement has measure zero. The measure is defined on the punctured line and need not have finite total mass.
+
+\lead{Proof of singularity.} Fix $d$ in \eqref{bi:law}. It suffices to find a carrier of dimension zero for $W_d$, before imposing any congruence. Restrictions to events, scalings, reflections and the countable sum in that formula preserve the claim. The absence of atoms off zero was proved on p.~27.
+
+For $y=2^j$ let $M_y=\prod_{p\le y}p^{v_p(m)}$. By the geometric distribution of each valuation and the prime counting bound,
+\[
+      \EE\log M_y=\sum_{p\le y}\frac{\log p}{p-1}\le C\log y
+\]
+with an absolute constant $C$ for $y\ge2$. Thus $M_y\le y^{2C}$ with probability at least $1/2$. Independently of these coordinates, for a fixed integer $A\ge2$ the probability that no prime in $(y,y^A]$ divides $m$ tends to $1/A$ by Mertens' theorem. We call this latter event a gap at $y$.
+\newpage
+\pdfbookmark[1]{A zero-dimensional carrier}{bias.46}
+\heading{A carrier of Hausdorff dimension zero}
+The preceding two events occur together infinitely often with probability at least $1/(2A)$. Indeed the probability of a limsup is at least the limsup of the probabilities. It follows that
+\[
+       \liminf_{\substack{j\to\infty\\ \text{gap at } y=2^j}}
+                 \frac{\log M_y}{\log y}\le 2C
+\]
+with positive probability, counting a liminf over finitely many gaps as $+\infty$. This last event is unchanged by altering finitely many valuations. Its probability is therefore one by the zero--one law for independent coordinates. Thus infinitely often there is a gap and $M_y\le y^{2C+1}$.
+
+For $y>d$ all primes beyond $y^A$ have local factor one at valuation zero. At valuation one their deficit from one is at most $p^{-e/2}$. At higher valuations bound the deficit by one. The expected sum of their deficits is
+\[
+        \le\sum_{p>y^A}\left(p^{-1-e/2}+p^{-2}\right)\ll y^{-A}.
+\]
+By Markov's inequality and summation over $j$, this sum is almost surely at most $y^{-A/2}$ for all sufficiently large $j$. At a gap the product through $y$ thus approximates $W_d$ with error at most $y^{-A/2}$.
+
+If $M_y\le y^{2C+1}$, the product through $y$ takes at most $y^{2C+1}$ possible values, since it is determined by that integer. The limsup of the unions of closed intervals of radius $y^{-A/2}$ about these values carries the law of $W_d$. For $s>2(2C+1)/A$,
+\[
+            \sum_{j\ge1}(2^j)^{2C+1}
+                        \left(2(2^j)^{-A/2}\right)^s<\infty .
+\]
+The covers starting at arbitrarily large $j$ give zero $s$-dimensional Hausdorff measure. Intersect the resulting Borel carriers over all positive integers $A\ge2$ to obtain dimension zero.
+\newpage
+\pdfbookmark[1]{Products in the support}{bias.47}
+\heading{Which products occur in the support?}
+Write $z_p=\log(1+p^{-e/2})$. Outside the primes dividing $2bd$, a valuation of one contributes a factor $\exp(-z_p)$ to $W_d$ and a valuation of zero contributes one. Any fixed finite specification of these valuations has positive probability. Also the expected loss in the product at the remaining primes beyond $P$ tends to zero as $P\to\infty$ by the estimate on p.~46. Thus finite choices with all unspecified factors set to one give points in the support whenever the fixed congruence is possible. Their limits are in the support as well, away from zero.
+
+For $e=2$, take $b=d=a=1$, requiring $m$ odd. The $z_p$ for odd primes tend to zero and have divergent sum. Their finite subsums approximate every nonnegative number. Indeed start far enough out to make every increment small, then sum until first passing the target. Including the fair sign proves the claimed full interval after adjoining zero.
+
+For $e\ge3$, $\sum z_p<\infty$. For all sufficiently large primes $p$, even after deleting any one prime larger than $p$,
+\[
+                 z_p\le\sum_{\substack{q>p\\q\ \text{not deleted}}}z_q .
+\]
+This follows from the prime number theorem on $(p,2p]$, since each term there is comparable to $z_p$ for fixed $e$. Consequently subsums over a sufficiently late tail fill the whole interval from zero to the tail sum, also with any one prime deleted. To see this, take the terms in order. If the current target exceeds the sum after the present term, include that term. Otherwise omit it. The target remaining is always nonnegative and at most the remaining sum, which tends to zero.
+
+For a fixed triple, take a cutoff $P>2bd$. At primes $p>P$ where $v_p(m)\ge2$ the factor is at most $p^{-e/2}$. Thus on any range bounded away from zero, we can choose $P$ large enough to exclude all such valuations and also apply the subsum property.
+\newpage
+\pdfbookmark[1]{A central interval and nonempty gaps}{bias.48}
+\heading{The central interval and the gap}
+For the finitely many primes through $P$, arbitrarily high valuations can also be excluded on the given range because their factors tend to zero. Each remaining pattern compatible with the congruence therefore gives a closed interval by the subsum property and the positive-probability approximation on p.~47. For a fixed admissible pattern, the residues modulo $2b$ may be fixed in addition to the valuations. This still has positive probability. Thus away from zero the support is locally a finite union of intervals, since only finitely many triples contribute.
+
+To cover a whole neighborhood of zero choose a fixed sufficiently late tail of odd primes, with subsum interval still containing $[0,\eta]$ for some $\eta>0$ after deleting any one prime. This is possible since the tail sum exceeds its largest term. For each sufficiently large prime $b$ choose $a=d=1$ and $m\equiv1\bmod 2b$. Exclude all prime divisors of $m$ before that tail. Deleting $b$ in the tail, we obtain the interval
+\[
+             h_e b^{-5/2}[\exp(-\eta),1]
+\]
+in the support. Consecutive large primes have ratio tending to one by the prime number theorem. The intervals overlap and run down to zero. Together with symmetry and the preceding finiteness this gives a finite union after adjoining zero. There are no isolated nonzero points, by absence of atoms.
+
+Finally for $e\ge3$, a term with $b\ge2$ has modulus at most $2^{-5/2}h_e$. At $b=1$, any local exponent other than $0,e$ costs a factor at most $p^{-1/2}$ by p.~20. If all exponents are $0,e$, the normalized modulus is at least $\prod_{p>2}(1+p^{-e/2})^{-1}$. The reciprocal of this product is at most
+\[
+ \zeta_\odd(3/2)
+ \le 1+3^{-3/2}+5^{-3/2}+7^{-3/2}+7^{-1/2}<\sqrt3 ,
+\]
+by integral comparison. This proves the gap and finishes Theorem 11. \hfill$\square$
+\newpage
+\pdfbookmark[1]{Verification programs}{bias.49}
+\heading{Verification and scope}
+The two accompanying programs use Python 3.10 or later and its standard library. They check finite identities and certificates with integer or rational arithmetic.
+
+\lead{The means and signs.} Run
+\[
+                  \texttt{python check\_bias.py -{}-full}
+\]
+for the bounds on p.~17 and all twelve columns of the sign diagram. The default uses $N=32768$ and the first six lengths. Both versions include the following checks.
+\begin{itemize}[leftmargin=1.5em,itemsep=5pt]
+\item At twelve odd primes the program expands the local rows directly from the exclusion rule, keeping rational pairs for $a+b/\sqrt p$. It checks 432 coefficients over the three samples, including the distinct first coefficient for the squarefree rule.
+\item It checks 5175 alternating sums by enumerating the solutions of $v\mid j^2$ at the cut and comparing with the formula on p.~12.
+\item It encloses the infinite means divided by $C$ using the tails on p.~17. The enclosures require no numerical information about the zeros of $\zeta$.
+\end{itemize}
+
+\lead{Power exclusions and the finite exceptions.} Run
+\[
+                 \texttt{python check\_large\_bias.py -{}-full}.
+\]
+For $1\le e\le10$ this expands 600 nonconstant local coefficients at five odd primes, then tests 650 values of $V$ from ratios of tails. It checks 25000 individual changes of a step and thirty reduced-ratio identities for finite signed weights. It verifies the two factorizations and the rational inequalities on pp.~42--44. Most primality tests use trial division. For the largest prime $P=111540360123799507$ the program checks
+\[
+ P-1=2\cdot3^2\cdot2293141\cdot2702270237
+\]
+and verifies that $5$ has order $P-1$ modulo $P$ using all distinct prime divisors of this integer. Thus all nonzero residues are units and $P$ is prime.
+
+The full run also enumerates both sets of $2^{26}$ intervals on p.~44. Without the flag the program runs a shorter prefix and omits the conclusion for the complete sums.
+
+All the limiting biases refer to counts of maximal runs, with the length fixed while averaging over the original sample. The subsequent sign changes and exceptional values are indexed by length.
+\newpage
+\pdfbookmark[1]{References}{bias.50}
+\heading{References}
+
+{\small
+\begin{enumerate}[label={[\arabic*]},leftmargin=2.3em,itemsep=6pt]
+\item Marc Chamberland and Karl Dilcher, \source{https://cs.uwaterloo.ca/journals/JIS/VOL29/Dilcher/dilcher24.pdf}{\emph{An alternating sum of the floor function of square roots}}, Journal of Integer Sequences \textbf{29} (2026), Article 26.2.1, especially Conjecture 2.
+\item Principia Math In Progress, \source{https://github.com/PrincipiaMathOrg/math-solutions/blob/a1b33719539381f690f2658716ce496d796bd7c9/site-backup/mathdb-371228/mathdb-371228-solution.tex}{\emph{Explicit disjoint zero blocks for square-root floor differences}}, archived solution and follow-up questions for MathDB 371228, especially Tasks 2 and 3.
+\item \source{https://github.com/osvo/math-solutions/blob/b9682e3e51faf28fe457ed701c16d2a2186018fc/mathdb/357172/Jumps.pdf}{\emph{Three limit laws for Garcia's quadratic-residue jumps}}, companion manuscript for MathDB 357172 (2026), Sections 3--6.
+\item Kiran S. Kedlaya, \emph{Notes on analytic number theory}, \source{https://kskedlaya.org/ant/chapter-3.html}{Chapter 3} (Landau), \source{https://kskedlaya.org/ant/chapter-6.html}{Chapter 6} (functional equation), \source{https://kskedlaya.org/ant/chapter-9.html}{Chapter 9} (zeros and factorization) and \source{https://kskedlaya.org/ant/chapter-11.html}{Chapter 11} (Siegel--Walfisz).
+\item Steven J. Miller and Ramin Takloo-Bighash, \emph{An Invitation to Modern Number Theory}, \source{https://web.williams.edu/Mathematics/sjmiller/public_html/341Fa09/handouts/AlgTrans_Chap5.pdf}{Algebraic and Transcendental Numbers}, Section 8, Theorem 8.1 (Roth).
+\item Harold Davenport, \source{https://doi.org/10.1093/qmath/os-8.1.313}{\emph{On some infinite series involving arithmetical functions (II)}}, Quarterly Journal of Mathematics \textbf{os-8} (1937), 313--320. See also Ben Green and Terence Tao, \source{https://arxiv.org/pdf/0807.1736}{\emph{The M\"obius function is strongly orthogonal to nilsequences}}, p.~2, for the linear case.
+\item \'Alvaro Lozano-Robledo, \source{https://alozano.clas.uconn.edu/wp-content/uploads/sites/490/2022/12/amstext35.pdf}{\emph{Number Theory and Geometry. An Introduction to Arithmetic Geometry}}, author's preliminary version, Theorem 16.2.1, p.~441 (Siegel).
+\item OpenAI, \source{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf}{\emph{The extended Riemann hypothesis for Dedekind zeta functions}}, preprint, 11 December 2026. Cited for context only.
+\item Robert C. Vaughan, \source{https://personal.science.psu.edu/rcv4/571s25/Class571-01.pdf}{\emph{Math 571, Chapter 1. Elementary Results}}, January 2025, Theorem 20 (Mertens' product formula).
+\end{enumerate}}
+
+The results used for the sparse limiting measure are separate from the zero-free tests. The count of adjacent opposite signs in Section 6 uses no hypothesis about zeta zeros. The pointwise upper bounds for $e\ge3$ and $e=2$ use Roth's and Siegel's theorems, respectively.
+\end{document}

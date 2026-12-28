@@ -1,0 +1,971 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=26mm,headheight=15pt,headsep=9mm,footskip=13mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=0.95]{sourcesanspro}
+\usepackage{microtype,enumitem,booktabs,fancyhdr,xcolor}
+\definecolor{navy}{HTML}{142E49}
+\definecolor{teal}{HTML}{006B68}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\small\color{teal}\project}
+\fancyhead[R]{\sffamily\small\color{navy}Research note\enspace / \enspace December 2026}
+\fancyfoot[L]{\sffamily\small\color{navy}\shortname}
+\fancyfoot[R]{\sffamily\bfseries\small\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlist{leftmargin=*,itemsep=4pt,topsep=3pt,parsep=0pt}
+\newcommand{\heading}[1]{\par\addvspace{8pt}{\color{navy}\sffamily\bfseries\Large #1\par}\nopagebreak}
+\newcommand{\topline}[1]{{\color{navy}\sffamily\bfseries\fontsize{23}{25}\selectfont #1\par}\vspace{3pt}}
+\newcommand{\lead}[1]{\textcolor{teal}{\sffamily\bfseries #1}\enspace}
+\newcommand{\source}[2]{\href{#1}{#2}}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\fr}[1]{\{#1\}}
+\newcommand{\cl}[1]{\lceil #1\rceil}
+\newcommand{\ds}{\displaystyle}
+\allowdisplaybreaks[1]
+\raggedbottom
+\usepackage{tikz}
+\newcommand{\project}{FLOOR DIFFERENCES\enspace / \enspace MATHDB 371228}
+\newcommand{\shortname}{How long can a run of missing powers be?}
+\hypersetup{pdftitle={How long can a run of missing powers be?},pdfsubject={Higher roots, lattice corrections and limit laws for maximal zero runs}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\wt}{\widetilde}
+\linespread{1.18}
+\setlength{\parskip}{7pt plus 1pt minus 1pt}
+\begin{document}
+\pdfbookmark[1]{Longest runs}{pow.1}
+\topline{How long can a run of\\missing powers be?}
+For fixed $d>1$, take the values $\cl{k^d/n^{d-1}}$, $1\le k\le n$. In the list $2,4,\ldots,2\fl{n/2}$ mark every value that does not occur. Write $L_0(n)$ for the longest consecutive string of marks.
+
+\lead{A change at $d=2$.} The square-root problem of Chamberland and Dilcher [1] has an exact partition by reflected strings when $n$ is odd. This property fails for every other real exponent $d>1$ once $n$ is large. For $d>2$, the first request is of order $n^{1-1/d}$, whereas the longest available string has order $\sqrt n$.
+
+\begin{center}
+\begin{tikzpicture}[x=9.7cm,y=5.45cm,font=\sffamily\small]
+\foreach \y/\t in {0/0,.25/0.25,.5/0.50,.75/0.75,1/1}{
+ \draw[navy!15] (0,\y)--(1.32,\y);
+ \node[navy,anchor=east] at (-.012,\y) {\t};}
+\foreach \x/\t in {0/0,.2/0.2,.4/0.4,.6/0.6,.8/0.8,1/1,1.2/1.2}{
+ \draw[navy!13] (\x,0)--(\x,1);
+ \node[navy,below] at (\x,-.016) {\t};}
+\draw[navy,line width=1.4pt] plot coordinates {
+(0.00000000,0.00000000)
+(0.00500000,0.00000000)
+(0.01000000,0.00000000)
+(0.01500000,0.00000000)
+(0.02000000,0.00000000)
+(0.02500000,0.00000000)
+(0.03000000,0.00000000)
+(0.03500000,0.00000000)
+(0.04000000,0.00000000)
+(0.04500000,0.00000000)
+(0.05000000,0.00000000)
+(0.05500000,0.00000000)
+(0.06000000,0.00000000)
+(0.06500000,0.00000000)
+(0.07000000,0.00000000)
+(0.07500000,0.00000000)
+(0.08000000,0.00000000)
+(0.08500000,0.00000000)
+(0.09000000,0.00000000)
+(0.09500000,0.00000000)
+(0.10000000,0.00000000)
+(0.10500000,0.00000000)
+(0.11000000,0.00000000)
+(0.11500000,0.00000000)
+(0.12000000,0.00000000)
+(0.12500000,0.00000000)
+(0.13000000,0.00000000)
+(0.13500000,0.00000000)
+(0.14000000,0.00000000)
+(0.14500000,0.00000000)
+(0.15000000,0.00000000)
+(0.15500000,0.00000000)
+(0.16000000,0.00000000)
+(0.16500000,0.00000000)
+(0.17000000,0.00000000)
+(0.17500000,0.00000000)
+(0.18000000,0.00000000)
+(0.18500000,0.00000000)
+(0.19000000,0.00000000)
+(0.19500000,0.00000000)
+(0.20000000,0.00000000)
+(0.20500000,0.00000000)
+(0.21000000,0.00000000)
+(0.21500000,0.00000000)
+(0.22000000,0.00000000)
+(0.22500000,0.00000000)
+(0.23000000,0.00000000)
+(0.23500000,0.00000000)
+(0.24000000,0.00000000)
+(0.24500000,0.00000000)
+(0.25000000,0.00000000)
+(0.25500000,0.00000000)
+(0.26000000,0.00000000)
+(0.26084743,0.00000000)
+(0.26465890,0.02144661)
+(0.26500000,0.02332095)
+(0.27000000,0.04998578)
+(0.27500000,0.07520944)
+(0.28000000,0.09909392)
+(0.28500000,0.12173239)
+(0.29000000,0.14321003)
+(0.29500000,0.16360487)
+(0.30000000,0.18298849)
+(0.30500000,0.20142665)
+(0.31000000,0.21897985)
+(0.31500000,0.23570384)
+(0.32000000,0.25165004)
+(0.32500000,0.26686593)
+(0.33000000,0.28139544)
+(0.33500000,0.29527925)
+(0.34000000,0.30855505)
+(0.34500000,0.32125783)
+(0.35000000,0.33342011)
+(0.35500000,0.34507212)
+(0.36000000,0.35624200)
+(0.36500000,0.36695600)
+(0.37000000,0.37723860)
+(0.37500000,0.38711263)
+(0.38000000,0.39659947)
+(0.38500000,0.40571910)
+(0.39000000,0.41449023)
+(0.39500000,0.42293039)
+(0.40000000,0.43105602)
+(0.40500000,0.43888257)
+(0.41000000,0.44642453)
+(0.41500000,0.45369554)
+(0.42000000,0.46070841)
+(0.42500000,0.46747523)
+(0.43000000,0.47400738)
+(0.43500000,0.48031557)
+(0.44000000,0.48640994)
+(0.44500000,0.49230003)
+(0.45000000,0.49799488)
+(0.45500000,0.50350302)
+(0.46000000,0.50883253)
+(0.46500000,0.51399104)
+(0.47000000,0.51898580)
+(0.47500000,0.52382366)
+(0.48000000,0.52851113)
+(0.48500000,0.53305437)
+(0.49000000,0.53745924)
+(0.49500000,0.54173131)
+(0.50000000,0.54587585)
+(0.50500000,0.54989791)
+(0.51000000,0.55380224)
+(0.51500000,0.55759342)
+(0.52000000,0.56127575)
+(0.52500000,0.56485338)
+(0.53000000,0.56833024)
+(0.53500000,0.57171007)
+(0.54000000,0.57499645)
+(0.54500000,0.57819279)
+(0.55000000,0.58130236)
+(0.55500000,0.58432826)
+(0.56000000,0.58727348)
+(0.56500000,0.59014085)
+(0.57000000,0.59293310)
+(0.57500000,0.59565282)
+(0.58000000,0.59830251)
+(0.58500000,0.60088455)
+(0.59000000,0.60340122)
+(0.59500000,0.60585471)
+(0.60000000,0.60824712)
+(0.60500000,0.61058046)
+(0.61000000,0.61285666)
+(0.61500000,0.61507757)
+(0.62000000,0.61724496)
+(0.62500000,0.61936055)
+(0.63000000,0.62142596)
+(0.63500000,0.62344278)
+(0.63894310,0.62500000)
+(0.64000000,0.62541387)
+(0.64500000,0.62738112)
+(0.65000000,0.62936368)
+(0.65500000,0.63136154)
+(0.66000000,0.63337472)
+(0.66500000,0.63540320)
+(0.67000000,0.63744699)
+(0.67500000,0.63950610)
+(0.68000000,0.64158051)
+(0.68500000,0.64367023)
+(0.69000000,0.64577526)
+(0.69500000,0.64789560)
+(0.70000000,0.65003125)
+(0.70500000,0.65218220)
+(0.71000000,0.65434847)
+(0.71500000,0.65653005)
+(0.72000000,0.65872694)
+(0.72500000,0.66093913)
+(0.73000000,0.66316664)
+(0.73500000,0.66540945)
+(0.74000000,0.66766757)
+(0.74500000,0.66994101)
+(0.75000000,0.67222975)
+(0.75500000,0.67453380)
+(0.76000000,0.67685316)
+(0.76500000,0.67918783)
+(0.77000000,0.68153781)
+(0.77500000,0.68390310)
+(0.78000000,0.68628369)
+(0.78500000,0.68867960)
+(0.79000000,0.69109082)
+(0.79500000,0.69351734)
+(0.80000000,0.69595918)
+(0.80500000,0.69841632)
+(0.81000000,0.70088878)
+(0.81500000,0.70337654)
+(0.82000000,0.70587961)
+(0.82500000,0.70839799)
+(0.83000000,0.71093169)
+(0.83500000,0.71348069)
+(0.84000000,0.71604500)
+(0.84500000,0.71862461)
+(0.85000000,0.72121954)
+(0.85500000,0.72382978)
+(0.86000000,0.72645533)
+(0.86500000,0.72909618)
+(0.87000000,0.73175235)
+(0.87500000,0.73442382)
+(0.88000000,0.73711061)
+(0.88500000,0.73981270)
+(0.89000000,0.74253010)
+(0.89500000,0.74526282)
+(0.90000000,0.74801084)
+(0.90500000,0.75077417)
+(0.91000000,0.75355281)
+(0.91500000,0.75634676)
+(0.92000000,0.75915601)
+(0.92500000,0.76198058)
+(0.93000000,0.76482046)
+(0.93500000,0.76767565)
+(0.94000000,0.77054614)
+(0.94500000,0.77343195)
+(0.95000000,0.77633306)
+(0.95500000,0.77924949)
+(0.96000000,0.78218122)
+(0.96500000,0.78512826)
+(0.97000000,0.78809061)
+(0.97500000,0.79106827)
+(0.98000000,0.79406124)
+(0.98500000,0.79706952)
+(0.99000000,0.80009311)
+(0.99500000,0.80313201)
+(1.00000000,0.80618622)
+(1.00500000,0.80925573)
+(1.01000000,0.81234056)
+(1.01500000,0.81544070)
+(1.02000000,0.81855614)
+(1.02500000,0.82168690)
+(1.03000000,0.82483296)
+(1.03500000,0.82799433)
+(1.04000000,0.83117101)
+(1.04500000,0.83436300)
+(1.05000000,0.83757031)
+(1.05500000,0.84079292)
+(1.06000000,0.84403083)
+(1.06500000,0.84728406)
+(1.07000000,0.85055260)
+(1.07500000,0.85383645)
+(1.08000000,0.85713560)
+(1.08500000,0.86045007)
+(1.09000000,0.86377985)
+(1.09500000,0.86712493)
+(1.10000000,0.87048532)
+(1.10500000,0.87386103)
+(1.11000000,0.87725204)
+(1.11500000,0.88065836)
+(1.12000000,0.88407999)
+(1.12500000,0.88751693)
+(1.13000000,0.89096918)
+(1.13500000,0.89443674)
+(1.14000000,0.89791961)
+(1.14500000,0.90141779)
+(1.15000000,0.90493127)
+(1.15500000,0.90846007)
+(1.16000000,0.91200417)
+(1.16500000,0.91556359)
+(1.17000000,0.91913831)
+(1.17500000,0.92272835)
+(1.18000000,0.92633369)
+(1.18500000,0.92995434)
+(1.19000000,0.93359030)
+(1.19500000,0.93724157)
+(1.20000000,0.94090815)
+(1.20500000,0.94459004)
+(1.21000000,0.94828724)
+(1.21500000,0.95199975)
+(1.22000000,0.95572757)
+(1.22500000,0.95947069)
+(1.23000000,0.96322913)
+(1.23500000,0.96700287)
+(1.24000000,0.97079193)
+(1.24500000,0.97459629)
+(1.25000000,0.97841597)
+(1.25500000,0.98225095)
+(1.26000000,0.98610124)
+(1.26500000,0.98996684)
+(1.27000000,0.99384775)
+(1.27500000,0.99774397)
+(1.27788621,1.00000000)
+(1.28000000,1.00000000)
+(1.28500000,1.00000000)
+(1.29000000,1.00000000)
+(1.29500000,1.00000000)
+(1.30000000,1.00000000)
+(1.30500000,1.00000000)
+(1.31000000,1.00000000)
+(1.31500000,1.00000000)
+(1.32000000,1.00000000)
+};
+\draw[teal,line width=1.4pt] plot coordinates {
+(0.33820396,0.46087340)
+(0.34000000,0.46391994)
+(0.34500000,0.47215202)
+(0.35000000,0.48003383)
+(0.35500000,0.48758496)
+(0.36000000,0.49482365)
+(0.36500000,0.50176690)
+(0.37000000,0.50843057)
+(0.37500000,0.51482947)
+(0.38000000,0.52097746)
+(0.38500000,0.52688747)
+(0.39000000,0.53257163)
+(0.39500000,0.53804131)
+(0.40000000,0.54330715)
+(0.40500000,0.54837918)
+(0.41000000,0.55326677)
+(0.41500000,0.55797878)
+(0.42000000,0.56252350)
+(0.42500000,0.56690876)
+(0.43000000,0.57114194)
+(0.43500000,0.57522999)
+(0.44000000,0.57917947)
+(0.44500000,0.58299656)
+(0.45000000,0.58668713)
+(0.45500000,0.59025671)
+(0.46000000,0.59371051)
+(0.46500000,0.59705351)
+(0.47000000,0.60029038)
+(0.47500000,0.60342557)
+(0.48000000,0.60646330)
+(0.48500000,0.60940757)
+(0.49000000,0.61226216)
+(0.49500000,0.61503069)
+(0.50000000,0.61771658)
+(0.50500000,0.62032308)
+(0.51000000,0.62285331)
+(0.51436061,0.62500000)
+(0.51500000,0.62531096)
+(0.52000000,0.62775599)
+(0.52500000,0.63022465)
+(0.53000000,0.63271693)
+(0.53500000,0.63523284)
+(0.54000000,0.63777237)
+(0.54500000,0.64033552)
+(0.55000000,0.64292229)
+(0.55500000,0.64553269)
+(0.56000000,0.64816672)
+(0.56500000,0.65082436)
+(0.57000000,0.65350563)
+(0.57500000,0.65621052)
+(0.58000000,0.65893904)
+(0.58500000,0.66169118)
+(0.59000000,0.66446694)
+(0.59500000,0.66726633)
+(0.60000000,0.67008934)
+(0.60500000,0.67293598)
+(0.61000000,0.67580623)
+(0.61500000,0.67870011)
+(0.62000000,0.68161762)
+(0.62500000,0.68455875)
+(0.63000000,0.68752350)
+(0.63500000,0.69051187)
+(0.64000000,0.69352387)
+(0.64500000,0.69655950)
+(0.65000000,0.69961874)
+(0.65500000,0.70270161)
+(0.66000000,0.70580810)
+(0.66500000,0.70893822)
+(0.67000000,0.71209196)
+(0.67500000,0.71526932)
+(0.68000000,0.71847031)
+(0.68500000,0.72169492)
+(0.69000000,0.72494315)
+(0.69500000,0.72821501)
+(0.70000000,0.73151049)
+(0.70500000,0.73482960)
+(0.71000000,0.73817233)
+(0.71500000,0.74153868)
+(0.72000000,0.74492865)
+(0.72500000,0.74834225)
+(0.73000000,0.75177947)
+(0.73500000,0.75524032)
+(0.74000000,0.75872479)
+(0.74500000,0.76223288)
+(0.75000000,0.76576460)
+(0.75500000,0.76931994)
+(0.76000000,0.77289890)
+(0.76500000,0.77650149)
+(0.77000000,0.78012770)
+(0.77500000,0.78377753)
+(0.78000000,0.78745099)
+(0.78500000,0.79114807)
+(0.79000000,0.79486877)
+(0.79500000,0.79861310)
+(0.80000000,0.80238105)
+(0.80500000,0.80617263)
+(0.81000000,0.80998783)
+(0.81500000,0.81382665)
+(0.82000000,0.81768909)
+(0.82500000,0.82157516)
+(0.83000000,0.82548485)
+(0.83500000,0.82941817)
+(0.84000000,0.83337511)
+(0.84500000,0.83735567)
+(0.85000000,0.84135986)
+(0.85500000,0.84538767)
+(0.86000000,0.84943910)
+(0.86500000,0.85351416)
+(0.87000000,0.85761284)
+(0.87500000,0.86173515)
+(0.88000000,0.86588107)
+(0.88500000,0.87005062)
+(0.89000000,0.87424380)
+(0.89500000,0.87846060)
+(0.90000000,0.88270102)
+(0.90500000,0.88696506)
+(0.91000000,0.89125273)
+(0.91500000,0.89556403)
+(0.92000000,0.89989894)
+(0.92500000,0.90425748)
+(0.93000000,0.90863964)
+(0.93500000,0.91304543)
+(0.94000000,0.91747484)
+(0.94500000,0.92192787)
+(0.95000000,0.92640453)
+(0.95500000,0.93090481)
+(0.96000000,0.93542871)
+(0.96500000,0.93997624)
+(0.97000000,0.94454739)
+(0.97500000,0.94914217)
+(0.98000000,0.95376057)
+(0.98500000,0.95840259)
+(0.99000000,0.96306823)
+(0.99500000,0.96775750)
+(1.00000000,0.97247039)
+(1.00500000,0.97720691)
+(1.01000000,0.98196705)
+(1.01500000,0.98675081)
+(1.02000000,0.99155820)
+(1.02500000,0.99638921)
+(1.02872123,1.00000000)
+(1.03000000,1.00000000)
+(1.03500000,1.00000000)
+(1.04000000,1.00000000)
+(1.04500000,1.00000000)
+(1.05000000,1.00000000)
+(1.05500000,1.00000000)
+(1.06000000,1.00000000)
+(1.06500000,1.00000000)
+(1.07000000,1.00000000)
+(1.07500000,1.00000000)
+(1.08000000,1.00000000)
+(1.08500000,1.00000000)
+(1.09000000,1.00000000)
+(1.09500000,1.00000000)
+(1.10000000,1.00000000)
+(1.10500000,1.00000000)
+(1.11000000,1.00000000)
+(1.11500000,1.00000000)
+(1.12000000,1.00000000)
+(1.12500000,1.00000000)
+(1.13000000,1.00000000)
+(1.13500000,1.00000000)
+(1.14000000,1.00000000)
+(1.14500000,1.00000000)
+(1.15000000,1.00000000)
+(1.15500000,1.00000000)
+(1.16000000,1.00000000)
+(1.16500000,1.00000000)
+(1.17000000,1.00000000)
+(1.17500000,1.00000000)
+(1.18000000,1.00000000)
+(1.18500000,1.00000000)
+(1.19000000,1.00000000)
+(1.19500000,1.00000000)
+(1.20000000,1.00000000)
+(1.20500000,1.00000000)
+(1.21000000,1.00000000)
+(1.21500000,1.00000000)
+(1.22000000,1.00000000)
+(1.22500000,1.00000000)
+(1.23000000,1.00000000)
+(1.23500000,1.00000000)
+(1.24000000,1.00000000)
+(1.24500000,1.00000000)
+(1.25000000,1.00000000)
+(1.25500000,1.00000000)
+(1.26000000,1.00000000)
+(1.26500000,1.00000000)
+(1.27000000,1.00000000)
+(1.27500000,1.00000000)
+(1.28000000,1.00000000)
+(1.28500000,1.00000000)
+(1.29000000,1.00000000)
+(1.29500000,1.00000000)
+(1.30000000,1.00000000)
+(1.30500000,1.00000000)
+(1.31000000,1.00000000)
+(1.31500000,1.00000000)
+(1.32000000,1.00000000)
+};
+\draw[teal,line width=1.4pt] (0,0)--(0.33820396,0);
+\draw[teal,densely dashed] (0.33820396,0)--(0.33820396,0.46087340);
+\fill[teal] (0.33820396,0.46087340) circle (2.3pt);
+\node[navy] at (1.35,-.064) {$x$};
+\node[teal,anchor=west] at (.10,.73) {$d=4$};
+\node[navy,anchor=west] at (.89,.52) {$d=3$};
+\draw[teal,thin] (.258,.71)--(.443,.59);
+\draw[navy,thin] (.99,.57)--(1.044,.81);
+\end{tikzpicture}
+\end{center}
+{\small\color{navy}Limiting distribution functions of $L_0(n)/\sqrt n$ on the odd integers. For fourth powers the jump has mass $0.460873\ldots$. At the jump location itself the finite distribution functions converge to $0.205543\ldots$. We determine the transition on the scale of one level.}
+
+\lead{Exact computation.} For each fixed integer $d\ge3$ the maximum can also be found in $O_d(\log(2n))$ arithmetic operations. Only a bounded number of intervals near even slopes need to be examined for large $n$.
+\newpage
+\pdfbookmark[1]{1. Consecutive assignments}{pow.2}
+\heading{1. Which assignments can survive?}
+Let $n$ be a positive integer. For $1\le j\le n$ and $0\le k\le n$ put
+\[
+ f(t)=t^d/n^{d-1},\quad c(k)=\cl{f(k)},\quad
+ R_j=\fl{n^{1-1/d}j^{1/d}},\quad D_j=R_j-R_{j-1},
+ \qquad R_0=0 .
+\]
+In the higher-power extension of [2, Task 5], the number of occurrences of $j$ is $D_j$, since $c(k)\le j$ if and only if $k\le R_j$. For $s\in\{0,1\}$, let $L_s(n)$ be the maximum length of a list
+\[
+      j_0,\ j_0+2,\ \ldots,\ j_0+2(\ell-1)
+      \quad\text{in }[1,n],\qquad j_0\equiv s\bmod2 ,
+\]
+all of whose $D$ values vanish. The maximum of an empty family is zero.
+
+\lead{Theorem 1.} For either parity and fixed real $d>1$,
+\[
+  L_s(n)=
+  \begin{cases}
+   O_d(1),&1<d<2,\\
+   \Theta_d(\sqrt n),&d\ge2 .
+  \end{cases}
+\]
+For $d\ne2$ and all sufficiently large $n$, neither source parity can supply all its requests as consecutive strings in either target parity, even if some zeros can be left unused.
+
+Indeed, at the first odd and first even indices the requested lengths $(D_j-1)_+$ are
+\[
+ n^{1-1/d}+O(1),\qquad (2^{1/d}-1)n^{1-1/d}+O(1).
+\]
+Both exceed $L_s(n)$ eventually when $d\ne2$. For $d=2$ the exact lengths and the parity of the assignments are given by Theorems 1 and 5 of \emph{Runs} [3].
+
+\lead{Example.} For $d=3$ and $n=10001$, there are $1960$ missing even levels and $1719$ requested units at even indices. The first even request is for $119$ consecutive zeros. The longest run has length $108$. Section 6 shows that the excess of available zeros over units persists for integer $d\ge3$.
+\newpage
+\pdfbookmark[1]{Interior steps}{pow.3}
+\heading{The interior of a missing run}
+Let $j_0,\ldots,j_1$ be a list as on p.~2 in steps of two. Take $u$ last with $c(u)<j_0$ and $v$ first with $c(v)>j_1$. These exist since $c(0)=0$, $c(n)=n$. The $K=v-u-1$ interior values all have parity $1-s$. Write
+\[
+ w_i=f(i+1)-f(i),\qquad A_i=c(i+1)-c(i).
+\]
+We have $A_i\le\cl d$, and on any interval of edges the sums of $A_i$ and $w_i$ differ by less than one. The first edge skips $j_0$, so $w_u>1$. By strict convexity all interior steps are positive, hence at least two. In particular
+\[
+ 2\ell\le c(v)-c(u),\qquad
+ 2(K-1)\le c(v-1)-c(u+1)\le d(K-1)+1\quad(K\ge1).
+\]
+For $1<d<2$ this bounds $K$, proving the first case of Theorem 1.
+
+\lead{Lemma 2.} If $d>2$, $n\ge5d(d-1)$ and $K\ge4$, every step between interior values has the same even size $m\ge2$.
+
+\lead{Proof.} Successive $w_i$ increase by at most $d(d-1)/n\le1/5$. The positive even steps cannot decrease, by $|A_i-w_i|<1$. Any increase must be from $m$ to $m+2$. The neighboring real steps then straddle $m+1$, both within $1/5$ of it. Since there are at least three steps, an adjacent third step exists. Its real size is within $2/5$ of $m+1$, so its integer size is again $m$ or $m+2$.
+
+There are now two equal consecutive steps. Their real sum differs from $2m+2$ by at most $3/5$. Their integer sum is either $2m$ or $2m+4$, contradicting the interval rounding bound. \hfill$\square$
+
+If $m>d$, then $(K-1)(m-d)<1$, so for fixed $d$ these strings have bounded length. For integral $d$ this last case never occurs.
+\newpage
+\pdfbookmark[1]{2. Local widths}{pow.4}
+\heading{2. Why the square root appears}
+For each even integer $2\le m\le d$ put
+\[
+ \begin{aligned}
+ x_m&=(m/d)^{1/(d-1)}, & b_m&=x_m^d-mx_m,\\
+ H_m(t)&=f(t)-mt,       & a_m&=\frac{(d-1)m}{2x_m}.
+ \end{aligned}
+\]
+The minimum of $H_m$ on $[0,n]$ is $nb_m$ at $nx_m$. Let $K_m$ be the largest number of consecutive indices in $[0,n]$ on which $\cl{H_m(k)}$ is a single integer congruent to $1-s$ modulo two.
+
+\lead{Reduction.} For $d>2$,
+\begin{equation}\label{p:red}
+             L_s(n)=\max_{m}\frac m2 K_m+O_d(1).
+\end{equation}
+Indeed, such a string of $K$ indices gives $c(k)=mk+h$ on it. All $(K-1)m/2$ intervening levels of parity $s$ are missing. Conversely, by Lemma 2 a long missing run has $K$ interior values in one such string, and
+\[
+                   2\ell\le (K-1)m+2\cl d .
+\]
+Bounded cases can be absorbed in the error.
+
+\lead{Width of a sublevel set.} Measured from $nx_m$, the distance on either available side to height $nb_m+y$ is
+\begin{equation}\label{p:width}
+                       \sqrt{ny/a_m}+O_d(1)
+\end{equation}
+uniformly for $0\le y\le6$ as $n\to\infty$. For $m=d$ only the left side is available. In fact the height increase at signed displacement $t$ is
+\[
+                (t^2/n)\big(a_m+O_d(|t|/n)\big).
+\]
+This follows by Taylor expansion on a fixed neighborhood of $x_m>0$ in the scaled variable. The coefficient stays positive there, so bounded heights give $|t|=O_d(\sqrt n)$. Taking square roots gives \eqref{p:width} even for arbitrarily small $y$.
+\newpage
+\pdfbookmark[1]{The lattice correction}{pow.5}
+\heading{A correction at the minimum}
+Let $h$ be the least integer at least $nb_m$ of parity $1-s$. Define
+\[
+ z_m=h-nb_m\in[0,2),\qquad
+ \Delta_m=\min_{0\le k\le n,\ k\in\ZZ}H_m(k)-nb_m=O_d(1/n).
+\]
+The bound follows by rounding $nx_m$ to the nearest integer. For $z=z_m$, band number $i\ge0$ consists of integer $k$ with
+\begin{equation}\label{p:band}
+              z+2i-1<H_m(k)-nb_m\le z+2i.
+\end{equation}
+In each band we consider maximal strings of adjacent indices.
+
+\lead{Lemma 3.} For $m<d$ one has
+\[
+ K_m=\sqrt{n/a_m}\,\wt W_m(z_m)+O_d(1),
+\]
+where
+\begin{equation}\label{p:correct}
+ \wt W_m(z)=
+ \begin{cases}
+ \max\{2\sqrt z,\sqrt{z+2}-\sqrt{z+1}\},&z<1+\Delta_m,\\
+ \sqrt z-\sqrt{z-1},&z\ge1+\Delta_m .
+ \end{cases}
+\end{equation}
+
+\lead{Proof.} On each side of a minimum, the inverse distance as a function of height is increasing and concave. This is the inverse of an increasing convex function. Extend it constantly beyond the boundary of the domain, preserving concavity. Thus the largest real width on either side among $i\ge1$ is at $i=1$. The number of integers in an interval differs from its length by at most one. The two sides for $i\ge1$ are separated by an excluded integer for large $n$, since $\Delta_m<1$. Equation \eqref{p:width} therefore gives the second term of the maximum.
+
+In band zero the lower inequality is automatic on the lattice exactly when $z-1<\Delta_m$. The two sides then form one string of size $2\sqrt{nz/a_m}+O_d(1)$. If $z<\Delta_m$, the string is empty and this estimate still holds. When $z-1\ge\Delta_m$, a central integer is excluded and the longest side has width given by the second line of \eqref{p:correct}. Concavity bounds all the later widths by this one. \hfill$\square$
+\newpage
+\pdfbookmark[1]{Endpoint and examples}{pow.6}
+\heading{The endpoint and a cubic example}
+For $m=d$ even, $b_d=1-d$ is integral. There is only one side of the minimum and $\Delta_d=0$. Here $z_d$ is either zero or one. The result is
+\begin{equation}\label{p:endpoint}
+ K_d=\sqrt{n/a_d}\,\lambda(z_d)+O_d(1),\qquad
+ \lambda(0)=\sqrt2-1,\quad\lambda(1)=1 .
+\end{equation}
+When $z_d=0$, the zero band contains only $k=n$. The next band has heights in $(1,2]$ and dominates. When $z_d=1$, the zero band has heights in $(0,1]$ and dominates. In both cases every subsequent band is shorter by at least a constant times $\sqrt n$ for large $n$, by concavity and \eqref{p:width}.
+
+\lead{Proof of Theorem 1 for $d>2$.} The first line of \eqref{p:correct} is bounded below by $1/\sqrt6$. Its two terms meet at $z=1/24$. The second line is at least $\sqrt2-1$, and all terms are bounded above. For each $d>2$ the slope $m=2$ is interior. Now apply \eqref{p:red}. \hfill$\square$
+
+\heading{Why the strict inequality matters}
+For $d=3$, $n=79$, $m=2$, $s=0$, one has $h=-85$. The continuous minimum is just below $-86$, but the lattice minimum is above $-86$. In fact
+\[
+ nb_m=-\frac{316}{3}\sqrt{2/3},\qquad
+ H_m(65)=-86+\frac{21}{6241}.
+\]
+The integer minimum is obtained by comparing $64,65$, the two integers bracketing $nx_m$. Direct substitution gives the following complete first three bands.
+\begin{center}
+\begin{tabular}{@{}cll@{}}
+\toprule
+$i$&Value of $\cl{H_m(k)}$&Indices\\\midrule
+0&$-85$&$59,\ldots,70$\\
+1&$-83$&$55,56$ and $73,74$\\
+2&$-81$&$52$ and $76$\\\bottomrule
+\end{tabular}
+\end{center}
+The first band has twelve consecutive indices. Splitting it at the real minimum would lose roughly half the length.
+\newpage
+\pdfbookmark[1]{3. Exact search}{pow.7}
+\heading{3. An exact search with a stopping test}
+From here through Section 6 let $d\ge3$ be an integer.
+
+\lead{Theorem 4.} For fixed $d$ one can compute $L_s(n)$ exactly in $O_d(\log(2n))$ integer operations on integers of $O_d(\log(2n))$ bits.
+
+\lead{Algorithm.} For $n<5d(d-1)$ use direct enumeration. Otherwise for each even $m$ from $2$ through $d$, find the complete strings of bands $0,1,2$ defined in \eqref{p:band}. For a string $[A,B]$ in band zero or one, require $0<A\le B<n$ and $c(A-1),c(B+1)$ both of parity $s$. If a requirement fails, use direct enumeration. The singleton $[n,n]$ for $m=d$, $z_d=0$ is discarded before these tests.
+
+For each string retained, record
+\begin{equation}\label{p:candidate}
+                       \frac{c(B+1)-c(A-1)}2-1 .
+\end{equation}
+Let $V$ be the largest recorded value or zero if there are none. Write $k_{m,2}$ for the longest string in band two, taking zero for an empty band, and put
+\begin{equation}\label{p:cert}
+           U=\max\left\{2d,\ \max_m\left(\frac m2(k_{m,2}+1)+d\right)\right\}.
+\end{equation}
+If $V\ge U$, return $V$. Otherwise use direct enumeration.
+
+\lead{All tests are integral.} Put $r=d-1$. To find $h$ use
+\[
+   \fl{-nb_m}
+    =\left\lfloor\left(\frac{(nrm)^r m}{d^d}\right)^{1/r}\right\rfloor .
+\]
+Negate this integer and increase by one if its parity is wrong. The root can be found by binary search. The differences of $k^d-mkn^{d-1}$ increase. Locate an integer minimum by binary search, then find each sublevel interval by two binary searches. Subtract the smaller interval for the strict lower boundary in \eqref{p:band}.
+\newpage
+\pdfbookmark[1]{Proof of the stopping test}{pow.8}
+\heading{Why the fast test is conclusive}
+\lead{Proof of Theorem 4.} Each value in \eqref{p:candidate} counts an actual gap between two occupied target levels. Every interior value there has the opposite parity. A run with at most three interior values in the notation of p.~3 has length at most $2d$. For all other runs, Lemma 2 puts the interior values in a single string of some band. If the string was inspected, the measured gap contains the entire missing run, since the left and right neighbors of the string are at or beyond its bounding indices $u,v$.
+
+To handle later bands, note that $f''\le d(d-1)/n$. Thus
+\[
+                  \Delta_m\le d(d-1)/(8n)<1.
+\]
+From band one onward there is a missing central lattice index separating the two real branches whenever both are present. This index can be chosen nearest to $nx_m$. By concavity every side of a band of index $i\ge2$ has real length at most the length on that side in band two. Integer counts differ from real lengths by at most one on each interval. Thus $K\le k_{m,2}+2$ for a run coming from one of these bands. Now the upper bound on p.~4 gives $\ell\le U$. This proves the stopping test for every input.
+
+\lead{Why it eventually stops.} All strings in the first two bands lie within $O_d(\sqrt n)$ of $nx_m$. For $m<d$ they stay away from the endpoints, and for $m=d$ only the discarded singleton touches an endpoint. In this neighborhood every real step of $H_m$ has magnitude $O_d(n^{-1/2})$. At either boundary of a full string its ceiling must therefore change by one, giving the required opposite parity.
+
+Finally the second band in the order of inspection, $i=1$, has on each available side the leading width
+\[
+              \sqrt{n/a_m}\,(\sqrt{z_m+2}-\sqrt{z_m+1}).
+\]
+For $i=2$ replace $z_m$ here by $z_m+2$. The difference is uniformly positive after division by $\sqrt n$, by strict concavity and compactness on $[0,2]$. Since \eqref{p:candidate} is $m/2$ times the string size plus $O_d(1)$, eventually $V>U$. Only finitely many inputs need the fallback for fixed $d$. \hfill$\square$
+\newpage
+\pdfbookmark[1]{4. Arithmetic progressions}{pow.9}
+\heading{4. Limit law on arithmetic progressions}
+Take $n$ uniformly among positive integers up to $X$ in a fixed arithmetic progression. For even $d$ first suppose the progression fixes the parity of $n$, hence $z_d$. Other progressions then follow by mixing the two parity classes. For each $m$ define
+\[
+       \gamma_m=\frac{m}{2\sqrt{a_m}}
+                   =\sqrt{\frac{m x_m}{2(d-1)}} .
+\]
+Let $W$ be the function in \eqref{p:correct} with $\Delta_m$ set to zero. For $0\le u<2$ this means
+\[
+ W(u)=
+ \begin{cases}
+ \max(2\sqrt u,\sqrt{u+2}-\sqrt{u+1}),&u<1,\\
+ \sqrt u-\sqrt{u-1},&u\ge1 .
+ \end{cases}
+\]
+
+\lead{Theorem 5.} Take independent uniform random variables $U_m$ on $[0,2)$ for even $m$ with $2\le m<d$. Put
+\begin{equation}\label{p:interior}
+ Y=\max_{m<d}\gamma_m W(U_m),\qquad A(x)=\PP(Y\le x).
+\end{equation}
+Here and below the maximum uses only the indicated even slopes. As $X\to\infty$,
+\begin{equation}\label{p:law}
+ \frac{L_s(n)}{\sqrt n}\ \Longrightarrow\
+ \begin{cases}
+ Y,&d\text{ odd},\\
+ \max(Y,C),&d\text{ even},\quad C=\gamma_d\lambda(z_d).
+ \end{cases}
+\end{equation}
+For odd $d$ this distribution is absolutely continuous. For even $d$ it has an atom of mass $A(C)$ strictly between zero and one, and an absolutely continuous part above $C$.
+
+The limits of the two parities also hold jointly. Starting with the phases for $s=0$, use $(U_m+1)\bmod 2$ for $s=1$ and replace $z_d$ by $1-z_d$ if there is an endpoint. Thus the independent inputs are indexed by slopes, while both parities use the same inputs.
+\newpage
+\pdfbookmark[1]{Independence of radicals}{pow.10}
+\heading{Independence of the interior phases}
+\lead{Lemma 6.} The numbers $1,b_2,b_4,\ldots$ with even indices strictly below $d$ are linearly independent over $\QQ$.
+
+\lead{Proof.} Put $r=d-1$. Since $b_m=-(d-1)mx_m/d$, it suffices after multiplication by $d^{1/r}$ to prove independence of the positive $r$th roots of the distinct integers
+\[
+                        2,4,\ldots,2\fl{(d-1)/2},\quad d .
+\]
+Their pairwise ratios are irrational. A rational ratio would make the numerator and denominator of the corresponding reduced fraction into $r$th powers. Both are at most $d<2^r$, forcing both to be one.
+
+Let $K=\QQ(\exp(2\pi\mathrm i/r))$ and adjoin all the radicals to $K$. The resulting extension over $K$ is Galois, and its group acts on each radical by multiplication by a character with values in $K$. A rational linear relation separates into relations within individual characters. Indeed apply all automorphisms, weight by the inverse of a chosen character and average.
+
+Within a character class divide by a fixed member. All ratios now lie in $K$ and are real. Their conjugates are real too, because the cyclotomic Galois group is abelian and therefore commutes with complex conjugation. Each conjugate has the same $r$th power as the original ratio. It follows that the square of each ratio is rational.
+
+These squares have distinct rational square classes, by pairwise irrationality. Their positive square roots are linearly independent over $\QQ$. To see this, repeat the character argument in the splitting field of these square roots over $\QQ$. Equal sign characters would give a rational ratio. This proves the lemma. \hfill$\square$
+
+\lead{Consequence.} We have $z_m\equiv1-s-nb_m\bmod2$. Any nonzero integer frequency vector for the phases $z_m/2$ therefore gives an irrational linear coefficient, even on substituting $n=qj+a$ with $q\ge1$ fixed. Summing geometric progressions proves joint uniform distribution by Weyl's criterion.
+\newpage
+\pdfbookmark[1]{Distribution function}{pow.11}
+\heading{The continuous factor and the jump}
+\lead{Proof of Theorem 5.} The correction in \eqref{p:correct} is restricted to $1\le z_m<1+\Delta_m$. This set of indices has density zero along the progression. Indeed, for all large $n$ it is contained in $1\le z_m<1+\eps$ for any fixed $\eps>0$. Apply uniform distribution and then let $\eps$ decrease to zero.
+
+By \eqref{p:red}, Lemma 3 and \eqref{p:endpoint}, outside a set of density zero the normalized maximum is given by the function in \eqref{p:law} evaluated at the phases, up to $O_d(n^{-1/2})$. The function is continuous off finitely many coordinate hyperplanes. This proves weak convergence, including the joint version.
+
+For $y>0$ write
+\[
+ J(y)=\left(\frac{(1-y^2)_+}{2y}\right)^2,\qquad
+ F(y)=\frac12\left[
+   \big(\min(1,y^2/4)-(J(y)-1)_+\big)_+ +(1-J(y))_+\right].
+\]
+Set $F(y)=0$ for $y\le0$. On the first half of $[0,2)$ the condition $W(u)\le y$ is equivalent to $J(y)-1\le u\le y^2/4$. On the second half the condition is $u\ge1+J(y)$. Intersecting with the respective halves proves
+\begin{equation}\label{p:cdf}
+             \PP(W(U_m)\le y)=F(y),\qquad
+             A(x)=\prod_{m<d} F(x/\gamma_m).
+\end{equation}
+The distribution is supported on $[1/\sqrt6,2]$, where $F$ is continuous, piecewise smooth and strictly increasing. Thus $Y$ has an absolutely continuous law.
+
+For even $d$ the numbers $\gamma_m$ increase with $m$, and
+\[
+     \gamma_{d-2}/\sqrt6<C<2\gamma_{d-2}.
+\]
+The first bound uses $\sqrt2-1>1/\sqrt6$. For the second,
+$\gamma_{d-2}^2/\gamma_d^2=(1-2/d)^{1+1/(d-1)}\ge2^{-4/3}>1/4$. Thus $0<A(C)<1$, giving exactly the stated jump. \hfill$\square$
+\newpage
+\pdfbookmark[1]{5. Transition inside the jump}{pow.12}
+\heading{5. Inside the jump}
+Fix an even $d\ge4$ and a progression of fixed parity, with probabilities as on p.~9. Write $z=z_d$ and
+\[
+ a=\frac{d(d-1)}2,\qquad \beta=\frac{d-2}{3d(d-1)},\qquad
+ \rho=\frac4d-\beta .
+\]
+Thus $0<\rho<1$. Let $U,V$ be independent uniforms on $[0,1)$ and put
+\begin{equation}\label{p:offset}
+ T=\begin{cases}
+ \frac d2(1+\beta-U)-2,&z=1,\\[2pt]
+ \frac d2(1+\beta+U-V)-2,&z=0 .
+ \end{cases}
+\end{equation}
+
+\lead{Theorem 7.} For every fixed real $w$ one has
+\begin{equation}\label{p:transition}
+ \lim_{X\to\infty}\PP\big(L_s(n)\le C\sqrt n+w\big)
+                        =A(C)\PP(T\le w).
+\end{equation}
+The total mass on this scale is $A(C)$. The remaining mass escapes to $+\infty$. In particular, at the discontinuity of the limiting distribution, the probability on the left with $w=0$ tends to
+\begin{equation}\label{p:exactjump}
+              A(C)\begin{cases}\rho,&z=1,\\ \rho^2/2,&z=0.\end{cases}
+\end{equation}
+For $z=0$ the factor is the area of the triangle $V-U\ge1-\rho$ in the unit square.
+
+\begin{center}
+\begin{tabular}{@{}ccrrr@{}}
+\toprule
+$d$&$z$&$C$&$A(C)$&Limit at $w=0$\\
+\midrule
+4&0&0.338204&0.460873&0.205544\\
+4&1&0.816497&0.814980&0.769704\\
+6&0&0.320848&0.167698&0.032463\\
+6&1&0.774597&0.680233&0.423256\\
+8&0&0.313116&0.056912&0.006134\\
+8&1&0.755929&0.522774&0.242717\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are evaluations of \eqref{p:cdf} and \eqref{p:exactjump}. Odd $n$ and even target levels give $z=0$.
+\newpage
+\pdfbookmark[1]{The terminal string}{pow.13}
+\heading{The exact terminal run}
+For $y=1,2$, let $t_y$ solve $H_d(n-t_y)-nb_d=y$ in $[0,n]$ and put $q_y=\fl{t_y}$. These roots exist uniquely for all large $n$. In terms of $t=n-k$, the dominant endpoint band has precisely
+\[
+ \begin{array}{c|c|c}
+ z &\text{indices }t&\text{number }K\\\hline
+ 1&1,\ldots,q_1&q_1\\
+ 0&q_1+1,\ldots,q_2&q_2-q_1
+ \end{array}
+\]
+by the strict lower inequality of \eqref{p:band}. As $k$ increases through the two edges bounding this string, the ceiling of $H_d$ drops by one on each edge. Indeed $H_d$ is decreasing and its changes there have magnitude $O_d(n^{-1/2})$. For $z=1$ the final outside index is $k=n$, also of target parity in value.
+
+The distance in levels between the two outside values of $c$ is $(K-1)d+2(d-1)$. Hence the length of this maximal run is exactly
+\begin{equation}\label{p:E}
+                           E=\frac d2(K+1)-2 .
+\end{equation}
+This formula holds for all sufficiently large $n$. All other strings for $m=d$ contribute strictly less eventually, by the gap of order $\sqrt n$ on p.~6 and the bounded contribution from outside edges.
+
+Let $I_n=\max_{m<d}\gamma_m\wt W_m(z_m)$. Equations \eqref{p:red} and \eqref{p:candidate}, with the comparison on p.~8, give a constant $B_d$ such that
+\begin{equation}\label{p:squeeze}
+ \max(E,\sqrt n I_n-B_d)\le L_s(n)\le\max(E,\sqrt n I_n+B_d).
+\end{equation}
+For the upper bound, if a long run has its interior in the selected endpoint string, it lies between the same two occupied target levels and so has length at most $E$. All interior slopes have the bounded errors of Lemma 3 and p.~4. For the lower bound, the terminal string realizes $E$, and any interior string supplies the missing levels between its extreme values.
+\newpage
+\pdfbookmark[1]{The two endpoint phases}{pow.14}
+\heading{Two new phases at the endpoint}
+\lead{Proof of Theorem 7.} Write $r=\sqrt{n/a}$. For $t=O_d(\sqrt n)$ Taylor expansion gives
+\[
+ H_d(n-t)-nb_d
+  =a t^2/n-\frac{d(d-1)(d-2)}6\,t^3/n^2+O_d(t^4/n^3).
+\]
+Solving at either fixed height gives
+\[
+              t_y=\sqrt y\,r+\beta y+O_d(n^{-1/2}).
+\]
+Indeed substitution cancels the term of order $n^{-1/2}$, and the derivative near this solution is comparable to $n^{-1/2}$.
+
+The two phases
+\[
+          u=\fr{r+\beta},\qquad v=\fr{\sqrt2\,r+2\beta}
+\]
+are jointly uniform and independent in the limit, also independent of all the interior phases. In Weyl's criterion any nonzero interior frequency gives an irrational linear coefficient by Lemma 6. The partial sums of that linear exponential are bounded. Multiplication by $\exp(2\pi\mathrm i\,b\sqrt n)$ costs $O_b(\sqrt X+1)$ by partial summation. With only endpoint frequencies present, $b\ne0$ by irrationality of $\sqrt2$. Compare the sum along the progression with its integral, using the same variation bound. Substitution $t=\sqrt n$ and integration by parts bound that integral by $O_b(\sqrt X+1)$ as well.
+
+Outside a set of density zero we can therefore take the floors of the displayed approximations for $t_y$. As on p.~11, the exceptional indices require a phase arbitrarily close to an endpoint. Inserting the floors in \eqref{p:E} shows that $E-C\sqrt n$ equals the right side of \eqref{p:offset} with $u,v$ in place of $U,V$.
+
+Restrict first to $I_n<C-\eps$. By \eqref{p:squeeze} the endpoint decides the event in \eqref{p:transition} for large $n$. On $I_n>C+\eps$ the event is impossible. The intermediate probability tends to $A(C+\eps)-A(C-\eps)$. Use joint convergence and the continuity of both $A$ and the distribution of $T$, then let $\eps$ decrease to zero. This proves \eqref{p:transition}. \hfill$\square$
+\newpage
+\pdfbookmark[1]{6. Scattered zeros}{pow.15}
+\heading{6. If scattered zeros are allowed}
+Let $Z_s$ count the zeros of parity $s$ and $E_s$ the sum of $(D_j-1)_+$ over the same parity. Write
+\[
+                \alpha=1/d,\qquad
+                B_\alpha=(1-2^{1+\alpha})\zeta(-\alpha)>0 .
+\]
+The sign follows from the zeta functional equation for $0<\alpha<1$.
+
+\lead{Proposition 8.} For every fixed integer $d\ge3$,
+\[
+             Z_0-E_0=B_\alpha n^{1-\alpha}+O_d(n^{27/41}),
+             \qquad Z_1-E_1=-(Z_0-E_0).
+\]
+In particular, for all sufficiently large $n$ the even requests can be met by scattered even zeros. No such injection can meet all the odd requests using odd zeros.
+
+\lead{Proof.} This is a consequence of the alternating higher-root sum in [4, p.~12] with $M=N=n$, $q=2$, using the error from Lemma 4 there. In the present notation that estimate reads
+\[
+ \sum_{j=1}^n(-1)^{j+1}R_j
+  =(-1)^{n+1}\frac n2+B_\alpha n^{1-\alpha}+O_d(n^{27/41}).
+\]
+All scale and endpoint conditions hold with $M=N$ and $0<\alpha\le1/3<14/41$. Since $R_n=n$,
+\[
+       \sum_{j\ {\rm even}}D_j
+         =n\one_{\{n\ {\rm odd}\}}-\sum_{j=1}^n(-1)^{j+1}R_j .
+\]
+Subtract this from $\fl{n/2}$ to obtain $Z_0-E_0$. The two differences sum to zero because $\sum_jD_j=n$. Finally $27/41<2/3\le1-\alpha$, so the leading term determines the sign. \hfill$\square$
+
+Together with Theorem 1 this separates two requirements of the original question. The count can suffice for an injection of individual units and still fail to provide even the first consecutive string. The results on long runs and their limit distributions are independent of the estimate from [4].
+\newpage
+\pdfbookmark[1]{7. Tangent contact}{pow.16}
+\heading{7. Contact with an even slope}
+The scale in Theorem 1 depends on the order of contact with certain tangent lines. Here we give a version requiring only local two-sided bounds.
+
+\lead{Proposition 9.} Let $F:[0,1]\to[0,1]$ be strictly convex and $C^1$, with $F(0)=F'(0)=0$ and $F(1)=1$. Form $c(k)=\cl{nF(k/n)}$ and define $L_s$ by missing levels as before. For every positive even integer $m\le F'(1)$ let $F'(x_m)=m$. Suppose that for some $r_m>1$, near each such $x_m$ within the domain,
+\[
+         F(x)-F(x_m)-m(x-x_m)\asymp |x-x_m|^{r_m}.
+\]
+If the set of these slopes is empty then $L_s(n)=O_F(1)$. Otherwise, with $r_*=\max_m r_m$, one has
+\[
+                        L_s(n)\asymp_F n^{1-1/r_*}.
+\]
+
+\lead{Proof.} By uniform continuity of $F'$, successive real steps differ by at most $1/5$ for large $n$. The proof of Lemma 2 applies verbatim. An even step exceeding $F'(1)$ can persist only boundedly long by the interval rounding bound. Thus the reduction on p.~4 holds whenever there are admissible slopes.
+
+Rounding $nx_m$ to a nearest integer increases the minimum by $O_F(n^{1-r_m})$. Thus every band with lower height at least one excludes a central lattice point for large $n$. On each available side the inverse distances for fixed positive heights in the scaled graph $nF(t/n)-mt$ have order $n^{1-1/r_m}$. In particular, lengths of bands with endpoints at heights at most four above the minimum are $O_F(n^{1-1/r_m})$. The inverse distances are concave, so the same bound holds for every later band, counting its two sides together.
+
+For a lower bound use the band at heights $(z+1,z+2]$, with $0\le z<2$ as on p.~5. On the segment from the minimum out to height four the absolute derivative is $O_F(n^{1/r_m-1})$. Indeed convexity bounds it by a secant slope out to twice the distance at height four, where the height is $O_F(1)$ by the assumed bounds. A height difference of one therefore requires length $\gg_F n^{1-1/r_m}$. Rounding to integers loses at most one. Maximize over $m$ to finish. \hfill$\square$
+\newpage
+\pdfbookmark[1]{Checks and references}{pow.17}
+\heading{A necessary condition and reproducible checks}
+If in Proposition 9 one also has $F(x)\asymp x^p$ at zero for $p>1$, the first odd request is of order $n^{1-1/p}$. So is the first even request, by the secant argument on p.~16 applied between heights one and two. Thus an assignment by consecutive strings at arbitrarily large scales requires an even slope with $r_m\ge p$.
+
+The symmetric examples in [3, pp.~18--19] attain equality. Their contact order at the terminal slope two is the initial order $p$, and the reflection gives exact maximal strings. The contact condition alone is a necessary test. The reflection criterion in [3] also uses the shape between the endpoints.
+
+\lead{Reproduction.} Run \texttt{python check\_powers.py -{}-full} with Python 3.10 or later. The program uses integer operations for all membership and search decisions. It compares with direct enumeration in both parities for $3\le d\le14$, $1\le n\le600$ and four additional scales. For example, \texttt{-{}-solve 10001 3 0} gives $108$. At $n=10^{36}+1$ the stopping test gives
+\[
+\begin{array}{ccrr}
+ d&s& V&U\\\hline
+ 3&0&919698263671074709&159688748697763055\\
+ 3&1&327367175486510206&142793709203847501\\
+ 4&0&338203957451525496&218779599482357022\\
+ 4&1&816496580927726032&192748696495101654
+\end{array}
+\]
+The optional \texttt{-{}-plot} emits the coordinates on p.~1. Plotting and the numerical probability table use floating point arithmetic.
+
+\heading{References}
+{\small\begin{enumerate}[label={[\arabic*]},leftmargin=2.3em,itemsep=5pt]
+\item Marc Chamberland and Karl Dilcher, \source{https://cs.uwaterloo.ca/journals/JIS/VOL29/Dilcher/dilcher24.pdf}{\emph{An alternating sum of the floor function of square roots}}, Journal of Integer Sequences \textbf{29} (2026), Article 26.2.1, Conjecture 2.
+\item Principia Math In Progress, \source{https://github.com/PrincipiaMathOrg/math-solutions/blob/a1b33719539381f690f2658716ce496d796bd7c9/site-backup/mathdb-371228/mathdb-371228-solution.tex}{\emph{Explicit disjoint zero blocks for square-root floor differences}}, Task 5, MathDB 371228.
+\item \emph{Maximal zero runs and reflected staircases}, accompanying manuscript \texttt{Runs.pdf}.
+\item \source{https://github.com/osvo/math-solutions/blob/409fc71ea25432bd60850ce19e1f548a5163a44b/mathdb/370789/HigherRoots.pdf}{\emph{Higher roots and extremal windows of power residues}}, companion note for MathDB 370789, especially Lemma 4 and p.~12.
+\end{enumerate}}
+\end{document}

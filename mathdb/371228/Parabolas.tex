@@ -1,0 +1,620 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=26mm,headheight=15pt,headsep=9mm,footskip=13mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=0.95]{sourcesanspro}
+\usepackage{microtype,enumitem,booktabs,fancyhdr,xcolor}
+\definecolor{navy}{HTML}{142E49}
+\definecolor{teal}{HTML}{006B68}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\small\color{teal}\project}
+\fancyhead[R]{\sffamily\small\color{navy}Research note\enspace / \enspace December 2026}
+\fancyfoot[L]{\sffamily\small\color{navy}\shortname}
+\fancyfoot[R]{\sffamily\bfseries\small\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlist{leftmargin=*,itemsep=4pt,topsep=3pt,parsep=0pt}
+\newcommand{\heading}[1]{\par\addvspace{8pt}{\color{navy}\sffamily\bfseries\Large #1\par}\nopagebreak}
+\newcommand{\topline}[1]{{\color{navy}\sffamily\bfseries\fontsize{23}{25}\selectfont #1\par}\vspace{3pt}}
+\newcommand{\lead}[1]{\textcolor{teal}{\sffamily\bfseries #1}\enspace}
+\newcommand{\source}[2]{\href{#1}{#2}}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\fr}[1]{\{#1\}}
+\newcommand{\cl}[1]{\lceil #1\rceil}
+\newcommand{\ds}{\displaystyle}
+\allowdisplaybreaks[1]
+\raggedbottom
+\usepackage{tikz}
+\newcommand{\project}{FLOOR DIFFERENCES\enspace / \enspace MATHDB 371228}
+\newcommand{\shortname}{Dependent fluctuations of neighboring multiplicities}
+\hypersetup{pdftitle={Dependent fluctuations of neighboring multiplicities},pdfsubject={A joint non-Gaussian law for differences of rounded powers}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Om}{\Omega}
+\newcommand{\ZZZ}{\mathcal Z}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\HH}{\mathcal H}
+\linespread{1.18}
+\setlength{\parskip}{7pt plus 1pt minus 1pt}
+\begin{document}
+\pdfbookmark[1]{Dependent fluctuations}{para.1}
+\topline{Dependent fluctuations of\\neighboring multiplicities}
+Count how often an integer $k$ occurs among
+\[
+               \fl{\sqrt{nj}}-\fl{\sqrt{n(j-1)}},\qquad 1\le j\le n,
+\]
+keeping even and odd $j$ separate. As $k$ varies below the cube-root scale, the two counts fluctuate in opposite directions. After centering and normalization the sum over eight consecutive $k$ has the same limiting variance as one count.
+
+\begin{center}
+\begin{tikzpicture}[x=1.04cm,y=-.85cm,font=\sffamily\small]
+\foreach \i in {0,...,5}{
+\pgfmathtruncatemacro{\b}{int(\i/2)}
+\pgfmathtruncatemacro{\s}{mod(\i,2)}
+\node[navy] at (\i,-.93) {$(\b,\s)$};
+\node[navy] at (-1.05,\i) {$(\b,\s)$};
+\foreach \j in {0,...,5}{
+\pgfmathtruncatemacro{\t}{mod(\j,2)}
+\pgfmathtruncatemacro{\c}{int(\j/2)}
+\pgfmathtruncatemacro{\v}{(1-2*abs(\s-\t))*(2*(\b==\c)-(abs(\b-\c)==1))}
+\ifnum\v=2\def\col{teal!90}\def\fg{white}\def\lab{$1$}\fi
+\ifnum\v=-2\def\col{navy!92}\def\fg{white}\def\lab{$-1$}\fi
+\ifnum\v=1\def\col{teal!24}\def\fg{navy}\def\lab{$1/2$}\fi
+\ifnum\v=-1\def\col{navy!23}\def\fg{navy}\def\lab{$-1/2$}\fi
+\ifnum\v=0\def\col{navy!4}\def\fg{navy!65}\def\lab{$0$}\fi
+\fill[\col] (\j-.48,\i-.48) rectangle (\j+.48,\i+.48);
+\node[\fg] at (\j,\i) {\lab};
+}}
+\node[text width=4.9cm,align=left,anchor=west,navy] at (6.1,2.45) {Limiting correlations for three successive values and both parities.\\[6pt]An index $(b,s)$ means value $k+b$ and source parity $s$.\\[6pt]The limiting variance of each coordinate is $1/6$.};
+\end{tikzpicture}
+\end{center}
+
+\lead{Dependence beyond covariance.} We obtain a joint limit for every fixed progression modulus $q\ge2$ and every fixed set of shifts, for a range of scales specified on p.~2. The resulting process is not jointly Gaussian. An exact collision of Fourier frequencies detects dependence between orthogonal components at any separation.
+\newpage
+\pdfbookmark[1]{1. The arithmetic theorem}{para.2}
+\heading{1. A moving range of values}
+Fix $c>0$, $0<\beta<1$ and an integer $q\ge2$. Put
+\[
+ \begin{gathered}
+ F(x)=c n^{1-\beta}x^\beta,\qquad d_j=\fl{F(j)}-\fl{F(j-1)},\\
+ N_n(k;s)=\#\{1\le j\le n:j\equiv s\bmod q,\ d_j=k\}.
+ \end{gathered}
+\]
+The residue $s$ is taken modulo $q$. When $c=1,\beta=1/2,q=2$, this is the number of maximal zero runs of length $k-1$ in target parity $s+n+1$ for $k\ge2$, by [1]. The general power counts are defined independently of any such interpretation.
+
+Let $K$ be a positive integer tending to infinity and $n=n(K)$ a positive integer. Choose $k$ uniformly from $K,\ldots,2K-1$. Write
+\[
+ \alpha=\frac{1-\beta}{2-\beta},\quad
+ D=\frac{(c\beta)^{1/(1-\beta)}}{1-\beta},\quad
+ \omega_j=D n j^{-1/\alpha},\quad R=\omega_K.
+\]
+For any fixed integer $b$ and large enough $K$ define
+\begin{equation}\label{pa:counts}
+ Z_{s,b}^{(K)}=
+ \frac{N_n(k+b;s)-\omega_{k+b}/q}{\sqrt{\omega_{k+b}}}.
+\end{equation}
+
+\lead{Theorem 1.} Suppose $R\to\infty$ and $R\le K^{1/8-\eps}$ for some fixed $\eps>0$. For every finite set of indices $(s,b)$,
+\[
+ \left(\frac kK,(Z^{(K)}_{s,b})_{s,b}\right)
+         \Longrightarrow \big(T,(\ZZZ_{s,b})_{s,b}\big),
+\]
+where $T$ is uniform on $[1,2]$ and independent of the centered random Fourier series in Section 2. The limiting law depends on $q$, and is the same for all $c,\beta$ under these hypotheses. If $R\le K^{3/31-\eps}$, then first and second moments also converge.
+
+Thus one can take a simultaneous limit of the finite counts. For square roots $R=n/(2K^3)$, so the multiplicities grow while $K$ lies below the scale $n^{1/3}$ of [2].
+\newpage
+\pdfbookmark[1]{The covariance formula}{para.3}
+\heading{The covariance and its consequences}
+For residues $s,r$ modulo $q$ and integers $b,c'$ define
+\[
+ \begin{aligned}
+ A_q(s,r)&=\one_{\{s=r\}}-
+        \tfrac12\big(\one_{\{s=r+1\}}+\one_{\{s=r-1\}}\big),\\
+ B(b,c')&=\one_{\{b=c'\}}-\tfrac12\one_{\{|b-c'|=1\}} .
+ \end{aligned}
+\]
+The two neighbor indicators in $A_q$ coincide when $q=2$ and are both counted.
+
+\lead{Theorem 2.} The limit in Theorem 1 has covariance
+\begin{equation}\label{pa:cov}
+ \Cov(\ZZZ_{s,b},\ZZZ_{r,c'})
+                   =\frac1{3q} A_q(s,r) B(b,c').
+\end{equation}
+For each $q\ge2$ the process indexed by all residues and integer shifts is not jointly Gaussian.
+
+For any nonempty finite interval $I$ of consecutive integers, summing \eqref{pa:cov} gives
+\[
+ \Var\left(\sum_{b\in I}\ZZZ_{s,b}\right)=\frac1{3q}.
+\]
+Indeed the diagonal contributes $|I|$ and the two adjacent diagonals together contribute $-(|I|-1)$ before the common factor. For general real weights $w_b$ of finite support the variance is
+\[
+                  \frac1{6q}\sum_{b\in\ZZ}(w_b-w_{b-1})^2 .
+\]
+Moreover $\sum_{s\bmod q}\ZZZ_{s,b}=0$ almost surely for each $b$. This follows by summing over the residues in \eqref{pa:cov}. The bounded rounding error for the combined square-root count in [2, Lemma 6] is consistent with this cancellation.
+
+\lead{Scope.} Theorem 2 concerns the joint law and fixed finite windows. It does not assert that every individual coordinate has a non-Gaussian law. It also leaves open uniformity for a growing number of shifts or a growing modulus.
+\newpage
+\pdfbookmark[1]{2. The Fourier series}{para.4}
+\heading{2. A random Fourier series}
+Use $e(x)=\exp(2\pi\mathrm i x)$. Let $U,V$ be independent uniforms on $[0,q)$ and $[0,1)$, respectively, and write
+\[
+               \theta_s=(U+1/2-s)/q.
+\]
+A third independent input consists of compatible uniform residues. For $H\ge1$ put
+\[
+                 P_H=2q^2\operatorname{lcm}(1,\ldots,H).
+\]
+Draw $\Xi_1$ uniformly on $[0,P_1)$. Given $\Xi_H$, take $\Xi_{H+1}=\Xi_H+P_H J$ with an independent uniform integer $0\le J<P_{H+1}/P_H$. Then $\Xi_H$ is uniform modulo $P_H$ for every $H$, and later variables give the same residue modulo $P_H$.
+
+For any rational $\lambda$ write $e(\lambda\Xi)$ for $e(\lambda\Xi_H)$ at any $H$ with $\lambda P_H\in\ZZ$. It is independent of this choice. The characters
+\[
+               e(hV+lU/q+\lambda\Xi)
+ \qquad(h,l\in\ZZ,\ \lambda\in\mathbb Q)
+\]
+are orthogonal for distinct triples, by first taking a common period.
+
+\lead{Definition.} For $h\ge1$, $l\in\ZZ$ put
+\[
+ a_{h,l,b}=
+ \begin{cases}
+ -\dfrac{\sgn(l+bqh)\sin(\pi l/q)}{\pi qh^{3/2}},
+       &0<|l+bqh|<qh,\\[5pt]
+ 0,&\text{otherwise}.
+ \end{cases}
+\]
+The limit coordinates in Theorem 1 are
+\begin{equation}\label{pa:series}
+ \ZZZ_{s,b}=2\Re\sum_{h\ge1}\sum_{l\in\ZZ}
+ a_{h,l,b}\,
+ e\left(hV+l\theta_s+\frac{l^2}{2q^2h}\Xi-\frac18\right).
+\end{equation}
+Each row has $O_q(h)$ nonzero entries of size $O_q(h^{-3/2})$. Orthogonality gives convergence in $L^2$ with squared tail norm $O_q(1/H)$ after row $H$. The mean is zero.
+\newpage
+\pdfbookmark[1]{Translation of the shifts}{para.5}
+\heading{Two forms of the same series}
+For a real parameter $\omega>0$, let $S_{s,b;H}(\omega)$ denote the expression on the right of \eqref{pa:series} truncated to $h\le H$ with $\omega$ in place of $\Xi$. Its period in $\omega$ divides $P_H$. Its squared $L^2(U,V)$ norm is bounded uniformly in $H,\omega$. Replacing $\omega$ by $\Xi_H$ gives the corresponding random polynomial with the first $H$ rows of the limiting series.
+
+\lead{Translation.} With the $U,V$ arguments shown explicitly,
+\begin{equation}\label{pa:translation}
+ \begin{split}
+ S_{s,b;H}(\omega,U,V)
+    =S_{s,0;H}\big(\omega,U-b\omega,
+                         V-bU+b^2\omega/2\big).
+ \end{split}
+\end{equation}
+Indeed $e(-bhU)=e(-bqh\theta_s)(-1)^{bh}$. In the translated row replace the original frequency $l$ by $l'+bqh$. The extra sign cancels the factor $(-1)^{bh}$ in the sine. The $\omega$-dependent terms complete the square to $l'^2\omega/(2q^2h)$, proving the identity.
+
+This translation preserves normalized Lebesgue measure on the rectangle with opposite edges identified. In particular it preserves the $L^2$ norm of any error in the one-coordinate approximation. The same identity holds with $\Xi$ by taking a common period before passing to the $L^2$ limit.
+
+\lead{How the series arises.} The local approximation to the multiplicities is a parabola on an integer grid. Its slope changes by $1/\omega$ per step. Section 3 evaluates the Fourier coefficients of the count of consecutive equal floors on that parabola. The zero Fourier mode gives the centering in \eqref{pa:counts}. The other modes produce \eqref{pa:series} by a quadratic integral.
+
+The periodic input $\Xi$ arises from averaging over a range of $\omega$. The approximation before averaging uses the deterministic phase $\omega$.
+\newpage
+\pdfbookmark[1]{3. Local model}{para.6}
+\heading{3. The local integer parabola}
+For $\omega>0$ write
+\[
+ p(a)=v-\frac{(a-u)^2}{2\omega},\quad
+ M_s(\omega,u,v)=
+ \sum_{a\equiv s\bmod q}\one_{\{\fl{p(a)}=\fl{p(a-1)}\}} .
+\]
+Every sum uses the full integer lattice unless indicated. An equality implies $|a-u-1/2|<\omega$. In the shifted count $M_{s,b}$ replace $p(a)$ by $p(a)-ba$, with the same convention for $a-1$. Completing the square gives the translation on p.~5.
+
+With $U,V$ as above define
+\[
+        Y_{s,b}(\omega)=\frac{M_{s,b}(\omega,U,V)-\omega/q}{\sqrt\omega}.
+\]
+The mean is zero. In fact, with $x=a-u-1/2$, the probability over $v$ for a single pair at $b=0$ is $(1-|x|/\omega)_+$. Integrating over $u$ gives $\omega/q$ by unfolding. The translation covers the other values of $b$.
+
+\lead{Lemma 3.} The second moments of $Y_{s,b}(\omega)$ are bounded uniformly for $\omega\ge1$. For any fixed $C_0>0$, as $\omega\to\infty$ and $1\le H\le C_0\log\omega$,
+\begin{equation}\label{pa:L2}
+ \EE|Y_{s,b}(\omega)-S_{s,b;H}(\omega)|^2
+                 \ll_{q,C_0}\frac1H+\frac{H^2}{\omega^{1/3}} .
+\end{equation}
+
+This is a mean-square estimate with respect to two independent real phases and a fixed $\omega$. The phase $\Xi$ is not yet averaged. By \eqref{pa:translation} we need only prove the lemma at $b=0$.
+
+\lead{Constant mode in $v$.} The sum of the tents at $x=q(j-\theta_s)$ differs from its integral divided by $q$ by at most their single-tent total variation, two. Hence after centering its contribution to the squared norm is $O(1/\omega)$.
+\newpage
+\pdfbookmark[1]{Pair coefficients}{para.7}
+\heading{Fourier coefficients of a single pair}
+For $h\ge1$ the coefficient of $e(hv)$ in the pair indicator is zero if $|x|\ge\omega$. Otherwise it is
+\begin{equation}\label{pa:single}
+ f_h(x)=-\frac{\sgn(x)\sin(\pi h x/\omega)}{\pi h}
+       e\left(-\frac{h(x^2+1/4)}{2\omega}\right).
+\end{equation}
+For $x>0$ the lower height is $v-(x+1/2)^2/(2\omega)$. Its fractional part must lie in $[0,1-x/\omega)$. Integrating $e(-hv)$ over that translated interval proves \eqref{pa:single}. Reflection proves the formula on the other half. At $x=0$ the indicator is one, so its nonconstant coefficient vanishes.
+
+The coefficient of $e(hv+l\theta_s)$ after periodizing and normalizing is
+\begin{equation}\label{pa:Fourier}
+      c_{h,l}(\omega)=\frac1{q\sqrt\omega}
+                  \int_{-\omega}^{\omega} f_h(x)\,e(lx/q)\,\dd x.
+\end{equation}
+Indeed $x=q(j-\theta_s)$ unfolds the unit interval in $\theta_s$. The terms with negative $h$ are recovered by complex conjugation and reversal of both frequencies.
+
+\lead{Uniform estimates.} For $\omega\ge1$ we have
+\[
+ |c_{h,l}(\omega)|\ll_q
+   \begin{cases}
+    h^{-3/2},&|l|\le2qh,\\
+    (h|l|\sqrt\omega)^{-1},&|l|>2qh .
+   \end{cases}
+\]
+On each half of the integral expand the sine into two exponentials. Completing the square gives a Fresnel integral bounded by $O(\sqrt{\omega/h})$ before the prefactors, uniformly in the interval and the shift. This follows by scaling and integration by parts outside the central unit interval. For the second bound the two phase derivatives are monotone with absolute value at least $|l|/q-h-h/(2\omega)\ge |l|/(4q)$. One integration by parts gives $O(q/|l|)$ instead.
+\newpage
+\pdfbookmark[1]{Stationary phase}{para.8}
+\heading{Localization at one stationary point}
+The bounds on p.~7 imply
+\[
+ \sum_{h>H}\sum_{|l|\le2qh}|c_{h,l}|^2\ll_q H^{-1},\qquad
+ \sum_{h\ge1}\sum_{|l|>2qh}|c_{h,l}|^2\ll_q\omega^{-1}.
+\]
+Together with the constant mode, this proves the uniform variance bound by Parseval.
+
+Now take $h\le H\le C_0\log\omega$, $|l|\le2qh$. Change variables to $x=\omega y$ in \eqref{pa:Fourier}. Apart from the factor
+\[
+           -\frac{\sqrt\omega}{\pi qh}\,e(-h/(8\omega)),
+\]
+we have the integral on $[-1,1]$ of
+\[
+  A_h(y)\ e\left(\omega\left(\frac{ly}q-\frac{hy^2}2\right)\right),
+          \qquad A_h(y)=\sgn(y)\sin(\pi h y).
+\]
+The amplitude is Lipschitz with constant $O(h)$ and vanishes at $0,\pm1$. The stationary point is $y_0=l/(qh)$. Its distance from each of $0,\pm1$ is either zero or at least $1/(qh)$.
+
+Use $\delta=\omega^{-1/3}$. Within distance $\delta$ of $y_0$ the replacement of $A_h(y)$ by $A_h(y_0)$ costs $O_q(\sqrt\omega\,\delta^2)$ including the factor. When $y_0=0,\pm1$ the replacement is zero. If $|y_0|>1$ the small interval is disjoint from the domain for all sufficiently large $\omega$.
+
+On either remaining side the phase derivative has magnitude at least $\omega h\delta$. The variation of $A_h$ is $O(h)$, so integration by parts costs $O_q(1/(h\sqrt\omega\,\delta))$ including the factor. For an interior stationary point away from zero we may extend the constant-amplitude integral to the whole line at a further cost $O_q(1/(h^2\sqrt\omega\,\delta))$.
+\newpage
+\pdfbookmark[1]{Averaging the third phase}{para.9}
+\heading{Recovering the limit coefficients}
+The whole-line integral for a nonzero interior point is
+\[
+       \frac{1}{\sqrt{\omega h}}\,
+            e\left(\frac{\omega l^2}{2q^2h}-\frac18\right).
+\]
+This is the ordinary Fresnel integral after completing the square. For example, first insert a Gaussian damping factor centered at the stationary point. Use the Gaussian integral with complex parameter of positive real part, then decrease the damping to zero. Integration by parts controls the two tails uniformly in the damping.
+
+At $y_0$ the amplitude is $\sin(\pi|l|/q)$. Since $e(-h/(8\omega))=1+O(h/\omega)$, we obtain
+\[
+ c_{h,l}(\omega)
+ =a_{h,l,0}\,e\left(\frac{\omega l^2}{2q^2h}-\frac18\right)
+                           +O_{q,C_0}(\omega^{-1/6})
+\]
+throughout the retained range, including the cases of zero main term. There are $O_q(H^2)$ pairs of frequencies. Squaring, adding the two tails and applying Parseval proves Lemma 3. \hfill$\square$
+
+\lead{Averaged phases.} If $\omega$ is chosen uniformly in intervals with both left endpoint and length tending to infinity, the joint law of any fixed collection $Y_{s,b}(\omega)$ tends to that of \eqref{pa:series}. For fixed $H$ this follows by averaging over periods of length $P_H$. The two mean-square remainders vanish by first taking the interval limit and then $H\to\infty$.
+
+The same conclusion holds jointly with an independent uniform limiting $t$ when $\omega=R t^{-1/\alpha}$ and $t$ is uniform on $[1,2]$, $R\to\infty$. For each nonzero frequency of the fixed period, the phase as a function of $t$ has monotone derivative of magnitude $\gg_H R$ for the fundamental frequency and its multiples. Integration by parts gives cancellation on every subinterval. Approximation by trigonometric polynomials proves joint convergence for bounded continuous tests. The $L^2$ bounds again remove the truncation.
+\newpage
+\pdfbookmark[1]{4. Arithmetic transfer}{para.10}
+\heading{4. Transferring the limit to the finite counts}
+We prove Theorem 1. For $K\le k<2K$, set $t=k/K$. Let $x_k$ satisfy $F'(x_k)=k$ and put $A_k=F(x_k)-kx_k$. From the power formula
+\begin{align*}
+ x_k&=(1-\beta)k\omega_k\asymp KR,&
+ A_k&\asymp K^2R,\\
+ A_k'&=-x_k,& A_k''&=\omega_k=R t^{-1/\alpha}.
+\end{align*}
+Derivatives here refer to a continuous index. We have $x_k/n\to0$ uniformly. Put
+\[
+                 u_k=x_k\bmod q,\qquad v_k=\fr{A_k}.
+\]
+For each of the boundedly many shifts $b$ the condition $d_j=k+b$ implies $|j-x_k|\ll R$. In fact the real step must lie in $(k+b-1,k+b+1)$ and monotonicity places $j$ within one unit of $[x_{k+b+1},x_{k+b-1}]$.
+
+Write $j=x_k-u_k+a$, so $j\equiv a\bmod q$. A common list $|a|\le C R$ covers all these candidates and all those in the corresponding parabola counts. Throughout this list $|F'''|\ll1/(KR^2)$, and hence
+\begin{equation}\label{pa:taylor}
+       F(j)-kj=A_k-\frac{(a-u_k)^2}{2\omega_k}+O(R/K).
+\end{equation}
+After subtracting $bj$, the two floors testing $d_j=k+b$ use the common model $p(a)-ba$ up to an integer translation and this error.
+
+In \eqref{pa:counts} the scale $\omega_{k+b}$ may be replaced by $\omega_k$. Their difference is $O(R/K)$ and all the relevant counts are $O(R)$, so the normalized change is $O(\sqrt R/K)$. The proof below controls the effect of \eqref{pa:taylor} on the floors by averaging. Individual points arbitrarily close to a boundary cannot be handled by rounding the approximation directly.
+\newpage
+\pdfbookmark[1]{Uniformity and discrepancy}{para.11}
+\heading{Uniform control and short intervals}
+On the full range used here Lemma 6 of [2] gives
+\begin{align*}
+ N_n(k+b;s)&=\omega_{k+b}/q+
+          O(1+R^{2/3}+R/K^2),\\
+ M_{s,b}(\omega,U,V)&=\omega/q+O(1+R^{2/3}),\qquad \omega\asymp R .
+\end{align*}
+These estimates use the fractional parts separately on the two flanks of the curve and the second derivative test there. They hold uniformly in the phases in the second formula. In particular every centered normalized coordinate used here is $O(R^{1/6})$.
+
+\lead{Tests.} For weak convergence use bounded Lipschitz functions of $t$ and a fixed finite list of normalized coordinates, with norm and Lipschitz constant at most one. For second moments take a product of two coordinates, truncating each argument to $[-C R^{1/6},C R^{1/6}]$ for a sufficiently large constant $C$. The uniform bounds make the truncation exact. This test is bounded by $O(R^{1/3})$ and has Lipschitz constant $O(R^{1/6})$. Include first moments by the same convention. Write $L=1$ or $R^{1/6}$ respectively, and $B=L\sqrt R$.
+
+\lead{Rectangle discrepancy.} On any block of $Y$ consecutive values of $k$ in the range, the count discrepancy for $(u_k/q,v_k)$ is
+\begin{equation}\label{pa:disc}
+ \ll\left[Y(R/K)^{1/7}+\sqrt Y(K/R)^{1/6}
+                              +(K/R)^{1/2}\right]\log^2(2K).
+\end{equation}
+Indeed take $H=\fl{(K/R)^{1/7}}$ in the Erd\H{o}s--Tur\'an--Koksma inequality [3]. For the frequency $h x_k/q+l A_k$ with $|h|,|l|\le H$ and $l\ne0$ the third derivative has magnitude comparable to $|l|R/K$, since $|x_k'''|\ll R/K^2$ and $H=o(K)$. For $l=0$, $h\ne0$, the second derivative has magnitude comparable to $|h|R/K$. The derivative estimates [4, III and II] give \eqref{pa:disc} exactly as in [2, Lemma 3].
+\newpage
+\pdfbookmark[1]{Thresholds and variation}{para.12}
+\heading{An error bound across moving floor boundaries}
+Choose a small fixed $\delta>0$. Partition $1\le t<2$, $0\le u<q$ into $J_t,J_u$ equal intervals respectively, with
+\[
+                 J_t\asymp R B K^\delta,\qquad
+                 J_u\asymp B K^\delta .
+\]
+Within each rectangle freeze $t,u$ at a corner. Keep $v$ free. Since $|a|\ll R$ in the candidate list, each model height
+\[
+                  v-\frac{(a-u)^2}{2R t^{-1/\alpha}}-ba
+\]
+moves by $O(R/J_t+1/J_u)$. Include the arithmetic error in \eqref{pa:taylor} by setting
+\[
+                     \eta=R/J_t+1/J_u+R/K .
+\]
+
+Each of the $O(R)$ floors can change only on an interval in $v$ modulo one of length $O(\eta)$ around its frozen threshold. A changed floor affects only boundedly many tested pairs for this fixed list of shifts. Consequently the error in the test is bounded by
+\begin{equation}\label{pa:envelope}
+             O(B/J_t)+\frac{C L}{\sqrt R}
+                      \sum_{\text{thresholds }i}\one_{\{v\in I_i\}} .
+\end{equation}
+The first term allows for changing the centering and normalization, since the counts have size $O(R)$ and the relative change of $\omega$ is $O(1/J_t)$. It also covers changes in the test's $t$ argument. The replacement of $\omega_{k+b}$ on p.~10 costs a further $O(B/K)$.
+
+The integral of the sum term in \eqref{pa:envelope} is $O(B\eta)$ and its variation is $O(B)$. This estimate remains valid if many intervals overlap. The frozen model test itself has variation $O(B)$ in $v$, since each threshold changes a normalized count by at most a constant times $R^{-1/2}$ per incident pair. Its supremum is $O(B)$ as well.
+
+Thus partial summation in $v$ applies to both the frozen test and the displayed error bound, with cost $O(B)$ times the rectangle discrepancy for one $u$-interval.
+\newpage
+\pdfbookmark[1]{Transfer exponents}{para.13}
+\heading{The admissible range of scales}
+The $k$-blocks have lengths $Y\asymp K/J_t$. Sum \eqref{pa:disc} over the $J_t J_u$ cells with the variation cost on p.~12, then divide by $K$. The difference between the arithmetic average and the model average with independent uniform $t,u,v$ is
+\begin{align}
+ &\ll B\eta+\frac{B J_t}K\notag\\
+ &\quad+B J_u\left[
+     (R/K)^{1/7}
+    +\sqrt{J_t/K}(K/R)^{1/6}
+    +(J_t/K)(K/R)^{1/2}
+               \right]\log^2(2K).\label{pa:combined}
+\end{align}
+Here $B J_t/K$ includes using actual grid counts for the $t$ intervals. On the continuous side the same freezing error is bounded by integration of \eqref{pa:envelope}.
+
+Write $B=R^\nu$, with $\nu=1/2$ for weak convergence and $\nu=2/3$ for the moment comparisons. Apart from logarithms and factors at most $K^{2\delta}$, the last three contributions are
+\[
+ R^{2\nu+1/7}K^{-1/7},\qquad
+ R^{5\nu/2+1/3}K^{-1/3},\qquad
+ R^{3\nu+1/2}K^{-1/2}.
+\]
+All vanish if $R\le K^{1/(14\nu+1)-\eps}$ and $\delta$ is sufficiently small in terms of $\eps$. The same choice gives $J_t=o(K)$, $B\eta\ll K^{-\delta}+BR/K=o(1)$ and $B J_t/K=o(1)$. These are the two exponents in Theorem 1.
+
+By p.~9 the model with $\omega=R t^{-1/\alpha}$ has the stated limit. For products, the $L^2$ approximation in Lemma 3 and the uniform second moment bound give convergence of the model moments by Cauchy--Schwarz and averaging each fixed polynomial. This completes the proof of Theorem 1. \hfill$\square$
+\newpage
+\pdfbookmark[1]{5. Covariance and dependence}{para.14}
+\heading{5. A covariance supported at three shifts}
+For a positive row $h$ the frequencies for index $b$ occupy the interval
+\[
+                       -bqh-qh<l<-bqh+qh .
+\]
+The center and both endpoints are multiples of $q$, where the sine vanishes. To compute the covariance take matching $(h,l)$ by orthogonality in $U,V$. This removes the quadratic phases. The factor from the two residues is $e(l(r-s)/q)$. For each block of $q$ consecutive integers,
+\[
+ \sum_{l\bmod q}\sin^2(\pi l/q)e(l(r-s)/q)
+                    =\frac q2 A_q(s,r).
+\]
+This follows by expanding the square of the sine into three exponentials.
+
+For equal shifts there are $2h$ such blocks, with matching signs. For adjacent shifts there are $h$ blocks in the common half of the intervals. The signs there are opposite. For all other shifts the intersection contributes nothing. Thus the signed sum at row $h$, without the coefficient denominators, is
+\[
+                         q h A_q(s,r)B(b,c').
+\]
+The positive and negative rows together give
+\[
+ \frac{2}{\pi^2q^2}\sum_{h\ge1}
+        \frac{q h A_q(s,r)B(b,c')}{h^3}
+                    =\frac{A_q(s,r)B(b,c')}{3q},
+\]
+proving \eqref{pa:cov}. By Lemma 3 this is also the limiting covariance in the model at any deterministic $\omega\to\infty$, without an average over periods.
+
+\lead{Stationarity.} The law itself is invariant under a common translation of the shifts and under a common translation of the residues. The former follows from the measure-preserving transformation on p.~5, applied at every common truncation. The latter follows by translating $U$ in \eqref{pa:series}. Both pass to the limit in $L^2$.
+
+Zero covariance for two distant shifts does not describe all the dependence in this process. We next isolate real orthogonal components for which dependence can be proved at every separation.
+\newpage
+\pdfbookmark[1]{Orthogonal components}{para.15}
+\heading{Isolating orthogonal components}
+Choose real weights $w_s$ by the discrete Fourier transform
+\[
+ \sum_{s\bmod q}w_s e(-ls/q)=
+ \begin{cases}
+ (e(l/q)-1)^{-1},& q\nmid l,\\
+ 0,&q\mid l .
+ \end{cases}
+\]
+Such weights exist by Fourier inversion and conjugate symmetry. In the weighted sum of \eqref{pa:series} the factor involving the sine and residue becomes, for $q\nmid l$,
+\[
+            -\frac{\sin(\pi l/q)e(l/(2q))}{e(l/q)-1}
+                       =\frac{\mathrm i}{2}.
+\]
+Write $\theta=U/q$ and $c_h=1/(2\pi qh^{3/2})$. For $j\in\ZZ$ let
+\begin{equation}\label{pa:strip}
+ X_j=2\Re\sum_{h\ge1}\ \
+     \sum_{\substack{jqh<l<(j+1)qh\\q\nmid l}}
+ c_h\,e\left(\frac18+hV+l\theta+\frac{l^2}{2q^2h}\Xi\right).
+\end{equation}
+Then
+\[
+             W_b:=\sum_{s\bmod q}w_s\ZZZ_{s,b}=X_{-b}-X_{-b-1}.
+\]
+In fact $\mathrm i\,e(-1/8)=e(1/8)$ and the sign in \eqref{pa:series} distinguishes the two halves of the frequency interval.
+
+These real random variables $X_j$ are centered and pairwise orthogonal, since the strips of positive rows are disjoint. Their common variance is
+\[
+          2\sum_{h\ge1} h(q-1)c_h^2=\frac{q-1}{12q^2}>0.
+\]
+Moreover each $X_j$ belongs to the closed linear span of the original coordinates. Indeed
+\[
+         \frac1m\sum_{k=1}^m(X_j-X_{j-k})
+                =X_j-\frac1m\sum_{k=1}^m X_{j-k}
+                   \longrightarrow X_j
+                 \quad\text{in }L^2 .
+\]
+Each difference on the left telescopes in the $W_b$, and the variance of the last average on the right is $\Var(X_j)/m$.
+\newpage
+\pdfbookmark[1]{A Fourier test for independence}{para.16}
+\heading{A test for dependence}
+Suppose first that $X_0$ and $X_p$ were independent for some integer $p\ge1$. Their product would be in $L^2$ and would satisfy
+\begin{equation}\label{pa:ind}
+               \EE|X_0 X_p|^2=\EE X_0^2\,\EE X_p^2.
+\end{equation}
+Consider the coefficients of the product in the orthonormal family of characters on p.~4. The frequencies in each factor are the triples
+\[
+                   (h,l,l^2/(2q^2h))
+\]
+from \eqref{pa:strip} and their negatives. The coefficients for the positive rows are $c_h e(1/8)$ and for their negatives $c_h e(-1/8)$.
+
+Each coefficient of the product is the convolution sum over pairs of triples adding to the given frequency. To justify the formula, truncate both factors. The products converge in $L^1$ by Cauchy--Schwarz, so each Fourier coefficient converges. The sum for a fixed frequency is absolutely convergent by the same inequality on the two coefficient sequences.
+
+\lead{No destructive interference.} Products of two positive rows have phase $\mathrm i$, two negative rows have phase $-\mathrm i$, and opposite rows give positive real terms. The first two types cannot occur at the same frequency, since the first coordinate of the sum would have opposite signs. Thus
+\[
+ \left|\sum_{\xi+\eta=\gamma} a_\xi b_\eta\right|^2
+            \ \ge\sum_{\xi+\eta=\gamma}|a_\xi|^2|b_\eta|^2 ,
+\]
+where $a,b$ are the two coefficient sequences. The inequality is strict if two distinct positive-positive pairs occur at $\gamma$.
+
+Summing over all resulting frequencies, the right side is exactly $\EE X_0^2\,\EE X_p^2$ by orthogonality. The left side is at most $\EE|X_0 X_p|^2$ by Bessel's inequality under our assumption. A single strict inequality would contradict \eqref{pa:ind}. This argument requires no advance bound on fourth moments of the individual series.
+\newpage
+\pdfbookmark[1]{A collision at any separation}{para.17}
+\heading{An exact collision at each separation}
+For $p\ge1$ take
+\[
+                  H=2p+2,\quad J=H+2,\quad C=(p+1)q.
+\]
+Use the following two choices of $(h,l)$ in each factor:
+\[
+ \begin{array}{c|cc}
+       & X_0& X_p\\ \hline
+  \text{first pair}&(H,1)&(J,(H+1)C-1)\\
+  \text{second pair}&(J,C+1)&(H,HC-1).
+ \end{array}
+\]
+All four second coordinates are congruent to $1$ or $-1$ modulo $q$. The strip conditions in \eqref{pa:strip} hold strictly. For instance
+\[
+              (H+1)C-1-pqJ=q(H+1-p)-1>0,
+\]
+and $(H+1)C-1<CJ$. Also $0<C+1<qJ$ and $pqH<HC-1<CH$.
+
+Both pairs have total first coordinate $H+J$ and total second coordinate $(H+1)C=(H+J)C/2$. To obtain the second pair, replace each slope $l/h$ by $C-l/h$ and exchange the two entries. This preserves
+\[
+                  \sum\frac{l^2}h,
+\]
+since the change is $C^2\sum h-2C\sum l=0$. The triples therefore have the same sum. The pairs are distinct, proving strictness in the argument on p.~16.
+
+The shear $l\mapsto l+j qh$ preserves the equality of the three sums, the nonzero residues and the strip conditions translated by $j$. Hence \emph{any two distinct $X_j$ are dependent}.
+
+If all finite vectors of \eqref{pa:series} were jointly Gaussian, every finite list from their closed real linear span in $L^2$ would also be jointly Gaussian. Indeed each linear combination is an $L^2$ limit of centered Gaussians with converging variances. In particular two distinct $X_j$ would be independent by orthogonality, a contradiction. This proves Theorem 2. \hfill$\square$
+\newpage
+\pdfbookmark[1]{6. Integrated tail estimate}{para.18}
+\heading{6. An integrated tail estimate}
+Fix $q\ge2$. Use the notation of p.~2 and the parabola count on p.~6. The leading coefficient for multiplicity at least $m$ in [2, Theorem 1] is
+\begin{equation}\label{pa:integral}
+ C_m(q)=\alpha D^\alpha\int_0^\infty
+      \PP\{M_s(\omega,U,V)\ge m\}\,\omega^{-1-\alpha}\,\dd\omega .
+\end{equation}
+The coefficient is independent of $s$ by uniform translation. Near zero the probability is at most $\omega/(qm)$ by the first moment.
+
+\lead{Theorem 4.} As $m\to\infty$ through positive integers,
+\[
+ C_m(q)=\left(\frac{D}{qm}\right)^\alpha
+       \left(1+O_{q,\beta}
+             \left(m^{-1/2}(\log(2m))^{-1/4}\right)\right).
+\]
+In particular, the correction at relative order $m^{-1/2}$ has zero coefficient.
+
+This is a statement about the sequence of leading coefficients for fixed $m$. It is not a uniform estimate of the arithmetic error when $m$ and $n$ vary together. The error is larger than the scale needed to infer an equivalent for the difference $C_m(q)-C_{m+1}(q)$. For the full lattice $q=1$ a different argument gives an explicit seven-term formula in [2].
+
+\lead{The transition.} Put $N=qm$ and $\omega=N+t\sqrt N$. On any fixed nondegenerate bounded interval $I$, draw $t$ uniformly in $I$, independently of $U,V$. Then
+\[
+          (t,Y_{s,0}(N+t\sqrt N))\Longrightarrow (t,\ZZZ_{s,0})
+\]
+with independent coordinates on the right. Indeed, apply Lemma 3 with fixed $H$, average each polynomial over periods of width $P_H/\sqrt N$ in $t$, then send $H$ to infinity as on p.~9. This statement averages over $t$. It makes no assertion of convergence at each prescribed $t$.
+
+We give a quantitative argument for the integral which does not require continuity of the limiting distribution.
+\newpage
+\pdfbookmark[1]{Reducing to the central range}{para.19}
+\heading{The central range}
+Subtract from \eqref{pa:integral} the contribution with the probability replaced by $\one_{\{\omega\ge N\}}$. This contribution is $(D/N)^\alpha$. By the uniform bound on $M_s$ in [2, Lemma 6], for all sufficiently large $N$ the integrands agree outside $[N/2,2N]$. On this interval write
+\[
+     Y=Y_{s,0}(\omega),\quad
+     d_N(t)=-\frac{t}{q}\sqrt{\frac N\omega},
+     \qquad \omega=N+t\sqrt N.
+\]
+The relative difference, divided by $\alpha/\sqrt N$, equals
+\begin{equation}\label{pa:res}
+ \int_{-\sqrt N/2}^{\sqrt N}
+   \left[\PP\{Y\ge d_N(t)\}-\one_{\{t\ge0\}}\right]
+      (1+t/\sqrt N)^{-1-\alpha}\,\dd t .
+\end{equation}
+By Lemma 3 the part with $|t|>L\ge1$ is $O_q(1/L)$, since the absolute difference is $O_q(1/t^2)$ there.
+
+Choose $H=\fl{c_0\log N}$ with $c_0>0$ sufficiently small that $P_H\le N^{1/8}$ for large $N$. For completeness, put $D_h=\operatorname{lcm}(1,\ldots,h)$. Then
+\[
+                   D_h\mid D_{\lceil h/2\rceil}
+                                      \binom{h}{\fl{h/2}} .
+\]
+Indeed any prime power between $\lceil h/2\rceil$ and $h$, exclusive at the lower end, contributes a factor of its prime to the binomial coefficient by the factorial valuation formula. Its preceding power lies below or at $\lceil h/2\rceil$. Thus $D_h\le8^h$ by induction, checking $h=1,2$ directly.
+
+Set $L=H^{1/4}$ and $\eta=L^{-1}$. On $[-L,L]$ the replacement of the weight by one costs $O_\alpha(L^2/\sqrt N)$ in the integral. Throughout this interval,
+\[
+                 d_N(t)=-t/q+O_q(L^2/\sqrt N).
+\]
+This last uniform error is less than $\eta$ for large $N$.
+\newpage
+\pdfbookmark[1]{Cancellation after period averaging}{para.20}
+\heading{Period averaging with two inequalities}
+Let $S=S_{s,0;H}(\omega)$. Lemma 3 gives
+\[
+ \int_{-L}^L\PP\{|Y-S|>\eta\}\,\dd t
+                  \ll_q \frac L{H\eta^2}=H^{-1/4}
+\]
+for all sufficiently large $N$. Consequently we can bound the central probability integral from below and above by the corresponding integrals for $S$ with thresholds $-t/q+2\eta$ and $-t/q-2\eta$, allowing an additive error $O_q(H^{-1/4})$.
+
+Let $S^*=S_{s,0;H}(\Xi_H)$, with the compatible uniform phase independent of $U,V$. Partition $[-L,L]$ into intervals of width $\rho=P_H/\sqrt N$ and a remainder of length at most $\rho$. On each full interval, a test with any constant threshold has exactly the same average for $S$ as for $S^*$. The threshold $-t/q$ varies by at most $\rho/q$ there. Taking its extrema and using $\rho/q\le\eta$ bounds the two integrals by those for $S^*$ with thresholds $-t/q\pm3\eta$, with a further error $O(\rho)$. This comparison uses inclusions of events even at atoms.
+
+For any centered real $X$ with bounded variance and $|\lambda|\le1$,
+\[
+ \int_{-L}^L\left[\PP\{X\ge-t/q+\lambda\}-\one_{\{t\ge0\}}\right]\dd t
+     =-q\lambda+O_q((1+\EE X^2)/L).
+\]
+Indeed the integral for a fixed $X$ is $q(X-\lambda)$ clipped to $[-L,L]$. The expected clipping error is at most $q^2\EE(X-\lambda)^2/L$.
+
+Apply the formula to $S^*$, which is centered with uniformly bounded variance. Both comparison integrals after subtracting the step are $O_q(H^{-1/4})$. This bounds \eqref{pa:res} by the same order and proves Theorem 4. \hfill$\square$
+
+The cancellation here uses the centered first moment after averaging. A bound for the absolute difference from the step at each parameter would lose this improvement.
+\newpage
+\pdfbookmark[1]{Numerical checks and references}{para.21}
+\heading{Numerical checks and references}
+\lead{Square-root example.} Take $K=65536$, $q=2$, $n=2RK^3$ and write $Z_b=Z^{(K)}_{0,b}$, $Z'_0=Z^{(K)}_{1,0}$. The entries are averages over all $K$ possible choices of $k$ with the centering of \eqref{pa:counts}. The last column uses $W=\sum_{b=0}^7 Z_b$.
+\begin{center}
+\small
+\begin{tabular}{r@{\hskip 14pt}rrrrr}
+\toprule
+$R$ & $Z_0^2$ & $Z_0 Z_1$ & $Z_0 Z'_0$ & $Z_0 Z_2$ & $W^2$\\
+\midrule
+8 & .1914445 & $-.1037204$ & $-.0638049$ & .0114973 & .1797233\\
+32 & .1811682 & $-.0933460$ & $-.1522369$ & .0024118 & .1749459\\
+128 & .1696460 & $-.0856139$ & $-.1626258$ & .0016083 & .1682597\\
+512 & .1666566 & $-.0836823$ & $-.1648776$ & $-.0002389$ & .1656212\\
+\midrule
+Limit & $1/6$ & $-1/12$ & $-1/6$ & $0$ & $1/6$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last line gives the theorem's limits under its scale hypotheses. All four finite examples lie outside the sufficient range for moment convergence. They illustrate the predictions without establishing a larger range.
+
+\lead{Reproduction.} Run \texttt{python check\_parabolas.py -{}-full} with Python 3.10 or later. The program computes the finite counts by integer square roots, using floating point only for normalization and averaging. It also checks 5580 frequency collisions by exact fractions and 8624 signed overlaps by integer counting. Without the flag it uses $K=16384$ for a shorter computation.
+
+\heading{References}
+{\small\begin{enumerate}[label={[\arabic*]},leftmargin=2.3em,itemsep=5pt]
+\item \emph{Maximal zero runs and reflected staircases}, accompanying manuscript \texttt{Runs.pdf}.
+\item \emph{Distinct run lengths in rounded power differences}, accompanying manuscript \texttt{RunLengths.pdf}, especially Theorem 1 and Lemmas 3 and 6.
+\item Roswitha Hofer and Peter Kritzer, \source{https://doi.org/10.1017/S0004972711002395}{\emph{On hybrid sequences built from Niederreiter--Halton sequences and Kronecker sequences}}, Bull. Aust. Math. Soc. \textbf{84} (2011), 238--254, Theorem 3.2.
+\item Noam D. Elkies, \source{https://people.math.harvard.edu/~elkies/M259.06/vdc.pdf}{\emph{Exponential sums III. The van der Corput inequalities}}, Math 259, estimates II and III.
+\end{enumerate}}
+\end{document}

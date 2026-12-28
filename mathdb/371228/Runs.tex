@@ -1,0 +1,570 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=26mm,headheight=15pt,headsep=9mm,footskip=13mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=0.95]{sourcesanspro}
+\usepackage{microtype,enumitem,booktabs,fancyhdr,xcolor}
+\definecolor{navy}{HTML}{142E49}
+\definecolor{teal}{HTML}{006B68}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\small\color{teal}\project}
+\fancyhead[R]{\sffamily\small\color{navy}Research note\enspace / \enspace December 2026}
+\fancyfoot[L]{\sffamily\small\color{navy}\shortname}
+\fancyfoot[R]{\sffamily\bfseries\small\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlist{leftmargin=*,itemsep=4pt,topsep=3pt,parsep=0pt}
+\newcommand{\heading}[1]{\par\addvspace{8pt}{\color{navy}\sffamily\bfseries\Large #1\par}\nopagebreak}
+\newcommand{\topline}[1]{{\color{navy}\sffamily\bfseries\fontsize{23}{25}\selectfont #1\par}\vspace{3pt}}
+\newcommand{\lead}[1]{\textcolor{teal}{\sffamily\bfseries #1}\enspace}
+\newcommand{\source}[2]{\href{#1}{#2}}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\fr}[1]{\{#1\}}
+\newcommand{\cl}[1]{\lceil #1\rceil}
+\newcommand{\ds}{\displaystyle}
+\allowdisplaybreaks[1]
+\raggedbottom
+\usepackage{tikz}
+\newcommand{\project}{FLOOR DIFFERENCES\enspace / \enspace MATHDB 371228}
+\newcommand{\shortname}{Maximal zero runs and reflected staircases}
+\hypersetup{pdftitle={Maximal zero runs and reflected staircases},pdfsubject={Exact counts, parity and rigidity of approximate reflection}}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\sq}{\operatorname{sq}}
+\newcommand{\e}{\mathrm e}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Zs}{\mathcal Z}
+\newcommand{\Ls}{\mathcal L}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\pos}[1]{(#1)_+}
+\begin{document}
+\pdfbookmark[1]{Maximal zero runs}{run.1}
+\topline{Maximal zero runs and\\reflected staircases}
+For a positive integer $n$, write
+\[
+ R_j=\fl{\sqrt{nj}},\qquad D_j=R_j-R_{j-1}\quad(1\le j\le n).
+\]
+The subsequence $D_2,D_4,\ldots$ for odd $n$ occurs in a conjecture of Chamberland and Dilcher [1]. They asked to assign to each entry $D_j\ge2$ in this subsequence a disjoint string of $D_j-1$ zeros. The archived solution [2] gives an explicit reflection and covers every zero. We ask which strings are maximal, how many have each length, and what survives a change of parity or of the function.
+
+\lead{Three conclusions.} Every reflected string is a maximal run. The number of zeros in the original subsequence is
+\[
+                       \frac n8+O(\sqrt n\log(2n)).
+\]
+For even $n$ the two subsequences supply one another's runs. The total number of even-level zeros exceeds the even-level surplus except when $n$ is twice a power of four.
+
+\begin{center}
+\begin{tikzpicture}[x=.78cm,y=.87cm,font=\sffamily\small]
+\foreach \l/\n in {1/3,2/2,3/2,4/1,5/1,6/0,7/1,8/0,9/1,10/0,11/0,12/1,13/1,14/1,15/1,16/1}{
+\ifnum\n=0\fill[teal!18] (\l-.45,-.31) rectangle (\l+.45,.31);\fi
+\ifnum\n>1\fill[navy!13] (\l-.45,-.31) rectangle (\l+.45,.31);\fi
+\node[navy] at (\l,0) {\n};\node[navy!75,font=\sffamily\scriptsize] at (\l,-.65) {\l};}
+\foreach \a/\b/\h in {1/10.5/2.6,2/8/1.7,3/6/.95}{
+\draw[teal,thick,->] (\a,.34) .. controls (\a,\h) and (\b,\h) .. (\b,.34);}
+\draw[teal,thick] (9.58,.32)--(11.42,.32);
+\node[anchor=east] at (.3,0) {$D_{2\ell}$};\node[anchor=east] at (.3,-.65) {$\ell$};
+\end{tikzpicture}
+\end{center}
+{\small The example $n=33$ in [1,2]. The entries at $1,2,3$ give the three maximal runs at $10$--$11$, $8$ and $6$.}
+
+\lead{A converse.} For a fixed nondecreasing $C^1$ profile, even an approximate reflection of just the even levels, with $o(n)$ unmatched marks and total displacement $o(n^2)$, forces an exact symmetry of the profile.
+\newpage
+\pdfbookmark[1]{1. Exact run formula}{run.2}
+\heading{1. A formula for the maximal runs}
+A run of parity $s$ is a maximal nonempty sequence of missing levels $y,y+2,\ldots,y+2(r-1)$ with $y\equiv s\bmod 2$. Its length is $r$. A level $1\le y\le n$ is missing if $D_y=0$. A surplus at $j$ has size $(D_j-1)_+$, where $u_+=\max(u,0)$.
+
+\lead{Theorem 1.} For every $1\le j\le n$ with $D_j\ge2$, the list
+\begin{equation}\label{ru:list}
+  n+j+1-2R_j,\quad n+j+3-2R_j,\quad\ldots,\quad n+j-3-2R_{j-1}
+\end{equation}
+is a run of length $D_j-1$. These lists give every run of both parities exactly once. For a missing level $y$ the index of its unique source is
+\begin{equation}\label{ru:inv}
+                        j=\cl{(n-R_y)^2/n}.
+\end{equation}
+In particular the source parity for target parity $s$ is
+\[
+                      \sigma\equiv s+n+1\pmod2 .
+\]
+Use representatives $0,1$ for parity indices throughout.
+
+\lead{Odd scale.} With $n=2N+1$, $j=2\lambda$ and $y=2\ell$, dividing \eqref{ru:list} by two gives the start $N+1+\lambda-R_{2\lambda}$ in [2]. An existing formal treatment [3] also gives disjoint zero strings for the original question. We use the common reflection idea and prove the converse, maximality and the two parity rules in a single framework.
+
+\lead{Even scale.} For $n=24$ one obtains
+\[
+\begin{array}{c|rrrrrrrrrrrr}
+\ell&1&2&3&4&5&6&7&8&9&10&11&12\\ \hline
+D_{2\ell}&2&1&2&1&1&0&1&1&0&0&0&1\\
+D_{2\ell-1}&4&2&1&0&1&1&1&0&1&1&1&1
+\end{array}
+\]
+For example $D_1=4$ supplies the three zeros at even levels $18,20,22$, while $D_3=2$ supplies the zero at level 12. Reading all runs in the even row from its own surpluses would give the wrong sizes.
+\newpage
+\pdfbookmark[1]{Reflected edges}{run.3}
+\heading{Reflection of an integer staircase}
+Consider a nondecreasing integer sequence $c(0),\ldots,c(n)$ satisfying
+\begin{equation}\label{ru:R}
+ c(0)=0,\quad c(1)>0,\quad c(n)=n,\quad
+ c(n-k)=n-2k+c(k)\quad(0\le k\le n).
+\end{equation}
+For the moment let $D_j$ count occurrences of $j$ at indices $1,\ldots,n$. Write $\Delta_i=c(i+1)-c(i)$. Then
+\[
+                  \Delta_i+\Delta_{n-1-i}=2,
+\]
+so that the only increments are $0,1,2$. A missing level is skipped by a unique edge, of increment two.
+
+\lead{Lemma 2.} Each internal edge $k$ of an occupied level $j$, meaning $c(k-1)=c(k)=j$, corresponds bijectively to the missing level
+\[
+                     y=n+j+1-2k .
+\]
+The $D_j-1$ edges of this level give a consecutive list with step two.
+
+\lead{Proof.} At $r=n-k$, the values at $r,r+1$ are $y-1,y+1$ by \eqref{ru:R}. In particular $1\le y<n$. Conversely the edge crossing a missing level has those endpoint values. Reflecting gives a flat edge of value $j=c(n-r)$. Its common value is positive by $c(1)>0$ and $n-r\ge1$. This recovers exactly the original edge. A fixed level occupies consecutive indices by monotonicity, and consecutive internal edges give levels two apart in reverse order. \hfill$\square$
+
+\lead{When are these lists maximal?} We impose one additional condition,
+\begin{equation}\label{ru:sep}
+       \Delta_i=2,\quad i<j<n\qquad\Longrightarrow\qquad \Delta_j>0.
+\end{equation}
+If $y,y+2$ are missing, the two crossing edges end and begin at the same level $y+1$. Any intervening edge would be flat, contrary to \eqref{ru:sep}. Hence the crossings are adjacent. The reflected flat edges share an endpoint, so they belong to the same level. This proves maximality, including runs touching a boundary.
+\newpage
+\pdfbookmark[1]{Endpoint conventions}{run.4}
+\heading{Square endpoints and the inverse map}
+\lead{Proof of Theorem 1.} Take $c(k)=\cl{k^2/n}$. Integer translation by $n-2k$ proves \eqref{ru:R}. Moreover,
+\begin{equation}\label{ru:bucket}
+ c(k)=j\quad\Longleftrightarrow\quad
+           (j-1)n<k^2\le jn
+ \quad\Longleftrightarrow\quad R_{j-1}<k\le R_j
+\end{equation}
+for $j\ge1$ and $0\le k\le n$. This identifies the counts in Lemma 2 with the original $D_j$. Equality at the upper square is included and equality at the lower square is excluded.
+
+If $\Delta_i=2$, then $(2i+1)/n>1$. For every later edge the real increment is larger than one, which proves \eqref{ru:sep}. The internal indices are exactly $R_{j-1}+2,\ldots,R_j$. Applying the lemma gives \eqref{ru:list}. For a missing level $y$ the last index with $c(k)\le y$ is $R_y$, so the crossing starts at $r=R_y$. This proves \eqref{ru:inv}. \hfill$\square$
+
+\heading{What happens when the order is changed}
+The staircase hypotheses separate three issues.
+\begin{itemize}
+\item Positivity in \eqref{ru:R} excludes a repeated initial zero. For $(0,0,1,3)$ the reflection equation holds, but the missing level 2 would come from the excluded level 0.
+\item Affine reflection gives a partition even if two lists join. For $(0,1,3,3,5,5,7,7,8)$ three jumps of size two alternate with flat edges. Missing levels 2, 4 and 6 form one run from three different sources.
+\item For a convex real function on $[0,n]$, taking ceilings at integer arguments always gives \eqref{ru:sep}. After a real increment greater than one, later increments are at least as large.
+\end{itemize}
+Section 5 gives conditions for a one-parity correspondence without assuming \eqref{ru:R}.
+\newpage
+\pdfbookmark[1]{2. Multiplicities}{run.5}
+\heading{2. Counts at every length}
+For an integer $h\ge1$ put
+\[
+ w_j=\sqrt{nj}-\sqrt{n(j-1)},\qquad
+ J_h=\begin{cases}
+ \displaystyle\left\lfloor\frac{(n+h^2)^2}{4nh^2}\right\rfloor,&h^2\le n,\\
+ 0,&h^2>n .
+ \end{cases}
+\]
+The sequence $w_j$ decreases strictly. Solving $w_j\ge h$ gives precisely $1\le j\le J_h$. Indeed, for $h\le\sqrt n$ the boundary is given by $\sqrt{n(j-1)}=(n-h^2)/(2h)$.
+
+\lead{Theorem 3.} For $\sigma=0,1$ define
+\begin{equation}\label{ru:eh}
+ E_h(\sigma)=
+ \sum_{\substack{1\le j\le J_h\\j\equiv\sigma\ (2)}}(R_j-R_{j-1}-h),
+ \qquad E_h=E_h(0)+E_h(1).
+\end{equation}
+With target $s$ and source $\sigma$ as in Theorem 1, the number of zero positions, the number of runs, and the number of runs of integer length $r\ge1$ are respectively
+\begin{align}
+ Z_s&=E_1(\sigma),\qquad B_s=E_1(\sigma)-E_2(\sigma),\notag\\
+ B_s(r)&=E_r(\sigma)-2E_{r+1}(\sigma)+E_{r+2}(\sigma).
+ \label{ru:counts}
+\end{align}
+The combined value satisfies $E_h=R_{J_h}-hJ_h$.
+
+\lead{Proof.} A difference of floors is either the floor or the ceiling of the real difference. Hence \eqref{ru:eh} sums $(D_j-h)_+$ on the full parity class. A positive surplus contributes its size to $E_1$, one to $E_1-E_2$, and one to the second difference precisely when $D_j=r+1$. Theorem 1 now gives \eqref{ru:counts}. Summing both parities telescopes. \hfill$\square$
+
+For a single length the summand in the second difference vanishes outside $J_{r+2}<j\le J_r$. This shortens the exact count substantially for long runs.
+\newpage
+\pdfbookmark[1]{Periodic combined counts}{run.6}
+\heading{An exact formula with periodic corrections}
+\lead{Theorem 4.} For $n\ge h^4$,
+\begin{equation}\label{ru:closed}
+ E_h=\fl{n/(4h)}-\one_{\{4h\mid n,\ 4h^2\nmid n\}}.
+\end{equation}
+In particular $Z_0+Z_1=\fl{n/4}$ for every $n$. For fixed $r$ the total $B_0(r)+B_1(r)$ is eventually a linear function of $n$ plus a periodic correction, with slope
+\[
+                       \frac{1}{2r(r+1)(r+2)}.
+\]
+A period divides $4\operatorname{lcm}(r,r+1,r+2)^2$ and the formula applies for $n\ge(r+2)^4$.
+
+\lead{Proof.} The cutoff gives
+\[
+ E_h=\max_{0\le j\le n}(R_j-hj)
+ \le\fl{n/(4h)},
+\]
+where the upper bound follows by maximizing $\sqrt{nx}-hx$ on the real line. Write $n=4ht+b$, $0\le b<4h$. Squaring nonnegative quantities shows exactly when the upper bound is reached:
+\begin{equation}\label{ru:test}
+                R_j-hj\ge t\iff (hj-t)^2\le bj .
+\end{equation}
+
+If $b>0$, take $j$ nearest to $t/h$. For even $h$, $t\ge h^3/4$, so $j\ge h^2/4$ and $(hj-t)^2\le h^2/4$. For odd $h$, $t\ge\fl{h^3/4}$, hence $j\ge(h^2-1)/4$. Now $|hj-t|\le(h-1)/2$, which also suffices. In each case $j$ is between zero and $n$.
+
+If $b=0$ we require $h\mid t$. If this fails, choose $j$ nearest to $x=n/(4h^2)$. The loss in the real maximum is
+\[
+ h(\sqrt j-\sqrt x)^2\le h(j-x)^2/x\le h^3/n\le1 .
+\]
+Thus $E_h=t-1$ in precisely the remaining case. Substitute \eqref{ru:closed} in the combined second difference in \eqref{ru:counts}. \hfill$\square$
+\newpage
+\pdfbookmark[1]{The longest run}{run.7}
+\heading{The maximum and every tie}
+Write $M_s$ for the longest run in target parity $s$, with maximum zero for an empty family. Choose the associated source parity $\sigma$.
+
+\lead{Theorem 5.} For $\sigma=1$ the maximum is $(\fl{\sqrt n}-1)_+$, and $j=1$ is the unique source whenever it is positive. For $\sigma=0$ we have
+\[
+ M_s=\begin{cases}
+ 1,&n=16,\\
+ \big(\fl{\sqrt{2n}}-\fl{\sqrt n}-1\big)_+,& n\ne16 .
+ \end{cases}
+\]
+For $n=1$ the second line uses a formal value at $j=2$ and gives zero. If $n=16$ the unique source is $j=4$. Otherwise a positive even-source maximum occurs at $j=2$. The table lists all additional maximizing indices.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+$n$ & Other source indices\\
+\midrule
+$21,25,26,31,36,37,64,65,81,82,83,84,144$ & $4$\\
+$24$ & $6$\\
+$38,39,49$ & $4,6$\\
+$40$ & $4,10$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{Proof.} Each $D_j$ differs from $w_j$ by less than one. For $n\ge187$,
+\[
+ w_2-w_4=(\sqrt2+\sqrt3-3)\sqrt n>2,\qquad
+ w_1-w_3=(1+\sqrt2-\sqrt3)\sqrt n>2.
+\]
+All later terms of either parity are therefore strictly smaller than the first in that class. For the finite range the following exact enumeration, also implemented in the verifier, completes the proof. \hfill$\square$
+
+{\small\ttfamily
+from math import isqrt\\
+for n in range(1, 187):\\
+\hspace*{1em}for start in (1, 2):\\
+\hspace*{2em}J = range(start, n+1, 2)\\
+\hspace*{2em}d = \{j: isqrt(n*j)-isqrt(n*(j-1)) for j in J\}\\
+\hspace*{2em}m = max(d.values(), default=0)\\
+\hspace*{2em}if m >= 2: print(n, [j for j in J if d[j] == m])\par}
+\newpage
+\pdfbookmark[1]{3. Odd scales}{run.8}
+\heading{3. The number of zeros for odd scales}
+Let $n=2N+1$, $C=\cl{N^2/n}$ and $S=\sum_{k=1}^N(-1)^{\cl{k^2/n}}$. The original count is $Z_0$.
+
+\lead{Theorem 6.} One has
+\begin{align}
+ Z_0 &=\frac{\fl{n/4}}2+\frac S2+\frac{C\bmod2}2,\label{ru:odd}\\
+ \left|Z_0-\frac n8\right|&\le
+ 1+2\sqrt n(1+\log n)(2+\log n), \label{ru:finite}\\
+ Z_0&=\frac n8+O(\sqrt n\log(2n)).\label{ru:sharp}
+\end{align}
+The count in the other parity is $\fl{n/4}-Z_0$.
+
+\lead{First reduction.} Through index $N$ the ceiling staircase has increments at most one and reaches every level from 1 through $C$. From $N$ to $N+1$ its real increment is one, and every subsequent real increment is larger. Thus all flat edges occur in this first segment. The number of even entries there, excluding index zero, is $(N+S)/2$. Subtract the $\fl{C/2}$ distinct even levels to get $E_1(0)=Z_0$. Since $N-C=E_1=\fl{n/4}$ this gives \eqref{ru:odd}, also when $N=0$.
+
+\lead{Finite Fourier expansion.} Set $e(x)=\exp(2\pi\mathrm i x)$. On integers modulo $2n$ let $f(b)=(-1)^{\cl{b/n}}$. It is $-1$ on $1,\ldots,n$ and $+1$ on the remaining residues. The shift by $n$ negates it. In
+\[
+ f(b)=\sum_{-n<h\le n} c_h e(hb/(2n))
+\]
+only odd $h$ occur. Summing a geometric progression gives
+\[
+                    |c_h|=\frac{1}{n|\sin(\pi h/(2n))|}
+                         \le \frac1{|h|}\quad (h\text{ odd}).
+\]
+The endpoint convention at both multiples of $n$ has been included.
+\newpage
+\pdfbookmark[1]{Explicit error estimate}{run.9}
+\heading{Uniform control of the incomplete sums}
+For odd $h$ put $g=\gcd(h,n)$, $d=n/g$ and $a=h/g$. The phase $e(ak^2/(2d))$ changes sign on translation by $d$, since $a,d$ are odd. Remove whole periods of $2d$ from the sum over $k$ and work on a remaining interval of length less than $2d$.
+
+For any integer $b$ the complete twisted sum satisfies
+\[
+ \left|\sum_{k\bmod 2d} e\left(\frac{ak^2+bk}{2d}\right)\right|
+                          \le 2\sqrt d.
+\]
+Indeed, on squaring the modulus and grouping pairs by their difference $u$, the inner geometric progression vanishes unless $2d\mid 2au$. Only $u=0,d$ remain. Each contributes at most $2d$ in absolute value.
+
+The normalized Fourier coefficients of an interval indicator on this group have total absolute value at most $2+\log d$. The constant term is at most one and the others, indexed by $-d<b\le d$, have absolute value at most $1/(2|b|)$ by the same sine inequality. Completing the interval therefore gives
+\[
+ \left|\sum_{k=1}^N e(hk^2/(2n))\right|
+                  \le 2\sqrt d(2+\log d).
+\]
+Now $\sum_h|c_h|\le2(1+\log n)$. Inserting these estimates in \eqref{ru:odd} proves \eqref{ru:finite}.
+
+\lead{Removing one logarithm.} The uniform incomplete quadratic sum estimate [4, Lemma 3] states that if $\alpha$ has reduced denominator $d$, then for any real $\gamma$ and any interval $I$ of at most $d$ consecutive integers,
+\[
+            \left|\sum_{k\in I} e(\alpha k^2/2+\gamma k)\right|
+                       \ll \sqrt d .
+\]
+A proof by quadratic transformation with a summable error is given on pp.~5--6 of [4]. Here $\alpha=a/d$ and the remaining interval uses at most two such pieces. This proves \eqref{ru:sharp}. \hfill$\square$
+
+The companion \emph{Fluctuations} studies the size of this error jointly with errors for separate lengths. It gives, in particular, both signs with arbitrarily large fixed multiples of $\sqrt n$.
+\newpage
+\pdfbookmark[1]{4. Even scales}{run.10}
+\heading{4. An arithmetic distinction for even scales}
+For even $n$, Theorem 1 gives $Z_0=E_1(1)$ and $Z_1=E_1(0)$. The difference
+\[
+          G(n)=Z_0-E_1(0)=E_1(1)-E_1(0)
+\]
+measures whether an assignment using only even sources could exhaust the even zeros, if we were free to abandon reflection.
+
+For a negative discriminant $D$ put $h^*(D)=2h(D)/w(D)$, using the proper class number and the number of units of its order. Thus $h^*(-3)=1/3$ and $h^*(-4)=1/2$. Write
+\[
+ H(n)=\sum_{\substack{e\mid n\\e\equiv0,3\bmod4}}h^*(-e),
+ \qquad \sq(n)=\prod_{p^a\parallel n}p^{\fl{a/2}} .
+\]
+
+\lead{Theorem 7.} For all positive even $n$,
+\begin{align}
+     G(n)&=H(2n)-H(n)-\frac{\sq(2n)-\sq(n)}2,\label{ru:gap}\\
+     G(n)&\ge0,\qquad G(n)=0\ \iff\ n=2^{2i+1}\quad(i\ge0).
+     \label{ru:equality}
+\end{align}
+Consequently the two zero counts are $(\fl{n/4}\pm G(n))/2$, with the plus sign at the even levels.
+
+\lead{Proof.} A count by occupied and empty levels gives
+\begin{align*}
+ \sum_{k=1}^n(-1)^{\cl{k^2/n}}
+ &=\sum_{j\text{ even}} D_j-\sum_{j\text{ odd}}D_j\\
+ &=E_1(0)-Z_0-E_1(1)+Z_1=-2G(n).
+\end{align*}
+Here both parities have exactly $n/2$ available levels. For every real $u$,
+\[
+              (-1)^{\cl u}=1+2\cl u-4\cl{u/2}.
+\]
+This includes integral $u$, by separating the two parities of the integer $\cl u$.
+\newpage
+\pdfbookmark[1]{Class-number calculation}{run.11}
+\heading{Why equality singles out twice a power of four}
+The complete quadratic remainder identity of Sil [5], in the normalization of [6, p.~4], gives
+\[
+ \sum_{k=1}^n\fr{k^2/n}=\frac n2-\frac{\sq(n)}2-H(n).
+\]
+Exactly $\sq(n)$ squares here are multiples of $n$, since $n\mid k^2$ is equivalent to $n/\sq(n)\mid k$. Thus
+\[
+ C(n):=\sum_{k=1}^n\big(\cl{k^2/n}-k^2/n\big)
+             =\frac n2-\frac{\sq(n)}2+H(n).
+\]
+The ceiling error for $k^2/(2n)$ has period $n$ when $n$ is even. Hence $-2G(n)=n+2C(n)-2C(2n)$, proving \eqref{ru:gap}.
+
+Write $n=2^v a^2 b$ with $v\ge1$, $a,b$ odd and $b$ squarefree. Then
+\begin{equation}\label{ru:layer}
+ H(2n)-H(n)=\sum_{e\mid a^2b}h^*(-2^{v+1}e).
+\end{equation}
+For even $v$, $\sq(2n)=\sq(n)$ and the sum is positive. For odd $v=2i+1$ the term to subtract is $2^{i-1}a$. Retain only $e=t^2$, $t\mid a$. The order class number formula [5] for discriminant $-4(2^it)^2$ gives
+\begin{align*}
+ \sum_{t\mid a}h^*(-4(2^it)^2)
+   &=2^{i-1}\sum_{t\mid a}t
+                  \prod_{p\mid t}\left(1-\frac{\chi_{-4}(p)}p\right)\\
+   &\ge 2^{i-1}\sum_{t\mid a}\varphi(t)=2^{i-1}a ,
+\end{align*}
+where $\chi_{-4}$ is the real primitive character modulo four. If $a^2b>1$, any odd prime divisor $p$ gives a further positive term $e=p$, distinct from the squares, in \eqref{ru:layer}. For $a=b=1$ the single term is exactly $2^{i-1}$. This proves \eqref{ru:equality}. \hfill$\square$
+\newpage
+\pdfbookmark[1]{Maximal runs and subdivision}{run.12}
+\heading{Three versions of the assignment question}
+\lead{A maximal run from the same parity.} Suppose $n$ is even and we require the even surpluses to provide the maximal runs of the even subsequence, with one run per surplus and no omission. This holds exactly for $n=2,8$. Theorem 7 leaves only $2,8,32,\ldots$ to check. At $n=2$ both lists are empty and at $n=8$ both consist of a single unit. For $n\ge32$,
+\[
+ D_1-D_2=2\fl{\sqrt n}-\fl{\sqrt{2n}}
+            >(2-\sqrt2)\sqrt n-2>0.
+\]
+By Theorem 5 the largest even surplus is then smaller than the largest even-parity run, which is supplied by $j=1$. This also excludes a converse matching of maximal runs. The reflected assignment across parities always works.
+
+\lead{A partition allowing subdivision.} At $n=32$ the even surpluses have sizes $2,1,1$ and the sole even run has length four. It can be split into those sizes. If splitting runs is allowed, equality of totals is only the first test. Precisely, partition the multiset of positive even surpluses into groups whose sums are the positive odd surpluses. Such a grouping is necessary because each assigned string must be in a single run. It is sufficient by placing the strings in each group end to end.
+
+This gives a finite decision procedure, using a recursion on the remaining run capacities. It makes no assertion of existence for the entire family $2^{2i+1}$. This additional packing question is distinct from the classification of the actual runs.
+
+\lead{An assignment allowed to leave zeros unused.} Equality of totals is no longer necessary. The surplus lengths must fit without overlap. In the companion \emph{PowerRuns} we show that the first requested string alone is too long for pure powers of degree at least three once the scale is sufficiently large.
+
+\heading{A distinction at $n=24$}
+The table on p.~2 gives even surplus two, odd surplus four, and $G(24)=2$. There are enough even zeros to place the two even singletons. They cannot cover all four positions.
+\newpage
+\pdfbookmark[1]{5. Exact reflection tests}{run.13}
+\heading{5. When does one-parity reflection work?}
+Return to odd $n$. Let $c$ be any nondecreasing integer staircase with the stated endpoints and $c(1)>0$. We test a construction that must place every surplus unit at a level skipped by its own reflected edge. We do not assume the reflection identity.
+
+Let $\mathcal F$ be the set of $1\le k\le n$ with $c(k-1)=c(k)$ even. At every $0\le r<n$ write
+\[
+             A_r=\{y\text{ even}: c(r)<y<c(r+1)\}.
+\]
+A reflected bijection for the even levels exists exactly when
+\begin{equation}\label{ru:local}
+                         |A_r|=\one_{\{n-r\in\mathcal F\}} .
+\end{equation}
+For a partition by consecutive strings, require in addition that for each even $j$ with $D_j\ge2$ the union of $A_{n-k}$ over its internal edges have no gaps in step two. With \eqref{ru:local} this last condition is equivalent to the difference of the largest and smallest labels being $2(D_j-2)$.
+
+\lead{Proof.} Each reflected edge has just one possible preimage. The $A_r$ partition the absent even levels. Thus \eqref{ru:local} is necessary and identifies each image uniquely when it holds. The last criterion compares cardinality with the size of the smallest arithmetic interval containing the images. \hfill$\square$
+
+\lead{Weaker hypotheses can suffice at one scale.} The staircase
+\[
+                       (0,1,1,4,6,6,7,7)
+\]
+has a single even flat edge $k=5$. Its reflected edge starts at $r=2$ and skips just one even level, namely 2. This works despite the jump of three and failure of \eqref{ru:R}. In $(0,1,2,2,5,5)$ a singleton can be assigned to the missing even level 4, but its reflected edge is itself flat.
+
+If both parities are matched at once by reflection, a flat edge must face an increment two and a unit edge must face a unit edge. Indeed no edge may skip more than one level and the map is involutive on edges. These complementary increments imply \eqref{ru:R} by summation.
+\newpage
+\pdfbookmark[1]{6. Rigidity of approximate reflection}{run.14}
+\heading{6. Rigidity of approximate reflection}
+A fixed profile allows a converse even when only the even levels are observed. Let $F:[0,1]\to[0,1]$ be nondecreasing and $C^1$, with $F(0)=0$, $F(1)=1$. On odd scales take
+\[
+                         c_n(k)=\cl{nF(k/n)}.
+\]
+Mark the flat edges $k$ at positive even levels. Mark each omitted even level at the edge $r$ that crosses it. An edge skipping several even levels therefore has several marks.
+
+\lead{Theorem 8.} Suppose that along an unbounded sequence of odd $n$ we can pair marks of the first kind with marks of the second kind, each at most once, leaving $o(n)$ unpaired marks in total and satisfying
+\begin{equation}\label{ru:cost}
+                     \sum_{\rm pairs}|r-(n-k)|=o(n^2).
+\end{equation}
+Then
+\begin{equation}\label{ru:profile}
+                   F(1-t)=1-2t+F(t)\qquad(0\le t\le1).
+\end{equation}
+For strictly increasing $F$, this is also sufficient for an exact partition into reflected strings at every odd scale. They are maximal when $F$ is convex.
+
+\lead{Why the conclusion is restrictive.} For a polynomial, \eqref{ru:profile} is equivalent to
+\[
+                         F(t)=t+P(t(1-t)),\qquad P(0)=0.
+\]
+Indeed $F(t)-t$ is even in $t-1/2$, and $(t-1/2)^2=1/4-t(1-t)$. The only possible degrees are one and the positive even integers. Monotonicity must still be checked. Under strict increase, taking ceilings preserves the integral translation in \eqref{ru:profile}, so Lemma 2 and its maximality criterion prove sufficiency.
+
+\lead{The difficulty in necessity.} At slope two with phase zero, every sampled value is even and every skipped level is odd. A density predicted by uniformly averaging the phase can therefore fail on a whole interval. The proof below treats rational slopes without excluding affine pieces.
+\newpage
+\pdfbookmark[1]{Two limiting measures}{run.15}
+\heading{Two measures and a local slope calculation}
+Give each flat mark mass $1/n$ at $k/n$ and each omitted mark mass $1/n$ at $r/n$, obtaining $\mu_n,\nu_n$. Their masses are bounded. Pass to joint weak limits $\mu,\nu$ along a subsequence. Since $p=F'$ is bounded, each edge carries boundedly many marks. Hence the measures of any interval are bounded by a fixed multiple of its length in the limit. The limits therefore have bounded densities and no atoms. Testing against Lipschitz functions in \eqref{ru:cost} gives
+\begin{equation}\label{ru:measure}
+              \nu=R_*\mu,\qquad \mu=R_*\nu,\qquad R(t)=1-t.
+\end{equation}
+The second relation follows by applying the reflection a second time.
+
+For a real slope $\alpha\ge0$ define
+\[
+             a(\alpha)=(1-\alpha)_+/2,\qquad
+             b(\alpha)=(\alpha-1)_+/2 .
+\]
+These are the phase averages of the two marks for a step from $x$ to $x+\alpha$, with $x$ uniform modulo two. For a flat at an even integer $j$ one needs $j-1<x\le j-\alpha$. For a skip of that level one needs $j-\alpha<x\le j-1$. Counting all even translates and dividing their total length by the period proves the formulas. At a constant zero plateau the excluded level requires separate treatment.
+
+\lead{Local lemma.} For each $\eta>0$ there is a finite set $E$ of rational slopes, containing 0, such that whenever $p(t)\notin E$, the two limiting measures, averaged over any sufficiently small nondegenerate interval containing $t$, differ from
+\[
+                         a(p(t)),\quad b(p(t))
+\]
+respectively by at most $\eta$. The neighborhood may depend on $t$. In particular the two local densities are exact at every point of irrational slope.
+
+Here and below use one-sided intervals at endpoints. Shifting a mark from one endpoint of an edge to the other changes neither weak limit.
+\newpage
+\pdfbookmark[1]{Finite resonances}{run.16}
+\heading{Only finitely many resonances are needed}
+\lead{Proof of the local lemma.} Fix a bound $M$ on $p$. The two mark counts for a step are sums of $O_M(1)$ interval indicators in its starting phase modulo two. In a block of $H$ steps of slope $\alpha$, the Erd\H{o}s--Tur\'an inequality bounds the discrepancy of the starting phases by
+\[
+ C\left(\frac1Q+
+  \sum_{h=1}^Q\frac1h
+     \min\left(1,\frac1{H\|h\alpha/2\|}\right)\right)
+\]
+uniformly in the first phase. Here $\|x\|$ is the distance to the nearest integer and division by zero in the minimum gives the value one. This follows by summing the geometric progressions for the frequencies $h$.
+
+Choose $Q$ large enough that the first term, times a constant depending only on $M$, is less than $\eta/10$. Use the finite set
+\[
+ E=\{\alpha\in[0,M]:h\alpha/2\in\ZZ
+                     \text{ for some }1\le h\le Q\}.
+\]
+Given $\alpha=p(t)\notin E$, enlarge $H$ so that the remaining terms satisfy the same bound. Fix a small $\delta>0$. Shrink the neighborhood of $t$ so that $|p(x)-\alpha|<\delta/H$ throughout it. Each block of $H$ edges inside the neighborhood then has all its real heights within $\delta$ of those for the constant-slope block with the same initial height.
+
+A mark can change only near one of the finitely many phase boundaries for the step or its endpoint. The proportion of such steps is $O_M(\delta)$ plus a constant times the same discrepancy. Because $\alpha>0$, we can require $p>0$ here, so excluded zero flats cause no loss. With the constants in the choices of $Q,H$ large enough and $\delta$ small enough the average errors are below $\eta$.
+
+With $Q,H,\delta$ and the neighborhood fixed in that order, let $n$ grow. In any fixed subinterval, incomplete blocks cost $O_M(H/n)$ in mass. Take the weak limit first, using absence of atoms at endpoints. This proves the uniform local assertion. At an irrational slope the construction applies for every $\eta>0$. \hfill$\square$
+\newpage
+\pdfbookmark[1]{Propagation of symmetry}{run.17}
+\heading{How the symmetry propagates}
+\lead{Proof of necessity in Theorem 8.} Write
+\[
+ A(t)=p(t),\qquad B(t)=p(1-t),\qquad g(t)=A(t)+B(t)-2 .
+\]
+If $A$ is constant rational on an open interval $I$, write its value as $P/Q$. On that interval $c_n(k)=\cl{Pk/Q+nb}$ for a constant $b$. The two mark counts on edges are periodic with period $2Q$ away from the ends of $I$. Their averages belong to a fixed finite set of rationals. This includes slope zero, when the flat marks are either all present or all absent.
+
+As a result the two weak limits on $I$ have constant rational densities. Indeed one can pass to a further subsequence with fixed averages, which does not change the limits already chosen. By \eqref{ru:measure} the same holds on $R(I)$. If some $B(t)$ in $I$ were irrational, the local lemma at $1-t$ would make both $a(B(t))$ and $b(B(t))$ rational. This contradicts
+\[
+                    u=1+2b(u)-2a(u).
+\]
+Thus $B(I)\subset\mathbb Q$, and continuity makes $B$ constant there. The same argument interchanges $A$ and $B$.
+
+Fix $\varepsilon>0$. Apply the local lemma with $8\eta<\varepsilon$. If $A(t),B(t)$ both avoid its finite set $E$, averaging on reflected neighborhoods shows that
+\[
+ |a(A)-b(B)|\le2\eta,\qquad |b(A)-a(B)|\le2\eta .
+\]
+Consequently $|g(t)|\le8\eta$. On each component of the relative open set $\{|g|>\varepsilon\}$ we must have $A\in E$ or $B\in E$ pointwise. Where $A$ avoids $E$, continuity forces $B$ to take values in $E$ throughout a small connected neighborhood. Thus $B$ is locally constant rational, and the interval argument makes $A$ locally constant too. This open subset has at most countably many components. The image of $A$ on the original component is therefore countable. By continuity it is a single point. The same holds for $B$.
+
+Such a component cannot have an interior boundary point, since $g$ is constant on it and continuous. Nor can it be all of $[0,1]$, since $\int_0^1g=0$. Thus $g=0$ everywhere. Integration gives \eqref{ru:profile}. \hfill$\square$
+\newpage
+\pdfbookmark[1]{An exact power near zero}{run.18}
+\heading{A limitation and two families of higher powers}
+\lead{A Lipschitz example.} Continuity alone, even with a uniform bound on slopes, is insufficient. Take
+\[
+ F(t)=\begin{cases}
+ 2t&0\le t\le1/8,\\
+ 1/4&1/8\le t\le1/4,\\
+ 2t-1/4&1/4\le t\le5/8,\\
+ 1&5/8\le t\le1 .
+ \end{cases}
+\]
+For $n=8m+1$ the rising pieces have ceilings $2k$ and $2k-2m$. The plateaus have odd ceilings $2m+1,n$, and the transitions have increment one. There are no marks in either list. Yet $F(4/5)=1$ and $1-2/5+F(1/5)=17/20$. This shows why the argument in the preceding section uses continuity of the derivative.
+
+\heading{An inverse with an exact power near zero}
+For any real $d>1$, set
+\[
+ F(t)=2^{d-1}t^d/d\quad (0\le t\le1/2),\qquad
+ F(t)=2t-1+F(1-t)\quad (1/2\le t\le1).
+\]
+The derivative rises from zero to one and then to two. This is a strictly increasing convex $C^1$ function with \eqref{ru:profile}. For $G=F^{-1}$ the level counts of $c_n$ are differences of
+\[
+              R_j=\fl{nG(j/n)}.
+\]
+Indeed $c_n(k)\le j$ is equivalent to $k\le nG(j/n)$. Throughout $j\le n/(2d)$ the expression simplifies to
+\[
+ R_j=\left\lfloor (d/2^{d-1})^{1/d} n^{1-1/d} j^{1/d}\right\rfloor.
+\]
+This realizes actual higher roots on a fixed positive proportion of the levels, together with exact maximal runs for the full profile. The companion \emph{RunLengths} treats the distribution of the resulting run sizes.
+\newpage
+\pdfbookmark[1]{Polynomial profiles}{run.19}
+\heading{Polynomial profiles of every even degree}
+For integer $d\ge2$ put
+\[
+ B_d=\int_0^1 u^{d-2}(1-u)^{d-2}\,du,\qquad
+ F(t)=\frac2{B_d}\int_0^t(t-u)u^{d-2}(1-u)^{d-2}\,du .
+\]
+This is a polynomial of degree $2d-2$, with $F(0)=F'(0)=0$ and $F''>0$ in the open interval. Symmetry of the integrand in the formula for $F'$ gives $F'(1-t)=2-F'(t)$, whence $F(1)=1$ and \eqref{ru:profile}. Its order of contact at zero is $d$, since
+\[
+                F(t)\sim \frac{2t^d}{d(d-1)B_d}.
+\]
+For $d=2,3$ these polynomials are $t^2$ and $2t^3-t^4$. In particular a quartic can produce exact reflection while having a cubic-root inverse to first order at the origin.
+
+\heading{A failure at the far endpoint}
+For the pure polynomial $F(t)=t^d$, $d\ge3$, reflection fails at every odd $n\ge3$. In fact
+\[
+      nF(1-1/n)\le (n-1)^3/n^2<n-2,
+\]
+where the last inequality reduces to $n^2-3n+1>0$. Thus the final edge skips $n-1$, an even level, while the initial edge rises from zero to one. This violates \eqref{ru:local}.
+
+\lead{A stronger obstruction.} For these same pure powers, \emph{PowerRuns} proves that the longest available run is of order $\sqrt n$. The surplus at the first even level is asymptotic to $(2^{1/d}-1)n^{1-1/d}$. Hence for large $n$ even an arbitrary assignment by consecutive strings fails, regardless of whether all zeros have to be used. This leaves open the possibility of matching units to scattered zeros, which is a different condition.
+
+\lead{Summary.} The degree of a polynomial alone does not govern the existence of reflected strings. A symmetry of the entire normalized graph is forced even by a sublinear displacement on average under the hypotheses of Theorem 8.
+\newpage
+\pdfbookmark[1]{Verification and references}{run.20}
+\heading{Verification and references}
+\lead{Formal scope.} The modules \texttt{Blocks.lean}, \texttt{Maximal.lean} and \texttt{Squares.lean} treat the finite reflection, its inverse, the maximality criterion and the square-root specialization. The main declarations in the namespace \texttt{Blocks.Square} are \texttt{partition}, \texttt{run\_bounds}, \texttt{run\_maximal}, \texttt{inverse\_formula} and \texttt{odd\_block}. They use natural square roots and natural subtraction. The mathematical analysis and the classification by class numbers are written proofs.
+
+\lead{Finite checks.} The program \texttt{check\_runs.py} compares the reflected lists to direct maximal runs, recomputes the multiplicities and maxima, tests the combined formula at square endpoints and checks the even difference using reduced forms. See the accompanying README for versions and commands.
+
+\heading{References}
+{\small
+\begin{enumerate}[label={[\arabic*]},leftmargin=2.3em,itemsep=7pt]
+\item Marc Chamberland and Karl Dilcher, \source{https://cs.uwaterloo.ca/journals/JIS/VOL29/Dilcher/dilcher24.pdf}{\emph{An alternating sum of the floor function of square roots}}, Journal of Integer Sequences \textbf{29} (2026), Article 26.2.1, Conjecture 2. The \source{https://arxiv.org/abs/2510.26291v1}{preprint} labels it Conjecture 2.1.
+\item Principia Math In Progress, \source{https://github.com/PrincipiaMathOrg/math-solutions/blob/a1b33719539381f690f2658716ce496d796bd7c9/site-backup/mathdb-371228/mathdb-371228-solution.tex}{\emph{Explicit disjoint zero blocks for square-root floor differences}}, 29 September 2026. The follow-up questions in Tasks 2--5 motivate these notes.
+\item The Omega Institute, \source{https://the-omega-institute.github.io/trureturing-mdbook/Blueprint/D5/S1/Digit/AlternatingFloorSqrtZeroBlocks.html}{\emph{Alternating Floor Square-Root Zero Blocks}}, trureturing blueprint, especially the formal statement \texttt{conjecture21}.
+\item \source{https://github.com/osvo/math-solutions/blob/b9682e3e51faf28fe457ed701c16d2a2186018fc/mathdb/357172/Jumps.pdf}{\emph{Three limit laws for Garcia's quadratic-residue jumps}}, companion note for MathDB 357172 (2026), Lemmas 2--3.
+\item Sil, \source{https://math.stackexchange.com/a/5141323}{answer to Math Stack Exchange question 4654032}. See also TheSil, \source{https://github.com/TheSil/mse_4654032/tree/53060445304b883229d9d3bf3dd05d8b14dfd972}{\emph{Sum of squares modulo n}}, including the formal proofs of the residue and conductor formulas.
+\item \source{https://github.com/osvo/math-solutions/blob/409fc71ea25432bd60850ce19e1f548a5163a44b/mathdb/370789/Rays.pdf}{\emph{Joint limits under square dilations}}, companion note for MathDB 370789 (2026), pp.~4--6.
+\end{enumerate}}
+\end{document}

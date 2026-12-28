@@ -1,0 +1,1120 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=26mm,headheight=15pt,headsep=9mm,footskip=13mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=0.95]{sourcesanspro}
+\usepackage{microtype,enumitem,booktabs,fancyhdr,xcolor}
+\definecolor{navy}{HTML}{142E49}
+\definecolor{teal}{HTML}{006B68}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\small\color{teal}\project}
+\fancyhead[R]{\sffamily\small\color{navy}Research note\enspace / \enspace December 2026}
+\fancyfoot[L]{\sffamily\small\color{navy}\shortname}
+\fancyfoot[R]{\sffamily\bfseries\small\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlist{leftmargin=*,itemsep=4pt,topsep=3pt,parsep=0pt}
+\newcommand{\heading}[1]{\par\addvspace{8pt}{\color{navy}\sffamily\bfseries\Large #1\par}\nopagebreak}
+\newcommand{\topline}[1]{{\color{navy}\sffamily\bfseries\fontsize{23}{25}\selectfont #1\par}\vspace{3pt}}
+\newcommand{\lead}[1]{\textcolor{teal}{\sffamily\bfseries #1}\enspace}
+\newcommand{\source}[2]{\href{#1}{#2}}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\fr}[1]{\{#1\}}
+\newcommand{\cl}[1]{\lceil #1\rceil}
+\newcommand{\ds}{\displaystyle}
+\allowdisplaybreaks[1]
+\raggedbottom
+\usepackage{tikz}
+\newcommand{\project}{FLOOR DIFFERENCES\enspace / \enspace MATHDB 371228}
+\newcommand{\shortname}{Distinct run lengths in rounded power differences}
+\hypersetup{pdftitle={Distinct run lengths in rounded power differences},pdfsubject={The cube-root scale, seven weights and exact constants for both parities}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Om}{\Omega}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\e}{\mathrm e}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\dist}{\operatorname{dist}}
+\linespread{1.18}
+\setlength{\parskip}{7pt plus 1pt minus 1pt}
+\begin{document}
+\pdfbookmark[1]{Distinct run lengths}{len.1}
+\topline{Distinct run lengths in\\rounded power differences}
+Extending the odd scales in the problem of Chamberland and Dilcher [1,2] to all $n$, consider the list $\fl{\sqrt{2jn}}-\fl{\sqrt{(2j-1)n}}$, $1\le j\le\fl{n/2}$. Count the different positive lengths of its maximal runs of zeros. As $n$ tends to infinity, this count is asymptotic to
+\[
+                       0.922896628554967081\ldots\, n^{1/3}.
+\]
+If we also include runs of zeros in the complementary list of odd-index differences and count a shared length only once, the constant becomes $1.154770028069547613\ldots$.
+
+\begin{center}
+\begin{tikzpicture}[x=7.25cm,y=5.8cm,font=\sffamily\small]
+\foreach \y/\t in {0/0,.25/0.25,.5/0.50,.75/0.75,1/1}{
+\draw[navy!15] (0,\y)--(1.8,\y);
+\node[navy,anchor=east] at (-.015,\y) {\t};}
+\foreach \x/\t in {0/0,.3/0.3,.6/0.6,.9/0.9,1.2/1.2,1.5/1.5,1.8/1.8}{
+\draw[navy!13] (\x,0)--(\x,1);
+\node[navy,below] at (\x,-.016) {\t};}
+\draw[navy,line width=1.4pt] plot coordinates {
+(0.000000,1.0000000)
+(0.010000,1.0000000)
+(0.020000,1.0000000)
+(0.030000,1.0000000)
+(0.040000,1.0000000)
+(0.050000,1.0000000)
+(0.060000,1.0000000)
+(0.070000,1.0000000)
+(0.080000,1.0000000)
+(0.090000,1.0000000)
+(0.100000,1.0000000)
+(0.110000,1.0000000)
+(0.120000,1.0000000)
+(0.130000,1.0000000)
+(0.140000,1.0000000)
+(0.150000,1.0000000)
+(0.160000,1.0000000)
+(0.170000,1.0000000)
+(0.180000,1.0000000)
+(0.190000,1.0000000)
+(0.200000,1.0000000)
+(0.210000,1.0000000)
+(0.220000,1.0000000)
+(0.230000,1.0000000)
+(0.240000,1.0000000)
+(0.250000,1.0000000)
+(0.260000,1.0000000)
+(0.270000,1.0000000)
+(0.280000,1.0000000)
+(0.290000,1.0000000)
+(0.300000,1.0000000)
+(0.310000,1.0000000)
+(0.320000,1.0000000)
+(0.330000,1.0000000)
+(0.340000,1.0000000)
+(0.350000,1.0000000)
+(0.360000,1.0000000)
+(0.370000,1.0000000)
+(0.380000,1.0000000)
+(0.390000,1.0000000)
+(0.400000,1.0000000)
+(0.410000,1.0000000)
+(0.420000,1.0000000)
+(0.430000,1.0000000)
+(0.440000,1.0000000)
+(0.450000,1.0000000)
+(0.460000,1.0000000)
+(0.470000,1.0000000)
+(0.480000,1.0000000)
+(0.490000,1.0000000)
+(0.500000,1.0000000)
+(0.510000,1.0000000)
+(0.520000,1.0000000)
+(0.530000,1.0000000)
+(0.540000,1.0000000)
+(0.550000,1.0000000)
+(0.560000,1.0000000)
+(0.570000,1.0000000)
+(0.580000,1.0000000)
+(0.590000,1.0000000)
+(0.600000,1.0000000)
+(0.610000,1.0000000)
+(0.620000,1.0000000)
+(0.630000,1.0000000)
+(0.640000,0.9977497)
+(0.650000,0.9911677)
+(0.660000,0.9804387)
+(0.670000,0.9657287)
+(0.680000,0.9471875)
+(0.690000,0.9249498)
+(0.700000,0.9003630)
+(0.710000,0.8774532)
+(0.720000,0.8564200)
+(0.730000,0.8371539)
+(0.740000,0.8195547)
+(0.750000,0.8035301)
+(0.760000,0.7889952)
+(0.770000,0.7758720)
+(0.780000,0.7640887)
+(0.790000,0.7535788)
+(0.800000,0.7440000)
+(0.810000,0.7342795)
+(0.820000,0.7243160)
+(0.830000,0.7141065)
+(0.840000,0.7036480)
+(0.850000,0.6929375)
+(0.860000,0.6819720)
+(0.870000,0.6707485)
+(0.880000,0.6592640)
+(0.890000,0.6475155)
+(0.900000,0.6355000)
+(0.910000,0.6232145)
+(0.920000,0.6106560)
+(0.930000,0.5978215)
+(0.940000,0.5847080)
+(0.950000,0.5713125)
+(0.960000,0.5576320)
+(0.970000,0.5436635)
+(0.980000,0.5294040)
+(0.990000,0.5148505)
+(1.000000,0.5000000)
+(1.010000,0.4852951)
+(1.020000,0.4711612)
+(1.030000,0.4575708)
+(1.040000,0.4444982)
+(1.050000,0.4319188)
+(1.060000,0.4198096)
+(1.070000,0.4081489)
+(1.080000,0.3969161)
+(1.090000,0.3860917)
+(1.100000,0.3756574)
+(1.110000,0.3655957)
+(1.120000,0.3558901)
+(1.130000,0.3465251)
+(1.140000,0.3374858)
+(1.150000,0.3287581)
+(1.160000,0.3203288)
+(1.170000,0.3121853)
+(1.180000,0.3043154)
+(1.190000,0.2967079)
+(1.200000,0.2893519)
+(1.210000,0.2822370)
+(1.220000,0.2753534)
+(1.230000,0.2686920)
+(1.240000,0.2622436)
+(1.250000,0.2560000)
+(1.260000,0.2499530)
+(1.270000,0.2440950)
+(1.280000,0.2384186)
+(1.290000,0.2329168)
+(1.300000,0.2275831)
+(1.310000,0.2224109)
+(1.320000,0.2173943)
+(1.330000,0.2125275)
+(1.340000,0.2078048)
+(1.350000,0.2032211)
+(1.360000,0.1987711)
+(1.370000,0.1944502)
+(1.380000,0.1902535)
+(1.390000,0.1861768)
+(1.400000,0.1822157)
+(1.410000,0.1783662)
+(1.420000,0.1746244)
+(1.430000,0.1709865)
+(1.440000,0.1674490)
+(1.450000,0.1640084)
+(1.460000,0.1606614)
+(1.470000,0.1574048)
+(1.480000,0.1542357)
+(1.490000,0.1511511)
+(1.500000,0.1481481)
+(1.510000,0.1452243)
+(1.520000,0.1423768)
+(1.530000,0.1396033)
+(1.540000,0.1369014)
+(1.550000,0.1342687)
+(1.560000,0.1317032)
+(1.570000,0.1292025)
+(1.580000,0.1267648)
+(1.590000,0.1243880)
+(1.600000,0.1220703)
+(1.610000,0.1198098)
+(1.620000,0.1176048)
+(1.630000,0.1154535)
+(1.640000,0.1133544)
+(1.650000,0.1113059)
+(1.660000,0.1093064)
+(1.670000,0.1073546)
+(1.680000,0.1054489)
+(1.690000,0.1035881)
+(1.700000,0.1017708)
+(1.710000,0.0999958)
+(1.720000,0.0982618)
+(1.730000,0.0965677)
+(1.740000,0.0949122)
+(1.750000,0.0932945)
+(1.760000,0.0917132)
+(1.770000,0.0901675)
+(1.780000,0.0886564)
+(1.790000,0.0871788)
+(1.800000,0.0857339)
+};
+\draw[teal,line width=1.4pt] plot coordinates {
+(0.000000,1.0000000)
+(0.010000,1.0000000)
+(0.020000,1.0000000)
+(0.030000,1.0000000)
+(0.040000,1.0000000)
+(0.050000,1.0000000)
+(0.060000,1.0000000)
+(0.070000,1.0000000)
+(0.080000,1.0000000)
+(0.090000,1.0000000)
+(0.100000,1.0000000)
+(0.110000,1.0000000)
+(0.120000,1.0000000)
+(0.130000,1.0000000)
+(0.140000,1.0000000)
+(0.150000,1.0000000)
+(0.160000,1.0000000)
+(0.170000,1.0000000)
+(0.180000,1.0000000)
+(0.190000,1.0000000)
+(0.200000,1.0000000)
+(0.210000,1.0000000)
+(0.220000,1.0000000)
+(0.230000,1.0000000)
+(0.240000,1.0000000)
+(0.250000,1.0000000)
+(0.260000,1.0000000)
+(0.270000,1.0000000)
+(0.280000,1.0000000)
+(0.290000,1.0000000)
+(0.300000,1.0000000)
+(0.310000,1.0000000)
+(0.320000,1.0000000)
+(0.330000,1.0000000)
+(0.340000,1.0000000)
+(0.350000,1.0000000)
+(0.360000,1.0000000)
+(0.370000,1.0000000)
+(0.380000,1.0000000)
+(0.390000,1.0000000)
+(0.400000,1.0000000)
+(0.410000,1.0000000)
+(0.420000,1.0000000)
+(0.430000,1.0000000)
+(0.440000,0.9996381)
+(0.450000,0.9940039)
+(0.460000,0.9822349)
+(0.470000,0.9653666)
+(0.480000,0.9522123)
+(0.490000,0.9430127)
+(0.500000,0.9375000)
+(0.510000,0.9354397)
+(0.520000,0.9338034)
+(0.530000,0.9287077)
+(0.540000,0.9220747)
+(0.550000,0.9168133)
+(0.560000,0.9115079)
+(0.570000,0.9046235)
+(0.580000,0.8962234)
+(0.590000,0.8863650)
+(0.600000,0.8750988)
+(0.610000,0.8624690)
+(0.620000,0.8485149)
+(0.630000,0.8332707)
+(0.640000,0.8167663)
+(0.650000,0.7990280)
+(0.660000,0.7800784)
+(0.670000,0.7599375)
+(0.680000,0.7386219)
+(0.690000,0.7161463)
+(0.700000,0.6929315)
+(0.710000,0.6702933)
+(0.720000,0.6482740)
+(0.730000,0.6268142)
+(0.740000,0.6058594)
+(0.750000,0.5853588)
+(0.760000,0.5652656)
+(0.770000,0.5455363)
+(0.780000,0.5261303)
+(0.790000,0.5070101)
+(0.800000,0.4882812)
+(0.810000,0.4704191)
+(0.820000,0.4534177)
+(0.830000,0.4372258)
+(0.840000,0.4217957)
+(0.850000,0.4070832)
+(0.860000,0.3930472)
+(0.870000,0.3796490)
+(0.880000,0.3668529)
+(0.890000,0.3546255)
+(0.900000,0.3429355)
+(0.910000,0.3317537)
+(0.920000,0.3210528)
+(0.930000,0.3108073)
+(0.940000,0.3009930)
+(0.950000,0.2915877)
+(0.960000,0.2825702)
+(0.970000,0.2739207)
+(0.980000,0.2656206)
+(0.990000,0.2576525)
+(1.000000,0.2500000)
+(1.010000,0.2426475)
+(1.020000,0.2355806)
+(1.030000,0.2287854)
+(1.040000,0.2222491)
+(1.050000,0.2159594)
+(1.060000,0.2099048)
+(1.070000,0.2040745)
+(1.080000,0.1984581)
+(1.090000,0.1930459)
+(1.100000,0.1878287)
+(1.110000,0.1827978)
+(1.120000,0.1779451)
+(1.130000,0.1732625)
+(1.140000,0.1687429)
+(1.150000,0.1643791)
+(1.160000,0.1601644)
+(1.170000,0.1560926)
+(1.180000,0.1521577)
+(1.190000,0.1483540)
+(1.200000,0.1446759)
+(1.210000,0.1411185)
+(1.220000,0.1376767)
+(1.230000,0.1343460)
+(1.240000,0.1311218)
+(1.250000,0.1280000)
+(1.260000,0.1249765)
+(1.270000,0.1220475)
+(1.280000,0.1192093)
+(1.290000,0.1164584)
+(1.300000,0.1137915)
+(1.310000,0.1112055)
+(1.320000,0.1086972)
+(1.330000,0.1062637)
+(1.340000,0.1039024)
+(1.350000,0.1016105)
+(1.360000,0.0993856)
+(1.370000,0.0972251)
+(1.380000,0.0951268)
+(1.390000,0.0930884)
+(1.400000,0.0911079)
+(1.410000,0.0891831)
+(1.420000,0.0873122)
+(1.430000,0.0854933)
+(1.440000,0.0837245)
+(1.450000,0.0820042)
+(1.460000,0.0803307)
+(1.470000,0.0787024)
+(1.480000,0.0771178)
+(1.490000,0.0755755)
+(1.500000,0.0740741)
+(1.510000,0.0726121)
+(1.520000,0.0711884)
+(1.530000,0.0698017)
+(1.540000,0.0684507)
+(1.550000,0.0671344)
+(1.560000,0.0658516)
+(1.570000,0.0646013)
+(1.580000,0.0633824)
+(1.590000,0.0621940)
+(1.600000,0.0610352)
+(1.610000,0.0599049)
+(1.620000,0.0588024)
+(1.630000,0.0577268)
+(1.640000,0.0566772)
+(1.650000,0.0556529)
+(1.660000,0.0546532)
+(1.670000,0.0536773)
+(1.680000,0.0527245)
+(1.690000,0.0517941)
+(1.700000,0.0508854)
+(1.710000,0.0499979)
+(1.720000,0.0491309)
+(1.730000,0.0482838)
+(1.740000,0.0474561)
+(1.750000,0.0466472)
+(1.760000,0.0458566)
+(1.770000,0.0450838)
+(1.780000,0.0443282)
+(1.790000,0.0435894)
+(1.800000,0.0428669)
+};
+\node[navy,anchor=west] at (1.14,.79) {Either parity};
+\draw[navy] (1.12,.78)--(.899,.66);
+\node[teal,anchor=west] at (.105,.29) {One parity};
+\draw[teal] (.45,.315)--(.78,.518);
+\node[navy] at (1.91,-.065){$t$};
+\end{tikzpicture}
+\end{center}
+{\small\color{navy}Limiting fraction of lengths present near $t n^{1/3}$, averaged over a short interval of the scaled variable. The constants above are the areas under the full curves, including their tails.}
+
+\lead{Beyond presence.} We count the lengths attained at least $m$ times, for every fixed $m$. For the combined list a formula with seven weights gives every leading coefficient. The analysis applies to a general power and any fixed progression of indices.
+\newpage
+\pdfbookmark[1]{1. Counting theorem}{len.2}
+\heading{1. The counting theorem}
+Fix $0<\beta<1$, $c>0$, a positive integer $q$ and a residue $s\bmod q$. For $0\le x\le n$ put
+\[
+ F(x)=c n^{1-\beta}x^\beta,\qquad
+ d_j=\fl{F(j)}-\fl{F(j-1)}\quad(1\le j\le n).
+\]
+Define the multiplicity of an integer $k$ and the number of values represented at least $m$ times by
+\[
+ N_n(k;s)=\#\{j:1\le j\le n,\ j\equiv s\bmod q,\ d_j=k\},
+ \qquad
+ B_m(n;s)=\#\{k\ge2:N_n(k;s)\ge m\}.
+\]
+We suppress $q,c,\beta$ when they are fixed. Set
+\begin{equation}\label{l:params}
+ \alpha=\frac{1-\beta}{2-\beta},\quad T=n^\alpha,\quad
+ D=\frac{(c\beta)^{1/(1-\beta)}}{1-\beta},\quad
+ \Om(t)=D t^{-1/\alpha}.
+\end{equation}
+
+\lead{Theorem 1.} For every fixed positive integer $m$,
+\begin{equation}\label{l:asym}
+ B_m(n;s)=C_m(q)T+O_{c,\beta,q,m}\big(T^{13/14}\log^2(2T)\big).
+\end{equation}
+The constant is independent of $s$. It is given by \eqref{l:integral} below and satisfies $0<C_{m+1}(q)<C_m(q)$. For rational $\beta$ and algebraic $c$ all the constants are algebraic.
+
+\lead{Interpretation for square roots.} When $\beta=1/2,c=1$, we have $\alpha=1/3$ and $D=1/2$. By [3, Theorem 1] each index with $d_j=k\ge2$ gives exactly one maximal zero run of length $k-1$. The target parity is $n+j+1$ modulo two. Hence for $q=2$ the even target uses $s=0$ at odd $n$ and $s=1$ at even $n$. The combined count uses $q=1$.
+
+This interpretation extends to the symmetric profiles of [3] as explained in Section 6. For pure powers in general, the theorem concerns the values of the differences themselves.
+\newpage
+\pdfbookmark[1]{Local pattern law}{len.3}
+\heading{A two-variable model for all the multiplicities}
+Use independent uniforms $U$ on $[0,q)$ and $V$ on $[0,1)$. For $\omega>0$ define
+\[
+ p(a)=v-\frac{(a-u)^2}{2\omega}\quad(a\in\ZZ),
+ \qquad
+ M_s(\omega,u,v)=
+   \sum_{a\equiv s\bmod q}\one_{\{\fl{p(a)}=\fl{p(a-1)}\}} .
+\]
+This is a finite sum in effect. An equality requires
+\begin{equation}\label{l:support}
+                       |a-u-1/2|<\omega.
+\end{equation}
+The distribution of $M_s$ is independent of $s$ by translation. Write $P_{m,q}(\omega)=\PP(M_s(\omega,U,V)\ge m)$. The constants in Theorem 1 are
+\begin{equation}\label{l:integral}
+ \begin{aligned}
+ C_m(q)&=\int_0^\infty P_{m,q}(\Om(t))\,\dd t\\
+       &=\alpha D^\alpha\int_0^\infty
+                        P_{m,q}(\omega)\,\omega^{-1-\alpha}\,\dd\omega.
+ \end{aligned}
+\end{equation}
+
+\lead{Theorem 2.} On a fixed compact interval $I\subset(0,\infty)$, take a bounded function $\Phi$ of a finite collection of counts $N_n(k+b;s)$ for fixed integers $b$ and residues $s$. Then
+\[
+ \frac1T\sum_{k/T\in I}\Phi\big((N_n(k+b;s))_{b,s}\big)
+ =\int_I\EE\Phi\big((M_{s,b})_{b,s}\big)\,\dd t
+       +O\big(T^{-1/14}\log^2(2T)\big),
+\]
+where $\omega=\Om(t)$ and, using the same $U,V$ throughout,
+\[
+ M_{s,b}=M_s\left(\omega,U-b\omega,
+                         V-bU+\tfrac12 b^2\omega\right).
+\]
+The implied constant can depend on all fixed data. If $\Phi$ vanishes on the zero vector, summing over all $k\ge2$ gives convergence to the integral over $t>0$. The last assertion is qualitative.
+\newpage
+\pdfbookmark[1]{2. Quadratic approximation}{len.4}
+\heading{2. The local quadratic approximation}
+Extend $F$ to $x>0$ by the same formula. Write $k=tT$ and let $x_k$ be the positive solution of $F'(x_k)=k$. Put $A_k=F(x_k)-kx_k$. Then
+\begin{align}
+ x_k&=T f(t),& f(t)&=(c\beta/t)^{1/(1-\beta)},\notag\\
+ A_k&=T^2 g(t),& g(t)&=c f(t)^\beta-t f(t),\label{l:dual}\\
+ g'&=-f,& g''&=-f'=\Om,\qquad g'''=-f''<0.\notag
+\end{align}
+In particular $F''(x_k)=-1/\Om(t)$. Work first on a compact interval $I$ as in Theorem 2. Here $x_k\asymp T$ and both endpoints of $[0,n]$ are far away.
+
+\lead{Candidate pairs.} The condition $d_j=k+b$ implies
+\[
+             k+b-1<F(j)-F(j-1)<k+b+1 .
+\]
+Since $F'$ is decreasing, $j$ lies at distance at most one from the interval $[x_{k+b+1},x_{k+b-1}]$ for all sufficiently large $n$. By \eqref{l:dual} this gives $|j-x_k|=O_I(1)$, with dependence on $b$ understood.
+
+Take $u_k=x_k\bmod q$ in $[0,q)$, $v_k=\fr{A_k}$, and put $j=x_k-u_k+a$. The index $a$ is an integer in a fixed finite list. On this list and its predecessors,
+\begin{equation}\label{l:taylor}
+                 F(j)-kj=A_k-\frac{(a-u_k)^2}{2\Om(t)}+O_I(1/T),
+\end{equation}
+since $F'''=O_I(1/T)$ there. Enlarge the list once to include all the candidates in \eqref{l:support} for the finitely many shifts.
+
+The test for $k+b$ compares floors at adjacent integers after subtracting $(k+b)j$. Omitting a common integer, the two model heights come from $p(a)-ba$. Completing the square gives exactly $M_{s,b}$ of Theorem 2. The error in \eqref{l:taylor} must still be controlled near integers.
+\newpage
+\pdfbookmark[1]{Counting the two phases}{len.5}
+\heading{Counting phases in rectangles}
+Use $e(z)=\exp(2\pi\mathrm i z)$. Consider any interval of $L$ consecutive indices $k$ with $k/T\in I$. Write $\mathcal D_L$ for the largest absolute difference between the count of $(u_k/q,v_k)$ in an axis-parallel rectangle of the unit square and $L$ times its area.
+
+\lead{Lemma 3.} Uniformly on such intervals,
+\begin{equation}\label{l:disc}
+ \mathcal D_L\ll_I
+ \left(L T^{-1/7}+L^{1/2}T^{1/6}+T^{1/2}\right)\log^2(2T).
+\end{equation}
+
+\lead{Proof.} The Erd\H{o}s--Tur\'an--Koksma inequality [4, Theorem 3.2] bounds $\mathcal D_L$ by a constant times
+\[
+ \frac{L}{H}+
+ \sum_{0<\max(|h|,|l|)\le H}
+ \frac{\left|\sum_k e(hx_k/q+lA_k)\right|}
+      {\max(1,|h|)\max(1,|l|)}
+\]
+for any integer $H\ge1$. Take $H=\fl{T^{1/7}}$. For $l\ne0$ the third derivative of the phase with respect to $k$ is
+\[
+           \frac{l}{T}g'''(k/T)+\frac{h}{qT^2} f'''(k/T).
+\]
+Its absolute value is comparable to $|l|/T$ throughout the interval, since $g'''$ is bounded away from zero on $I$. For $l=0$ the absolute second derivative is comparable to $|h|/T$.
+
+The third and second derivative tests [5, III and II] now bound the inner sums respectively by
+\[
+ \ll_I L(|l|/T)^{1/6}+L^{1/2}(T/|l|)^{1/6},
+ \qquad
+ \ll_I L(|h|/T)^{1/2}+(T/|h|)^{1/2}.
+\]
+Apply the tests to the negative phase if needed. The first terms are $O_I(LT^{-1/7})$ in this range. Summing the weights gives \eqref{l:disc}. \hfill$\square$
+\newpage
+\pdfbookmark[1]{Handling floor discontinuities}{len.6}
+\heading{Putting the floors back}
+\lead{Proof of Theorem 2 on $I$.} Split the $t$-interval and the $u$-interval into $J=\fl{T^{1/14}}$ equal parts each. On a resulting cell freeze $t,u$ at its lower corner. Varying these coordinates moves each of the finitely many real heights, at fixed $v$, by $O_I(1/J)$. The error in \eqref{l:taylor} is smaller.
+
+A change of floor therefore requires $v$ in a fixed number of intervals of total length $O_I(1/J)$ for that cell, allowing a split at the boundary of $[0,1)$. Away from those intervals the frozen test produces exactly the original counts. As a function of $v$ it is constant between a fixed number of thresholds. The same comparison holds for the continuous model.
+
+For each of the $J$ intervals in $t$, there are $L\ll_I T/J$ consecutive $k$. Apply Lemma 3 to every $u$-part and to each of the $v$-intervals, including the possible exceptional ones. The main terms for all exceptional rectangles sum to $O_I(T/J)$. Replacing the number of integers in a $t$-interval by $T$ times its length costs $O_I(J)$ in total after integration over $u,v$. Thus the total error before division by $T$ is
+\[
+ \ll_I \frac{T}{J}+J^2
+ \left(\frac{T^{6/7}}{J}
+       +\frac{T^{2/3}}{\sqrt J}+T^{1/2}\right)\log^2(2T)
+ \ll_I T^{13/14}\log^2(2T).
+\]
+In particular, floor endpoints require no assumption of irrationality.
+
+\lead{Extending a bounded test.} The range $k<\delta T$ costs $O(\delta T+1)$. If at least one count is nonzero with $k>LT$, some $j$ satisfies $F(j)-F(j-1)>LT-O(1)$. Hence $j\le1+T f(L-O(1/T))$. Each $j$ can contribute to only a bounded number of shifted values. This bounds the tail after normalization by $O(f(L))+o(1)$. The integral tail tends to zero as well by the mean on p.~7. Let $\delta$ tend to zero and $L$ tend to infinity. \hfill$\square$
+\newpage
+\pdfbookmark[1]{Tails of the integral}{len.7}
+\heading{Both ends of the counting integral}
+At fixed $\omega$ and $u$, average in $v$. The equality event for a single pair has probability
+\[
+                     \left(1-\frac{|a-u-1/2|}{\omega}\right)_+.
+\]
+Indeed two heights at fixed distance less than one cross an integer with probability equal to that distance. Integrating over $u$ unfolds the progression of pairs into the real line. Thus
+\begin{equation}\label{l:mean}
+    \EE M_s(\omega,U,V)=\omega/q .
+\end{equation}
+When $2\omega\le q$ the open interval in \eqref{l:support} has at most one index in the prescribed class. Therefore
+\begin{equation}\label{l:small}
+               P_{1,q}(\omega)=\omega/q,\qquad
+               P_{m,q}(\omega)=0\quad(m\ge2).
+\end{equation}
+
+\lead{A flat part near the vertex.} At the other end,
+\begin{equation}\label{l:large}
+ P_{m,q}(\omega)=1
+       \quad\text{if}\quad 2\omega\ge(q(m+1)+1)^2.
+\end{equation}
+Pick the first $a$ of residue $s$ with $a-1\ge u$ and the next $m$ such indices. From the vertex through the final index the parabola decreases by less than one. At most one pair can cross a floor boundary. The pairs have disjoint interiors, and a boundary exactly at a shared endpoint can cause just one failure.
+
+\lead{The same argument for the original curve.} Choose an integer $k_0\ge2$ so large that $x_k\le n/2$ for $k\ge k_0$. To the right of $x_k$, the magnitude of $F''$ decreases. Thus
+\[
+ 0\le A_k-(F(x_k+h)-k(x_k+h))
+             \le h^2/(2\Om(k/T))\qquad(h\ge0).
+\]
+For $k_0\le k\le\delta T$ with $\delta$ sufficiently small, \eqref{l:large} applies with $\omega=\Om(k/T)$. The selected pairs are all inside $[0,n]$ for large $n$. Hence $N_n(k;s)\ge m$ throughout this range.
+\newpage
+\pdfbookmark[1]{Global count and positivity}{len.8}
+\heading{The global error and strict inequalities}
+\lead{The upper tail.} Choose $L$ sufficiently large. Put $h=\fl{LT}$ and $w_j=F(j)-F(j-1)$. If $d_j\ge h+1$ then $w_j>h$, so $j<x_h+1$ or $j=1$. Conversely $j\le x_{h+1}$ implies $w_j\ge h+1$ and hence $d_j\ge h+1$. The two bounds differ by $O_L(1)$ by \eqref{l:dual}.
+
+The function $-F''$ is decreasing and $-F''(x_h+2)$ tends to $1/\Om(L)$. Choose $L$ so that this limit exceeds two. Then on the indicated range $w_j-w_{j+1}>2$ by integration, also at $j=1$ by a limit from the right. Thus all these large values are distinct even before restricting the residue. The contribution for $m=1$ is
+\[
+               T f(L)/q+O_L(1)
+                  =T\int_L^\infty \Om(t)/q\,\dd t+O_L(1).
+\]
+It is zero for $m\ge2$. Take $L$ large enough for \eqref{l:small} throughout the tail.
+
+Now Theorem 2 on $[\delta,L]$, the small-$k$ argument on p.~7 and this upper tail prove \eqref{l:asym} with the stated error. Equations \eqref{l:small} and \eqref{l:large} also give finiteness and positivity of $C_m$.
+
+\lead{Every exact multiplicity has positive weight.} For $q\ge2$ each lattice vertex belongs to at most one selected pair. On a compact parameter region connecting an open cell with $M_s=0$ to one with $M_s\ge m+1$, only finitely many vertices matter. Take a path crossing the floor boundaries one at a time. Such paths exist because in the coordinates on p.~9 these boundaries are distinct planes. Each crossing changes the count by at most one. The path therefore visits an open cell with exactly $m$ successes, of positive measure. This shows $C_m>C_{m+1}$.
+
+For $q=1$ neighboring pairs share a vertex. We treat that case separately on p.~9.
+\newpage
+\pdfbookmark[1]{Algebraic computation}{len.9}
+\heading{Computing any fixed coefficient}
+\lead{The full lattice.} To realize any even multiplicity start with $u=0$. Opposite pairs then have the same test. To realize any odd multiplicity take $u=1/2$. The central pair always succeeds and the others occur symmetrically. For sufficiently small $\omega$ the counts are respectively zero and one. For large $\omega$ they exceed any given bound by \eqref{l:large}.
+
+At fixed $u$ the relevant floor boundaries are lines in $(1/(2\omega),v)$. Choose a path crossing only one distance class from $u$ at a time. On a monotone flank of the parabola, a unit change in a single floor can destroy one equality and create another, but changes the net count by at most one. At the vertex the two incident pairs may change together. With two central vertices their mutual equality persists. Thus the change is always at most two in absolute value. Every count of the selected parity occurs away from all boundaries, and a small perturbation of $u$ preserves it. This completes the strict inequality.
+
+\lead{Rational subdivisions.} Set
+\[
+  y=1/(2\omega),\qquad z=2uy,\qquad w=\fr{v-u^2y}.
+\]
+By \eqref{l:small} and \eqref{l:large} only
+\[
+ (q(m+1)+1)^{-2}\le y\le1/q,\qquad
+                  0\le z\le 2qy,\quad 0\le w\le1
+\]
+needs a new calculation. The conditional measure is $\dd z\,\dd w/(2qy)$. By \eqref{l:support} a fixed finite list of $a$ and their predecessors suffices. Cut this polytope along the finitely many relevant planes
+\[
+                       w+az-a^2y=j,\qquad j\in\ZZ .
+\]
+The count is constant inside each cell. Between consecutive vertex heights the section vertices are affine in $y$, so section areas are quadratic with rational coefficients. Divide by $2qy$ to obtain pieces of the form $Ay+B+C/y$. In \eqref{l:integral}, $t=(2D y)^\alpha$. The three powers integrate without logarithms and with algebraic endpoint values when $\beta,c$ are as in Theorem 1. This finishes its proof. \hfill$\square$
+\newpage
+\pdfbookmark[1]{3. Seven weights}{len.10}
+\heading{3. Seven weights for every multiplicity}
+Here $q=1$ and $m\ge1$ is any integer. Set
+\[
+ \epsilon=m\bmod2,\qquad a=\frac{m-2+\epsilon}4,\qquad b=\frac{m+\epsilon}4,
+ \qquad x_j=m+j/2\quad(-4\le j\le2).
+\]
+Use the seven weights
+\begin{equation}\label{l:weights}
+\begin{array}{c|ccccccc}
+ j&-4&-3&-2&-1&0&1&2\\ \hline
+ w_j&a&1-\epsilon&2\epsilon-1-a&1-2\epsilon&
+                 2\epsilon-1-b&-\epsilon&b .
+\end{array}
+\end{equation}
+
+\lead{Theorem 4.} On the full lattice the two formulas
+\begin{align}
+ \omega P_{m,1}(\omega)&=\sum_{j=-4}^2 w_j(\omega-x_j)_+^2,
+                                        \label{l:piece}\\
+ C_m(1)&=-\frac{2D^\alpha}{1-\alpha^2}
+                   \sum_{\substack{-4\le j\le2\\ x_j>0}}
+                                w_j x_j^{1-\alpha}\label{l:seven}
+\end{align}
+hold for all the parameters in Theorem 1.
+
+\lead{Examples.} The first coefficient simplifies to
+\[
+ C_1(1)=\frac{(2D)^\alpha}{1-\alpha^2}
+    \left(1-\frac{2^{1-\alpha}}2+3^{1-\alpha}
+                           -\frac{4^{1-\alpha}}2\right).
+\]
+For square roots, $2D=1$. The following are lower endpoints of intervals of width $10^{-18}$ for $C_m(1)$, verified by integer cubes in \texttt{check\_multiplicity.py}.
+\begin{center}
+\begin{tabular}{@{}rr@{\quad\qquad}rr@{}}
+\toprule
+$m$&Lower endpoint&$m$&Lower endpoint\\\midrule
+1&1.154770028069547613&5&0.483164031887998825\\
+2&0.715631348422801701&10&0.375132416611410803\\
+3&0.595914606401472765&100&0.171285142166269237\\
+4&0.526564734298256684&1000&0.079383292707404797\\
+\bottomrule
+\end{tabular}
+\end{center}
+For instance the coefficient of $n^{1/3}$ for lengths occurring exactly once in the combined lists is $C_1(1)-C_2(1)=0.4391386796\ldots$.
+\newpage
+\pdfbookmark[1]{Three integer maxima}{len.11}
+\heading{From infinitely many floor pairs to three maxima}
+Write $\rho(x)=\dist(x,\ZZ)^2$. For $h=-1,0,1$ define
+\[
+ E_h=\max_{a\in\ZZ}\big(\fl{p(a)}-ha\big)
+     =\left\lfloor v-hu+\frac{\omega h^2}2
+                     -\frac{\rho(u-\omega h)}{2\omega}\right\rfloor.
+\]
+The last identity follows by completing the square and rounding the real maximizer. Then
+\begin{equation}\label{l:max}
+                       M_0=E_{-1}-2E_0+E_1 .
+\end{equation}
+Indeed restrict first to a finite interval $[-B,B]$ containing all maximizers and successful pairs. The real steps of $p$ decrease. Before they fall below $h$, the floor steps $d_a^*=\fl{p(a)}-\fl{p(a-1)}$ are at least $h$. Afterwards they are at most $h$. Thus
+\[
+ E_h=\fl{p(-B)}+hB+\sum_{a=-B+1}^B(d_a^*-h)_+ .
+\]
+The second difference in $h$ selects exactly $d_a^*=0$, proving \eqref{l:max}.
+
+\lead{Folding the first phase.} By integer translation and reflection we can take $u$ uniform on $[0,1/2]$. Conditional on it,
+\[
+                         w=\fr{v-\rho(u)/(2\omega)}
+\]
+is uniform on $[0,1)$. The condition $M_0\ge m$ now means that some integer $j$ satisfies both inequalities
+\begin{align*}
+ w&\ge j-u-\omega/2+\frac{\rho(u+\omega)-\rho(u)}{2\omega},\\
+ w&\ge m-j+u-\omega/2+\frac{\rho(u-\omega)-\rho(u)}{2\omega}.
+\end{align*}
+These compare the two integer parts with $j$ and $m-j$. Their maximum is minimized when $j$ is a nearest integer to
+\[
+               \frac m2+u+\frac{\rho(u-\omega)-\rho(u+\omega)}{4\omega}.
+\]
+\newpage
+\pdfbookmark[1]{Integral with exact cutoffs}{len.12}
+\heading{An integral in one dimension}
+First take $\omega\ge1$. The perturbation of $u$ in the last display vanishes at $0$ and $1/2$ and has Lipschitz constant at most $1/(2\omega)$ since $\rho$ is $1$-Lipschitz. Thus the perturbed $u$ stays in $[0,1/2]$. For even $m$ choose $j=m/2$ and use the second lower bound for $w$. For odd $m$ choose $j=(m+1)/2$ and use the first.
+
+Write $x=u$ in the even case and $x=1/2-u$ in the odd case. Set
+\[
+ r=\omega-m,\qquad
+ g_\epsilon(x)=\big(\dist(x,\ZZ)-\epsilon/2\big)^2,\quad
+ [y]_0^1=\min(1,\max(0,y)).
+\]
+In both cases the integral in $w$ gives
+\begin{equation}\label{l:clip}
+ P_{m,1}(\omega)=2\int_0^{1/2}
+ \left[1+\frac r2-x+
+      \frac{g_\epsilon(x)-g_\epsilon(x-r)}{2\omega}\right]_0^1\dd x .
+\end{equation}
+
+\lead{Where the clipping occurs.} The expression inside the brackets is nonincreasing in $x$ because $g_\epsilon$ is $1$-Lipschitz. Its correction numerator has magnitude at most $\dist(r,\ZZ)$ by periodicity. Evaluating at $x=0,1/2$ gives the following cases.
+\begin{itemize}
+\item For $r\le-2$ it is everywhere nonpositive. For $r\ge1$ it is everywhere at least one.
+\item For $-1\le r\le0$ it stays between zero and one.
+\item For $-2\le r\le-1$ it reaches zero at $x=(2+r)/2$. It never exceeds one.
+\item For $0\le r\le1$ it reaches one at $x=r/2$. It never falls below zero.
+\end{itemize}
+At both moving cutoffs the correction vanishes exactly, since $x-r$ is congruent to $-x$ modulo one. These cutoffs do not require a perturbative approximation.
+\newpage
+\pdfbookmark[1]{Quadratic pieces}{len.13}
+\heading{The quadratic pieces}
+For $0\le z\le1$ put
+\[
+ B_\epsilon(z)=-\frac{z^3}4+\epsilon\frac{z^2}4+
+                       (1-\epsilon)(z-1/2)_+^2,\qquad
+ T_\epsilon(z)=B_{1-\epsilon}(1-z).
+\]
+Integrating \eqref{l:clip} gives the table
+\begin{equation}\label{l:cells}
+\begin{array}{c|l}
+ r&P_{m,1}(\omega)\\\hline
+ -2+z& z^2/4+B_\epsilon(z)/\omega\\
+ -1+z& 1/4+z/2+(B_\epsilon(z)+T_\epsilon(z))/\omega\\
+ z& 1-(1-z)^2/4+T_\epsilon(z)/\omega .
+\end{array}
+\end{equation}
+To check the integrals, let $G(x)=\int_0^x g_\epsilon(y)\,\dd y$. The lower partial interval in the first row gives $2G(z/2)-G(z)=B_\epsilon(z)$. The upper partial interval in the third gives
+\[
+            G(1/2)-G(1/2-z)-2G(z/2)=T_\epsilon(z).
+\]
+The middle row uses both. These identities follow by integrating $g_0(x)=x^2$ and $g_1(x)=(1/2-x)^2$ on $[0,1/2]$ and reflecting about $1/2$.
+
+\lead{Small $\omega$.} If $0<\omega<1$, there are at most two candidate pairs. After folding $u$ to $[0,1/2]$, two successes require equality of the floors at $-1,0,1$. The largest height is at zero and the smallest of these three is at $-1$. Thus
+\[
+ P_{2,1}(\omega)=2\int_0^{1/2}
+ \left(1-\frac{1+2u}{2\omega}\right)_+\dd u
+       =\frac{(\omega-1/2)_+^2}{\omega}.
+\]
+By \eqref{l:mean}, $P_{1,1}(\omega)=\omega-P_{2,1}(\omega)$. Substitution gives exactly the portions of \eqref{l:cells} with $\omega<1$. All higher counts vanish there.
+\newpage
+\pdfbookmark[1]{Integrating seven jumps}{len.14}
+\heading{Integrating the jumps}
+\lead{Proof of Theorem 4.} Let $R(\omega)=\omega P_{m,1}(\omega)$. On multiplying \eqref{l:cells} by $\omega$ the cubic terms cancel. The bottom and top transition pieces, in the order of the table, are
+\begin{align*}
+ R&=a z^2+(1-\epsilon)(z-1/2)_+^2,\\
+ R&=\omega-b(1-z)^2+\epsilon(1/2-z)_+^2 .
+\end{align*}
+On the middle piece $R$ equals an affine function plus
+\[
+            (1-\epsilon)(z-1/2)_+^2+\epsilon(1/2-z)_+^2 .
+\]
+The pieces have matching values and first derivatives, directly by the table. For $\omega>0$ the jumps of the coefficient of $\omega^2$ are therefore the $w_j$ in \eqref{l:weights} at $x_j$. Use $R=0$ below the transition and $R=\omega$ above it. At the origin $R(0)=R'(0)=0$ by the small-$\omega$ calculation. The possible knot at zero when $m=1$ gives $w_{-2}=1$, and all negative knots have zero weight. This proves \eqref{l:piece}.
+
+For the integral use integration by parts twice:
+\[
+ \begin{aligned}
+ C_m(1)
+  &=\alpha D^\alpha\int_0^\infty R(\omega)\,\omega^{-2-\alpha}\,\dd\omega\\
+  &=\frac{D^\alpha}{1+\alpha}
+       \int_0^\infty R''(\omega)\,\omega^{-\alpha}\,\dd\omega .
+ \end{aligned}
+\]
+There are no boundary terms since $0<\alpha<1$, with $R$ quadratic or zero near zero and linear at infinity. The last integrand uses the ordinary second derivative off the knots. It is the derivative $R''$ that jumps by $2w_j$. Integrate its constant pieces against $\omega^{-\alpha}$ and collect the endpoints to obtain \eqref{l:seven}. \hfill$\square$
+\newpage
+\pdfbookmark[1]{Tail expansion}{len.15}
+\heading{Where parity first enters the tail}
+For the full lattice, as $m$ tends to infinity,
+\begin{equation}\label{l:tailone}
+\begin{aligned}
+ C_m(1)=\left(\frac Dm\right)^\alpha\bigg(
+ 1+\frac{\alpha}{2m}+\frac{\alpha(1+\alpha)}{3m^2}
+ &+\frac{\alpha(\alpha+2)(3+4\alpha+2\epsilon)}{32m^3}\\
+ &+O_\alpha(m^{-4})\bigg).
+\end{aligned}
+\end{equation}
+In particular the coefficient for exact multiplicity $m$ satisfies
+\[
+ C_m(1)-C_{m+1}(1)\sim\alpha D^\alpha m^{-1-\alpha}.
+\]
+
+\lead{Calculation.} Expand $(m+j/2)^{1-\alpha}$ in \eqref{l:seven} through degree five in $j/(2m)$. For $0\le r\le5$ the moments $\sum_j w_j(j/2)^r$ are, in order,
+\[
+ 0,\quad-\tfrac12,\quad m,\quad 1-\tfrac32m,\quad
+ 4m-\tfrac{27}{8}+\tfrac34\epsilon,\quad
+ -\tfrac{15}{2}m+\tfrac{71}{8}-\tfrac{15}{8}\epsilon .
+\]
+These follow directly from the seven weights. Each weight is $O(m)$, so after extracting $(D/m)^\alpha$ the Taylor remainder is $O_\alpha(m^{-4})$. Substitution proves \eqref{l:tailone}. Its first two terms already give the equivalent for the difference.
+
+\lead{Order of limits.} Here $C_m$ is the leading coefficient for fixed $m$ in Theorem 1. We then study this sequence of coefficients as $m$ grows. Section 6 gives separate bounds allowing $m$ to vary with $n$.
+
+For comparison, the companion \emph{Parabolas} [6] gives for fixed $q\ge2$
+\[
+ C_m(q)=\left(\frac{D}{qm}\right)^\alpha
+    \left(1+O_{q,\beta}\big(m^{-1/2}(\log(2m))^{-1/4}\big)\right).
+\]
+The error for general $q$ is too large to subtract consecutive terms and infer an equivalent for exact multiplicities.
+\newpage
+\pdfbookmark[1]{4. A single parity}{len.16}
+\heading{4. The constant for a single parity}
+We next compute $C_1(q)$ at $q=2$. The full lattice $q=1$ provides a check independent of Theorem 4. The geometric setup works for any fixed $q$.
+
+Put $X=2\omega$. Translate the selected pair centers to $jq$ for $j\in\ZZ$, and fold the vertex by reflection to distance $u\in[0,q/2]$ on the right of the nearest center. This $u$ has density $2/q$ and remains independent of $V$. A pair fails when its two floors differ. Its endpoints are at $jq\pm1/2$. Failure occurs when $X V$ lies, modulo $X$, between the squared distances of those endpoints from $u$. An interval of length at least $X$ covers the entire circle. Endpoints in this description have measure zero.
+
+For $X\le q$ the success probability is $X/(2q)$ by \eqref{l:small}. For $X\ge q$ put $w=(XV-(u-1/2)^2)\bmod X$. Failure of the nearest pair restricts the calculation to
+\[
+                         0\le w\le 2u\le q .
+\]
+For the other centers $\pm d$, $d=jq$, $j\ge1$, direct subtraction gives the failure intervals modulo $X$:
+\begin{equation}\label{l:arcs}
+ \begin{array}{c|cc}
+ \text{center}&\text{left endpoint}&\text{right endpoint}\\\hline
+  d&(d-1)(d-2u)&d(d+1-2u)\\
+ -d&d(d-1+2u)&(d+1)(d+2u).
+ \end{array}
+\end{equation}
+
+The interval for $-q$ starts at or above $2u$ and ends at or below $2q(q+1)$. Thus simultaneous failure has measure zero when $X\ge2q(q+1)$. In the remaining range every center with $|j|\ge q+2$ fails automatically, as its interval length is at least $2q(q+2)-q>2q(q+1)$.
+
+Let $A_q(X)$ be the area in $(u,w)$ of simultaneous failure in the triangle above. For $X\ge q$,
+\begin{equation}\label{l:failure}
+                      P_{1,q}(X/2)=1-\frac{2A_q(X)}{qX}.
+\end{equation}
+\newpage
+\pdfbookmark[1]{Exact sections}{len.17}
+\heading{Exact sections of the failure region}
+We compute the table on p.~18 with \texttt{parabola\_check.py}. The following construction uses rational arithmetic throughout.
+
+\lead{Initial region.} Start with the triangular prism
+\[
+                q\le X\le2q(q+1),\qquad 0\le w\le2u\le q .
+\]
+For each center $\pm jq$, $1\le j\le q+1$, use its interval $[L,H]$ from \eqref{l:arcs}. In every remaining polytope retain the part $H-L\ge X$. On the complementary part keep the intersections with
+\[
+                   L-iX\le w\le H-iX,\qquad i\in\ZZ_{\ge0}.
+\]
+Only boundaries can overlap, as $H-L<X$ on this second part and $0\le w\le X$. Negative translates $i<0$ can affect only a boundary since $L\ge0$. Bound the list of $i$ by the extreme values of $(L-w)/X$ and $(H-w)/X$ on the vertices. For a convex combination of points, such a ratio is a convex combination of the ratios with weights proportional to their $X$ coordinates.
+
+\lead{Cuts.} In a full-dimensional convex polytope in three dimensions, two distinct vertices share an edge exactly when their common active plane normals have rank two. Indeed their common face is then one-dimensional. When cutting by a plane keep the vertices on the retained side and add the intersections of crossing edges with the plane. Discard lower-dimensional pieces. The active constraints of a new intersection are the common ones on the edge and the new plane.
+
+\lead{Sections.} Between consecutive vertex abscissas the section vertices run affinely along fixed edges. The polygon area is quadratic in $X$ by the determinant formula. Three values determine it. For each piece use the two ends and the midpoint, then check a fourth rational section. Sum the changes of coefficients at the abscissas.
+
+For fixed $X>0$ each boundary of a failure condition is null in the $(u,w)$ section. This includes the equality $H-L=X$, which fixes $u$. Hence the area is continuous by dominated convergence. Using the limiting values at the cuts avoids any counting of a shared boundary twice.
+\newpage
+\pdfbookmark[1]{Rational area tables}{len.18}
+\heading{The rational area tables}
+The three right columns give $A_q(X)=A X^2+B X+C$. For $0<X\le q$ extend the definition by $A_q(X)=qX/2-X^2/4$ so that \eqref{l:failure} holds throughout. For $X\ge2q(q+1)$ use zero.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.24}
+\begin{tabular}{@{}crrrrr@{}}
+\toprule
+$q$&Left&Right&$A$&$B$&$C$\\
+\midrule
+1&1&2&0&0&$1/4$\\
+ &2&3&$-1/8$&$1/2$&$-1/4$\\
+ &3&4&$1/8$&$-1$&2\\\midrule
+2&2&3&$-1/8$&$1/2$&$1/2$\\
+ &3&6&$1/24$&$-1/2$&2\\
+ &6&$20/3$&$-1/24$&$1/2$&$-1$\\
+ &$20/3$&$15/2$&$17/240$&$-1$&4\\
+ &$15/2$&10&$-1/16$&1&$-7/2$\\
+ &10&$72/7$&$1/80$&$-1/2$&4\\
+ &$72/7$&$180/17$&$263/1440$&$-4$&22\\
+ &$180/17$&$32/3$&$-7/32$&$9/2$&$-23$\\
+ &$32/3$&12&$1/16$&$-3/2$&9\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{A second calculation.} Without folding, take $0\le u\le q$ and subtract $u^2$ from all squared distances. The resulting endpoints before reduction modulo $X$ are $a^2-2au$, where $a=jq\pm1/2$. For a fixed rational $X$, split the $u$-interval at all crossings of these endpoints modulo $X$ and their crossings of zero. Between crossings the length of the union of successful arcs is affine, so midpoint integration is exact.
+
+This checks the probabilities at the endpoints, quarter points and midpoints of every row, plus two exterior sections for each $q$. The checks use 15 sections for $q=1$ and 39 for $q=2$. The polytope calculation supplies the completeness of the list of breakpoints.
+\newpage
+\pdfbookmark[1]{The two constants}{len.19}
+\heading{The two constants and their intersection}
+For $q=1,2$ the area table, including its exterior pieces, has matching first derivatives. This can be checked at each knot $x$ by
+\[
+                  \Delta B=-2x\Delta A,\qquad \Delta C=x^2\Delta A ,
+\]
+where $\Delta$ means right minus left. Apply the integration on p.~14 to $X P_{1,q}(X/2)=X-2A_q(X)/q$, replacing $D$ by $2D$. It gives
+\begin{equation}\label{l:areasum}
+         C_1(q)=\frac{4(2D)^\alpha}{q(1-\alpha^2)}
+                        \sum_x \Delta A_x\, x^{1-\alpha}.
+\end{equation}
+Thus a single rational table works for every exponent and amplitude. The $q=1$ result agrees with p.~10. For $q=2$ the required jumps are
+\[
+\begin{array}{c|rrrrr}
+ x&2&3&6&20/3&15/2\\\hline
+ \Delta A_x&1/8&1/6&-1/12&9/80&-2/15\\[5pt]
+ x&10&72/7&180/17&32/3&12\\\hline
+ \Delta A_x&3/40&49/288&-289/720&9/32&-1/16 .
+\end{array}
+\]
+
+\lead{Corollary 5.} For maximal zero runs of square-root differences, the coefficients for the number of distinct lengths in one parity, either parity and both parities are respectively
+\[
+ \begin{aligned}
+ C_1(2)&=0.922896628554967081\ldots,\\
+ C_1(1)&=1.154770028069547613\ldots,\\
+ 2C_1(2)-C_1(1)&=0.6910232290403865\ldots .
+ \end{aligned}
+\]
+Each multiplies $n^{1/3}$ with error $O(n^{13/42}\log^2(2n))$. The last formula is inclusion-exclusion, with no independence assumption.
+
+For the first two decimals, write $x^{2/3}=x\cdot x^{-1/3}$ and bound the inverse cube root of each rational $x$ using consecutive multiples of $10^{-24}$ and exact integer cubes. Summing with outward rounding certifies each stated 18-digit prefix.
+\newpage
+\pdfbookmark[1]{5. Uniform estimates}{len.20}
+\heading{5. Uniform bounds at large multiplicities}
+Here the variable $k$ need not be of order $T$. Put $w_j=F(j)-F(j-1)$.
+
+\lead{Lemma 6.} Let $k_0$ be sufficiently large in terms of $c,\beta$. Uniformly for integers $k\ge k_0$ one has, with $\omega_k=D n k^{-1/\alpha}$,
+\begin{align}
+ N_n(k;s)&=\frac{\omega_k}{q}
+             +O_{c,\beta,q}(1+\omega_k^{2/3}+\omega_k/k^2),\label{l:uniform}\\
+ M_s(\omega,u,v)&=\frac\omega q+O_q(1+\omega^{2/3})\quad(\omega>0).\label{l:modeluniform}
+\end{align}
+For square roots $c=1,\beta=1/2$ the sharper formula
+\begin{equation}\label{l:squniform}
+ N_n(k;s)=\frac{n}{2q(k-1)k(k+1)}
+             +O_q\big(1+(n/k^3)^{2/3}\big)
+\end{equation}
+holds for every $k\ge2$. At $q=1$ the last error is $O(1)$.
+
+\lead{The tent approximation.} An index contributing to $N_n(k;s)$ has $k-1<w_j<k+1$. The real weight $(1-|w_j-k|)_+$ approximates the test. On $k-1<w_j\le k$ the indicator is $d_j-(k-1)$, and on $k<w_j<k+1$ it is $k+1-d_j$. The error in replacing $d_j$ by $w_j$ is
+\[
+                   \fr{F(j-1)}-\fr{F(j)} .
+\]
+It is used separately on the two intervals with opposite signs.
+
+The indices in question are between $x_{k+1}$ and $x_{k-1}+1$. The length of this region is $O(1+\omega_k)$ by the formula for $x_h$. If $\omega_k$ is bounded this suffices. Otherwise $j,j-1\asymp x_k$ there and $|F''|\asymp1/\omega_k$. The conditions also hold from $k=2$ for the square root. We may take $x_{k-1}\le n$ throughout.
+\newpage
+\pdfbookmark[1]{Error on each flank}{len.21}
+\heading{The rounding error on each flank}
+\lead{Proof of Lemma 6.} Consider either interval on p.~20 in the prescribed residue. For $F(j)$ or $F(j-1)$, the second derivative test after passage to the progression gives
+\[
+ \left|\sum_j e(hF(j))\right|
+       \ll_{c,\beta,q}\sqrt{h\omega_k}+\sqrt{\omega_k/h}
+       \qquad(h\ge1)
+\]
+and similarly for the translate. Use the one-dimensional discrepancy inequality [4] with cutoff $H\asymp\omega_k^{1/3}$. Integrating the discrepancy for intervals $[0,t)$ bounds the sum of fractional parts minus half the number of terms by
+\[
+  \ll \omega_k/H+\sum_{h\le H}
+        \frac{\sqrt{h\omega_k}+\sqrt{\omega_k/h}}h
+      \ll \omega_k^{2/3}.
+\]
+This treats both endpoints, including integral values. For the model use the same proof on the two flanks of $p$, whose curvature magnitude is $1/\omega$. Its tent sums to $\omega/q+O(1)$ by bounded variation, proving \eqref{l:modeluniform}.
+
+The real tent for $F$ has total variation at most two as $j$ increases. Thus its sum in the progression is $1/q$ times its full sum plus $O(1)$. To evaluate the latter, write
+\[
+        U_h=\sum_{j=1}^n(w_j-h)_+
+                     =\max_{0\le j\le n,\ j\in\ZZ}(F(j)-hj).
+\]
+The tent sum is $U_{k-1}-2U_k+U_{k+1}$. When $\omega_k$ is large, rounding the maximizer to a nearest integer costs $O(1/\omega_k)$ at each of these three indices, by Taylor's theorem. The second difference of $A_h$ is the integral of $A''_{k+t}=\omega_{k+t}$ against $(1-|t|)$ on $[-1,1]$. It is $\omega_k+O(\omega_k/k^2)$ by symmetry.
+
+For square roots $A_h=n/(4h)$ gives the exact main term in \eqref{l:squniform}. At $q=1$ the fractional-part errors telescope separately on each flank, giving $O(1)$. When $\omega_k$ is bounded all the claimed main terms are bounded as well. \hfill$\square$
+\newpage
+\pdfbookmark[1]{Growing multiplicities}{len.22}
+\heading{Multiplicities that grow with the scale}
+As $m\to\infty$, \eqref{l:modeluniform} puts the transition for $M_s\ge m$ inside
+\[
+                  qm-O_q(m^{2/3})\le\omega\le qm+O_q(m^{2/3}).
+\]
+Indeed, outside this strip the distance to the mean dominates the error. Integrating in \eqref{l:integral} gives
+\begin{equation}\label{l:firsttail}
+ C_m(q)=\left(\frac{D}{qm}\right)^\alpha
+                      \big(1+O_{q,\beta}(m^{-1/3})\big).
+\end{equation}
+The sharper general estimate stated on p.~15 uses a mean-square calculation and cancellation inside the strip.
+
+\lead{Corollary 7.} For square roots one has, uniformly for all integers $m,n\ge1$,
+\begin{align}
+ B_m(n;s)&=\left(\frac{n}{2qm}\right)^{1/3}
+                  +O_q(1+n^{1/3}m^{-2/3}),\label{l:vary}\\
+ B_m(n;0)\big|_{q=1}&=\left(\frac{n}{2m}\right)^{1/3}
+                  +O(1+n^{1/3}m^{-4/3}).\label{l:varyall}
+\end{align}
+In particular these give relative asymptotics if $m\to\infty$ and $m=o(n)$.
+
+\lead{Proof.} Write $b(k)=n/(2q(k^3-k))$ on $k\ge2$. By \eqref{l:squniform} for large $m$ the condition $N_n(k;s)\ge m$ holds throughout $b(k)\ge m+C_q m^{2/3}$ and fails throughout $b(k)<m-C_q m^{2/3}$, for suitable $C_q$. The monotonic comparison follows from the increasing functions $b\pm O_q(b^{2/3})$ for large $b$, using fixed bounding constants. When $q=1$ one can use a fixed width instead.
+
+The number of $k\ge2$ with $b(k)\ge y$ is $(n/(2qy))^{1/3}+O(1)$, by $(k-1)^3\le k^3-k\le k^3$. Substitute the two endpoints. For bounded $m$ the $O_q(n^{1/3})$ bound follows from the same estimate on $N_n(k;s)$ for small $k$ and the tail argument on p.~8, or directly from Theorem 1. \hfill$\square$
+\newpage
+\pdfbookmark[1]{6. The finite algorithm}{len.23}
+\heading{6. A finite count for the square root}
+For a given $m$ one can count exactly without storing or scanning the original lists. This section uses integer arithmetic. For $h\ge1$ define
+\[
+ J_h=\begin{cases}
+        \fl{(n+h^2)^2/(4nh^2)},&h^2\le n,\\
+        0,&h^2>n.
+       \end{cases}
+\]
+By [3, Theorem 3] the real step $w_j=\sqrt{nj}-\sqrt{n(j-1)}$ is at least $h$ exactly up to $J_h$. This follows by squaring at the positive boundary.
+
+\lead{Proposition 8.} The three counts $B_m$ for even targets, odd targets and combined targets can be computed in $O_m(n^{1/3})$ integer operations and integer square roots, with $O(n^{1/3})$ counters. The implicit constants concern fixed $m$. This counts operations, without treating bit complexity as constant.
+
+Put
+\[
+ K=\max\left(1,\left\lfloor (n/(2m+3)^2)^{1/3}\right\rfloor\right),
+ \qquad H=1+\fl{n^{1/3}}.
+\]
+Every $k$ from $2$ through $K$ is represented at least $m$ times in each parity. In fact at $x=n/(4k^2)$ the drop to the right of the maximum of $\sqrt{nj}-kj$ is
+\[
+ k(\sqrt j-\sqrt x)^2\le k^3(j-x)^2/n .
+\]
+For the first $m+1$ pairs in the required parity with left endpoint at least $x$, the last right endpoint is strictly below $x+2m+3$. All these pairs fit inside $[0,n]$, since $K\ge2$ implies $n\ge8(2m+3)^2$ and $x\le n/16$. The drop is less than one, so at most one pair can fail.
+
+For $k>K$ only $j\le J_K$ can contribute, since $w_j>K$. This leaves $O_m(n^{1/3})$ indices, by the explicit formula for $J_K$. It remains to avoid storing arbitrarily large keys $k$.
+\newpage
+\pdfbookmark[1]{Omitting the large keys}{len.24}
+\heading{Why the large keys need no storage}
+\lead{Proof of Proposition 8, continued.} Each $k>H$ occurs at most once in the combined list. Indeed, any occurrence requires
+\[
+                            J_{k+1}<j\le J_{k-1}.
+\]
+If $k+1\le\sqrt n$, the difference of the two real cutoffs before taking floors is
+\[
+                   \frac{nk}{(k^2-1)^2}-\frac{k}{n}
+                         <\frac{n}{(k-1)^3}<1.
+\]
+If $k+1>\sqrt n$ and $n\ge12$, we have $w_2=(\sqrt2-1)\sqrt n<\sqrt n-2<k-1$. Thus only $j=1$ could work. For $n\le11$, $w_2<2$ and $k>H$ implies $k\ge3$, again leaving only $j=1$.
+
+Initialize each total at $K-1$. For $j\le J_K$ compute $k=d_j$ by integer square roots. Ignore $k\le K$. For $k>H$ increment the target and combined totals only if $m=1$. For the remaining $k$, keep two counters, one per target parity, each capped at $m$. Increment the corresponding total when a counter first reaches $m$. Increment the combined total when their sum first reaches $m$. Capping cannot affect either first passage. This proves the stated bounds. \hfill$\square$
+
+\lead{Two checks.} The file \texttt{spectrum\_count.py} gives the following counts for $n=10^{12}+1$.
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$m$&Even target&Odd target&Combined\\\midrule
+1&9234&9230&11547\\
+2&5534&5540&7160\\
+3&4683&4668&5953\\
+5&3806&3831&4833\\
+10&2989&2977&3753\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $n=10^{18}+1$ and $m=1$ the totals are $923064$, $922761$ and $1154853$. For $m>1$ the combined column adds multiplicities before testing the threshold, which differs in general from taking a union.
+\newpage
+\pdfbookmark[1]{Higher roots with reflection}{len.25}
+\heading{Higher roots with exact reflection}
+For a real $d>1$ the following increasing convex function from [3, p.~18] has reflection symmetry:
+\[
+ B(t)=
+ \begin{cases}
+  2^{d-1}t^d/d,&0\le t\le1/2,\\
+  2t-1+B(1-t),&1/2<t\le1 .
+ \end{cases}
+\]
+Write $G=B^{-1}$. The numbers of occurrences of individual levels of $\cl{nB(k/n)}$, $1\le k\le n$, are the successive differences of $\fl{nG(j/n)}$. By [3, Lemma 2 and its maximality criterion], every difference $k\ge2$ corresponds to one maximal zero run of length $k-1$ in the reflected parity.
+
+\lead{Corollary 9.} For either target parity, or for the combined list, the number of distinct lengths reached at least $m$ times satisfies \eqref{l:asym} with $q=2$ or $1$, respectively, and
+\[
+          \beta=1/d,\qquad c=(d/2^{d-1})^{1/d},
+          \qquad \alpha=\frac{d-1}{2d-1}.
+\]
+In particular the same area table gives the two constants for $m=1$, at every $d>1$.
+
+\lead{Proof.} Through $j\le n/(2d)$ we have $nG(j/n)=c n^{1-\beta}j^\beta$ exactly. On a fixed neighborhood of the complementary closed interval $[1/(2d),1]$ within $(0,1]$, both this model profile and $G$ have bounded derivative in the scaled variable. The differences, including any pair straddling the junction, are therefore bounded by a constant depending only on $d$. Only boundedly many possible values $k$ can have changed multiplicities. This changes $B_m$ by $O_d(1)$ and proves the claim. \hfill$\square$
+
+The local laws at $k$ tending to infinity also transfer, since the two profiles have identical multiplicities for all sufficiently large $k$. For a pure power over the entire interval the zero runs themselves behave differently, as shown in [7].
+\newpage
+\pdfbookmark[1]{Checks and references}{len.26}
+\heading{Verification and references}
+\lead{Computations.} The three programs use the Python standard library. Each accepts Python 3.10 or later. The finite comparisons illustrate and test different parts of the proofs.
+\begin{itemize}
+\item \texttt{parabola\_check.py} reconstructs the rational prisms and their sections. It verifies the first derivatives at the seams for $q=1,2$ and integrates the table by two formulas. Its independent calculation uses a circle of fixed circumference. The option \texttt{-{}-plot} emits coordinates for p.~1.
+\item \texttt{check\_multiplicity.py -{}-full} checks the seven weights by a separate sweep of affine floor thresholds at 72 rational values of $\omega$, and by summing both parity counts at seven more test sections. It recovers the table on p.~10 by bounding cube roots with integers.
+\item \texttt{spectrum\_count.py} compares Proposition 8 with direct maximal runs for all $n$ through 3000 at $m=1$, through 1000 at $m=2,3,5$, and through 300 at $m=256$. The option \texttt{-{}-count 1000000000001 2} reproduces the second row on p.~24.
+\end{itemize}
+
+\heading{References}
+{\small\begin{enumerate}[label={[\arabic*]},leftmargin=2.3em,itemsep=5pt]
+\item Marc Chamberland and Karl Dilcher, \source{https://cs.uwaterloo.ca/journals/JIS/VOL29/Dilcher/dilcher24.pdf}{\emph{An alternating sum of the floor function of square roots}}, Journal of Integer Sequences \textbf{29} (2026), Article 26.2.1, Conjecture 2.
+\item Principia Math In Progress, \source{https://github.com/PrincipiaMathOrg/math-solutions/blob/a1b33719539381f690f2658716ce496d796bd7c9/site-backup/mathdb-371228/mathdb-371228-solution.tex}{\emph{Explicit disjoint zero blocks for square-root floor differences}}, MathDB 371228, especially Tasks 3 and 5.
+\item \emph{Maximal zero runs and reflected staircases}, accompanying manuscript \texttt{Runs.pdf}.
+\item Roswitha Hofer and Peter Kritzer, \source{https://doi.org/10.1017/S0004972711002395}{\emph{On hybrid sequences built from Niederreiter--Halton sequences and Kronecker sequences}}, Bull. Aust. Math. Soc. \textbf{84} (2011), 238--254, Theorem 3.2.
+\item Noam D. Elkies, \source{https://people.math.harvard.edu/~elkies/M259.06/vdc.pdf}{\emph{Exponential sums III. The van der Corput inequalities}}, Math 259, estimates II and III.
+\item \emph{Dependent fluctuations of neighboring multiplicities}, accompanying manuscript \texttt{Parabolas.pdf}.
+\item \emph{How long can a run of missing powers be?}, accompanying manuscript \texttt{PowerRuns.pdf}.
+\end{enumerate}}
+\end{document}
