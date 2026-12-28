@@ -1,0 +1,573 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=26mm,headheight=15pt,headsep=9mm,footskip=13mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=0.95]{sourcesanspro}
+\usepackage{microtype,enumitem,booktabs,fancyhdr,xcolor}
+\definecolor{navy}{HTML}{142E49}
+\definecolor{teal}{HTML}{006B68}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\small\color{teal}\project}
+\fancyhead[R]{\sffamily\small\color{navy}Research note\enspace / \enspace December 2026}
+\fancyfoot[L]{\sffamily\small\color{navy}\shortname}
+\fancyfoot[R]{\sffamily\bfseries\small\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlist{leftmargin=*,itemsep=4pt,topsep=3pt,parsep=0pt}
+\newcommand{\heading}[1]{\par\addvspace{8pt}{\color{navy}\sffamily\bfseries\Large #1\par}\nopagebreak}
+\newcommand{\topline}[1]{{\color{navy}\sffamily\bfseries\fontsize{23}{25}\selectfont #1\par}\vspace{3pt}}
+\newcommand{\lead}[1]{\textcolor{teal}{\sffamily\bfseries #1}\enspace}
+\newcommand{\source}[2]{\href{#1}{#2}}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\fr}[1]{\{#1\}}
+\newcommand{\cl}[1]{\lceil #1\rceil}
+\newcommand{\ds}{\displaystyle}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\project}{ANALYTIC NUMBER THEORY\enspace / \enspace MATHDB 370789}
+\newcommand{\shortname}{Quadratic tails at prime arguments}
+\hypersetup{pdftitle={Quadratic tails at prime arguments},pdfsubject={Large and small values of quadratic Dirichlet L-functions over primes in short intervals}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Leg}[2]{\left(\frac{#1}{#2}\right)}
+\newcommand{\V}{\operatorname{Var}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\atanh}{\operatorname{arctanh}}
+\newcommand{\calI}{\mathcal I}
+\newcommand{\calT}{\mathcal T}
+\newcommand{\logg}{\log\log}
+\linespread{1.22}
+\setlength{\parskip}{7pt plus 1pt minus 1pt}
+\begin{document}
+\pdfbookmark[1]{Quadratic tails at prime arguments}{pt.1}
+\topline{Quadratic tails at prime arguments}
+Let $p$ range over primes in either odd residue class modulo four. Write $\chi_p(n)=(n/p)$ and let $\gamma$ be Euler's constant. We study the proportions of primes for which
+\[
+       L(1,\chi_p)\ge e^\gamma t
+       \qquad\text{or}\qquad
+       L(1,\chi_p)\le \frac{e^{-\gamma}\zeta(2)}{t}.
+\]
+Suppose $p$ is sampled in an interval in $[P/2,2P]$ of length at least $P^\theta$, for a fixed $\theta>7/12$. As $t$ and $\logg P-t$ both tend to infinity, the negative logarithms of the two proportions are each asymptotic to
+\[
+       \frac{\exp(t-A_0)}{t},\qquad
+       A_0=\int_0^\infty\frac{\tanh u-\one_{\{u\ge1\}}}{u}\,\dd u .
+\]
+The argument is unconditional. It also treats fixed twists and omitted Euler factors. For $\theta>32/37$ we give an explicit comparison with a common rate function. In particular both logarithms admit the same expansion to any fixed order in $1/t$ when $t\le(1-\eta)\logg P$ for fixed $\eta>0$.
+
+\lead{Argument.} A short Euler product involves one modulus whose logarithm is $o(\log P)$. We transfer probabilities on that product directly by the prime number theorem for arithmetic progressions. If an exceptional real character interferes, one can remove one of its prime factors from the modulus. A separate high moment bound over integers controls the omitted tail of the Euler product.
+
+\lead{Application.} The companion note \emph{Peaks} uses the lower tail to count values close to sharp upper bounds for a square-root floor sum. The estimates here are independent of the floor-sum identities.
+\newpage
+\pdfbookmark[1]{1. The two tail probabilities}{pt.2}
+\heading{1. The two tail probabilities}
+All logarithms are natural. Put
+\[
+       H=\log P,\qquad L=\log H,\qquad
+       \Delta=L-t,\qquad W=\exp\big(-\min(t,\Delta)/10\big).
+\]
+We take $t\to\infty$ and $\Delta\to\infty$ throughout. The assertions are uniform in these two limits. Fix $a\in\{1,3\}$ and a nonzero integer $d$ such that $da\equiv0,1\pmod4$. For large $P$ take the uniform measure on primes
+\[
+      p\equiv a\pmod4,\qquad p\in\calI=(x-h,x]\subset[P/2,2P],
+             \qquad h\ge P^\theta .
+\]
+Here $7/12<\theta\le1$ is fixed. We write $\PP_{\calI}$ for this measure. Let
+\[
+  L_p=L(1,\chi_{dp}),\qquad \chi_{dp}(n)=\Leg{dp}{n},\qquad
+                          S=\{\ell\ \text{prime}:\ell\mid d\}.
+\]
+In this notation the subscript $dp$ denotes the signed discriminant, with the Kronecker symbol in the displayed order. The character is real and nonprincipal for all sufficiently large $p$. Its primitive conductor is divisible by $p$. By quadratic reciprocity the example on page 1 uses $d=1$ for $a=1$ and $d=-1$ for $a=3$.
+
+Put
+\[
+ C_+=e^\gamma\prod_{\ell\in S}(1-1/\ell),\qquad
+ C_-=e^{-\gamma}\zeta(2)\prod_{\ell\in S}(1+1/\ell).
+\]
+For a positive variable $U$ define the two events
+\begin{align*}
+         \calT_+(U,t)&=\{U\ge C_+ t\},\\
+         \calT_-(U,t)&=\{U\le C_-/t\}.
+\end{align*}
+Our results also hold with strict inequalities. Constants in error estimates can depend on $d$ and $\theta$. We use $\ell$ for the primes in the Euler products and $p$ for the sampled prime.
+\newpage
+\heading{The common rate function}
+Let $X_\ell$ be independent signs, each uniformly distributed on $\{-1,1\}$, and form
+\[
+       \LL=\prod_{\ell\notin S}(1-X_\ell/\ell)^{-1},\qquad
+       Z=-\log\LL,\qquad M(r)=\log\E\exp(rZ).
+\]
+The product is taken in increasing prime order. Its convergence is recalled below. For large $t$ let $r_t>0$ solve $M'(r_t)=\log(t/C_-)$ and put
+\begin{equation}\label{t:I}
+             I_S(t)=r_t\log(t/C_-)-M(r_t),\qquad
+             R(t)=e^{t-A_0}/t .
+\end{equation}
+We prove existence and uniqueness of $r_t$, and $I_S(t)\sim R(t)$, in Section 2.
+
+\lead{Theorem 1.} For either sign and every fixed $\theta>7/12$,
+\begin{equation}\label{t:lead}
+       -\log\PP_{\calI}\big(\calT_\pm(L_p,t)\big)\sim R(t).
+\end{equation}
+For every fixed $\theta>32/37$ we have the sharper formula
+\begin{equation}\label{t:sharp}
+       -\log\PP_{\calI}\big(\calT_\pm(L_p,t)\big)
+                          =I_S(t)+O\big(W R(t)\big).
+\end{equation}
+The sharper formula also holds over the odd primes $p\le P$ in the given class, omitting $p\mid d$ and the finitely many primes for which the character is principal.
+
+\lead{Scope.} These estimates compare logarithms. An error of size $W R(t)$ in the exponent can be large. In particular \eqref{t:sharp} does not give an asymptotic ratio of the two probabilities. No zero hypothesis is assumed. The proof in the shorter intervals uses Siegel's theorem and is ineffective.
+
+Both counts are large in this range. Indeed $R(t)=o(\log P)$, and \eqref{t:lead} gives $hP^{-o(1)}$ primes in each event. The theorem makes no assertion at a bounded distance below $\logg P$.
+\newpage
+\pdfbookmark[1]{Expansion and comparison with prior work}{pt.4}
+\heading{Expansions and comparison with earlier results}
+\lead{Theorem 2.} For every fixed integer $J\ge0$ there are absolute constants $\beta_j$ such that
+\begin{equation}\label{t:expan}
+ I_S(t)=\frac{e^{t-A_0}}t
+        \left(1+\sum_{j=1}^J\frac{\beta_j}{t^j}
+                                 +O_{J,S}(t^{-J-1})\right).
+\end{equation}
+Section 2 gives the coefficients explicitly by series inversion. In particular the right side of \eqref{t:expan} also gives the negative logarithm in \eqref{t:sharp} if $\Delta\ge 10(J+1)\log t$ for sufficiently large $t$. This includes $t\le (1-\eta)L$ for any fixed $\eta>0$.
+
+\lead{Earlier work.} Granville and Soundararajan [1] study the full family of fundamental discriminants. Their approximation by a finite Euler product is a key input here. The local model for all discriminants can have zeros at the small primes. Prime arguments instead produce fair signs outside $S$.
+
+For primes in either class through $P$, Lamzouri [2, Theorem 1.10] obtains the leading logarithmic asymptotic for the upper tail through $L/2-2\log L$ and bounds further into the tail. Theorem 1 gives the asymptotic for both tails as far as $L-t\to\infty$, also in the intervals specified above.
+
+Under GRH, Dong, Feng and Wang [3, Theorem 3] compare probabilities for prime conductors up to $t=L+\log L-5/2$. They give expansions for the logarithms to every fixed order, including the first two numerical coefficients reproduced here. We use a direct calculation of the rate function to make the comparison independent of GRH. The theorem in [3] has a wider range and controls the ratios to model probabilities.
+
+\lead{Two inputs for the transfer.} We use [1, Proposition 2.2] for one long product and the theorem of Thorner and Zaman [4] for one short product. The intervening sum is controlled by complete periods of individual monomials. Neither input requires the distribution theorem we seek.
+\newpage
+\pdfbookmark[1]{2. The sign model and exponential tilting}{pt.5}
+\heading{2. The rate function of the sign model}
+The logarithm of the Euler product converges almost surely and in mean square. Indeed the linear part has independent centered terms and summable variances, and the higher powers converge absolutely. Reversing all signs sends $\LL$ to
+\[
+               \frac{\prod_{\ell\notin S}(1-\ell^{-2})^{-1}}{\LL}
+                           =\frac{C_+C_-}{\LL}.
+\]
+Consequently the upper and lower model tails coincide. For $Z=-\log\LL$ we can use the distribution of $\sum_{\ell\notin S}\log(1+X_\ell/\ell)$. Set
+\[
+       a_\ell^*=\tfrac12\log(1-\ell^{-2}),\qquad
+       b_\ell^*=\atanh(1/\ell).
+\]
+The logarithm of each factor in this sum is $a_\ell^*+X_\ell b_\ell^*$. Thus
+\begin{align}
+ M(r)&=\sum_{\ell\notin S}
+       \big(ra_\ell^*+\log\cosh(rb_\ell^*)\big),\label{t:M}\\
+ M'(r)&=\sum_{\ell\notin S}
+       \big(a_\ell^*+b_\ell^*\tanh(rb_\ell^*)\big),\notag\\
+ M''(r)&=\sum_{\ell\notin S}(b_\ell^*)^2\sech^2(rb_\ell^*)>0.\notag
+\end{align}
+Here and below sums indexed by $\ell$ are over primes. The bound $\cosh u\le e^{u^2/2}$ gives uniform integrability of the finite exponential products at each real $r$ by using $2r$. All three series converge uniformly on compact real intervals.
+
+For $r\ge2$ the terms of $M''$ with $\ell>r$ sum to $O(1/r)$. On $\ell\le r$ use $v^2\sech^2 v\ll1$ with $v=rb_\ell^*$. It follows that
+\begin{equation}\label{t:var}
+                            M''(r)\ll 1/r .
+\end{equation}
+\newpage
+\heading{The two asymptotic series}
+Put $z=\log r$ and define
+\[
+       g(u)=\tanh u-\one_{\{u\ge1\}},\qquad
+       f(u)=u\tanh u-\log\cosh u .
+\]
+Use the absolutely convergent integrals
+\[
+ A_j=\int_0^\infty g(u)(\log u)^j\frac{\dd u}u,\qquad
+ B_j=\int_0^\infty f(u)(\log u)^j\frac{\dd u}{u^2}
+                     \quad(j\ge0).
+\]
+The first definition agrees with $A_0$ on page 1. For every fixed $J\ge0$,
+\begin{align}
+ M'(r)&=\log z-\log C_-+
+         \sum_{j=0}^J \frac{A_j}{z^{j+1}}+O_{J,S}(z^{-J-2}),
+                                                  \label{t:dM}\\
+ rM'(r)-M(r)&=\frac r z\left(
+         \sum_{j=0}^J \frac{B_j}{z^j}+O_{J,S}(z^{-J-1})\right).
+                                                  \label{t:rate}
+\end{align}
+
+\lead{Proof.} Subtract $\sum_{\ell\le r,\ \ell\notin S}\log(1+1/\ell)$ from $M'(r)$. By Mertens' product formula with the classical prime number theorem error, this last sum equals
+\[
+   \log z-\log C_-+O_J(z^{-J-2}).
+\]
+Indeed use $1+1/\ell=(1-\ell^{-2})/(1-1/\ell)$, sum the terms of degree at least two absolutely, and apply partial summation to $1/\ell$ with the prime number theorem error. The constant follows from Mertens' formula.
+
+The remainder in $M'$ is
+\[
+      \sum_{\ell\notin S} b_\ell^*
+       \big(\tanh(rb_\ell^*)-\one_{\{\ell\le r\}}\big)
+                   +\sum_{\ell>r,\ \ell\notin S} a_\ell^* .
+\]
+The last sum is $O(1/r)$. For the other expansion \eqref{t:M} gives exactly
+$rM'(r)-M(r)=\sum_{\ell\notin S} f(rb_\ell^*)$.
+\newpage
+\heading{Summation over primes}
+For $\ell\le\sqrt r$ the $\tanh$ difference on the preceding page is exponentially small in $\sqrt r$, and $f$ is bounded. For $\ell>\sqrt r$ use $b_\ell^*=1/\ell+O(\ell^{-3})$ and the bounded derivatives of $\tanh$ and $f$. In the first sum this replacement costs
+\[
+          \ll\sum_{\ell>\sqrt r}(\ell^{-3}+r\ell^{-4})\ll r^{-1/2}.
+\]
+In the second it costs $O(\sum_{\ell>\sqrt r}r\ell^{-3})=O(1)$. The ranges beyond $r^{3/2}$ cost $O(r^{-1/2})$ and $O(\sqrt r)$ respectively, using $g(u)\ll u$ and $f(u)\ll u^2$ at zero. We are left with the functions
+\[
+        F_1(v)=g(r/v)/v,\qquad F_2(v)=f(r/v)
+                   \quad(\sqrt r\le v\le r^{3/2}).
+\]
+
+By the prime number theorem, their sums over primes equal their integrals against $\dd v/\log v$ with errors $O_J(z^{-J-2})$ and $O_J(rz^{-J-2})$. Here are details for the uniformity in $r$. On $v\asymp V$ in this range, splitting at $r$ for the jump, one has
+\begin{align*}
+  |F_1|+V|F_1'|&\ll V^{-1},\\
+  |F_2|+V|F_2'|&\ll \min(1,(r/V)^2).
+\end{align*}
+Partial summation on each block multiplies these bounds by $O_K(Vz^{-K})$ for any fixed $K$. Sum the $O(z)$ blocks with $K=J+4$, including any point at the jump separately. The fixed set $S$ lies below $\sqrt r$ eventually.
+
+Substitution of $u=r/v$ gives the two integrals
+\[
+ \int_{r^{-1/2}}^{r^{1/2}}\frac{g(u)}{z-\log u}\frac{\dd u}u,\qquad
+ r\int_{r^{-1/2}}^{r^{1/2}}\frac{f(u)}{z-\log u}\frac{\dd u}{u^2}.
+\]
+\newpage
+\heading{Coefficient calculation and inversion}
+Expand $(z-\log u)^{-1}$ through degree $J$ in $\log u$ on the displayed range. The remainder is bounded by $2|\log u|^{J+1}/z^{J+2}$. Every logarithmic moment of the two absolute integrands without this denominator is finite. Extending the coefficient integrals to $(0,\infty)$ costs $O_J(r^{-1/2}(1+z)^J)$ inside each integral before the factor $r$. This proves \eqref{t:dM} and \eqref{t:rate}. \hfill$\square$
+
+\lead{Proof of Theorem 2.} We have $f'(u)=u\sech^2 u$. Integration by parts gives
+\[
+       B_0=1,\qquad B_j=j(B_{j-1}-A_{j-1})\qquad(j\ge1).
+\]
+Indeed the first integration leaves the integral of $\sech^2 u(\log u)^j$ in addition to $j B_{j-1}$. For $j\ge1$ integrate again using $g$ on both sides of $1$. The jump term vanishes since $\log 1=0$.
+
+By \eqref{t:dM} and strict convexity the root $r_t$ exists and is unique for large $t$. At $z=\log r_t$ exponentiation gives
+\begin{equation}\label{t:invert}
+          t=z\exp\left(\sum_{j=0}^J A_j z^{-j-1}\right)
+                                       +O_{J,S}(z^{-J-1}).
+\end{equation}
+Thus $z=t-A_0+O(1/t)$. Revert the finite series on the right, solving for the coefficients of $z$ down to $t^{-J}$. At each step the next coefficient enters with coefficient one. The derivative of the displayed main term tends to one, so the resulting error in $z$ is $O_{J,S}(t^{-J-1})$ by the mean value theorem.
+
+Inserting this expression into \eqref{t:rate} gives \eqref{t:expan}. All coefficients are independent of $S$. The finite set affects the centering $C_-$ in exactly the same way in \eqref{t:dM} and in the equation for $r_t$. \hfill$\square$
+\newpage
+\heading{First coefficients and sensitivity to the threshold}
+For example, abbreviate
+\[
+       D=A_1+A_0^2/2,\qquad F=A_2+A_0 A_1+A_0^3/6 .
+\]
+The first terms in the inversion \eqref{t:invert} are
+\begin{align*}
+ t&=z+A_0+D/z+F/z^2+O(z^{-3}),\\
+ z&=t-A_0-D/t-(A_0 D+F)/t^2+O(t^{-3}).
+\end{align*}
+Substitution gives
+\[
+     \beta_1=1-D,\qquad
+     \beta_2=2-2D-A_0 D-F+D^2/2 .
+\]
+The following approximate values are given for comparison.
+\[
+  \begin{array}{c|r}
+     \text{Coefficient}&\text{Numerical integral and reversion}\\ \hline
+       A_0&0.8187801402\\
+       \beta_1&1.6594744198\\
+       \beta_2&2.8358937028
+  \end{array}
+\]
+The script \texttt{check\_prime\_tails.py} changes variables to $\log u$, splits at zero and compares two meshes with extrapolation. These numerical values are not used in any bound.
+
+\lead{Perturbing the threshold.} Differentiating \eqref{t:I}, the terms involving the derivative of $r_t$ cancel. In particular
+\begin{equation}\label{t:pert}
+ I_S'(t)=\frac{r_t}t\sim R(t),\qquad
+ I_S(t+v)=I_S(t)+O_S\big(|v| R(t)\big)\quad(|v|\le1).
+\end{equation}
+For the last assertion use the derivative bound on $[t-1,t+1]$ and the bounded ratio of $R$ there to $R(t)$. A change $O(w/t)$ in the logarithm of an Euler product changes the threshold parameter by $O(w)$ for $0<w\le1$. Thus we need an error $o(1/t)$ in the logarithm of the product to preserve the leading rate.
+\newpage
+\heading{Tilting without a density estimate}
+\lead{Lemma 3.} For either tail of the model as $t\to\infty$,
+\begin{equation}\label{t:model}
+ -\log\PP\big(\calT_\pm(\LL,t)\big)
+                         =I_S(t)+O_S(e^{-t/10}R(t)).
+\end{equation}
+
+\lead{Proof.} By symmetry it suffices to estimate the event $Z\ge b(t)$ where $b(t)=\log(t/C_-)$. Exponential Markov with $r_t$ gives the upper probability bound $e^{-I_S(t)}$.
+
+For the reverse inequality let $w=e^{-t/10}$, $q=t+2w$ and $r=r_q$. Use the probability measure with density
+\[
+                         \exp\big(rZ-M(r)\big)
+\]
+relative to the original measure. The mean of $Z$ under the new measure is $M'(r)=b(q)$ and its variance is $M''(r)\ll1/r$ by \eqref{t:var}. Differentiation under the expectation is allowed since all exponential moments are finite.
+
+The tilted probability of the event
+\[
+                 |Z-b(q)|\le w/(2t)
+\]
+tends to one, by Chebyshev and $r\asymp e^t$. This event lies strictly above $b(t)$ for large $t$. On returning to the original measure we obtain
+\begin{align*}
+     \PP(Z>b(t))
+        &\ge (1-o(1))\exp\big(M(r)-r b(q)-rw/(2t)\big)\\
+        &=(1-o(1))\exp\big(-I_S(q)-rw/(2t)\big).
+\end{align*}
+Apply \eqref{t:pert} and $rw/t\ll wR(t)$. This proves the result with either boundary convention. \hfill$\square$
+
+In particular the same estimate, with error $O(W R(t))$, holds at every parameter $t+O(W)$ with main term kept at $I_S(t)$. We use this stability when passing between finite and infinite Euler products.
+\newpage
+\pdfbookmark[1]{3. Removing the tail over primes}{pt.11}
+\heading{3. Removing the tail of the Euler product}
+Choose the two cutoffs and the logarithmic tolerance
+\[
+   Y=\exp((L+t)/2)=H e^{-\Delta/2},\qquad
+   U=\big(\log (4|d| P)\big)^{180},\qquad
+   \epsilon_0=W/L .
+\]
+In particular $\sqrt H\le Y=o(H)$ and $L/2\le\log Y\le L$. Put
+\[
+   L_p(y)=\prod_{\ell\le y}(1-\chi_{dp}(\ell)/\ell)^{-1},\qquad
+   \LL(y)=\prod_{\substack{\ell\le y\\\ell\notin S}}(1-X_\ell/\ell)^{-1}.
+\]
+
+\lead{Lemma 4.} Uniformly in the full range $\theta>7/12$ of Theorem 1, for every fixed $A>0$ and all sufficiently large $P$,
+\begin{align}
+ \PP_{\calI}\big(|\log L_p-\log L_p(Y)|>2\epsilon_0\big)
+                                  &\le \exp(-A R(t)),\label{t:remove}\\
+ \PP\big(|\log\LL-\log\LL(Y)|>2\epsilon_0\big)
+                                  &\le \exp(-A R(t)).\notag
+\end{align}
+
+\lead{The long product.} By Granville and Soundararajan [1, Proposition 2.2, (2.1)], taking their $A=4$ and conductor bound $4|d|P$, we have
+\[
+                 L_p=L_p(U)(1+O_d(H^{-9}))
+\]
+apart from $O_d(\sqrt P)$ primes. Indeed their error is bounded by a constant times $\log(4|d|P)U^{-1/16}$. Apply the result to the primitive character. The extra Euler factors deleted at primes dividing $d$ are the same on the two sides. For large $p$ the primitive conductor contains $p$ and all its other prime factors divide $2d$, so the primitive characters for distinct such $p$ are distinct.
+
+The prime count in the sample is $\sim h/(2\log P)$ by [4] with modulus four, as detailed in Section 4. The exceptional fraction is $\ll_d P^{1/2-\theta}H$, negligible since $R(t)=o(H)$.
+\newpage
+\heading{Why the moment order suffices}
+Since $\epsilon_0\ge H^{-1/10}/L$, the error just obtained is $o(\epsilon_0)$. The quadratic and higher terms in the logarithmic expansion past $Y$ cost $O(1/Y)=o(\epsilon_0)$. It therefore suffices, in the prime sample, to estimate the probability that
+\begin{equation}\label{t:sum}
+       |T(p)|>\epsilon_0,\qquad
+       T(m)=\sum_{Y<\ell\le U}\frac{1}{\ell}\Leg{dm}{\ell}.
+\end{equation}
+We will use all integers $m\in\calI$ to bound the even moments. Take $c>0$ sufficiently small and fixed, and let
+\begin{equation}\label{t:k}
+                    k=\fl{cW^2Y/L}.
+\end{equation}
+
+\lead{Size of $k$.} First $k\gg_c H^{3/10}/L$, since $Y\ge\sqrt H$ and $W\ge H^{-1/10}$. In particular $k/L\to\infty$. Also $kL=O(Y)=o(H)$, so $U^{2k}=P^{o(1)}$. Finally,
+\begin{equation}\label{t:kover}
+      \frac{k}{R(t)}\gg_c W^2 e^{\Delta/2}\frac{t}{L}
+          \ \ge\ \frac{e^{3\Delta/10}}{1+\Delta}
+                     \ \longrightarrow\ \infty ,
+\end{equation}
+where the middle lower bound uses $L=t+\Delta$ and $t\ge1$. These three estimates allow a moment error of size $P^{-\theta+o(1)}$, a loss of order $\log P$ for restricting to primes, and a final probability exponentially small in $k$.
+
+\lead{Complete periods.} For large $P$ all primes in \eqref{t:sum} are odd and coprime to $d$. For each such $\ell$ let $V_\ell$ independently be zero with probability $1/\ell$ and otherwise a fair sign. Over a complete residue system modulo $\ell$, the symbol $(dm/\ell)$ has exactly this law.
+\newpage
+\heading{Comparison over integers}
+Write $\E_m$ for the uniform average over the integers of $\calI$. Each monomial in $T(m)^{2k}$ has period dividing the product of its distinct primes, at most $U^{2k}$. Its mean over a complete period agrees with the corresponding expectation for the $V_\ell$ by the Chinese remainder theorem. The two incomplete ends cost at most $O(U^{2k}/h)$ per monomial before its coefficient.
+
+By Mertens' theorem $\sum_{Y<\ell\le U}1/\ell=O(1)$, since $\log U/\log Y$ is bounded. Thus the total absolute mass of the coefficients is at most $\exp(O(k))$. In particular
+\[
+   \E_m |T(m)|^{2k}=
+         \E\left|\sum_{Y<\ell\le U} V_\ell/\ell\right|^{2k}
+                                     +O(P^{-\theta+o(1)}).
+\]
+For independent centered signs with optional zeros, the even moment is bounded by
+\[
+       (2k-1)!!\left(\sum_{\ell>Y}\ell^{-2}\right)^k
+              \le \left(\frac{C k}{Y\log Y}\right)^k.
+\]
+Indeed each summand has all odd moments zero and even moments bounded by those of a standard Gaussian before scaling. Expand and compare term by term. The prime sum bound follows by partial summation.
+
+Markov's inequality now gives
+\[
+    \PP_m(|T(m)|>\epsilon_0)
+       \le\left(\frac{C k L^2}{Y\log Y\,W^2}\right)^k
+                                +O(P^{-\theta+o(1)}).
+\]
+Here $\epsilon_0^{-2k}=P^{o(1)}$ since $\log(1/\epsilon_0)=O(L)$. The parenthesis is at most $2 Cc$, so choose $c$ with $2 Cc<1/2$. Restriction to the primes in our class costs $O(H)$ and \eqref{t:kover} proves the first estimate in \eqref{t:remove}.
+
+The model sum over $\ell>Y$ has the same moment bound by finite truncation and Fatou's lemma. There is no incomplete-period error. The logarithmic terms of higher degree again cost $O(1/Y)$. This proves Lemma 4. \hfill$\square$
+\newpage
+\pdfbookmark[1]{4. Small primes and a possible exceptional character}{pt.14}
+\heading{4. Transfer of the small prime signs}
+We recall the part of Thorner and Zaman [4, Theorem 1.1 and Remark 1.2] that we use. Let $q\ge2$ be $P^{o(1)}$ and $b$ a reduced residue modulo $q$. There is at most one exceptional zero in their region. It is real, simple, and attached to a nonprincipal real character $\psi$ modulo $q$. For a real zero the exceptional condition is
+\[
+                   \beta\ge 1-\frac1{13\log(3q)} .
+\]
+With no exceptional zero take $\lambda_b=1$ and $\alpha=7/12$. Otherwise take $\alpha=32/37$ and
+\[
+ \lambda_b=1-\psi(b)B,\qquad B=\frac1h\int_{x-h}^x v^{\beta-1}\,\dd v
+                                    \quad(0\le B\le1).
+\]
+For our intervals and any fixed $\theta>\alpha$ their theorem gives
+\begin{equation}\label{t:TZ}
+    \sum_{\substack{p\in\calI\\p\equiv b\ (q)}}\log p
+                 =\frac{\lambda_b h}{\varphi(q)}(1+o(1))
+\end{equation}
+uniformly in $b$.
+
+\lead{Checking the hypotheses.} If $f$ is the primitive conductor of $\psi$, the zero is also exceptional for $f$ because $f\mid q$. The missing local factors have no zeros at such $\beta$. By [4, (1.2)] with exponent $1/2$,
+\[
+       \lambda_b\ge 1-B\gg\min(1,(1-\beta)H)\gg f^{-1/2}.
+\]
+In particular $\lambda_b h/\varphi(q)\ge P^{\theta-o(1)}$, exceeding $x^{\alpha+\eps}$ for some fixed $\eps>0$. The denominator of the exponent in the error in [4] is
+\[
+    \ll \log q+H^{2/3}(1+\log H)^{1/3}
+                      +H^{2/5}(1+\log H)^{1/5}=o(H).
+\]
+This gives the relative error in \eqref{t:TZ}. Since $\log p=H+O(1)$ we may divide by $H$ to obtain counts with the same relative precision.
+\newpage
+\heading{The residue classes of the short product}
+For $q=4$ there is no exceptional zero. The only nonprincipal character has a positive $L$-series for real $s>0$ by pairing the terms at $4j+1$ and $4j+3$. Thus \eqref{t:TZ} gives the sample size used in Lemma 4 for every $\theta>7/12$.
+
+For the joint signs of the short product take
+\begin{equation}\label{t:Q}
+                Q=8\prod_{3\le\ell\le Y}\ell .
+\end{equation}
+By the prime number theorem $\log Q\sim Y=o(H)$. For uniform reduced residues $b\bmod Q$ with $b\equiv a\pmod4$, the signs
+\[
+               \Leg{db}{\ell},\qquad \ell\le Y,\quad\ell\notin S
+\]
+are independent and fair. For odd $\ell$ this follows from the equal numbers of nonzero squares and nonsquares. At $2$, if $d$ is odd, the two lifts modulo eight differ by four after multiplication by $d$ and contribute opposite signs. The Chinese remainder theorem gives independence.
+
+\lead{Longer intervals.} Suppose first $\theta>32/37$. Let $E$ be any subset of these sign vectors. Write $\mu(E)$ for its probability under independent fair signs and $\nu(E)$ for its probability over the primes in $\calI$ in the given class. Summing \eqref{t:TZ} with $q=Q$ over the corresponding residues gives
+\begin{equation}\label{t:upper}
+            \nu(E)\le (2+o(1))\mu(E),
+\end{equation}
+since every $\lambda_b\le2$. The residue count is $\varphi(Q)\mu(E)/2$ and the sample size is $\sim h/(2H)$.
+
+If there is no exceptional zero, $\nu(E)=(1+o(1))\mu(E)$. With an exceptional zero, the lower bound on $\lambda_b$ still gives
+\begin{equation}\label{t:crudelo}
+                    \nu(E)\gg f^{-1/2}\mu(E).
+\end{equation}
+These bounds are uniform over all subsets, even when the model probability is very small.
+\newpage
+\heading{How to handle a large exceptional conductor}
+If an exceptional zero exists and $\log f\le e^{t/2}$, the cost of \eqref{t:crudelo} on taking logarithms is
+\[
+       O(1+\log f)=O(e^{t/2})=o(W R(t)).
+\]
+This follows from $W\ge e^{-t/10}$. The cost is acceptable for \eqref{t:sharp}.
+
+Suppose next that $\log f>e^{t/2}$. The largest prime factor $\ell_*$ of $f$ satisfies
+\[
+            \ell_*\gg \log f>e^{t/2},
+\]
+where the first bound uses $f\mid Q$ and $\sum_{\ell\le v}\log\ell\ll v$. In particular $\ell_*$ is odd and outside the fixed set $S$ for sufficiently large $t$.
+
+If a set $E$ of sign vectors is independent of the coordinate at $\ell_*$, in the sense that changing that sign never changes membership, then
+\begin{equation}\label{t:omit}
+                   \nu(E)=(1+o(1))\mu(E).
+\end{equation}
+Indeed, fix every component of a reduced residue except the one modulo $\ell_*$. All nonzero residues there are allowed together or excluded together. The character $\psi$ is nonprincipal on that component since $\ell_*$ divides its conductor. The sum of $\psi$ is therefore zero, and the sum of $\lambda_b$ is exactly the number of allowed residues. The relative error in \eqref{t:TZ} remains uniform on summing since $\lambda_b$ is nonnegative.
+
+Deleting the factor at $\ell_*$ from the short product changes its logarithm for every sign vector by at most
+\[
+                 2/\ell_*\ll e^{-t/2}=o(W/t).
+\]
+This holds for the arithmetic and model products. We may thus use \eqref{t:omit} for both tails with only a small change in the thresholds.
+
+We chose the dividing line $e^{t/2}$ so that both possible costs are smaller than the allowed error. This argument uses the effective exponent $1/2$ in the lower bound for $1-\beta$.
+\newpage
+\pdfbookmark[1]{The interval exponent 7/12}{pt.17}
+\heading{Shorter intervals and a modified modulus}
+We now allow any fixed $\theta>7/12$. Without an exceptional zero for $Q$, \eqref{t:TZ} applies as before. Suppose $Q$ has an exceptional zero. We will change the modulus before invoking the interval estimate.
+
+For every fixed $\eps>0$, [4, (1.2)] at the conductor $f$ gives
+\[
+              f^{-\eps}\ll_\eps 1-\beta\ll 1/\log Q\ll 1/Y .
+\]
+It follows that $\log f/\log Y\to\infty$ along any such sequence. Thus the largest prime $\ell_*\mid f$ has $\ell_*/L\to\infty$, by $\ell_*\gg\log f$ and $\log Y\ge L/2$. Deleting the factor at $\ell_*$ changes the log product by $o(1/L)$.
+
+\lead{Removing the zero.} Let $Q'=2^jQ/\ell_*$ with $j$ minimal so that
+\[
+                          Q\le Q'<2Q .
+\]
+Every real character modulo $Q'$ has primitive conductor dividing $Q$. In fact at $2$ any real character factors through modulus eight since every unit that is $1\bmod8$ is a square modulo every higher power of two. For the latter fact start with a square root modulo eight and at step $k\ge3$ add $2^{k-1}$ to an odd root if necessary to change its square by $2^k$ modulo $2^{k+1}$. All other prime factors of $Q'$ already divide $Q$ to the same power.
+
+An exceptional zero for $Q'$ would therefore also be exceptional for $Q$. The primitive character would induce the unique exceptional character modulo $Q$, since $Q'\ge Q$ makes the exceptional region for $Q'$ smaller. This is impossible since its conductor would have to be divisible by $\ell_*$.
+
+We can now use \eqref{t:TZ} with $q=Q'$ and $\alpha=7/12$. The extra lifts at the prime two have equal multiplicity. Every set of the retained signs has prime probability $(1+o(1))$ times its model probability. No information on the actual discarded sign is needed.
+\newpage
+\pdfbookmark[1]{5. Proof of the transfer theorem}{pt.18}
+\heading{5. From the short product to both tails}
+\lead{Proof of Theorem 1.} For a fixed choice of sign use the score
+\[
+     F_+(v)=\log(v/C_+),\qquad F_-(v)=\log(C_-/v).
+\]
+In either case the event is $F_\pm(v)\ge\log t$. Let $D$ be the logarithmic error in deleting the possible single factor from the short product. We may take $D=0$ if none is deleted and $D=2/\ell_*$ otherwise.
+
+Use page 16 for $\theta>32/37$, omitting a sign only in the large conductor case. For $7/12<\theta\le32/37$ use page 17. In both cases, on the retained signs, for any event $E$ we have for large $P$
+\[
+                e^{-\Lambda}\mu(E)\le \nu(E)\le 3\mu(E).
+\]
+Here $\Lambda=O(1+e^{t/2})$ in the longer intervals, by \eqref{t:crudelo} and \eqref{t:omit}, and we can take $\Lambda=1$ in the shorter intervals.
+
+Put $\delta=2\epsilon_0+D$ and $t_\pm=t\exp(\pm2\delta)$. On each of the arithmetic and model spaces, the score on the retained product differs from the full score by at most $\delta$ off a set of probability at most $b=e^{-4R(t)}$, by Lemma 4. Writing $P_*(v)=\PP(\calT_\pm(\LL,v))$ for the chosen sign and $P_p(t)$ for the corresponding prime probability gives
+\begin{align}
+     P_p(t)&\le 3\big(P_*(t_-)+b\big)+b,\notag\\
+     P_p(t)&\ge e^{-\Lambda}\big(P_*(t_+)-b\big)-b .
+                                                  \label{t:squeeze}
+\end{align}
+For example, a model score at least $\log t+2\delta$ forces the retained score to be at least $\log t+\delta$ off the model exception. Transfer the latter event first and then remove the prime exception. The same inclusions with strict inequalities give the other boundary convention.
+\newpage
+\heading{Completing the comparison}
+For $\theta>32/37$ we have $\delta=O(W/t)$. Thus $t_\pm=t+O(W)$ and by Lemma 3 and \eqref{t:pert},
+\[
+            -\log P_*(t_\pm)= I_S(t)+O(W R(t)).
+\]
+Since $\Lambda=o(W R(t))$, $W R(t)\to\infty$ and $I_S(t)\sim R(t)$, both subtractions in \eqref{t:squeeze} are negligible compared with the lower main term. Taking logarithms gives \eqref{t:sharp}.
+
+In the remaining range, $D=o(1/L)$ along any exceptional sequence and is zero otherwise. Thus $\delta=o(1/t)$ and $t_\pm=t+o(1)$. The same argument with $o(R(t))$ in place of $O(W R(t))$ gives \eqref{t:lead}.
+
+\lead{Primes up to $P$.} Cover the upper part of $[1,P]$ by successive dyadic intervals $(P'/2,P']$ with $P'=P/2^j\ge\sqrt P$. Their $\logg P'$ values differ from $L$ by at most $\log 2$. In particular the corresponding $\Delta$ values all tend to infinity and their $W$ factors are $O(W)$.
+
+The bounds \eqref{t:sharp} therefore give the same two exponential bounds with a common constant on every one of these intervals, taking for example a fixed $\theta$ strictly between $32/37$ and $1$. Summing by the actual prime counts preserves the bounds. The unused primes contribute at most $O(P^{-1/2}\log P)$ of the whole sample by the ordinary prime number theorem in progressions. This is negligible compared with $e^{-2R(t)}$. Omitting finitely many primes has the same property. This finishes Theorem 1. \hfill$\square$
+
+The choice to keep the rate $I_S(t)$ inside the exponential preserves the precision of the comparison. Replacing it by its leading equivalent $R(t)$ would give only the first-order result even in the longer intervals.
+\newpage
+\pdfbookmark[1]{6. Many primes with a bounded threshold loss}{pt.20}
+\heading{6. A bounded loss in the extreme threshold}
+\lead{Corollary 5.} Fix $\theta>7/12$ as in Theorem 1. For each $\xi>0$ there exists a constant $K=K(\theta,d,a,\xi)$ such that every sufficiently large interval in that theorem contains at least
+\[
+                     \frac{h}{2\log P}\exp\left(-\xi\frac{H}{L}\right)
+\]
+primes of the prescribed class in each of the events
+\[
+               L_p\ge C_+(L-K),\qquad L_p\le C_-/(L-K).
+\]
+
+\lead{Proof.} If no such $K$ existed, we could take $K=j$ with $j\to\infty$ and for each $j$ choose an offending interval with $L>2j$. Pass to a subsequence with one fixed offending sign. Then $t=L-j\to\infty$ and $\Delta=j\to\infty$. Theorem 1 gives
+\[
+       -\log\PP_{\calI}(\calT_\pm(L_p,L-j))
+          \sim \frac{H e^{-j-A_0}}{L-j}
+          =o(H/L).
+\]
+The sample size is asymptotic to $h/(2\log P)$. This contradicts the assumed failure for fixed $\xi$. \hfill$\square$
+
+\lead{What this says about the boundary.} The argument gives existence of a bounded loss in the threshold, with no specified numerical $K$. It gives no asymptotic for the tail at any prescribed fixed loss. The distinction matters in using this corollary for the smallest gaps in \emph{Peaks}.
+
+\lead{Example.} For $d=-1$ and $a=3$ the discriminant is $-p$. For $p>3$ its imaginary quadratic class number is $\sqrt p\,L_p/\pi$. Thus in each such interval, at least the stated number of primes have class number at most
+\[
+            \frac{e^{-\gamma}\zeta(2)\sqrt p}{\pi(\logg P-K)} .
+\]
+The scale in this inequality is pointwise in $p$.
+\newpage
+\pdfbookmark[1]{References and finite checks}{pt.21}
+\heading{Sources and finite comparisons}
+{\small
+\begin{enumerate}[label={[\arabic*]},leftmargin=2.5em,itemsep=11pt]
+\item Andrew Granville and K. Soundararajan, \source{https://arxiv.org/abs/math/0206031}{\emph{The distribution of values of $L(1,\chi_d)$}}, Geometric and Functional Analysis \textbf{13} (2003), 992--1028. We use Proposition 2.2, formula (2.1), in the linked version.
+\item Youness Lamzouri, \source{https://arxiv.org/abs/2212.03227}{\emph{The distribution of large quadratic character sums and applications}}, Algebra \& Number Theory \textbf{18} (2024), no.~11. See Theorem 1.10 and Remark 1.11 of the linked version.
+\item Zikang Dong, Bin Feng and Ruihua Wang, \source{https://arxiv.org/abs/2612.34299v1}{\emph{On the distribution of $L(\sigma,\chi_d)$ and $L(\sigma,\chi_p)$}}, preprint, 21 December 2026. See Theorem 3 for the comparison under the generalized Riemann hypothesis.
+\item Jesse Thorner and Asif Zaman, \source{https://arxiv.org/abs/2108.10878}{\emph{Refinements to the prime number theorem for arithmetic progressions}}. We use Theorem 1.1, Remark 1.2 and (1.2) in the linked version.
+\end{enumerate}
+}
+
+\lead{Finite checks.} The companion script \texttt{check\_prime\_tails.py} verifies the sign reversal product identity on 224 sign vectors with fixed local factors, and cancellation on 128 projected sign classes. It checks the law of a finite character sum over a full period of $1{,}155$ integers, comparing it with independent variables that may vanish, and checks the Gaussian upper bounds through moment 16.
+
+The coefficient quadrature on page 9 is numerical. The finite tests do not establish the asymptotic estimates. The proof uses the two external analytic results [1] and [4] in addition to classical prime number estimates, quadratic reciprocity and the usual facts about Dirichlet characters.
+
+\lead{Connection to the floor sum.} This note establishes the estimate used for extreme values in the companion paper \emph{Counting near the four upper endpoints}, MathDB 370789. The class number formula is needed for the example on page 20 and for that application.
+\end{document}

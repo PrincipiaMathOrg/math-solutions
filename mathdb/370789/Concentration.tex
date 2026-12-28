@@ -1,0 +1,1026 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=26mm,headheight=15pt,headsep=9mm,footskip=13mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=0.95]{sourcesanspro}
+\usepackage{microtype,enumitem,booktabs,fancyhdr,xcolor}
+\definecolor{navy}{HTML}{142E49}
+\definecolor{teal}{HTML}{006B68}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\small\color{teal}\project}
+\fancyhead[R]{\sffamily\small\color{navy}Research note\enspace / \enspace December 2026}
+\fancyfoot[L]{\sffamily\small\color{navy}\shortname}
+\fancyfoot[R]{\sffamily\bfseries\small\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlist{leftmargin=*,itemsep=4pt,topsep=3pt,parsep=0pt}
+\newcommand{\heading}[1]{\par\addvspace{8pt}{\color{navy}\sffamily\bfseries\Large #1\par}\nopagebreak}
+\newcommand{\topline}[1]{{\color{navy}\sffamily\bfseries\fontsize{23}{25}\selectfont #1\par}\vspace{3pt}}
+\newcommand{\lead}[1]{\textcolor{teal}{\sffamily\bfseries #1}\enspace}
+\newcommand{\source}[2]{\href{#1}{#2}}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\fr}[1]{\{#1\}}
+\newcommand{\cl}[1]{\lceil #1\rceil}
+\newcommand{\ds}{\displaystyle}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\project}{PROBABILISTIC NUMBER THEORY\enspace / \enspace MATHDB 370789}
+\newcommand{\shortname}{Small balls for functions of prime factors}
+\hypersetup{pdftitle={Small balls for functions of prime factors},pdfsubject={Exact concentration, collisions and the change of scale in integer samples}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\AAc}{\mathcal A}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\Leg}[2]{\left(\frac{#1}{#2}\right)}
+\newcommand{\bb}{\mathsf b}
+\newcommand{\NL}[1]{\left\|#1\right\|_{r,\eps}}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\ZZZ}{\mathbf Z}
+\linespread{1.22}
+\setlength{\parskip}{7pt plus 1pt minus 1pt}
+\begin{document}
+\pdfbookmark[1]{Small balls for functions of prime factors}{conc.1}
+\topline{Small balls for functions of prime factors}
+Let $F$ take vector values on the positive integers. Suppose that adjoining a new largest prime $p$ changes $F$ by about $p^{-\beta}$ in norm, with the allowances specified on page 2. The direction of this change can depend on the entire previous factorization. Different primes can give identical changes.
+
+We obtain the leading constants for small balls at every center, for the largest such mass and for all its integrated powers of order $r>1$. They come from a single collection of arithmetic weights. These weights also describe where independent samples meet when conditioned to be very close.
+
+\lead{An example.} Take $F(n)=\sum_{p\mid n}p^{-2}$ and let $Y$ have its limiting distribution. As $\eps\downarrow0$,
+\[
+ \sup_z\Prob(|Y-z|\le\eps)\sim\frac{2e^{-\gamma}}{\log(1/\eps)}.
+\]
+If $Y'$ is an independent copy, then
+\[
+ \Prob(|Y-Y'|\le\eps)\sim
+   \left(\frac{2e^{-\gamma}}{\log(1/\eps)}\right)^2
+                          \prod_p\left(1+\frac1{(p-1)^2}\right).
+\]
+The centers $0$ and $1/4$ each have maximal leading weight. Every finite prime support gives a center of positive weight. Only finitely many weights exceed any given positive threshold.
+
+\lead{Integer samples.} If the radius shrinks along with the sample of integers up to $X$, a sieve factor enters at polynomial scales. At the critical scale $X^{-\beta}$ even this description changes. All leading contributions then come from a prime times a bounded cofactor, in the sense of Theorem 3.
+
+The original application is to class numbers and a square-root floor sum. It requires the vector result and a version in which only some primes have a guaranteed effect. We give the application in Section 7.
+\newpage
+\pdfbookmark[1]{1. Hypotheses and the product model}{conc.2}
+\heading{1. Changes at a new largest prime}
+Fix sets of primes $\DD\subseteq\PP$, an integer $k\ge1$ and a norm on $\RR^k$. Write $\NN(S)$ for the positive integers supported on primes in $S$, including $1$. Fix $\beta>0$, $A\ge1$ and $C\ge1$. Set
+\[
+ w_p=(1+\log p)^A p^{-\beta},\qquad
+ R(n)=\prod_{p\mid n}(1+Cw_p).
+\]
+Let $F:\NN(\PP)\to\RR^k$. Whenever $p\in\PP$ is sufficiently large and all prime divisors of $n\in\NN(\PP)$ are smaller than $p$, require
+\begin{equation}\label{c:upper}
+             \|F(np)-F(n)\|\le C R(n)w_p .
+\end{equation}
+For $p$ in the active set $\DD$, outside a set of primes with finite sum of reciprocals, require also
+\begin{equation}\label{c:lower}
+             \|F(np)-F(n)\|\ge
+           \frac{p^{-\beta}}{C R(n)(1+\log p)^A}.
+\end{equation}
+We make no assumption on $F(np^a)-F(n)$ for a new largest prime with exponent $a\ge2$. In particular the results need no moment condition on the values at prime powers. The word active refers to the lower bound. Primes outside $\DD$ may change the function.
+
+\lead{The model.} For $p\in\PP$ take independent nonnegative integers $V_p$ with $\Prob(V_p\ge j)=p^{-j}$ for integers $j\ge0$. Define
+\[
+ N_y=\prod_{\substack{p\le y\\p\in\PP}}p^{V_p},
+ \qquad Y=\lim_{y\to\infty} F(N_y).
+\]
+For $u\in\NN(\DD)$ let $Y(u)$ be the same limit after setting $V_p=v_p(u)$ at \emph{every} active prime and leaving all other valuations random. The limits exist almost surely, as proved in Section 2. Write
+\begin{equation}\label{c:az}
+ a(z)=\sum_{u\in\NN(\DD)}\frac{\Prob(Y(u)=z)}u,\qquad
+ P_S(x)=\prod_{\substack{p\le x\\p\in S}}(1-1/p).
+\end{equation}
+When $\DD=\PP$ this gives $a(z)=\sum_{F(u)=z}1/u$.
+\newpage
+\pdfbookmark[1]{Theorem 1. Exact local and integrated laws}{conc.3}
+\heading{Local mass, suprema and collisions}
+Write $B(z,\eps)$ for the closed ball of radius $\eps$ and $v_\eps$ for its volume. For a random vector $T$ put $Q_\eps(T,z)=\Prob(T\in B(z,\eps))$. Use the scale
+\[
+             W=\eps^{-1/\beta},\qquad \bb_\eps=P_\DD(W).
+\]
+\lead{Theorem 1.} The law of $Y$ gives full measure to a set of Hausdorff dimension zero. For every real $r>1$ we have $\sum_z a(z)^r<\infty$. In particular, only countably many weights are positive and every positive superlevel set is finite. As $\eps\downarrow0$,
+\begin{align}
+ \frac{Q_\eps(Y,z)}{\bb_\eps}&\longrightarrow a(z)
+                       &&\text{for every fixed }z,\label{c:fixed}\\
+ \limsup_{\eps\downarrow0}\frac{Q_\eps(Y,z_\eps)}{\bb_\eps}
+       &\le a(z)&&\text{if }z_\eps\to z,\label{c:moving}\\
+ \frac{\sup_z Q_\eps(Y,z)}{\bb_\eps}&\longrightarrow \max_z a(z).
+                                             \label{c:max}
+\end{align}
+If $\|z_\eps\|\to\infty$ the quotient in \eqref{c:moving} tends to zero. Also,
+\begin{equation}\label{c:lp}
+ \frac1{v_\eps\bb_\eps^r}
+       \int_{\RR^k} Q_\eps(Y,z)^r\,\dd z \longrightarrow \sum_z a(z)^r .
+\end{equation}
+For any integer $l\ge2$ and independent copies $Y_1,\ldots,Y_l$,
+\begin{equation}\label{c:collision}
+ \frac{\Prob(\diam\{Y_1,\ldots,Y_l\}\le\eps)}{\bb_\eps^l}
+                  \longrightarrow \sum_z a(z)^l.
+\end{equation}
+If the sum is positive, conditional on this event $Y_1$ converges in law to the discrete measure with weights proportional to $a(z)^l$.
+
+No regularity of the set $\DD$ is required. If $\sum_{p\in\DD}1/p=\infty$ then $Y$ has no atoms by \eqref{c:max}. The entire right side of \eqref{c:fixed} can vanish for a choice of $\DD$ that omits too many primes. If $\DD=\PP$ then $a(F(1))\ge1$.
+\newpage
+\pdfbookmark[1]{Theorem 2. Shrinking balls in integer samples}{conc.4}
+\heading{Integer samples and the sieve factor}
+Fix $h\ge1$ and a unit class $b\bmod h$. For the rest of the integer statements take $\PP=\{p:p\nmid h\}$. Let $n$ be uniform on $1\le n\le X$ in this class. Write $T_X=F(n)$. All independent copies below use sampling with replacement.
+
+\lead{Theorem 2.} We have $T_X\Rightarrow Y$. Let $\eps=\eps_X\to0$ with
+\[
+                \frac{\log W}{\log X}\longrightarrow\tau,\qquad
+                W=\eps^{-1/\beta}.
+\]
+For $\tau=0$, all the limits \eqref{c:fixed}--\eqref{c:collision}, including escape to infinity and the conditional law, hold for $T_X$ with the same normalization.
+
+If $0<\tau<1$ and $\DD=\PP$, all these conclusions hold for $T_X$ with $\bb_\eps$ replaced by
+\begin{equation}\label{c:B}
+      \bb_X=\frac{h}{\varphi(h)\log X}\,G(\tau),
+\end{equation}
+where $G(\tau)$ is the finite sum
+\[
+ 1+\sum_{j\ge2}\frac1{j!}
+ \int_{\substack{t_i>\tau\ (1\le i<j)\\\sum_{i<j}t_i<1-\tau}}
+      \frac{1}{1-\sum_{i<j}t_i}\prod_{i<j}\frac{\dd t_i}{t_i}.
+\]
+This is the usual rough-number factor. We use the integral directly. In particular $G(\tau)=1$ for $1/2\le\tau<1$. The product law alone would instead give $e^{-\gamma}/\tau$ in place of $G(\tau)$ by Mertens' theorem.
+
+\lead{The change of scale.} Take $F(n)=\sum_{p\mid n}p^{-2}$ on all integers and $\eps=X^{-3/2}$. Then $\tau=3/4$, so the largest small-ball probability is asymptotic to $1/\log X$. The same is true of the mass at the center zero. A prime $p$ contributes $p^{-2}$, so in this case the sample at zero is precisely $1$ and the primes $p\ge X^{3/4}$.
+
+The proof in Sections 4 and 5 also covers coincidences between values and cancellations between large prime increments.
+\newpage
+\pdfbookmark[1]{Theorem 3. Critical profiles}{conc.5}
+\heading{Prime profiles at the critical scale}
+Suppose $\DD=\PP$ in the integer setting. For a finite positive measure $\mu$ use $Q_\eps(\mu,z)=\mu(B(z,\eps))$. Write
+\begin{equation}\label{c:norm}
+ \NL{f}=\left(\frac1{v_\eps}\int_{\RR^k}|f(z)|^r\,\dd z\right)^{1/r},
+ \qquad \|f\|_{\infty,\eps}=\sup_z|f(z)|.
+\end{equation}
+Let $\mu_X$ be the law of $T_X$. Denote by $\mu_{X,M}$ its restriction in the sampling space to integers $n=dp$ with $d\le M$ and $p>M$ prime, keeping the original probability weights. Put $c_X=h/(\varphi(h)\log X)$.
+
+\lead{Theorem 3.} If $\eps\le X^{-\beta+o(1)}$, then for every $1<r\le\infty$,
+\begin{equation}\label{c:pc}
+ \lim_{M\to\infty}\limsup_{X\to\infty}
+     c_X^{-1}\NL{Q_\eps(\mu_X-\mu_{X,M},\cdot)}=0 .
+\end{equation}
+Suppose in addition that for every fixed $d\in\NN(\PP)$ the vectors
+\[
+             p^\beta(F(dp)-F(d))
+\]
+converge in distribution to $V_d$ as $p$ runs uniformly over primes up to $T$ with $p\equiv b d^{-1}\pmod h$ and $T\to\infty$. Assume $\Prob(V_d=0)=0$. For $U$ uniform on $(0,1)$ and independent of each $V_d$, set
+\begin{equation}\label{c:profile}
+  \eta_z=\sum_{\substack{d\in\NN(\PP)\\F(d)=z}}\frac1d\,
+                    \Law\big((d/U)^\beta V_d\big).
+\end{equation}
+Its total mass is $a(z)$. For a strictly convex norm, any $\kappa>0$, any fixed $z$ and $t_X\to t$ in $\RR^k$, we have
+\begin{equation}\label{c:crit}
+ \frac{Q_{\kappa X^{-\beta}}(T_X,z+X^{-\beta}t_X)}{c_X}
+                    \longrightarrow \eta_z(B(t,\kappa)).
+\end{equation}
+At $t_X=t=0$ this holds for every norm.
+\newpage
+\pdfbookmark[1]{Critical maxima and an example}{conc.6}
+\heading{The maximum and integrated critical profiles}
+\lead{Theorem 3, continued.} For a strictly convex norm and fixed $\kappa>0$, put $\eps=\kappa X^{-\beta}$. Then
+\begin{align}
+ \lim_{X\to\infty}\frac{\sup_v Q_\eps(T_X,v)}{c_X}
+      &=\sup_{z,t}\eta_z(B(t,\kappa)),\label{c:critmax}\\
+ \lim_{X\to\infty}\frac{\NL{Q_\eps(T_X,\cdot)}^r}{c_X^r}
+      &=\sum_z\frac1{v_\kappa}
+         \int_{\RR^k}\eta_z(B(t,\kappa))^r\,\dd t,\qquad 1<r<\infty.
+                                                        \label{c:critlp}
+\end{align}
+For $\eps=o(X^{-\beta})$, in every norm, $\NL{Q_\eps(T_X,\cdot)}=o(c_X)$ for $1<r\le\infty$. These profile conclusions use the additional prime limit and nonvanishing assumptions on page 5. The bounded-cofactor assertion \eqref{c:pc} needs neither.
+
+\lead{Example.} Again let $F(n)=\sum_{p\mid n}p^{-2}$ and $h=1$. Here $V_d=1$ for every $d$. At $z=0$ only $d=1$ occurs. At $z=1/4$ all $d=2^a$ with $a\ge1$ occur. At the exact centers the respective limits in \eqref{c:crit} are
+\[
+ \big(1-\kappa^{-1/2}\big)_+,\qquad
+ \sum_{a\ge1}2^{-a}\big(1-2^a\kappa^{-1/2}\big)_+,
+ \qquad x_+=\max(x,0).
+\]
+The two weights in Theorem 1 are equal. At the critical scale the two profiles are different. In particular at $\kappa=2$ the second limit vanishes and the first is positive.
+
+\lead{Why the scale alone does not suffice.} Assign the same value $2^{-j\beta}$ to every prime in $[2^j,2^{j+1})$ and sum over the distinct prime factors of $n$. Conditions \eqref{c:upper} and \eqref{c:lower} hold. At $X=2^{j+1}$ a single value accounts for at least $(1/2+o(1))/\log X$ of the sample, just from primes in this interval. This holds however small the radius is.
+\newpage
+\pdfbookmark[1]{Background and method}{conc.7}
+\heading{What the constants measure}
+\lead{Previous results.} For additive functions, Erd\H{o}s and K\'atai [1] obtained concentration of order $1/\log(1/\eps)$ under a tail bound and a spacing hypothesis on distinct prime values. See also Koukoulopoulos [2, Theorem 1.1], who treats logarithmic decay as well. Our hypotheses concern power decay. We do not require spacing, additivity or a fixed sign.
+
+For $\log(n/\varphi(n))$, the point weights, leading maximum and integrated constants are classical. Toulmonde [3, Theorems 1--3 and Corollary 1] gives more precise information for this case, including localization of the maximum. Writing $x=-\log t$ takes his relative interval $(t(1-\delta),t]$ to an interval of length $-\log(1-\delta)$ and transforms $\dd t/t$ to Lebesgue measure, up to orientation. Thus the integrated leading constants agree after the change of variables. We return to this example in Section 7.
+
+\lead{Why a point weight can exceed one.} The number $a(z)$ counts every integer yielding the same value, with reciprocal weight, in the fully active case. For example set $F(n)=\sum_{p\mid n,\,p>3}p^{-2}$ on all integers and use all primes as active. Both $2$ and $3$ can occur to arbitrary powers without changing the sum. At zero we get
+\[
+                a(0)=\sum_{i,j\ge0}2^{-i}3^{-j}=3.
+\]
+The factors at these primes in $\bb_\eps$ compensate for their inclusion. In the partial case the probability in \eqref{c:az} records the additional effect of the other primes.
+
+\lead{Method.} We group primes into short intervals on a logarithmic scale. In each interval we first propose a nonempty configuration and then independently decide whether to retain it. After conditioning on the proposals, two different decisions are usually separated in value, even allowing arbitrary later decisions. An integrable bound on the exceptional decisions permits us to count all leading patterns. The integer problem requires a further estimate for integers composed entirely of small primes.
+\newpage
+\pdfbookmark[1]{2. Tail estimates}{conc.8}
+\heading{2. Convergence and dimension}
+For a finite or infinite list of prime exponents $N$ let $N_y$ denote the product through $y$. Products and sums of nonnegative majorants over all primes present are interpreted by monotone limits. Define
+\[
+ T_y(N)=C R(N)\sum_{\substack{p>y\\p\mid N}}w_p .
+\]
+If no prime above $y$ occurs twice or more, then starting with the same exponents through $y$ and adding any subset of the later factors in increasing order costs at most $T_y(N)$ in norm by \eqref{c:upper}. The estimate applies as well to any subconfiguration with its own starting product. We take $y$ above the finite threshold in \eqref{c:upper}.
+
+\lead{A general estimate.} Suppose that for all squarefree $d$,
+\[
+   \Prob(d\mid N)\le C_0\prod_{p\mid d}\frac{C_1(1+\log p)^{1/4}}p .
+\]
+Then for every fixed $q\ge1$,
+\begin{equation}\label{c:majorant}
+ \E R(N)^q\ll_q1,\qquad
+ \E T_y(N)\ll y^{-\beta}(1+\log y)^{A+1}.
+\end{equation}
+Indeed expand $R(N)^q$ over squarefree divisors. The local coefficient is $(1+Cw_p)^q-1=O_q(w_p)$. The resulting product converges, and imposing $p\mid N$ costs $O_q((1+\log p)^{1/4}/p)$. Sum the resulting tail, even over all integers in place of primes.
+
+In the product model $\Prob(d\mid N)=1/d$ for supported $d$. The chance of a repeated prime beyond $y$ is $O(1/y)$. Almost surely only finitely many repeats occur and $\sum_{p\mid N} w_p<\infty$. Telescoping proves the existence of $Y$. With any fixed $u$ in \eqref{c:az} the same proof gives $Y(u)$, changing constants only at the primes dividing $u$.
+
+For an integer sample in a fixed unit class one has $\Prob(d\mid n)\ll_h 1/d$ by counting multiples before conditioning. This applies to arbitrary $d$, hence also to $p^2$. The same truncation estimates hold uniformly.
+\newpage
+\heading{A full-measure set of dimension zero}
+For fixed $y$, the joint law of the valuations through $y$ in the integer sample converges in total variation to the independent model. Indeed any specified tuple has the correct limiting probability by the Chinese remainder theorem. Those limiting probabilities sum to one on a countable set. Truncation on page 8 then gives $T_X\Rightarrow Y$ by testing bounded Lipschitz functions, regardless of the size of $F$ on repeated factors.
+
+\lead{Small products along a subsequence.} Almost surely, along $y=2^j$,
+\begin{equation}\label{c:liminf}
+       \liminf_{j\to\infty}\frac{\log N_y}{\log y}=0,\qquad
+       \|Y-F(N_y)\|\le y^{-\beta/2}\quad\text{eventually}.
+\end{equation}
+The second assertion follows by Markov's inequality, \eqref{c:majorant}, the bound on repeats and Borel--Cantelli. For the first, we have
+\[
+        \E\log N_t\le\sum_{p\le t}\frac{\log p}{p-1}\ll\log(2t).
+\]
+For every $\eta>0$ choose $\delta>0$ small enough that $N_{y^\delta}\le y^\eta$ has probability at least $1/2$ for large $y$. Independently, the probability of no new factor between $y^\delta$ and $y$ is at least the product over all primes in this interval, which tends to $\delta$ by Mertens' theorem.
+
+Thus $N_y\le y^\eta$ has probability bounded away from zero and occurs infinitely often with positive probability. The event that the liminf is at most $\eta$ is a tail event, as changing finitely many exponents has no effect on the liminf. Kolmogorov's zero-one law and a countable sequence of $\eta$ decreasing to zero give \eqref{c:liminf}.
+
+Consequently $Y$ almost surely belongs to infinitely many of the sets
+\[
+    \bigcup_{\substack{n\le y^\eta\\ n\in\NN(\PP)}} B(F(n),y^{-\beta/2}).
+\]
+For $s>2\eta/\beta$ the sum of the $s$-powers of their covering diameters converges, being bounded by a constant times $\sum_j 2^{j(\eta-s\beta/2)}$. Intersecting the corresponding full-measure limsup sets over $\eta\downarrow0$ proves the dimension assertion.
+\newpage
+\pdfbookmark[1]{3. Separating configurations}{conc.10}
+\heading{3. Independent decisions on prime intervals}
+For later use allow independent exponents with $\Prob(V_p\ge a)=\alpha_p^a$, where
+\begin{equation}\label{c:tiltrange}
+             \frac1p\le\alpha_p\le\min(4/5,e^2/p).
+\end{equation}
+All bounds through page 14 will be uniform in these parameters. The ordinary model uses $\alpha_p=1/p$. Fix $L$ with $\beta L>6A+40$. For a sufficiently large fixed integer $j_0$ and each $j\ge0$ put
+\[
+       l_j=j_0+j,\quad t_j=l_j^8,\quad d_j=L\log t_j,\quad
+       y_j=\exp(t_j+d_j).
+\]
+For $j\ge1$ let $I_j$ consist of the primes in $\PP$ in $(y_{j-1},y_j]$. In $I_j$ consider the active primes satisfying \eqref{c:lower} and at most $e^{t_j}$. Retain this block $B_j$ if its probability of being nonempty in the ordinary model is at least $l_j^{-2}$. Otherwise set $B_j=\varnothing$.
+
+\lead{Omitted primes.} Let $\OO=\DD\setminus\bigcup_j B_j$. Then
+\begin{equation}\label{c:omit}
+           \sum_{p\in\OO}\frac1p<\infty,\qquad
+           c_\OO=\prod_{p\in\OO}(1-1/p)>0 .
+\end{equation}
+Indeed the prime number theorem upper bound on dyadic pieces gives
+\[
+       \sum_{e^s<p\le e^{s+v}}\frac1p\ll\frac{1+v}s
+                  \qquad(s\ge1,\ v\ge0).
+\]
+Thus each gap $(e^{t_j},y_j]$ costs $O((1+d_j)/t_j)$ and the whole of $I_j$ costs $O(1/l_j)$. For discarded blocks the reciprocal sum is bounded by the negative logarithm of the empty probability, hence by $2l_j^{-2}$. The remaining omissions are the initial primes and the allowed exceptions in \eqref{c:lower}.
+
+Write $r_j=\prod_{p\in B_j}(1-\alpha_p)$ and $\lambda_j=(1-r_j)/r_j$. Enlarging $j_0$ if necessary, $0\le\lambda_j\ll1/l_j$ and $\lambda_j<1/2$ throughout.
+\newpage
+\heading{Proposing the factors before selecting them}
+In each nonempty block $B_j$ draw the full list of exponents with its product law conditioned on at least one positive exponent. Independently keep this proposal with probability $1-r_j$, and otherwise set the whole block to zero. Call this binary decision the switch at $j$. Empty blocks have a fixed off switch. All blocks and all exponents outside them are independent before this construction, and the procedure restores the desired product law.
+
+Condition on the proposals and the exponents outside all blocks. Call the information revealed the environment $\EE$. Write $N^*$ for the maximal input, obtained by retaining all proposals. The switches remain independent given $\EE$.
+
+\lead{Cost of conditioning.} For a retained block the conditioning costs at most $l_j^2$, since its nonempty probability only increases under \eqref{c:tiltrange}. Every $p\in I_j$ satisfies $l_j^2\ll(1+\log p)^{1/4}$. Charging this factor once per touched prime, an overestimate if several lie in the same block, gives for squarefree $d$
+\[
+ \Prob(d\mid N^*)\le\prod_{p\mid d}\frac{C_2(1+\log p)^{1/4}}p,\qquad
+ \Prob(p^2\mid N^*)\ll\frac{(1+\log p)^{1/4}}{p^2}.
+\]
+Thus \eqref{c:majorant} applies and the probability of any repeated prime above $y$ is $O((1+\log y)/y)$. Almost surely every possible choice of switches gives a convergent value, by the uniform tail argument on page 8.
+
+\lead{Defects within an interval.} Call $I_j$ defective if $N^*$ has in it a repeated prime, more than $t_j$ distinct prime divisors, or two distinct prime divisors whose logarithms differ by at most $d_j$. The probability of any event concerning $I_j$ costs at most $l_j^2$ times its probability in the independent model \eqref{c:tiltrange}, since only one proposal is involved.
+
+Before that conditioning, the expected number of distinct prime factors in $I_j$ is $O(1/l_j)$. The expected number of close pairs is $O((1+d_j)/(l_j t_j))$, by summing first over the larger prime using the preceding page. Repeated primes cost $O(1/y_{j-1})$.
+\newpage
+\heading{Controlling all continuations}
+Markov's inequality and the factor $l_j^2$ show that the defect probabilities have a uniformly bounded sum. The events are independent since the $I_j$ are disjoint. If $M_*$ denotes the number of defects, then $\E e^{sM_*}\ll_s1$ for every fixed $s>0$, by multiplying the Bernoulli exponential moments.
+
+\lead{Bad cuts.} Call the cut at $y_j$ bad if any of
+\begin{equation}\label{c:bad}
+ \begin{gathered}
+ R(N^*)>t_j,\qquad p^2\mid N^*\text{ for some }p>y_j,\\
+ T_{y_j}(N^*)>e^{-\beta t_j}t_j^{-A-3}
+ \end{gathered}
+\end{equation}
+holds. Its probability is $O(t_j^{-10})$ by \eqref{c:majorant}, Markov's inequality and the choice of $L$. For example the last event costs $O(t_j^{2A+4-\beta L})$. Let $K$ be the last bad index or zero if there is none. Then
+\[
+ \E t_K^8\le t_0^8+\sum_{j\ge1}t_j^8\Prob(\text{cut }j\text{ bad})\ll1 .
+\]
+No independence of cuts is used.
+
+\lead{Separation.} Consider two switch configurations agreeing through $K$ and at the defective indices up to $J$. Suppose the first difference is at $j\le J$. Let $p$ be the first proposed prime at that index with positive exponent. Up to $p$ the two products are identical except that one includes this prime once. The difference in value there is at least
+\[
+                       c p^{-\beta}t_j^{-A-1}
+\]
+by \eqref{c:lower}, since the cut is good and the interval is free of defects. All later primes present in $I_j$ are at least $pe^{d_j}$. Their total cost in the two continuations is $O(t_j^{A+2}p^{-\beta}e^{-\beta d_j})$, by \eqref{c:upper}. The two tails beyond $I_j$ cost at most $2e^{-\beta t_j}t_j^{-A-3}$.
+
+Taking $j_0$ large, the final distance is therefore at least
+\begin{equation}\label{c:sep}
+                      c' e^{-\beta t_j}t_j^{-A-1}.
+\end{equation}
+This holds as well if both products are stopped at a common cutoff $z\ge y_J$.
+\newpage
+\heading{The norm bound after conditioning}
+Write $R_J^0=\prod_{j\le J}r_j$, with $R_0^0=1$. We will use
+\begin{equation}\label{c:empty}
+ (R_J^0)^{-1}\ll t_J,\qquad R_J^0\le P_\DD(e^{t_J})/c_\OO
+\end{equation}
+in the ordinary model, by Mertens' theorem for all primes and \eqref{c:omit}. The second bound also holds under \eqref{c:tiltrange}. For the first bound under a tilt we will only need the case
+\begin{equation}\label{c:budget}
+              \sum_{p\in\PP}(\alpha_p-1/p)\le C_3 .
+\end{equation}
+It then holds with a constant depending on $C_3$, by comparing logarithms. Impose \eqref{c:budget} for all subsequent uses of \eqref{c:tiltrange}.
+
+Let $T$ denote the value with all primes included or the value stopped at a cutoff at least $y_J$. Choose $J$ with $c'e^{-\beta t_J}t_J^{-A-1}>2\eps$. For $I\subseteq[ J ]=\{1,\ldots,J\}$, let $K_{I,J}(z)$ be the conditional probability that $T\in B(z,\eps)$ given $\EE$ and that precisely the switches in $I$ are on through $J$. Ignore zero-probability patterns. Then
+\begin{equation}\label{c:kernel}
+ \frac{\Prob(T\in B(z,\eps)\mid\EE)}{R_J^0}
+          =\sum_{I\subseteq[J]}\lambda_I K_{I,J}(z),\qquad
+   \lambda_I=\prod_{j\in I}\lambda_j .
+\end{equation}
+Each $K_{I,J}$ has norm at most one in \eqref{c:norm}, by Minkowski applied to indicators of individual balls.
+
+Group the patterns by their switches through $\min(K,J)$ and at every defective index through $J$. Within each group the kernels have disjoint positivity sets by \eqref{c:sep}, even though the continuations after $J$ can be different. For $1<r<\infty$ the norm of a group is therefore bounded by the product of the odds at the indices fixed on, times
+\[
+                      L_r=\prod_{j\ge1}(1+\lambda_j^r)^{1/r}\ll_r 1 .
+\]
+At $r=\infty$ the same holds with $L_\infty=1$, since each $\lambda_j<1$.
+\newpage
+\heading{Uniform tail estimates for the decisions}
+Summing the group bounds by the triangle inequality costs at most
+\begin{equation}\label{c:envelope}
+ D_r(\EE)=L_r\,2^{M_*}/R_K^0,\qquad \E D_r(\EE)^4\ll_r1.
+\end{equation}
+Indeed each prefix index costs $1+\lambda_j=1/r_j$, and each additional defective index costs at most two. Use \eqref{c:empty}, Cauchy--Schwarz and the bounds on $t_K$ and $M_*$. Consequently
+\begin{equation}\label{c:all}
+  \NL{Q_\eps(T,\cdot)}\ll_r R_J^0\ll P_\DD(e^{t_J}).
+\end{equation}
+
+\lead{Removing late decisions.} In a fixed ordinary environment, the subsum in \eqref{c:kernel} over $I\not\subseteq[m]$ has norm tending to zero as $m\to\infty$, uniformly over $J$, the admissible radii and stopping points. Indeed eventually $m$ exceeds $K$ and all defect indices. For finite $r$ the factor $L_r^r$ in the group bound can then be replaced, before taking the $r$th root, by
+\[
+              \prod_{j\ge1}(1+\lambda_j^r)-
+              \prod_{j\le m}(1+\lambda_j^r)\longrightarrow0 .
+\]
+For the supremum use $\sup_{j>m}\lambda_j\to0$. By \eqref{c:envelope} the expected norm also tends to zero. This argument uses the same ordinary environment for all truncations.
+
+\lead{Rare events after a cut.} If an event $E$ depends only on $\EE$ and the switches \emph{after} $J$, each kernel restricted to $E$ has norm at most $\Prob(E\mid\EE)$, again by Minkowski. The same grouping and H\"older's inequality give
+\begin{equation}\label{c:rare}
+ \NL{\Prob(T\in B(\cdot,\eps),E)}
+       \ll_r R_J^0\,\Prob(E)^{3/4}.
+\end{equation}
+For the last step use $0\le\Prob(E\mid\EE)\le1$. All three bounds apply to positive submeasures obtained by further restrictions, by monotonicity. They are useful when an absolute error in probability would be too large on the scale of the question.
+\newpage
+\pdfbookmark[1]{Identifying the point weights}{conc.15}
+\heading{The constants from finite switch patterns}
+Return to the ordinary infinite model. Put $H=\log(1/\eps)$ and choose $J$ largest with
+\[
+           \beta t_J\le H-(A+4)\log H .
+\]
+Then \eqref{c:sep} exceeds $2\eps$ through $J$. Also $t_J\sim\log W$ because $t_{J+1}/t_J\to1$. For any subset of primes $S$,
+\begin{equation}\label{c:slow}
+ \frac{P_S(e^s)}{P_S(e^{s'})}\longrightarrow1
+                   \quad(s\to\infty,\ s'/s\to1)
+\end{equation}
+by sandwiching the product on the intervening interval between one and the product over all primes, and applying Mertens' theorem. In particular
+\begin{equation}\label{c:normratio}
+ R_J^0\sim \bb_\eps/c_\OO,
+\end{equation}
+because the missing active primes up to $e^{t_J}$ are exactly those of $\OO$ up to that point.
+
+For a fixed finite set $I$ of retained indices let $\Phi(I)$ be the value in the environment with exactly those switches on, including no further ones. Define a finite measure
+\[
+                 \nu_m=\E\sum_{I\subseteq[m]}\lambda_I\delta_{\Phi(I)} .
+\]
+Here and below discard patterns involving zero odds. Then
+\begin{equation}\label{c:nu}
+                      \nu_m(\{z\})\uparrow c_\OO a(z).
+\end{equation}
+
+\lead{Verification.} The omitted active primes have only finitely many nonzero exponents almost surely by \eqref{c:omit}. For any specified exponent list on them with product $u_0$ the probability is $c_\OO/u_0$. In a switched-on block a specified nonempty list of product $u_j$ has conditional probability $r_j/((1-r_j)u_j)$. Multiplication by $\lambda_j$ leaves $1/u_j$. Each active integer $u$ occurs once in the limit, with $u=u_0\prod_{j\in I}u_j$. The remaining independent primes have exactly the law in $Y(u)$. Tonelli's theorem gives \eqref{c:nu}, initially allowing infinite values.
+\newpage
+\heading{Replacing a pattern by its limiting point}
+Fix $m$ and $I\subseteq[m]$. For $J\ge m$, conditional on the environment and the first $J$ switches in the pattern $I$, switches $J+1,J+2$ are both off with probability $1-O(1/J)$. On this event the value and $\Phi(I)$ agree in their inputs through $y_{J+2}$. Almost surely the cut there is eventually good. Their distance is therefore at most
+\[
+                  2 e^{-\beta t_{J+2}}t_{J+2}^{-A-3}=o(\eps).
+\]
+Indeed $\beta t_{J+1}>H-(A+4)\log H$ and $t_{J+2}-t_{J+1}\gg H^{7/8}$. Using the two extra switches avoids a possible cut too close to the threshold.
+
+For $1<r<\infty$ this proves
+\begin{equation}\label{c:translate}
+ \NL{K_{I,J}-\one_{B(\Phi(I),\eps)}}\longrightarrow0
+                    \quad\text{almost surely}.
+\end{equation}
+Translating a ball by $o(\eps)$ changes it by a symmetric difference of volume $o(v_\eps)$, by inclusion between concentric balls. Exceptional continuations cost at most twice their probability in the norm, by Minkowski. The difference norm is always at most two.
+
+Taking expectations and using the late-decision bound on page 14 gives
+\begin{equation}\label{c:approx}
+ \lim_{m\to\infty}\limsup_{\eps\downarrow0}
+       \NL{Q_\eps(Y,\cdot)/R_J^0-Q_\eps(\nu_m,\cdot)}=0 .
+\end{equation}
+For $r=\infty$ we use a different consequence of the same displacement bound. At a fixed $z$ the kernel tends almost surely to $\one_{\Phi(I)=z}$. For $z_\eps\to z$ its limsup is bounded by this indicator. For $\|z_\eps\|\to\infty$ it tends to zero. These conclusions hold for each fixed pattern before summing or averaging. They do not assert uniform convergence of translated indicators.
+\newpage
+\heading{Passing to atoms and moving centers}
+For a finite positive measure $\nu$ and $1<r<\infty$,
+\begin{equation}\label{c:finite}
+        \lim_{\eps\downarrow0}\NL{Q_\eps(\nu,\cdot)}^r
+                                  =\sum_z\nu(\{z\})^r .
+\end{equation}
+For finitely many atoms the balls become disjoint. The remaining atoms can be made arbitrarily small in total mass, which bounds their norm by Minkowski. For the atomless part $\nu_0$, the supremum of the ball masses tends to zero. Otherwise centers with mass bounded below have a bounded subsequence by tightness, and its limit would be an atom. Since $\int Q_\eps(\nu_0,z)\dd z=v_\eps\nu_0(\RR^k)$, the $r$th power of its scaled norm tends to zero too.
+
+Equations \eqref{c:all}, \eqref{c:approx} and \eqref{c:finite} first show that the $\ell^r$ norms of the atom masses of $\nu_m$ are bounded uniformly in $m$. By monotone convergence in \eqref{c:nu} we obtain $\sum_z a(z)^r<\infty$. Now \eqref{c:approx}, the triangle inequality and \eqref{c:normratio} give \eqref{c:lp}. The finiteness of every positive superlevel set follows as well.
+
+\lead{Pointwise and moving limits.} In \eqref{c:kernel} take expectations and first sum only over $I\subseteq[m]$. At a fixed $z$ this part tends to $\nu_m(\{z\})$ by page 16 and bounded convergence. The omitted terms have arbitrarily small supremum in the iterated limit by page 14. Apply \eqref{c:nu} and \eqref{c:normratio} to prove \eqref{c:fixed}. The limsup inequality for moving centers and the zero limit for escaping centers follow in the same way, using the corresponding bounds on each fixed kernel.
+
+The maximum of $a$ exists since all its positive superlevel sets are finite. A fixed maximizing center gives the lower bound in \eqref{c:max}. For the upper bound choose centers approaching the supremum within $o(\bb_\eps)$. Along a subsequence realizing the limsup they either have a convergent subsequence or escape to infinity along a further subsequence. The two cases already proved give the upper bound.
+\newpage
+\pdfbookmark[1]{Independent samples conditioned to be close}{conc.18}
+\heading{The common location of a close sample}
+Let $l\ge2$ be an integer. For any fixed finite set $S$ of distinct centers, the events that all $l$ observations lie in $B(z,\eps/2)$, $z\in S$, are eventually disjoint and imply diameter at most $\eps$. By \eqref{c:fixed} and \eqref{c:slow},
+\[
+  \liminf_{\eps\downarrow0}
+    \frac{\Prob(\diam\{Y_1,\ldots,Y_l\}\le\eps)}{\bb_\eps^l}
+                 \ge\sum_{z\in S}a(z)^l.
+\]
+For the upper bound fix $M>1$. On the event in question the intersection of the balls of radius $M\eps$ about the observations contains $B(Y_1,(M-1)\eps)$. By independence the expected volume of this intersection is $\int Q_{M\eps}(Y,z)^l\,\dd z$. Thus \eqref{c:lp} gives an upper limit of at most
+\[
+                   \left(\frac M{M-1}\right)^k\sum_z a(z)^l .
+\]
+Let $M\to\infty$ and exhaust the positive weights in the lower bound. This proves \eqref{c:collision}. When the sum is positive, the disjoint events in the lower bound account for an arbitrarily large fraction of the conditional probability by taking $S$ large enough. On each of them $Y_1$ lies within $\eps/2$ of its specified center. Testing bounded continuous functions proves the conditional convergence. Theorem 1 follows. \hfill$\square$
+
+\lead{Two consequences for the sequel.} This argument also proves the last assertion of Theorem 2 once the other limits there have been established, since multiplying the radius by a fixed positive constant preserves the leading normalization in both regimes.
+
+For any finite positive submeasure $\mu$ the function $Q_\eps(\mu,\cdot)$ has scaled norm at most $\mu(\RR^k)$ by Minkowski. We will repeatedly discard small exceptional sets this way. A discarded probability must be negligible \emph{relative} to the proposed normalization. Mere convergence in distribution gives no such estimate.
+\newpage
+\pdfbookmark[1]{4. Comparing integer and product laws}{conc.19}
+\heading{4. Three estimates for integer samples}
+\lead{A change of radius.} Suppose positive measures $\mu,\nu$ on $\RR^k$ admit a coupling of equal total mass with displacements bounded by $\delta>0$. For $0<\eps\le\delta$ and $1<r\le\infty$,
+\begin{equation}\label{c:transport}
+       \NL{Q_\eps(\mu,\cdot)}
+                  \ll_{k,r,\|\cdot\|}\|Q_{3\delta}(\nu,\cdot)\|_{r,3\delta}.
+\end{equation}
+To prove this, tile space by half-open cubes of diameter at most $\delta$ and volume comparable to $\delta^k$ for the given norm. Write $\mu_C$ for the restriction to a cube $C$. Its ball function has scaled norm at most $\mu(C)$, and the $\eps$-neighborhoods of the cubes have bounded overlap. For finite $r$ the $r$th power of the left side is therefore $O(\sum_C\mu(C)^r)$. For every $z\in C$, $Q_{3\delta}(\nu,z)\ge\mu(C)$ by the coupling. Integration over the disjoint cubes proves \eqref{c:transport}. The supremum follows directly from inclusion of balls. This avoids any loss in $\delta/\eps$.
+
+\lead{An exponential weight.} Let $t\to\infty$, $t\le z\le t^2$ and $s=1/\log t$. Weight the law of $N_z$ by $N_z^s$ and normalize. The resulting independent geometric parameters are $\alpha_p=p^{-1+s}$ through $z$. Elsewhere keep $\alpha_p=1/p$. These parameters satisfy \eqref{c:tiltrange} for large $t$ and
+\[
+ \sum_{p\le z}(p^{-1+s}-p^{-1})
+     \ll s\sum_{p\le t^2}\frac{\log p}p\ll1,\qquad
+ \E N_z^s=\prod_{\substack{p\le z\\p\in\PP}}
+                   \frac{1-1/p}{1-p^{-1+s}}\ll1.
+\]
+This verifies \eqref{c:budget}. The estimate $\E (n_z)^s\ll_h1$ also holds in the integer sample. Expand $n_z^s$ over divisors with nonnegative coefficients $p^{as}-p^{(a-1)s}$ at $p^a$ for $p\le z$. Use $\Prob(d\mid n)\ll_h1/d$ and the same product.
+\newpage
+\heading{Uniform bounds and the elementary sieve}
+Under either the ordinary or the weighted product law on page 19, if $0<\xi\le C_4 t^{-\beta/2}$, then
+\begin{equation}\label{c:tilt}
+     \|Q_\xi(F(N_z),\cdot)\|_{r,\xi}\ll_r P_\DD(t)
+                    \qquad(1<r\le\infty,\ t\le z\le t^2).
+\end{equation}
+Take $J$ largest with $t_J\le(\log t)/3$. Then $y_J\le z$, the separation requirement for \eqref{c:kernel} holds and $t_J\sim(\log t)/3$. Apply \eqref{c:all}. The product on the intervening range up to $t$ costs a bounded factor by Mertens' theorem. The moments of $R(N_z)$ remain bounded to every fixed order under the weight by \eqref{c:majorant}.
+
+\lead{Counting rough cofactors.} Let $H(Y,y)$ count positive integers up to $Y$ in any specified unit class modulo $h$ having no prime divisor in $\PP$ up to $y$. Uniformly in that class,
+\begin{align}
+ H(Y,y)&\sim (Y/h)P_\PP(y)&&
+        (y\to\infty,\ \log Y/\log y\to\infty),\label{c:sieve}\\
+ H(Y,y)&\ll_h Y/\log y&& (Y\ge y\ge2).\label{c:sieveupper}
+\end{align}
+Here is a proof to include the case of arbitrarily slow divergence. Group the sieving primes into intervals
+\[
+             (y^{2^{-i-1}},y^{2^{-i}}],\quad i=0,1,\ldots,
+\]
+ending when all primes have been included. Each reciprocal sum is at most a constant $C_5$ and each product of $1-1/p$ is bounded below uniformly, by Mertens' theorem.
+
+Let $I_i$ be the indicator of avoiding all primes in group $i$. With an integer $k_0\ge1$ let $U_i,L_i$ be the inclusion-exclusion polynomials stopped at orders $2(k_0+i)$ and $2(k_0+i)+1$, respectively. Bonferroni gives $L_i\le I_i\le U_i$ and $U_i\ge0$. Telescoping the upper product against the true product gives
+\[
+ \prod_i U_i-\sum_i(U_i-L_i)\prod_{j\ne i}U_j
+                 \le\prod_i I_i\le\prod_i U_i .
+\]
+\newpage
+\heading{From the sieve to truncated laws}
+Each polynomial in these two bounds has squarefree divisor support at most
+\[
+          y^{\sum_{i\ge0}2^{-i}(2(k_0+i)+1)}=y^{4k_0+6}.
+\]
+Coefficients have absolute value at most one. An error term singles out the unique block at its first excluded order. For each divisor $e$ the corresponding count is $Y/(he)+O(1)$ by the Chinese remainder theorem. The total error is $O(y^{4k_0+6})$.
+
+The main terms are $Y/h$ times expectations in the product model. Independence separates the blocks. The expectation of $U_i-L_i$ is at most $C_5^{2(k_0+i)+1}/(2(k_0+i)+1)!$ by expanding the reciprocal sum to that power. Each block avoidance probability is bounded below. Dividing by $P_\PP(y)$, the relative error of the two product estimates is therefore
+\[
+              O\left(\sum_{l\ge k_0}\frac{C_5^{2l+1}}{(2l+1)!}\right)
+\]
+for large $k_0$, by the product bound $\prod(1+x_i)\le\exp(\sum x_i)$ for $x_i\ge0$.
+
+Taking $k_0=\fl{\sqrt{\log Y/\log y}}$ gives \eqref{c:sieve}. For \eqref{c:sieveupper} fix $k_0$ large and sieve only through $y^{1/(10k_0+20)}$. The counting error is $o(Y/\log y)$ for $Y\ge y\to\infty$, and the shortened product is $O_h(1/\log y)$.
+
+\lead{Application.} Let $d\in\NN(\PP)$ have no prime divisor above $y$. The event $n_y=d$ is equivalent to $n=dv$ with $v$ in the unit class $bd^{-1}\bmod h$ and with no prime factor up to $y$. Thus
+\begin{align}
+ \Prob(n_y=d)&\ll_h P_\PP(y)/d \quad(d\le X/y),\label{c:dsieve}\\
+ \Prob(n_y=d)&=(1+o(1))P_\PP(y)/d\quad(d\le X^{1/4})\label{c:dasymp}
+\end{align}
+where \eqref{c:dasymp} is uniform if $y\to\infty$ and $\log y=o(\log X)$. The reference mass $P_\PP(y)/d$ is exactly $\Prob(N_y=d)$.
+\newpage
+\pdfbookmark[1]{The small largest-prime estimate}{conc.22}
+\heading{Integers with a small largest prime}
+Write $P^+(n)$ for the largest prime factor, with $P^+(1)=1$. Take $y\to\infty$, $y\le X^{1/6}$, $\eps\le C_4y^{-\beta/2}$. Put $U_0=\log X/\log y$. For $1<r\le\infty$ we claim
+\begin{align}
+ &\NL{\Prob(F(n)\in B(\cdot,\eps),\,P^+(n)\le y)}
+       \notag\\
+ &\quad\ll_r P_\DD(y)\sum_{j\ge1}2^j\exp(-2^j U_0/3)+o(1/\log X).
+                                                        \label{c:smooth}
+\end{align}
+The last error is uniform in these $y,\eps$. All constants may depend on the fixed data of the problem.
+
+Discard $n\le\sqrt X$ and integers having a repeated prime above $z_0=\exp(\sqrt{\log X})$. Their total probability is $O_h(X^{-1/2}+1/z_0)$. If $P^+(n)\le z_0$ and $n>\sqrt X$, then $n_{z_0}>\sqrt X$. The exponential weight on page 19 and Markov's inequality give a further $O_h(\exp(-\tfrac12\sqrt{\log X}))$. Thus we may assume $y>z_0$.
+
+Group $p=P^+(n)>z_0$ in intervals $(t,t^2]$ with $t=y^{2^{-j}}$, $j\ge1$, stopping at the first $t\le z_0$. Throughout, $\log t\ge\tfrac12\sqrt{\log X}$. Write $n=dp$. Then $P^+(d)<p$ and $d\ge\sqrt X/y\ge X^{1/3}$. For a fixed $d$, the number of possible $p$ is at most
+\[
+                        \pi(X/d)\ll X/(d\log t)
+\]
+when the range is nonempty. Dividing by the sample size, the measure on $d$ is dominated by a constant times the law of $N_{t^2}$, since $P_\PP(t^2)\asymp_h1/\log t$. The lower bound on $d$ therefore makes it at most a constant times
+\[
+                    \exp\left(-\frac{\log X}{3\log t}\right)
+\]
+times the weighted law on page 19.
+\newpage
+\heading{All subpower radii}
+Discard $R(d)>t^{\beta/4}$ at cost $O(t^{-2})$ in the interval, by a sufficiently high moment under the weighted law. The sum of these errors is $o(1/\log X)$. On the remainder, \eqref{c:upper} gives
+\[
+          \|F(dp)-F(d)\|\ll t^{-3\beta/4}(1+\log t)^A
+                               =o(t^{-\beta/2}).
+\]
+Use \eqref{c:transport} with $\delta=(1+C_4)t^{-\beta/2}$ and then \eqref{c:tilt}. The cost of this interval is at most a constant times $e^{-2^j U_0/3}P_\DD(t)$, apart from the discarded errors. The ratio $P_\DD(t)/P_\DD(y)$ is $O(2^j)$ by comparison with all primes. This proves \eqref{c:smooth}.
+
+\lead{Proof of Theorem 2 for $\tau=0$.} Set $y=W^2$, so $U_0\to\infty$. The ball functions of $F(n_y)$ and $F(N_y)$ differ by $o(\bb_\eps)$ in every norm \eqref{c:norm}, also at radii equal to any fixed positive multiple of $\eps$ with the corresponding norm. Indeed, for $d\le X^{1/4}$ use the uniform relative error in \eqref{c:dasymp} and \eqref{c:tilt} with $t=z=y$. In the random model the part $d>X^{1/4}$ costs $O(e^{-U_0/4}P_\DD(y))$ by weighting and \eqref{c:tilt}. By \eqref{c:dsieve} the same bound applies to $X^{1/4}<d\le X/y$ in the integer sample. Finally $d>X/y$ forces $n=d$, since a nontrivial remaining cofactor exceeds $y$. Apply \eqref{c:smooth} and $P_\DD(y)\gg1/\log y$.
+
+For each fixed $0<\eta<1/2$, removing factors above $y$ displaces $F(n)$ and $Y$ from their respective truncations by at most $\eta\eps$ except with probability
+\[
+       O_{h,\eta}\left(y^{-1}+\eps^{-1}y^{-\beta}(1+\log y)^{A+1}\right)
+                      =o(\bb_\eps)
+\]
+in each model, by page 8. Such exceptional submeasures have negligible scaled norm by page 18.
+\newpage
+\pdfbookmark[1]{5. Polynomial scales}{conc.24}
+\heading{5. Polynomial scales with every prime active}
+The preceding comparisons sandwich the ball function for $T_X$ between those for $Y$ at radii $(1\pm2\eta)\eps$, up to errors of scaled norm $o(\bb_\eps)$ for each fixed $\eta$. Use the supremum estimate on the errors for moving and fixed centers. For the integrated norms the change to the normalizing volume $v_\eps$ introduces factors $(1\pm2\eta)^{k/r}$. Apply \eqref{c:slow}, then let $\eta\downarrow0$. Page 18 gives the collision assertion. This proves the first regime of Theorem 2. \hfill$\square$
+
+We now assume $\DD=\PP$. Products of the omitted primes in \eqref{c:omit}, with their random exponents, are finite almost surely. This extra fact is crucial at polynomial scales.
+
+\lead{Tightness of the leading terms.} Suppose $y\to\infty$, $\eps\to0$ and $\log y\sim\log W$. For the ordinary product model,
+\begin{equation}\label{c:tight}
+ \lim_{M\to\infty}\limsup_{y\to\infty}
+   (\log y)\NL{\Prob(F(N_y)\in B(\cdot,\eps),\,N_y>M)}=0 .
+\end{equation}
+Indeed choose $J$ largest with both $y_J\le y$ and $\beta t_J\le\log(1/\eps)-(A+4)\log\log(1/\eps)$. Then $t_J\sim\log y$ and $R_J^0\ll1/\log y$. The probability of any prime divisor in $(e^{t_J},y]$ is $o(1)$ by \eqref{c:slow} for all primes. This event depends on the environment and switches after $J$. Its contribution is negligible by \eqref{c:rare}.
+
+Remove the patterns $I\not\subseteq[m]$ by page 14. In the remaining patterns the product through $e^{t_J}$ divides a single finite random integer $D_m$, the product of the omitted prime powers and all proposals through $m$. For fixed $m$ the event $D_m>M$ has probability tending to zero as $M\to\infty$. Apply \eqref{c:rare} once more and then let $m\to\infty$. This proves \eqref{c:tight}.
+\newpage
+\pdfbookmark[1]{A largest-prime reduction}{conc.25}
+\heading{The last two large prime factors}
+We need a stronger form of \eqref{c:smooth} in the fully active case. Fix $0<\sigma\le1$, let $y=X^{\sigma+o(1)}\le X$ and suppose $\eps\le X^{-\beta\sigma+o(1)}$. In all norms \eqref{c:norm}, we claim the following.
+
+\begin{itemize}
+\item For $\sigma<1$ the contribution to the ball function from $P^+(n)\le y$ is $o(1/\log X)$.
+\item For $\sigma=1$, $y=X$, the contribution from integers outside $n=dp$ with $d\le M$, $p>M$ prime, is $o(1/\log X)$ in the iterated sense of \eqref{c:pc}.
+\end{itemize}
+
+\lead{The initial range.} Choose $0<a<\min(\sigma/3,1/6)$. By \eqref{c:smooth}, the part with $P^+(n)\le X^a$ costs, after multiplication by $\log X$, at most a constant times
+\[
+                 a^{-1}\sum_{j\ge1}2^j e^{-2^j/(3a)}+o(1).
+\]
+This tends to zero when $X\to\infty$ and then $a\downarrow0$.
+
+Fix $0<\rho<1/20$, taking also $\rho<(1-\sigma)/10$ if $\sigma<1$. Discard $n<X^{1-\rho}$ and integers divisible by the square of a prime exceeding $X^{a/3}$. This costs $o(1/\log X)$ for fixed $a,\rho$. Group $p=P^+(n)$ in
+\[
+       (t,t^{1+\rho}],\qquad t=y^{(1+\rho)^{-j}},\quad j=1,2,\ldots,
+\]
+stopping at the first $t\le X^a$. There are $O_a(1/\rho)$ intervals, all with $t\ge X^{a/(1+\rho)}$. Write $n=dp$. As on page 22, $P^+(d)<p$ and the induced measure on $d$ is bounded by a constant times the ordinary law of $N_{t^{1+\rho}}$, since $\pi(X/d)\ll X/(d\log t)$. The comparison constant is uniform in $\rho$.
+\newpage
+\heading{Restricting the cofactor}
+In a given interval discard $R(d)>t^{\beta\rho/2}$, costing $o_{a,\rho}(1/\log X)$ by \eqref{c:majorant}. Otherwise \eqref{c:upper} gives
+\[
+          \|F(dp)-F(d)\|\ll t^{-\beta(1-\rho/2)}(1+\log t)^A
+                    \le \delta,\qquad \delta=t^{-\beta(1-\rho)}
+\]
+for large $X$. Here $\eps\le\delta$ because $t\le y$ and $\rho$ is fixed. By \eqref{c:transport} it suffices to estimate the contribution from $F(d)$ at radius $3\delta$ in the product law through $z=t^{1+\rho}$.
+
+All restrictions below can first be imposed on the original measure on $d$. To use the proposals, lift this measure to the product space by multiplying the law there by its mass ratio at $d=N_z$. The ratio is bounded by the comparison on page 25. Given $d$, keep the original conditional choice of $p$. This realizes the coupling and permits further restrictions even when they use the environment. All upper estimates on this lifted measure lose at most the fixed comparison factor.
+
+Choose $J$ largest with $t_J\le(1-2\rho)\log t$, so $y_J\le z$ and \eqref{c:sep} exceeds $6\delta$ through $J$. We have $R_J^0\ll 1/\log t\ll_a1/\log X$. Remove patterns with an on switch after $m$ through $J$. By page 14 their total cost after multiplication by $\log X$ tends to zero as $m\to\infty$, uniformly for large $X$ in this interval.
+
+The part of $d$ supported on primes up to $e^{t_J}$ now divides $D_m$ of page 24. Discard $D_m>X^\rho$ using \eqref{c:rare}. For fixed $m,a,\rho$ the normalized cost tends to zero. All other factors of $d$ lie in
+\[
+                           e^{t_J}<q\le t^{1+\rho}.
+\]
+Call this the terminal interval. For large $X$, $t_J\ge(1-3\rho)\log t$, so its primes exceed $X^{a/3}$ and there are no repetitions on the part retained.
+\newpage
+\heading{Why at most one large prime matters}
+In the ordinary product law the probability of at least one prime in the terminal interval is $O(\rho)$ and that of at least two distinct primes is $O(\rho^2)$, for fixed $\rho$ and large $X$. This follows from the reciprocal sum estimate on page 10 and independence. The events depend only on the environment and switches beyond $J$. Use \eqref{c:rare} for their costs, always multiplying by $\log X$ below.
+
+\lead{At least two.} The cost per interval is $O_a(\rho^{3/2})$. Summing over $O_a(1/\rho)$ intervals gives $O_a(\rho^{1/2})$.
+
+\lead{Exactly one.} Call that prime $q$. Then $n=dp$ satisfies
+\[
+       X^{1-\rho}\le n\le X,\qquad
+       t^{2-3\rho}<pq\le n\le X^\rho t^{2+2\rho}.
+\]
+Consequently $\log t/\log X=1/2+O(\rho)$. Only a bounded number of intervals qualify since consecutive logarithms have ratio $1+\rho$. Their total cost is $O_a(\rho^{3/4})$.
+
+\lead{None.} Now $d\le D_m\le X^\rho$. For $\sigma<1$ this is impossible since $n\le X^\rho y<X^{1-\rho}$ eventually. For $\sigma=1$ we must have $t^{1+\rho}\ge X^{1-2\rho}$, again leaving only a bounded number of intervals. For fixed $M$ the prime $p$ exceeds $M$ eventually, so outside the allowed set in \eqref{c:pc} we need $D_m\ge d>M$. The cost is $O_a(\Prob(D_m>M)^{3/4})$ by \eqref{c:rare}.
+
+First take the upper limit as $X\to\infty$, then let $M\to\infty$ in the critical case for each fixed $m$. Next let $m\to\infty$ for fixed $a,\rho$, so all the pattern tails disappear even after adding the finitely many intervals. Finally let $\rho\downarrow0$ and then $a\downarrow0$. This proves both assertions on page 25, including \eqref{c:pc}. \hfill$\square$
+\newpage
+\heading{Counting a fixed small-prime part}
+Suppose $0<\tau<1$ and $\log y/\log X\to\tau$. For every fixed $d\in\NN(\PP)$ we claim
+\begin{equation}\label{c:dpoly}
+                    \Prob(n_y=d)\sim\bb_X/d
+\end{equation}
+with \eqref{c:B}. Write $Y=X/d$. For large $X$ all prime factors of $d$ lie below $y$. The cofactor $n/d$ must be in one fixed unit class modulo $h$ and have no prime factors through $y$. The integer one contributes at most one to the count. Multiples of any $p^2$ with $p>y$ cost $O(Y/y)$ in total.
+
+For $j\ge1$ count ordered products of $j$ primes $p_i>y$, of product at most $Y$ in the required class, and divide by $j!$. Only boundedly many $j$ can occur. Products containing a repeated prime still give a negligible error after ordering, by the square bound and boundedness of $j$. The single-prime count is asymptotic to $Y/(\varphi(h)\log Y)$ by the prime number theorem in progressions.
+
+For $j\ge2$ put $t_i=\log p_i/\log Y$ for $i<j$, $D=\prod_{i<j}p_i$ and $s=\sum_{i<j} t_i$. The last prime ranges from above $y$ through $Y/D$ in one prescribed unit class. On $s\le1-\tau-\eta$, with fixed $\eta>0$, its count is uniformly
+\[
+                   (1+o(1))\frac{Y}{\varphi(h) D(1-s)\log Y}.
+\]
+The subtracted lower endpoint is negligible on this range. In the remaining possible strip $|s-(1-\tau)|\le 2\eta$ the count is $O_{h,\tau}(Y/(D\log Y))$ for $\eta<\tau/4$.
+
+By partial summation and the prime number theorem the measures $\sum_p p^{-1}\delta_{\log p/\log Y}$ on $[\tau/2,1]$ converge weakly to $\dd t/t$. The strip therefore costs $O_\tau(\eta)$ after normalization, in the limit. The moving lower cutoffs tend to $\tau$, with boundaries of measure zero. Letting $\eta\downarrow0$ gives precisely the integrals on page 4. Divide by the sample size $X/h+O(1)$ to get \eqref{c:dpoly}.
+\newpage
+\heading{Completion of the polynomial range}
+In Theorem 2 with $0<\tau<1$ take
+\[
+            y=W(\log X)^B,\qquad \beta B>A+5 .
+\]
+Then $\log y\sim\log W$. By page 8 the displacement from $F(n)$ to $F(n_y)$ exceeds $\eta\eps$ with probability $o(1/\log X)$ for every fixed $\eta>0$. We first work with $F(n_y)$ at radius $\xi$ equal to any fixed positive multiple of $\eps$.
+
+If $d=n_y>X/y$, then $n=d$ has largest prime factor at most $y$. This part contributes $o(1/\log X)$ in every scaled norm by pages 25--27 with $\sigma=\tau$. For $M<d\le X/y$, \eqref{c:dsieve} and \eqref{c:tight} show that the cost multiplied by $\log X$ becomes arbitrarily small as $M\to\infty$, after taking the upper limit in $X$.
+
+For fixed $M$, \eqref{c:dpoly} gives, in all scaled norms at radius $\xi$,
+\[
+ \frac{\Prob(F(n_y)\in B(\cdot,\xi),\,n_y\le M)}{\bb_X}
+      = \sum_{\substack{d\le M\\d\in\NN(\PP)}}
+                   \frac1d\one_{B(F(d),\xi)}+o(1).
+\]
+Combine equal centers. Balls at the remaining distinct centers are eventually disjoint. Thus the right side has the claimed point limits and moving upper bounds with $a(z)$ replaced by
+\[
+                a_M(z)=\sum_{\substack{d\le M,\ d\in\NN(\PP)\\F(d)=z}}\frac1d .
+\]
+The supremum tends to $\max_z a_M(z)$ and the integrated $r$th power after division by $v_\xi$ tends to $\sum_z a_M(z)^r$.
+
+Pass to $M\to\infty$ using $a_M\uparrow a$, Theorem 1 and the negligible tails just proved. Sandwich the original ball probabilities between the truncated ones at radii $(1\pm\eta)\eps$ with the exceptional error above. The volume factors $(1\pm\eta)^{k/r}$ tend to one. Page 18 gives the remaining assertions, completing Theorem 2. \hfill$\square$
+\newpage
+\pdfbookmark[1]{6. Proof of the critical profile law}{conc.30}
+\heading{6. Rescaling about a fixed value}
+Assume now the additional prime limit in Theorem 3. Fix $M$ and $d\le M$ supported on $\PP$. Integers $dp$ with $M<p\le X/d$ in the prescribed progression have probability $(1+o(1))c_X/d$ by the prime number theorem in progressions. There is no double counting for different $d\le M$. On this sample,
+\[
+    \left(\frac{dp}{X},\ p^\beta(F(dp)-F(d))\right)
+                     \ \Longrightarrow\ (U,V_d)
+\]
+with independence. Indeed the asserted prime limit holds also through $uX/d$ for each fixed $0<u\le1$, and the fraction up to that bound tends to $u$. Subtracting intervals proves the claim. Since $\Prob(U=0)=0$, this gives
+\begin{equation}\label{c:rescale}
+                 X^\beta(F(dp)-F(d))\ \Longrightarrow\ (d/U)^\beta V_d .
+\end{equation}
+
+For a strictly convex norm the limiting vector gives zero mass to every sphere of positive radius. Conditional on $V_d\ne0$ the random point moves on a ray with a continuous distribution in its distance from zero. A line meets the sphere in at most two points. At a sphere centered at zero this argument uses only homogeneity, for any norm.
+
+Let $\eta_{z,M}$ denote the measure \eqref{c:profile} with $d\le M$. For each of the finitely many centers $z=F(d)$, after division by $c_X$ and rescaling about $z$ by $X^\beta$, the corresponding part of $\mu_{X,M}$ converges weakly to $\eta_{z,M}$. For $t_X\to t$ the mass of $B(t_X,\kappa)$ therefore tends to $\eta_{z,M}(B(t,\kappa))$ by inclusion between balls at $t$ and the sphere property. All other fixed centers contribute $o(1)$ there by tightness. This proves \eqref{c:crit} for the restriction, and \eqref{c:pc} passes it to the full measure.
+
+For the supremum at fixed $M$, every sequence of candidate centers either escapes from all these centers in scaled distance along a subsequence or has a subsequence at bounded scaled distance from one of them. Apply tightness in the first case and extract a convergent scaled displacement in the second. Fixed displacements give the reverse bound.
+\newpage
+\heading{Integrated profiles and smaller radii}
+For fixed $M$, the preceding argument gives the maximum formula with $\eta_{z,M}$. Take $M\to\infty$ by \eqref{c:pc} and monotonicity of the suprema to obtain \eqref{c:critmax}.
+
+\lead{Integrated norms.} Work at first with a single center $z$ from this finite list. In the scaled coordinates, ball probabilities after division by $c_X$ converge pointwise at every displacement to $\eta_{z,M}(B(t,\kappa))$. They are uniformly bounded. Outside $\|t\|\le R$, only observations outside $\|t\|\le R-\kappa$ can contribute. By tightness and Minkowski their scaled norm there becomes arbitrarily small as $R\to\infty$. Bounded convergence on compact sets and the change of volume $v_\eps=X^{-k\beta}v_\kappa$ now give the individual limit in \eqref{c:critlp}.
+
+For any fixed $R$ the scaled regions of radius $R$ around distinct original centers are disjoint for large $X$. The preceding tail bound then gives the sum of the individual limits for $\mu_{X,M}$. Pass to the full law in the norm using \eqref{c:pc}. On the right use monotone convergence. Finiteness also follows from
+\[
+ \frac1{v_\kappa}\int \eta_z(B(t,\kappa))^r\,\dd t
+                              \le a(z)^r
+\]
+by Minkowski and Theorem 1.
+
+\lead{Smaller radii.} With $\eps X^\beta\to0$, for each fixed $d$ the supremum of ball probabilities on the scale in \eqref{c:rescale} tends to zero. Otherwise tightness would give a subsequence of centers converging to an atom of the limiting law. This law has no atoms in any norm by the independent continuous radial factor and $\Prob(V_d=0)=0$. For the finite restriction divided by $c_X$ the scaled $L^1$ norm is bounded by its total mass. Interpolating with the supremum gives the zero limits for $1<r<\infty$. Use \eqref{c:pc} and then let $M\to\infty$. This proves Theorem 3. \hfill$\square$
+\newpage
+\pdfbookmark[1]{Critical collisions}{conc.32}
+\heading{Two further consequences at the transition}
+\lead{Approaching from above.} Under the prime convergence assumption of Theorem 3, suppose $\eps=X^{-\beta+o(1)}$ and $\eps X^\beta\to\infty$. All the conclusions of Theorem 2 hold with $\bb_X=c_X$ and the original weights $a(z)$. Indeed, for each fixed $d$ in \eqref{c:pc}, the displacement in \eqref{c:rescale} is tight. Thus for every fixed $\eta>0$ the unscaled displacement from $F(d)$ is at most $\eta\eps$ except with conditional probability $o(1)$. For fixed $M$ this costs $o(c_X)$ in every scaled norm. Apply the finite-center argument on page 29, using \eqref{c:pc} for the discarded part. This assertion only requires tightness in \eqref{c:rescale}.
+
+\lead{Critical collisions.} For $l\ge2$ independent copies $T_{X,i}$, $\eps=\kappa X^{-\beta}$ and the full profile hypotheses with a strictly convex norm,
+\begin{align*}
+ &\lim_{X\to\infty}\frac{\Prob(\diam\{T_{X,1},\ldots,T_{X,l}\}\le\eps)}{c_X^l}\\
+ &\hspace{12mm}=\sum_z\eta_z^{\otimes l}
+        \{(x_1,\ldots,x_l):\diam\{x_1,\ldots,x_l\}\le\kappa\}.
+\end{align*}
+For fixed $M$, distinct centers separate in the scaled coordinates. Use weak convergence of the product measures at equal centers. The boundary is null, since it requires some pair to be at distance exactly $\kappa$, and the limiting laws charge no translated sphere of that radius.
+
+To discard tuples using an excluded observation let $\lambda=\mu_X-\mu_{X,M}$. By the intersection argument on page 18 their probability is bounded by
+\[
+     \frac l{v_\eps}\int Q_{2\eps}(\lambda,z)
+                           Q_{2\eps}(\mu_X,z)^{l-1}\,\dd z .
+\]
+By H\"older this is at most $l\,2^k$ times the product of the corresponding scaled $L^l$ norms with multiplicities $1,l-1$. After division by $c_X^l$ it vanishes in the iterated limit by \eqref{c:pc} and \eqref{c:critlp}. Monotone convergence gives the displayed formula.
+\newpage
+\pdfbookmark[1]{7. Applications}{conc.33}
+\heading{7. Examples with exact constants}
+\lead{Alternating signs.} Write the distinct prime divisors of $n$ as $p_1<\cdots<p_j$. For a positive integer $s$ let
+\[
+         F_+(n)=\sum_{i=1}^j p_i^{-s},\qquad
+         F_-(n)=\sum_{i=1}^j(-1)^{i-1}p_i^{-s}.
+\]
+Both functions satisfy \eqref{c:upper}--\eqref{c:lower} with $\beta=s$ and every prime active. The second need not be additive. For either function the reduced denominator is exactly $(p_1\cdots p_j)^s$, since the numerator before reduction has one nonvanishing term modulo each $p_i$. Thus each value identifies the prime support. In the unrestricted sample,
+\[
+ a(F_\pm(n))=\prod_{p\mid n}(p-1)^{-1},\quad
+ \max_z a(z)=1,\quad
+ \sum_z a(z)^r=\prod_p(1+(p-1)^{-r}).
+\]
+The product formula uses $\sum_{i\ge1}p^{-i}=1/(p-1)$. The weights are the same as for $\log(n/\varphi(n))$. Indeed that function too identifies the support. After common factors are cancelled, the largest prime in a symmetric difference divides exactly one side of the cross-multiplied equality of the products $p/(p-1)$. Its increment is asymptotic to $1/p$.
+
+Mertens' theorem gives $\bb_\eps\sim s e^{-\gamma}/\log(1/\eps)$ for $F_\pm$. This proves the formulas on page 1. The critical vectors $V_d$ are $1$ for $F_+$ and $(-1)^{\#\{p:p\mid d\}}$ for $F_-$. This also proves the profile formulas on page 6.
+
+\lead{Ties on large blocks.} More generally, at the $i$th prime one can use a vector of arbitrary direction depending on $p_1,\ldots,p_i$ and of length $2^{-\beta\fl{\log_2 p_i}}$. All prime values on a dyadic interval can coincide. Theorems 1 and 2 still apply, with all coincidences counted in \eqref{c:az}. The last example on page 6 explains why a further hypothesis matters for the prime profiles.
+\newpage
+\pdfbookmark[1]{A uniform lower tail for quadratic L-values}{conc.34}
+\heading{A reciprocal estimate for the class sums}
+For the class-number application we first give a useful uniform estimate. We use the Kronecker symbol and call a positive integer eligible if it is $0$ or $3$ modulo four. Write $\chi_{-D}(n)=\Leg{-D}{n}$ for eligible $D$.
+
+\lead{Lemma 4.} Choose one of the two odd prime classes modulo four and a positive integer $c\le 2\log P$ for which $cp$ is eligible throughout that class. On the uniform primes $P<p\le2P$ in the class put $L_p=L(1,\chi_{-cp})$. For all fixed $D_0>0$ and positive integers $s$,
+\begin{align}
+ \Prob(L_p\le v)&\ll_{D_0,s} v^{2s}+(\log P)^{-D_0}
+                                      &&(v>0),\label{c:smallL}\\
+ \Prob(L_p<1/\log p)&\ll_{D_0}(\log P)^{-D_0}.\label{c:veryL}
+\end{align}
+All constants are uniform in the indicated $c$. The conclusion holds as well for any fixed $c$ once $P$ is large.
+
+\lead{Proof.} Write $Y=(\log P)^B$ with $B$ sufficiently large in terms of $D_0$. Put $\chi=\chi_{-cp}$ and
+\[
+          A_p=\sum_{n\le Y}\frac{\chi(n)}n,\qquad
+          D_p=\sum_{n\le Y}\frac{\mu(n)\chi(n)}n .
+\]
+Here $\mu$ is the M\"obius function. For any fixed $H>0$, taking $B$ sufficiently large gives
+\begin{equation}\label{c:Ltail}
+                    \|L_p-A_p\|_2\ll_H(\log P)^{-H}.
+\end{equation}
+Indeed use the elementary character block estimate of [4, Lemma 9] with coefficients $\Leg{-c}{n}/n$, extending the nonnegative square from primes to integers up to $2P$. Through $T=P^{4/5}$ the dyadic sum of the norms is
+\[
+      \ll\sqrt{\log P}\left(\sqrt{\frac{\log(2Y)}Y}
+                                  +\sqrt{\frac{T^{13/12}}P}\right).
+\]
+Above $T$ partial summation and P\'olya--Vinogradov as in [4, p.~14] give $O((2cP)^{1/2+1/48}/T)$, uniformly in the indicated range.
+\newpage
+\heading{A short inverse and its moments}
+For nonsquare $n$ bounded by any fixed power of $\log P$, the average of $\Leg p n$ in the prime class is $O_H((\log P)^{-H})$ for any fixed $H$, by Siegel--Walfisz [5]. Indeed, on reduced lifts modulo $\operatorname{lcm}(8n,4)$ an odd prime to odd exponent gives cancellation. If the only odd exponent is at $2$, the two lifts modulo eight cancel. The total number of classes and the loss from dividing by the prime count can be absorbed in the logarithmic saving. The extra factor $\Leg{-c}{n}$ is bounded by one.
+
+By M\"obius inversion,
+\[
+      A_pD_p-1=\sum_{Y<n\le Y^2} b_n\chi(n)/n,\qquad
+                        |b_n|\le \tau(n)\ll n^{1/8},
+\]
+where $\tau(n)$ here denotes the divisor count. In the squared norm of a block $(M,2M]$ the nonsquare products thus give an arbitrarily large logarithmic saving, choosing the Siegel--Walfisz exponent after $B$. Square products arise for $O(M\log(2M))$ pairs, by summing over their common squarefree kernel. Their total cost is $O(M^{-3/4}\log(2M))$. Summing the norms over the blocks and using \eqref{c:Ltail} and $|D_p|\le 1+\log Y$ gives, with $B$ large enough,
+\[
+              \Prob\big(|L_p D_p-1|>1/2\big)\ll_{D_0}(\log P)^{-D_0}.
+\]
+Outside this event $L_p\ge1/(2+2\log Y)>1/\log p$ for large $P$, since $L_p$ is positive. This proves \eqref{c:veryL}.
+
+For any fixed $s$, $\E|D_p|^{2s}\ll_s1$ for large $P$. Expand and treat nonsquare products by the same cancellation. The absolute contribution from square products is bounded by
+\[
+   \sum_{\substack{n_1,\ldots,n_{2s}\ge1\\n_1\cdots n_{2s}\ \mathrm{square}}}
+          \frac1{n_1\cdots n_{2s}}
+                     =\prod_\ell\big(1+O_s(\ell^{-2})\big)<\infty .
+\]
+On the good event $L_p\le v$ requires $|D_p|\ge1/(2v)$. Markov's inequality proves \eqref{c:smallL}. \hfill$\square$
+\newpage
+\pdfbookmark[1]{Theorem 5. Class sums}{conc.36}
+\heading{Square dilations of class sums}
+For fixed positive integers $B_1,\ldots,B_k$ use the notation of [4],
+\[
+       H(n)=\sum_{\substack{c\mid n\\c\ {\rm eligible}}} h^*(-c),\qquad
+       Z(n)=\frac{\pi H(n)}{\sqrt n},\qquad
+       F(v)=\big(Z(B_i v^2)\big)_{i=1}^k .
+\]
+Here $h^*(-c)$ is the class number of the order of discriminant $-c$ multiplied by two and divided by its number of units. We take $\PP=\{p:p\nmid h\}$ as before. Put
+\[
+  \DD_0=\{p\in\PP:p=2\ \text{or}\ p\equiv3\pmod4\},\qquad
+  \DD=\begin{cases}\PP&F(1)\ne0,\\ \DD_0&F(1)=0.\end{cases}
+\]
+\lead{Theorem 5.} Theorems 1 and 2 apply with $\beta=1/2$ and this choice of $\DD$ in their stated ranges. The weights are
+\[
+        a(z)=\begin{cases}
+          \ds\sum_{\substack{v\in\NN(\PP)\\F(v)=z}}\frac1v&F(1)\ne0,\\[4pt]
+          \one_{z=0}&F(1)=0 .
+               \end{cases}
+\]
+In both cases $a(F(1))=1$. For $F(1)\ne0$ all conclusions of Theorem 3 hold as well.
+
+\lead{Verification of the bounds.} Use the maximum norm, or change the constants for any other fixed norm. By [4, Lemma 14] we have \eqref{c:upper} with $A=2$ after enlarging $C$. Indeed the majorant there uses $(1+\log p)/\sqrt p$, and the extra factor of $R(np)/R(n)$ is bounded.
+
+For large $p\equiv3\pmod4$ take $c=1$ and any $i$. For large $p\equiv1\pmod4$ in $\DD$, choose an eligible $c\mid B_i$ for some $i$. In both cases [4, Lemma 6] gives
+\begin{equation}\label{c:inc}
+        Z(B_i v^2 p^2)-Z(B_i v^2)
+             \ge \sqrt{\frac{c}{B_i p}}\,L(1,\chi_{-cp})
+                  \qquad(p\nmid B_i v).
+\end{equation}
+\newpage
+\heading{The weights at zero and at positive values}
+By \eqref{c:veryL} the exceptional primes where $L(1,\chi_{-cp})<1/\log p$ have finite reciprocal sum. Indeed a dyadic interval starting at $P$ costs $O((\log P)^{-D_0-1})$ in reciprocal mass. This proves \eqref{c:lower} outside the allowed exceptions.
+
+When $F(1)\ne0$ all primes are active and the weight formula is immediate. By [4, Lemma 4], $F(v)\ne F(1)$ for $v>1$, since a coordinate positive at the start increases strictly. Thus $a(F(1))=1$.
+
+If $F(1)=0$, then $F(v)=0$ exactly when $v$ has no prime factor in $\DD_0$, by the same lemma. In \eqref{c:az}, $Y(1)=0$ almost surely. For $u\in\NN(\DD_0)$ with $u>1$, the new bases $B_i u^2$ have positive class sum. Only primes $1\bmod4$ outside the factors of $h$ remain random. For this new problem take all the remaining primes as active. The bounds just verified apply and their reciprocal sum diverges, so Theorem 1 shows that $Y(u)$ has no atoms. This proves the second formula for $a$.
+
+\lead{Two exponents.} Mertens' theorem in progressions [6] yields
+\[
+ P_\DD(\eps^{-2})\sim
+         C_{\DD}\big(2\log(1/\eps)\big)^{-\theta},\qquad
+ \theta=\begin{cases}1& F(1)\ne0,\\1/2& F(1)=0 .\end{cases}
+\]
+For odd $v$ the scalar $Z(v^2)$ has exponent $1/2$. Observing also $Z(4v^2)$ changes the joint exponent to one.
+
+Coincidences affect the weights. For $B=9$ one has $H(9v^2)/v=2/3$ at both $v=11$ and $47$. For $B=12$ one has $H(12v^2)/v=13/6$ at $59$, $83$ and $107$. These identities, checked by \texttt{check\_natural.py}, give lower bounds for the corresponding weights by adding reciprocals. They do not assert that the lists are exhaustive.
+\newpage
+\heading{Prime limits for a fixed cofactor}
+Take $d\in\NN(\PP)$ with $F(d)\ne0$. For the primes $p\equiv bd^{-1}\pmod h$ let $L=\operatorname{lcm}(4,h)$ and decompose the class into reduced lifts $\rho\bmod L$. Each lift has the same limiting frequency. For a lift write $\sigma=\pm1$ according as $\rho\equiv1,3\pmod4$.
+
+Put $A_i=B_i d^2$. By the separation into square and nonsquare divisors in [4, pp.~9 and 13], for large primes $p$ in this lift,
+\begin{align}
+ \sqrt p\big(Z(A_i p^2)-Z(A_i)\big)
+    &=\sum_{\substack{c\mid A_i\\ c\sigma\equiv0,3\ (4)}}
+        \sqrt{c/A_i}\,L(1,\chi_{-cp})+O_{A_i}(p^{-1/2}).
+                                                      \label{c:primeinc}
+\end{align}
+Indeed the old terms with an extra square divisor give a multiplier $1+(1-\chi_{-c}(p))/p$. The remaining terms have a single factor $p$.
+
+For each lift let $X_\ell$ be independent fair signs at all primes, except that at odd $\ell\mid L$ and also at $2$ if $8\mid L$ use $X_\ell=\Leg{\rho}{\ell}$. Replace all the $L$-values on the right of \eqref{c:primeinc} simultaneously by
+\[
+             \mathcal L_{c,\rho}=\prod_\ell
+                \left(1-\Leg{-c}{\ell}X_\ell/\ell\right)^{-1}.
+\]
+Use the same signs for all $c$ and $i$. These positive products in prime order give the joint limit in a dyadic prime interval by [4, pp.~47--50]. Summing any fixed number of terminal dyadic intervals and then letting their number grow proves the same limit over all primes through $T\to\infty$.
+
+The equally weighted mixture over the lifts is the vector $V_d$ of Theorem 3. In some coordinate there is an eligible divisor for the positive sign and $c=1$ works for the negative sign. Thus $V_d\ne0$ almost surely. If $F(1)\ne0$ this applies to every $d$ and proves the remaining claim of Theorem 5. \hfill$\square$
+\newpage
+\pdfbookmark[1]{8. Theorem 6. A second scale off the origin}{conc.39}
+\heading{8. A second scale away from zero}
+Suppose $F(1)=0$ in Theorem 5. At every fixed nonzero center the leading coefficient there vanishes. We now identify the next scale. In particular for every fixed $z\ne0$,
+\begin{equation}\label{c:away}
+ \lim_{\eps\downarrow0}
+       \frac{\Prob(\|Y-z\|\le\eps)}{P_\PP(\eps^{-2})}
+      =a_+(z),\qquad
+ a_+(z)=\sum_{\substack{d\in\NN(\PP)\\F(d)=z}}\frac1d .
+\end{equation}
+Set $a_+(0)=0$. The denominator now uses \emph{all} primes outside $h$ and has order $1/\log(1/\eps)$.
+
+\lead{Theorem 6.} Let $g:\RR^k\to[0,1]$ be Lipschitz and zero in a neighborhood of zero. Weight the law of $Y$ or $T_X$ by $g$ without renormalizing. For example the first ball mass is $\E[g(Y)\one_{\|Y-z\|\le\eps}]$. For these measures the local, moving, supremum and integrated limits of Theorems 1 and 2 hold with the fully active normalizations and weights
+\[
+                               a_g(z)=g(z)a_+(z).
+\]
+In particular $\sum_z a_g(z)^r<\infty$ for each $r>1$. The collision formulas apply to products of the weighted measures. At and below the critical radius the conclusions of Theorem 3 hold using only $d$ with $F(d)\ne0$ in \eqref{c:profile}, multiplying each resulting $\eta_z$ by $g(z)$.
+
+No claim is made about summability of $a_+^r$ arbitrarily close to zero. One can take $g=1$ on any prescribed closed region at positive distance from zero. This gives \eqref{c:away} and the corresponding formula for the integers.
+
+\lead{The first active prime.} For an input $n$ let $l(n)$ be its least prime divisor in $\DD_0$, or infinity in the absence of one. This definition also applies to infinite inputs. If $l(n)=\infty$, the value is zero. Once a prime $q=l(n)$ occurs, the new bases $B_i q^2$ have positive class sums. The main issue is uniformity as $q$ grows.
+\newpage
+\heading{A lower bound after the first change}
+For a new largest prime $p$ with $l(n)=q\le\log p$, we have
+\begin{equation}\label{c:activated}
+        \|F(np)-F(n)\|\gg p^{-1/2}(1+\log p)^{-2}
+\end{equation}
+outside one set of $p$ of finite reciprocal sum, independent of $n$ and $q$. For $p\equiv3\pmod4$ use \eqref{c:inc} with $c=1$ at the original base. For $p\equiv1\pmod4$ write $n=qv$ and apply \eqref{c:inc} at base $B_iq^2$ with $c=q$ if $q$ is odd, and $c=4$ if $q=2$. The square root in \eqref{c:inc} is then at least a constant times $1/\sqrt{p\log p}$. Apply \eqref{c:veryL} for all these $c$ simultaneously. On a dyadic interval $(P,2P]$ the union costs $O((\log P)^{1-D_0})$ in relative prime count. Take $D_0>3$ and sum reciprocal masses. This proves \eqref{c:activated}.
+
+\lead{A uniform estimate.} Use the ordinary infinite input or the ordinary or weighted input stopped at $z$ with $t\le z\le t^2$ as on page 19. Write $N$ for the input and $T$ for its value. Fix $\delta_0>0$, $D_1>0$ and $1<r\le\infty$. For $\xi\le C_4t^{-1/4}$ and $R_0$ sufficiently large we claim
+\begin{equation}\label{c:late}
+ \Big\|\Prob\big(T\in B(\cdot,\xi),\,\|T\|\ge\delta_0,\,
+             l(N)>R_0\big)\Big\|_{r,\xi}
+                   \ll_{\delta_0,D_1,r}\frac{R_0^{-D_1}}{\log t}.
+\end{equation}
+In the infinite case $T=Y$. Here $R_0$ is a scalar threshold, unrelated to $R(n)$.
+
+Use Section 3 with $\beta=1/2$, $A=2$ and all primes in $\PP$ as the proposed set, omitting the exceptions to \eqref{c:activated}. The environment estimates and upper bounds only require the upper increment inequality. For separation we must arrange that the first change has already occurred.
+\newpage
+\heading{The cost of a late first change}
+Take $J$ as on page 20. Work on $Q<l(N)\le2Q$ for $Q=2^iR_0$ with $i\ge0$. In the grouping on page 13 also fix all the switches through $j_Q$, the first index with $t_{j_Q}\ge2Q$, or only through $J$ if that is smaller. The extra cost is at most
+\[
+                         (R^0_{\min(j_Q,J)})^{-1}\le (R^0_{j_Q})^{-1}\ll t_{j_Q}\ll Q .
+\]
+If $j_Q\ge J$ no further separation is necessary. Otherwise two contributing patterns already agree on the first active divisor $q\le2Q$ before any differing switch. The first new prime $p$ there satisfies $\log p\ge2Q$. Thus \eqref{c:activated} suffices for the proof of \eqref{c:sep} on these restricted patterns.
+
+\lead{A condition on the environment.} Set
+\[
+            G^*=\prod_{p\mid N^*}
+                    \left(1+C_6(1+\log p)^2p^{-1/4}\right)
+\]
+with $C_6$ large enough. This variable has uniformly bounded moments of all fixed positive orders by the proof of \eqref{c:majorant}. Since the class vector vanishes through $Q$ on the event under consideration, [4, Lemma 14] gives
+\[
+     \|T\|\ll R(N^*)\sum_{\substack{p>Q\\p\mid N^*}}w_p
+                       \ll Q^{-1/4}(G^*)^2 .
+\]
+The lemma is uniform in multiplicities, so repeated factors are allowed here. For the infinite input take the limit over finite truncations. A value of norm at least $\delta_0$ therefore requires $G^*\gg_{\delta_0} Q^{1/8}$.
+
+The conditional scaled norm of the restricted ball function is bounded by $O(Q R_J^0 D_r(\EE))$ times the indicator of this last event. Use \eqref{c:envelope}, H\"older and an arbitrarily high moment of $G^*$. The expected bound is $O_{\delta_0,D_1,r}(Q^{-D_1}/\log t)$, since $R_J^0\ll1/\log t$. Sum over $i$. If $l(N)=\infty$ the norm threshold cannot hold. This proves \eqref{c:late}. \hfill$\square$
+\newpage
+\pdfbookmark[1]{Uniform removal of the late primes}{conc.42}
+\heading{An estimate uniform in the integer radius}
+Take $W=\eps^{-2}$ and
+\[
+                  y=\min(W^2,X^{1/7}),\qquad \delta_1=y^{-1/4}.
+\]
+For every $\eps\to0$ we have $\eps\le\delta_1$ and $\log y\asymp\log\min(W,X)$. We claim
+\begin{align}
+ &\NL{\Prob(F(n)\in B(\cdot,\eps),\,\|F(n)\|\ge\delta_0,\,l(n)>R_0)}
+                                                    \notag\\
+ &\hspace{16mm}\ll_{\delta_0,D_1,r} R_0^{-D_1}/\log y+o(1/\log y).
+                                                        \label{c:lateX}
+\end{align}
+First remove the factors above $y$. Except with probability $o(1/\log y)$ the displacement is at most $\delta_1$ by page 8. Hence the norm of $F(n_y)$ is at least $\delta_0/2$ on the remaining restricted event, for large $X$, and $l(n_y)>R_0$. Use \eqref{c:transport} at radius $3\delta_1$. For $n_y\le X/y$ use \eqref{c:dsieve} and then \eqref{c:late} at $t=z=y$.
+
+Otherwise $n=n_y$. Repeat the largest-prime estimate of pages 22--23, discarding the same exceptional sets at cost $o(1/\log X)$. In a bin $t<p\le t^2$, $n=dp$, we have $\|F(dp)-F(d)\|\le t^{-1/4}$, $\|F(d)\|\ge\delta_0/2$ for large $X$, and $l(d)>R_0$. Transport directly from $F(n)$ at radius $\eps$ to $F(d)$ at radius $3t^{-1/4}$. The weighted law through $t^2$ in that argument satisfies \eqref{c:late}. Thus this bin costs at most a constant times
+\[
+           \exp\left(-\frac{\log X}{3\log t}\right)
+                                      \frac{R_0^{-D_1}}{\log t}.
+\]
+Summing as in \eqref{c:smooth} proves \eqref{c:lateX}. No upper bound on the speed at which $\eps$ decreases is needed.
+\newpage
+\heading{Factoring out the first active divisor}
+For fixed $q\in\DD_0$ let $S_q=\{p\in\DD_0:p<q\}$ and set
+\[
+         s_q=\prod_{p\in S_q}(1-1/p),\qquad
+         h_q=h\prod_{p\in S_q}p.
+\]
+In the product model $\Prob(l(N)=q)=s_q/q$. Given this event, removing a single factor $q$ leaves the ordinary model on the primes outside $h_q$, by the memoryless property of the geometric law. The new bases $B_i q^2$ have positive class sum. Thus the fully active results apply.
+
+In the integer model the event means $n=qv$, with $v\le X/q$, $v\equiv bq^{-1}\pmod h$ and $v$ prime to every member of $S_q$. Split into the finitely many unit classes modulo $h_q$. They have equal asymptotic weights, with combined probability $s_q/q+o(1)$. Each uses the same new bases.
+
+\lead{Cancellation of the finite factors.} The product normalization for the new primes is $P_\PP(W)/s_q$ once $W>q$. In the polynomial and critical ranges
+\[
+          \frac{h_q}{\varphi(h_q)}=\frac{h}{s_q\varphi(h)},\qquad
+          \log(X/q)\sim\log X .
+\]
+Thus the net multiplier in the original normalization is $1/q$ in every case. A fixed cofactor $d$ in the reduced sample has weight $1/d$ and original index $qd$. These indices partition exactly the integers with $F(qd)\ne0$, by their first active prime.
+
+For the critical profile, changing the spatial multiplier from $(X/q)^{1/2}$ to $X^{1/2}$ introduces $\sqrt q$, giving $(qd/U)^{1/2}V_{qd}$. For fixed $d$ prime to $h_q$, multiplication by $d^{-1}$ permutes the allowed lifts at the additional primes in $S_q$. Averaging the prime laws over these lifts gives precisely the law for $p\equiv b(qd)^{-1}\pmod h$ on page 38. The finitely many primes dividing $h_q$ are immaterial.
+\newpage
+\heading{Combining components in the same balls}
+We justify adding the contributions before taking powers. For any fully active component in Theorem 1 or 2 let $f_\eps$ be its ball mass divided by its own normalization. For $1<r<\infty$ and a finite set $S$ of its centers put
+\[
+            H_{S,\eps}=\sum_{z\in S} a(z)\one_{B(z,\eps)} .
+\]
+Then $f_\eps$ is approximated by $H_{S,\eps}$ in scaled $L^r$ as $\eps\to0$ followed by exhaustion of the positive weights. Indeed on $B(z,(1-\eta)\eps)$ the ball mass dominates the mass at $z$ of radius $\eta\eps$. Thus by the fixed-center limit and slow variation, for $0<\eta<1$,
+\[
+ \liminf \NL{\min(f_\eps,H_{S,\eps})}^r
+                          \ge (1-\eta)^k \sum_{z\in S}a(z)^r.
+\]
+Let $\eta\downarrow0$. Since $|x-y|^r\le |x^r-y^r|$ for $x,y\ge0$, the integrated limit \eqref{c:lp} gives the approximation. This proof works in the integer regimes as well.
+
+Weighting observations by $g$ differs from multiplying the ball function at its center $v$ by $g(v)$ by at most $\operatorname{Lip}(g)\eps$ times the original ball mass. Its scaled norm is at most $\operatorname{Lip}(g)\eps$ by Minkowski, negligible even after multiplication by $\log W$ or $\log\min(W,X)$. On each ball in $H_{S,\eps}$ we may also replace $g(v)$ by $g(z)$. Thus the approximations add with coefficients combined at equal centers, giving the integrated formula for a finite list of $q$. The moving upper bounds add directly, and the supremum follows by the subsequence argument of page 17.
+
+For the critical profiles with finitely many $q$, retain finitely many $d$ as in \eqref{c:pc}. The identical rescaling at a given original center lets us add the limiting measures there before applying pages 30--32. The same Lipschitz estimate or weak convergence on the rescaled regions supplies the factor $g(z)$. The bounded-cofactor reduction itself persists, since finitely many original cofactors $qd$ are involved for each fixed truncation.
+\newpage
+\heading{Completing the second scale}
+Choose $\delta_0>0$ such that $g$ vanishes on $B(0,\delta_0)$. In the infinite law set $t=W^2$ in \eqref{c:late}. In the integer sample apply \eqref{c:lateX}. The scales $1/\log W$ and $1/\log\min(W,X)$ respectively are comparable to the required fully active normalizations in each regime. Consequently the part with $q>R_0$ disappears in every normalized norm when we first take the stated limit and then let $R_0\to\infty$.
+
+For local masses and moving centers, take the finite-component limits of page 44 and use this supremum bound on the tail. For $1<r<\infty$ the integrated norms of the finite-component limits are uniformly bounded, by comparing with one fixed finite list and the tail estimate. Monotone convergence of the combined weights gives $\sum_z a_g(z)^r<\infty$ and the asserted integrated formula. In particular all the nonzero-center series in \eqref{c:away} converge by taking $g=1$ near the specified center.
+
+In the critical range use the same norm estimate and monotone convergence of the combined profiles. For fixed bounds on $q,d$ take a larger bound $M$ on the original cofactors $qd$. The extra restriction $p>M$ then loses only $O_M(1/X)=o(c_X)$ in mass for fixed $M$. The tail bound is uniform in that bound, which proves the full version of \eqref{c:pc} with the weight. The collision arguments of pages 18 and 32 apply verbatim to products of finite positive measures, with the indicated weights. This completes Theorem 6. \hfill$\square$
+
+\lead{Example.} For $B=1$ and $v$ odd, $Z(9)=\pi/9$ since $H(9)=1/3$. In the law of $Z(v^2)$ the ball about $\pi/9$ has asymptotic mass
+\[
+           \frac{e^{-\gamma}}{\log(1/\eps)}
+           \sum_{\substack{d\ {\rm odd}\\Z(d^2)=\pi/9}}\frac1d .
+\]
+Here the sum is at least $1/3$. At zero the scale instead has order $1/\sqrt{\log(1/\eps)}$. Thus even where the first weight formula on page 36 gives zero, the smaller scale can have a strictly positive coefficient.
+\newpage
+\pdfbookmark[1]{References}{conc.46}
+\heading{References and scope}
+{\small
+\begin{enumerate}[label={[\arabic*]},leftmargin=2.5em,itemsep=11pt]
+\item P. Erd\H{o}s and I. K\'atai, \source{https://www.renyi.hu/~p_erdos/1979-11.pdf}{\emph{On the concentration of distribution of additive functions}}, Acta Scientiarum Mathematicarum (Szeged) \textbf{41} (1979), 295--305.
+\item D. Koukoulopoulos, \source{https://arxiv.org/abs/1111.1040}{\emph{On the concentration of certain additive functions}}, Acta Arithmetica \textbf{162} (2014), 223--241. See Theorem 1.1 for the spacing hypothesis in the earlier result.
+\item V. Toulmonde, \source{https://www.impan.pl/shop/en/publication/transaction/download/product/83896}{\emph{Module de continuit\'e de la fonction de r\'epartition de $\varphi(n)/n$}}, Acta Arithmetica \textbf{121} (2006), 367--402. See Theorems 1--3 and Corollary 1.
+\item \emph{Joint limits under square dilations}, companion manuscript \texttt{Rays.pdf} for MathDB 370789. The inputs to Sections 7--8 are the finite arithmetic formulas on pages 6--9, the character estimates on pages 14--18, the majorant on page 25 and the one-prime limits on pages 47--50.
+\item H. L. Montgomery and R. C. Vaughan, \emph{Multiplicative Number Theory I. Classical Theory}, Cambridge University Press (2007), \source{https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/15.0_pp_358_396_Primes_in_arithmetic_progressions_II.pdf}{Corollary 11.19}.
+\item K. S. Williams, \source{https://people.math.carleton.ca/~williams/papers/pdf/057.pdf}{\emph{Mertens' theorem for arithmetic progressions}}, Journal of Number Theory \textbf{6} (1974), 353--359.
+\end{enumerate}
+}
+\lead{Dependencies.} Sections 1--6 are independent of the class-number application. The statement of the local law on page 30 of [4] is a consequence of Theorem 5 here. That statement is not used to prove any input to this paper.
+
+\lead{Finite checks.} The accompanying script \texttt{check\_natural.py} compares the conditional expansion \eqref{c:kernel} with direct summation over $6{,}561$ configurations and checks exact coincidences at the bases $9$, $12$ and $4$. The analytic estimates and convergence statements above have written proofs.
+\end{document}

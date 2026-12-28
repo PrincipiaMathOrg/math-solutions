@@ -1,0 +1,873 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=26mm,headheight=15pt,headsep=9mm,footskip=13mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=0.95]{sourcesanspro}
+\usepackage{microtype,enumitem,booktabs,fancyhdr,xcolor}
+\definecolor{navy}{HTML}{142E49}
+\definecolor{teal}{HTML}{006B68}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\small\color{teal}\project}
+\fancyhead[R]{\sffamily\small\color{navy}Research note\enspace / \enspace December 2026}
+\fancyfoot[L]{\sffamily\small\color{navy}\shortname}
+\fancyfoot[R]{\sffamily\bfseries\small\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlist{leftmargin=*,itemsep=4pt,topsep=3pt,parsep=0pt}
+\newcommand{\heading}[1]{\par\addvspace{8pt}{\color{navy}\sffamily\bfseries\Large #1\par}\nopagebreak}
+\newcommand{\topline}[1]{{\color{navy}\sffamily\bfseries\fontsize{23}{25}\selectfont #1\par}\vspace{3pt}}
+\newcommand{\lead}[1]{\textcolor{teal}{\sffamily\bfseries #1}\enspace}
+\newcommand{\source}[2]{\href{#1}{#2}}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\fr}[1]{\{#1\}}
+\newcommand{\cl}[1]{\lceil #1\rceil}
+\newcommand{\ds}{\displaystyle}
+\allowdisplaybreaks[1]
+\raggedbottom
+\usepackage{tikz}
+\newcommand{\project}{POWER RESIDUES\enspace / \enspace MATHDB 370789}
+\newcommand{\shortname}{Higher roots and extremal windows of power residues}
+\hypersetup{pdftitle={Higher roots and extremal windows of power residues},pdfsubject={Exact discrepancy maxima, near maximizers and residue-class asymptotics}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ve}{\varepsilon}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\De}{\mathcal D_\eps}
+\newcommand{\Me}{\mathcal M_\eps}
+\newcommand{\zz}{\zeta}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ab}[1]{\lvert #1\rvert}
+\linespread{1.29}
+\setlength{\parskip}{8pt plus 1pt minus 1pt}
+\begin{document}
+\pdfbookmark[1]{Higher roots and extremal windows of power residues}{hro.1}
+\topline{Higher roots and extremal windows\\of power residues}
+In the list $\{k^3/N^2\}$, $1\le k\le N$, which consecutive group of indices gives the largest absolute error in an interval count? For all sufficiently large $N$, the group starts at $1$. Its length is one of the two integers bracketing $(N^2/4)^{1/3}$ when the test intervals start at zero.
+
+A long prefix has a different profile. The graph compares two limiting excess counts at the same threshold $a$, after division by $N^{2/3}$.
+
+\begin{center}
+\begin{tikzpicture}[x=13cm,y=11.4cm,font=\sffamily\small]
+\foreach \yy in {0,.1,.2,.3,.4,.5}{
+ \draw[navy!16] (0,\yy)--(1,\yy);
+ \node[navy,anchor=east] at (-.009,\yy){\pgfmathprintnumber[fixed,precision=1]{\yy}};
+}
+\foreach \xx/\xxx in {0/0,.25/0.25,.5/0.5,.75/0.75,1/1}{
+ \draw[navy!17] (\xx,0)--(\xx,.5);
+ \node[navy,below] at (\xx,-.005){$\xxx$};
+}
+\draw[teal,line width=1.5pt] plot coordinates {
+(0.000000,0.000000) (0.000001,0.010000) (0.000008,0.020000) (0.000027,0.029999)
+(0.000064,0.039997) (0.000125,0.049994) (0.000216,0.059987) (0.000343,0.069976)
+(0.000512,0.079959) (0.000729,0.089934) (0.001000,0.099900) (0.001331,0.109854)
+(0.001728,0.119793) (0.002197,0.129714) (0.002744,0.139616) (0.003375,0.149494)
+(0.004096,0.159345) (0.004913,0.169165) (0.005832,0.178950) (0.006859,0.188697)
+(0.008000,0.198400) (0.009261,0.208055) (0.010648,0.217657) (0.012167,0.227202)
+(0.013824,0.236682) (0.015625,0.246094) (0.017576,0.255430) (0.019683,0.264686)
+(0.021952,0.273853) (0.024389,0.282927) (0.027000,0.291900) (0.029791,0.300765)
+(0.032768,0.309514) (0.035937,0.318141) (0.039304,0.326637) (0.042875,0.334994)
+(0.046656,0.343204) (0.050653,0.351258) (0.054872,0.359149) (0.059319,0.366866)
+(0.064000,0.374400) (0.068921,0.381742) (0.074088,0.388883) (0.079507,0.395812)
+(0.085184,0.402519) (0.091125,0.408994) (0.097336,0.415225) (0.103823,0.421203)
+(0.110592,0.426916) (0.117649,0.432352) (0.125000,0.437500) (0.132651,0.442348)
+(0.140608,0.446884) (0.148877,0.451095) (0.157464,0.454969) (0.166375,0.458494)
+(0.175616,0.461655) (0.185193,0.464440) (0.195112,0.466835) (0.205379,0.468826)
+(0.216000,0.470400) (0.226981,0.471542) (0.238328,0.472237) (0.250047,0.472470)
+(0.262144,0.472228) (0.274625,0.471494) (0.287496,0.470253) (0.300763,0.468489)
+(0.314432,0.466186) (0.328509,0.463329) (0.343000,0.459900) (0.357911,0.455883)
+(0.373248,0.451261) (0.389017,0.446018) (0.405224,0.440134) (0.421875,0.433594)
+(0.438976,0.426378) (0.456533,0.418470) (0.474552,0.409849) (0.493039,0.400499)
+(0.512000,0.390400) (0.531441,0.379533) (0.551368,0.367878) (0.571787,0.355417)
+(0.592704,0.342129) (0.614125,0.327994) (0.636056,0.312992) (0.658503,0.297102)
+(0.681472,0.280305) (0.704969,0.262578) (0.729000,0.243900) (0.753571,0.224250)
+(0.778688,0.203607) (0.804357,0.181948) (0.830584,0.159251) (0.857375,0.135494)
+(0.884736,0.110653) (0.912673,0.084707) (0.941192,0.057632) (0.970299,0.029404)
+(1.000000,0.000000)
+};
+\fill[teal] (0.250000,0.472470) circle (2.7pt);
+\draw[navy,line width=1.5pt] plot coordinates {
+(0.000000,0.000000) (0.000001,0.009999) (0.000008,0.019993) (0.000027,0.029978)
+(0.000064,0.039948) (0.000125,0.049898) (0.000216,0.059824) (0.000343,0.069720)
+(0.000512,0.079582) (0.000729,0.089405) (0.001000,0.099184) (0.001331,0.108914)
+(0.001728,0.118589) (0.002197,0.128206) (0.002744,0.137760) (0.003375,0.147244)
+(0.004096,0.156654) (0.004913,0.165986) (0.005832,0.175234) (0.006859,0.184393)
+(0.008000,0.193458) (0.009261,0.202424) (0.010648,0.211286) (0.012167,0.220039)
+(0.013824,0.228677) (0.015625,0.237195) (0.017576,0.245588) (0.019683,0.253851)
+(0.021952,0.261977) (0.024389,0.269963) (0.027000,0.277801) (0.029791,0.285487)
+(0.032768,0.293015) (0.035937,0.300379) (0.039304,0.307574) (0.042875,0.314592)
+(0.046656,0.321429) (0.050653,0.328079) (0.054872,0.334534) (0.059319,0.340790)
+(0.064000,0.346839) (0.068921,0.352674) (0.074088,0.358290) (0.079507,0.363680)
+(0.085184,0.368836) (0.091125,0.373753) (0.097336,0.378421) (0.103823,0.382835)
+(0.110592,0.386987) (0.117649,0.390870) (0.125000,0.394475) (0.132651,0.397796)
+(0.140608,0.400823) (0.148877,0.403549) (0.157464,0.405965) (0.166375,0.408064)
+(0.175616,0.409836) (0.185193,0.411272) (0.195112,0.412364) (0.205379,0.413103)
+(0.216000,0.413478) (0.226981,0.413481) (0.238328,0.413102) (0.250047,0.412331)
+(0.262144,0.411158) (0.274625,0.409573) (0.287496,0.407564) (0.300763,0.405123)
+(0.314432,0.402237) (0.328509,0.398895) (0.343000,0.395087) (0.357911,0.390801)
+(0.373248,0.386026) (0.389017,0.380749) (0.405224,0.374959) (0.421875,0.368643)
+(0.438976,0.361788) (0.456533,0.354383) (0.474552,0.346415) (0.493039,0.337870)
+(0.512000,0.328735) (0.531441,0.318997) (0.551368,0.308641) (0.571787,0.297655)
+(0.592704,0.286025) (0.614125,0.273735) (0.636056,0.260772) (0.658503,0.247120)
+(0.681472,0.232766) (0.704969,0.217693) (0.729000,0.201888) (0.753571,0.185333)
+(0.778688,0.168014) (0.804357,0.149915) (0.830584,0.131020) (0.857375,0.111311)
+(0.884736,0.090774) (0.912673,0.069392) (0.941192,0.047146) (0.970299,0.024022)
+(1.000000,0.000000)
+};
+\fill[navy] (0.221548,0.413527) circle (2.7pt);
+\node[anchor=west,teal] at (.54,.458){First $a^{1/3}N^{2/3}$ terms};
+\node[anchor=east,navy] at (.61,.138){All $N$ terms};
+\node[navy] at (1.055,-.019){$a$};
+\end{tikzpicture}
+\end{center}
+{\small\color{navy}The upper curve is $(1-a)a^{1/3}$. The lower curve is $\zeta(-1/3,a)-\zeta(-1/3)$. Their maximum heights are approximately $0.47247$ and $0.41353$. Integer rounding of the first length has no effect on this scale.}
+
+\lead{Two uses of the inverse curve.} We estimate translated root sequences, then count points under the same graph in two directions. One count gives the residue-class expansion of a higher-root floor sum. The other reduces the discrepancy of every consecutive group to a single integral. Strict inequalities for this integral locate the maximizers, and a discrete comparison gives their exact scores.
+
+\lead{Size of the gap.} Maximizing over starting indices and thresholds gives a count error of order $N^{2/3}$ for cubes. Yet the top two scores are usually separated by only order $N^{-2/3}$. For every fixed $d>208/77$ we give the joint limiting distribution of any fixed number of leading scores, and count near maximizers on larger scales.
+\newpage
+\pdfbookmark[1]{1. Exact maxima}{hro.2}
+\heading{1. The largest interval counts}
+Let $N$ tend through positive integers. Fix $d>208/77$ and $C>0$, and put
+\[
+ \beta=1/d,\qquad S=N^{1-\beta},\qquad
+ x_k=(k/S)^d=\frac{k^d}{N^{d-1}}.
+\]
+A window is an integer pair $0\le l<m\le CN$ representing $l<k\le m$. For a half-open arc $I$ of the circle $\TT=\RR/\ZZ$ define the signed error
+\[
+ D_{l,m}(I)=\sum_{l<k\le m}(\one_I(\fr{x_k})-|I|).
+\]
+Write $\mathcal D_0(l,m)$ for the supremum of $|D_{l,m}|$ over $I=[0,a)$, and $\mathcal D_1(l,m)$ for the supremum over all arcs. We use the unnormalized star and interval discrepancies. Write $\Me$ for the maximum of $\De(l,m)$ over all windows, where $\eps=0,1$. The full cap is $\fl{CN}$.
+
+\lead{Theorem 1.} For all sufficiently large $N$ depending on $d,C$, simultaneously for every integer cap $1\le P\le CN$,
+\begin{equation}\label{h:exact}
+ \boxed{\displaystyle
+ \max_{0\le l<m\le P}\De(l,m)=\max_{1\le r\le P,\ r\in\ZZ}
+ r\left(1-\frac{r^d-\eps}{S^d}\right).}
+\end{equation}
+The maximizing windows are precisely the prefixes $(0,r]$ attaining this maximum. Put
+\[
+ a_*=\frac1{d+1},\qquad u=a_*^{1/d},\qquad
+ L=1-a_*,\qquad B=uL,\qquad K=\frac{d}{2u}.
+\]
+It suffices to compare the floor and ceiling of $\min(P,uS(1+\eps S^{-d})^{1/d})$. The theorem allows ties. At the full cap,
+\[
+ \Me=BS-\frac K S\dist(uS,\ZZ)^2+O_d(S^{-2}+S^{1-d}),
+ \qquad
+ S^{d-1}(\mathcal M_1-\mathcal M_0)\longrightarrow u .
+\]
+
+\lead{Why the size restriction matters.} In the cubic case with $C=1$, both predictions are exact at $N=1945$. At $N=2000$ the whole list wins for both metrics. The proof gives no small numerical threshold.
+
+\lead{Further results.} Section 6 counts the windows within a prescribed distance of the maximum. On the finest scale the top scores have a joint law, and the gap between the two best windows has a uniform limiting distribution after rescaling.
+\newpage
+\pdfbookmark[1]{2. Higher roots}{hro.3}
+\heading{2. The higher-root sum}
+The quadratic problem of Chamberland and Dilcher [1] leads to a question about higher roots in Task 5 of [2]. We choose the homogeneous extension that preserves the scale of the largest summand. For an integer $\ell\ge3$, put
+\[
+ F_\ell(N)=\sum_{j=1}^{\fl{N/2^\ell}}
+      \left\lfloor(jN^{\ell-1})^{1/\ell}\right\rfloor,
+ \qquad s=N\bmod 2^\ell,\quad 0\le s<2^\ell .
+\]
+The last real root is at most $N/2$. The convention at equality matters for the exact lattice count.
+
+\lead{Theorem 2.} Uniformly in $s$, for each fixed integer $\ell\ge3$,
+\begin{equation}\label{h:main}
+\begin{aligned}
+ F_\ell(N)={}&
+ \frac{\ell N^2}{(\ell+1)2^{\ell+1}}
+ +\frac{2^{\ell-1}-1-s}{2^{\ell+1}}N\\
+ &+\zeta(-1/\ell)N^{1-1/\ell}+O_\ell(\EE(N)),\\[2pt]
+ \EE(N)={}&N^{131/208}\big(\log(2N)\big)^{18627/8320}.
+\end{aligned}
+\end{equation}
+The estimate uses the corrected sawtooth lemma in [3]. A second proof gives $O_\ell(N^{27/41})$ using a van der Corput transform and three differences. Both estimates are $o(N^{2/3})$, so both separate the third term even for cubes.
+
+\lead{Example.} For $\ell=3$ the quadratic term is $3N^2/64$. The coefficient of $N$ is $(3-s)/16$. The dependence on $s$ disappears at the next order. For every fixed class modulo eight,
+\[
+ \lim_{N\to\infty}
+ \frac{F_3(N)-3N^2/64-(3-s)N/16}{N^{2/3}}
+   =\zeta(-1/3)\simeq-0.277343 .
+\]
+
+\lead{Scope.} Task 5 leaves the normalization open. The power $N^{\ell-1}$ and the cutoff $2^{-\ell}N$ give back the original sum before centering at $\ell=2$. Our general formula below allows other fixed cutoffs and fractional shifts. The third term for $\ell=2$ lies inside our error and requires different analysis.
+
+\lead{Reading guide.} Section 3 proves the two discrepancy bounds. Section 4 derives \eqref{h:main}, then finds the limiting profile across residue classes of the summation index. Sections 5 and 6 prove Theorem 1 and describe the near maximizers. Section 7 connects the two counts at finite size and extends the window results to longer lists.
+\newpage
+\pdfbookmark[1]{3. Discrepancy of roots}{hro.4}
+\heading{3. Discrepancy of translated roots}
+Fix $0<\beta<1$ and $C>0$. We first estimate the discrepancy needed for the floors. Keeping track of a step $q$ will let us separate the summands into arithmetic progressions, even with growing modulus.
+
+\lead{Lemma 3.} Let $q\ge1$ be an integer and $V$ an integer in $[0,CN/q]$. Set $\nu=131/416$, $\lambda=18627/8320$ and $S=N^{1-\beta}$. For any $a\in[0,1]$, $b\in\RR$, and any half-open arc $I\subset\TT$,
+\begin{equation}\label{h:root}
+ \left|\sum_{1\le j\le V}
+  \left(\one_I\big(\fr{S q^\beta(j+a)^\beta+b}\big)-|I|\right)\right|
+  \ll_{\beta,C} \EE(N)q^{-\nu}.
+\end{equation}
+When $V=0$ the sum vanishes. One extra initial point at $j=0$ is harmless for $q\le CN$. The bound is uniform in the arc and both translations.
+
+\lead{Input.} Write $\psi(x)=\fr{x}-1/2$, including $\psi(n)=-1/2$ at integers. We use the following published form of a bound of Huxley [4], as stated in Chern's corrected Lemma 2.1* [3]. For an integer $K\ge1$, let $f\in C^5[K,2K]$. Suppose there are $T\ge K$ and constants $1\le c_0\le\cdots\le c_5$ with
+\[
+ \frac T{K^i}\le |f^{(i)}(x)|\le c_i\frac T{K^i}
+ \qquad (0\le i\le5,\ K\le x\le2K).
+\]
+For $KT$ large the lemma gives
+\begin{equation}\label{h:chern}
+ \left|\sum_{K< k\le2K}\psi(f(k))\right|
+      \ll (KT)^\nu(\log(KT))^\lambda .
+\end{equation}
+We use only the corrected lemma. In particular, the lower bound on $T$ involves $K$. To meet it even when the derivatives near the right endpoint are small, we split the sum into a fixed number of shorter progressions.
+\newpage
+\heading{A fixed stride enforces the size condition}
+We may assume $1\le q\le CN$. By periodicity take any outer translation $b$ in $[-1,1]$. Split $j=Ak+s$, $0\le s<A$, with $A$ a positive integer to be chosen using only $\beta,C$. Discard $k=0$ at cost $O(A)$.
+
+In each progression split the positive $k$ from the right into blocks $(K,2K]$. For last index $v$ take $K=\fl{v/2}$, omit the final point if $v$ is odd, and iterate with $v=K$ until it is zero. Each omission costs at most one. On a nonempty block set
+\[
+ f(x)=S q^\beta(Ax+s+a)^\beta+b,\qquad U=S(qAK)^\beta.
+\]
+For $K\le x\le2K$ the ratio $y=(Ax+s+a)/(AK)$ is in $[1,3]$. For $1\le i\le5$ we have
+\[
+ \frac{K^i f^{(i)}(x)}{U}
+       =\beta(\beta-1)\cdots(\beta-i+1)y^{\beta-i}.
+\]
+The ratio at $i=0$ is $y^\beta+b/U$. Since $U\ge S\to\infty$, all six absolute values lie between positive constants depending only on $\beta$. Fix a common lower bound $c_\beta$ and take $T=c_\beta U$. We can use a common upper multiplier in \eqref{h:chern}. Moreover,
+\[
+ \frac TK=c_\beta qA\left(\frac N{qAK}\right)^{1-\beta}
+      \ge c_\beta A C^{\beta-1}.
+\]
+Choose $A$ large enough to make the last expression at least one.
+
+Now $KU=S(qA)^\beta K^{1+\beta}$ grows as a positive power of $K$ and is $O_{\beta,C}(N^2/q)$. Thus the sum of \eqref{h:chern} over the blocks and all $s$ is $O_{\beta,C}(\EE(N)q^{-\nu})$, absorbing $O_{\beta,C}(\log(2N))$ for omissions. Finally
+\[
+ \psi(x-t)-\psi(x)=\one_{[0,t)}(\fr{x})-t,\qquad 0\le t\le1.
+\]
+This includes $\fr{x}=t$. Apply the estimate twice after reducing translations modulo one. Differences and complements give \eqref{h:root}. \hfill$\square$
+\newpage
+\pdfbookmark[1]{A second proof of the root estimate}{hro.6}
+\heading{A second route through exponential sums}
+Here we give an alternative to \eqref{h:chern}. This also identifies the exponential-sum estimates needed in Task 5. All constants in this section may depend on $\beta,C$.
+
+\lead{Lemma 4.} Under the hypotheses of Lemma 3 the left side of \eqref{h:root} is
+\[
+ \ll R,\qquad R=N^{27/41}q^{-w},\qquad w=61/186 .
+\]
+This estimate alone suffices for Theorems 1 and 2 when $d>41/14$ and $\ell\ge3$, respectively.
+
+\lead{Three standard tools.} Let $\ee(t)=\exp(2\pi i t)$. The Erd\H{o}s--Tur\'an inequality [5] bounds the unnormalized discrepancy of a list $(y_j)_{j=1}^v$ by a constant times
+\[
+ \frac{v}{H+1}+\sum_{h=1}^H\frac1h
+                  \left|\sum_{j=1}^v\ee(hy_j)\right|
+\]
+for every positive integer $H$. One-sided limits give any required endpoint convention. The second derivative test [6] bounds an exponential sum over an interval of length at most $Y$, $Y\ge1$, by
+\begin{equation}\label{h:second}
+ O(Y\sqrt{\rho}+\rho^{-1/2})\qquad
+       \text{if}\qquad |f''|\asymp \rho>0 .
+\end{equation}
+
+We also use the van der Corput transform in [7, Theorem 1.1] with constant amplitude. On $[p,r]$, if $J\ge r-p$, $A>0$, $f\in C^4$,
+\[
+ f''\asymp A/J,\qquad f^{(i)}\ll A J^{1-i}\quad(i=3,4),
+\]
+it gives, with $f'(t_v)=v$,
+\begin{align*}
+ \sum_{p\le j\le r}\ee(f(j))
+ &=\sum_{f'(p)\le v\le f'(r)}
+     \frac{\ee(f(t_v)-v t_v+1/8)}{\sqrt{f''(t_v)}}\\
+ &\quad+O\big(\sqrt{J/A}+\log(2+A)\big).
+\end{align*}
+Indeed the scale parameters of [7] are $J,AJ$, and $f'(r)-f'(p)\ll A$. All sums here are over integers.
+\newpage
+\heading{The fifth derivative after three differences}
+We record the saving on the transformed sum. Suppose an interval has length $O(A)$, with $A$ bounded below by a positive constant. If $F\in C^5$ is real and $|F^{(5)}|\asymp D>0$, then on every subinterval
+\begin{equation}\label{h:fifth}
+ \left|\sum_v\ee(F(v))\right|
+ \ll A D^{1/30}+A^{7/8}D^{-1/30}.
+\end{equation}
+The trivial bound suffices when $A$ is bounded, $D\ge1$, or $D\le A^{-15/4}$. Otherwise take
+\[
+ R_1=\fl{D^{-1/15}},\quad R_2=\fl{D^{-2/15}},\quad
+ R_3=\fl{D^{-4/15}},\qquad 1\le R_i\le A.
+\]
+
+Write $U$ for the absolute sum divided by $A$. For a sequence $(z_v)$ bounded by one and supported on such an interval, let $U_h$ denote the same normalized quantity for $z_{v+h}\overline{z_v}$. For $1\le R'\le A$,
+\[
+ U^2\ll (R')^{-1}+\frac1{R'}\sum_{h=1}^{R'}U_h .
+\]
+Indeed, extend by zero, average $R'$ consecutive translates, then apply Cauchy--Schwarz over the $O(A)$ indices of the enlarged support and expand. Iterate with $R_i$ and apply concavity of the square root at each step. Writing $\mathbb E$ for the uniform average over $1\le h_i\le R_i$, we obtain
+\[
+ U\ll R_1^{-1/2}+R_2^{-1/4}+R_3^{-1/8}
+                  +(\mathbb E U_{h_1,h_2,h_3})^{1/8}.
+\]
+
+On the common interval the second derivative of the triple difference is the integral of $F^{(5)}(v+t_1+t_2+t_3)$ over $0\le t_i\le h_i$. It has size $\asymp D h_1h_2h_3$ since the sign is constant. Empty overlaps give zero. By \eqref{h:second}, with $P=R_1R_2R_3$,
+\[
+ \mathbb E U_{h_1,h_2,h_3}
+ \ll (DP)^{1/2}+A^{-1}(DP)^{-1/2},
+\]
+using the average $O(R_i^{-1/2})$ for $h_i^{-1/2}$. Since $P\asymp D^{-7/15}$, substitution proves \eqref{h:fifth}.
+\newpage
+\heading{From the dual phase to the root estimate}
+To finish Lemma 4, assume $N/q>R$ since otherwise the trivial bound suffices. Take $H=\cl{N/(qR)}$. Omit $j\le R$ before applying Erd\H{o}s--Tur\'an at cost $O(R)$. Use dyadic intervals $[J,2J]$ with $R\le J\le CN/q$, allowing a shorter final interval. Take the complex conjugate and drop the constant phase. Set
+\[
+ f(x)=-h S q^\beta(x+a)^\beta,\qquad
+ A=hq^\beta(N/J)^{1-\beta},\qquad hq\ll A\ll hN/J .
+\]
+The derivative hypotheses on page 6 follow by differentiation. On the dual interval $v<0$ and $|v|\asymp A$. Solving $f'(t_v)=v$ gives
+\[
+ F(v)=f(t_v)-v t_v=
+ -(1-\beta)\beta^{\beta/(1-\beta)}AJ
+    \left(\frac{|v|}{A}\right)^{-\beta/(1-\beta)}+va .
+\]
+In particular $|F^{(5)}|\asymp J/A^4$. The transformed weight is monotone and $O(\sqrt{J/A})$. By partial summation, \eqref{h:fifth} and the transform, each original block contributes at most a constant times
+\[
+ J^{8/15}A^{11/30}+J^{7/15}A^{61/120}
+       +\sqrt{J/A}+\log(2+A).
+\]
+One-point blocks and changes of endpoint convention are covered here.
+
+Sum first over $J$, then over $1\le h\le H$ with weight $1/h$. Substitution of $A\ll hN/J$ gives respective powers $1/6$ and $-5/120$ of $J$ in the first two terms. Their geometric sums contribute
+\begin{align*}
+ N^{11/30}(N/q)^{1/6}H^{11/30}
+ &\ll N^{27/41}q^{-1/6+(w-1)11/30}\le R,\\
+ (NH)^{61/120}R^{-5/120}
+ &\ll N^{161/246}q^{(66w-61)/120}\le R .
+\end{align*}
+Here $w\le16/41$, $66w-61=-120w$ and $161/246<27/41$. The last two terms contribute $O(\sqrt N/q+\log^3(2N))$ since $A\gg hq$. Since $q\le CN$ in the nonempty case, $R\gg N^{2521/7626}$. Thus these errors and the truncation error are $O(R)$. \hfill$\square$
+\newpage
+\pdfbookmark[1]{4. Shifts and arithmetic progressions}{hro.9}
+\heading{4. Shifts, cutoffs and residue classes}
+Write $Z(a)=\zeta(-\beta,a)$ for $a>0$. Set $Z(0)=Z(1)=\zeta(-\beta)$, which agrees with continuity since $Z(a)=a^\beta+Z(1+a)$. We use [8] in the form
+\begin{equation}\label{h:hurwitz}
+\begin{aligned}
+ \sum_{j=0}^{M-1}(j+a)^\beta&=Z(a)-Z(M+a),\\
+ Z(y)&=-\frac{y^{1+\beta}}{1+\beta}+\frac{y^\beta}{2}
+            -\frac{\beta}{12}y^{\beta-1}+O_\beta(y^{\beta-3})
+            \quad(y\ge1).
+\end{aligned}
+\end{equation}
+
+\lead{A shifted sum.} Fix $0<c_0\le c\le C$, take $M=\fl{cN}$, $s_0=\fr{cN}$, $0\le a\le1$ and $|b|\le1$. Then
+\begin{equation}\label{h:shift}
+\begin{aligned}
+ \sum_{j=0}^{M-1}\fl{S(j+a)^\beta+b}
+   ={}&\frac{c^{1+\beta}}{1+\beta}N^2\\
+     &+\big[(a-s_0-1/2)c^\beta+(b-1/2)c\big]N\\
+     &+S Z(a)+O_{\beta,c_0,C}(\EE(N)).
+\end{aligned}
+\end{equation}
+Indeed the sum of fractional parts is $M/2+O(\EE(N))$, by integrating Lemma 3 over the threshold. Apply \eqref{h:hurwitz} at $M+a=cN+a-s_0$. In the first power on the right retain the constant and linear terms in $a-s_0$, and in the second retain the constant. All omitted terms after multiplication by $S$ are $O(1)$.
+
+\lead{Proof of Theorem 2.} Take $\beta=1/\ell$, $a=1$, $b=0$, $c=2^{-\ell}$. Then $c^\beta=1/2$, $s_0=s/2^\ell$ and
+\[
+ (1/2-s_0)c^\beta-c/2
+    =\frac{2^{\ell-1}-1-s}{2^{\ell+1}}.
+\]
+This proves \eqref{h:main}. Substituting Lemma 4 gives the second estimate. \hfill$\square$
+\newpage
+\pdfbookmark[1]{Growing moduli}{hro.10}
+\heading{The transition when the modulus grows}
+Take an integer $c_0 N\le M\le CN$, where $c_0>0$. For each integer $1\le q\le M$ and $1\le r\le q$, define
+\[
+ F_r=\sum_{\substack{1\le j\le M\\ j\equiv r\bmod q}}\fl{S j^\beta},
+ \qquad a=\frac rq,\qquad z=\frac Mq,\qquad
+ \delta=1-\fr{z-a}.
+\]
+The number of terms is $n_r=\fl{z-a}+1$, so $n_r+a=z+\delta$. Define the centered and scaled value
+\[
+ G_{N,q}(r)=
+ \frac{F_r-S M^{1+\beta}/(q(1+\beta))+n_r/2
+                    -(\delta-1/2)S M^\beta}{S q^\beta}.
+\]
+For $z\ge1$ and $0\le t\le1$ write
+\[
+ R_z(t)=-Z(z+t)-\frac{z^{1+\beta}}{1+\beta}-(t-1/2)z^\beta .
+\]
+
+\lead{Theorem 5.} For $0<\beta<1$ we have, uniformly in $q,r$,
+\begin{equation}\label{h:classes}
+ G_{N,q}(r)= Z(a)+R_z(\delta)
+    +O_{\beta,c_0,C}\left(\frac{\EE(N)}{S q^{\nu+\beta}}\right).
+\end{equation}
+If $0<\beta<77/208$, then along any sequence of permitted $M,q$,
+\begin{equation}\label{h:iff}
+ \max_{1\le r\le q}|G_{N,q}(r)-Z(r/q)|\longrightarrow0
+               \quad\Longleftrightarrow\quad q=o(N).
+\end{equation}
+
+\lead{Proof.} Write $j=q(k+a)$, $0\le k<n_r$. Lemma 3 gives the mean fractional part with total error $O(\EE(N)q^{-\nu})$. The real sum is exactly
+\[
+ S q^\beta\big(Z(a)-Z(z+\delta)\big).
+\]
+Substitution gives \eqref{h:classes}. The endpoint term has equal values at $0$ and $1$ by the shift identity. Uniformly in $t$, Taylor expansion of \eqref{h:hurwitz} gives
+\[
+ R_z(t)=\frac{\beta}{2}(t^2-t+1/6)z^{\beta-1}+O_\beta(z^{\beta-2}).
+\]
+\newpage
+\heading{A single curve describes both counts}
+For $\beta<77/208$ the error in \eqref{h:classes} is $o(1)$ uniformly. If $q=o(N)$, then $z\to\infty$ and $R_z$ vanishes uniformly. Otherwise take a subsequence with $q/N$ bounded below, $q\to\infty$ and $z\to z_0$ finite. The values of $\delta$ permute $1/q,\ldots,1$. Thus the maximum in \eqref{h:iff} tends on this subsequence to $\max_{[0,1]}|R_{z_0}|>0$. Indeed, by [8],
+\[
+ R_{z_0}''(t)=\beta(1-\beta)\zeta(2-\beta,z_0+t)>0.
+\]
+This proves the converse and completes Theorem 5. \hfill$\square$
+
+\lead{The inverse curve.} Set $d=1/\beta$ and, for $z\ge1$, define
+\[
+ G_z(a)=Z(a)+R_z(1-\fr{z-a}),\qquad 0\le a\le1.
+\]
+The values match at each seam since $R_z(0)=R_z(1)$. For $0<a<1$ off the seam, differentiating the finite power sum gives
+\[
+ G_z'(a)=\beta\!\!\sum_{\substack{j\ge0\\j+a<z}}(j+a)^{\beta-1}-z^\beta .
+\]
+This derivative is strictly decreasing between seams and jumps down if $a$ crosses $\fr z$ in the interior. Its singularity at zero is integrable. Splitting $[0,z]$ at the integers and putting $v=y^\beta$ now gives
+\begin{equation}\label{h:inverse}
+ G_z(a)-G_z(0)
+   =\int_0^{z^\beta}\!\left(\one_{[0,a)}(\fr{v^d})-a\right)\dd v .
+\end{equation}
+
+Thus $G_z$ is strictly concave with equal endpoint values and a unique interior maximum, possibly at the corner $a=\fr z$. Its integral over $[0,1]$ is zero. To see this, use
+\[
+ \int_0^1 Z(y+t)\,\dd t
+ =\frac{\zeta(-1-\beta,y+1)-\zeta(-1-\beta,y)}{1+\beta}
+ =-\frac{y^{1+\beta}}{1+\beta},
+\]
+valid for $y>0$ and by continuity at $y=0$. Apply it to $Z$ and to the periodic extension of $R_z$.
+\newpage
+\pdfbookmark[1]{Distribution and alternating sums}{hro.12}
+\heading{Limits over residue classes and an alternating sum}
+\lead{The class distribution.} For $\beta<77/208$, if $q\to\infty$ and $M/q\to z_0\in[1,\infty]$, then for every continuous test function $\Phi$ on $\RR$,
+\[
+ \frac1q\sum_{r=1}^q\Phi(G_{N,q}(r))
+       \longrightarrow\int_0^1\Phi(G_{z_0}(a))\,\dd a,
+       \qquad G_\infty=Z .
+\]
+The minimum and maximum converge to the extrema of $G_{z_0}$. In fact the error in \eqref{h:classes} vanishes uniformly and $G_z\to G_{z_0}$ uniformly. At finite $z_0$ this uses joint continuity after gluing $R_z(0)$ to $R_z(1)$. At infinity it follows from the estimate on page 10. The conclusions follow from Riemann sums and the density of the grids. The limiting functions are bounded on the compact interval.
+
+\lead{The alternating sum.} Keep $M\asymp N$ and take $q=2$. Subtract the even class from the odd one. The difference of their two $\delta$ values is $(-1)^{M+1}/2$. The difference in their lengths is at most one. Since $S R_{M/2}(\delta)=O(1)$ and $Z(1/2)=(2^{-\beta}-1)\zeta(-\beta)$, we get
+\begin{equation}\label{h:alt}
+\begin{aligned}
+ \sum_{j=1}^M(-1)^{j+1}\fl{S j^\beta}
+   ={}&(-1)^{M+1}\frac{S M^\beta}{2}\\
+    &+(1-2^{1+\beta})\zeta(-\beta)S+O(\EE(N)).
+\end{aligned}
+\end{equation}
+The identity for $Z(1/2)$ follows by separating the odd integers in the defining series and continuing in the exponent.
+
+For $M=N$ odd and $\beta=1/2$, Chamberland and Dilcher [9] found the exact value $(N+1)/2$. At that exponent our error exceeds the displayed correction. For $\beta=1/\ell$, $\ell\ge3$, the correction survives taking floors and grows like $N^{1-1/\ell}$, for either parity. It is positive, since $\zeta(-\beta)<0$ for $0<\beta<1$.
+
+\lead{Independent estimate.} Lemma 4 gives error $O(N^{27/41}/(S q^{w+\beta}))$ in \eqref{h:classes}. In particular all the limiting conclusions above apply for $\beta<14/41$ without using \eqref{h:chern}.
+\newpage
+\pdfbookmark[1]{The boundary count}{hro.13}
+\heading{An exact count including perfect powers}
+For integer $\ell\ge2$ the inverse graph also gives an identity at finite $N$. This records which lattice points lie on the graph, a distinction that can be lost in a fractional-part approximation. Take any integer $M\ge0$ and set
+\[
+ Q=N^{\ell-1},\qquad m=\fl{(QM)^{1/\ell}},\qquad
+ Z_0=\#\{1\le k\le m:Q\mid k^\ell\}.
+\]
+Counting $1\le j\le M$, $1\le k$, $k^\ell\le Qj$ by columns gives
+\begin{equation}\label{h:lattice}
+\begin{aligned}
+ \sum_{j=1}^M\fl{(Qj)^{1/\ell}}
+ &=\sum_{k=1}^m\left(M+1-\cl{k^\ell/Q}\right)\\
+ &=Mm-\frac1Q\sum_{k=1}^m k^\ell
+             +\sum_{k=1}^m\fr{k^\ell/Q}+Z_0 .
+\end{aligned}
+\end{equation}
+At an integer value the ceiling equals the input. This accounts for the plus sign on $Z_0$.
+
+\lead{Prime factors.} For $N=\prod_p p^{e_p}$ write
+\[
+ D=\prod_p p^{\cl{(\ell-1)e_p/\ell}},\qquad
+ T=\prod_p p^{\fl{e_p/\ell}} .
+\]
+Then $DT=N$ and $Q\mid k^\ell$ if and only if $D\mid k$. Consequently $Z_0=\fl{m/D}$, and
+\[
+ Z_0\le \frac mN T,\qquad T\le N^{1/\ell}.
+\]
+For $M=O(N)$ we obtain $Z_0=O(N^{1/\ell})$. At $\ell\ge3$ these exact hits are smaller than the term of size $N^{1-1/\ell}$ in \eqref{h:main}. The case $\ell=2$ allows as many as a constant times $\sqrt N$ hits when $N$ is a square and $M\asymp N$.
+
+The next section identifies the contribution of the fractional parts in \eqref{h:lattice} at every cutoff. It also allows arbitrary starting indices, which will be essential for maximizing the discrepancy.
+\newpage
+\pdfbookmark[1]{5. All windows}{hro.14}
+\heading{5. A uniform formula for every window}
+Return to $x_k=(k/S)^d$, with $d=1/\beta>1$. For an arc $I$ set $h_I(y)=\one_I(\fr y)-|I|$. Define the integral
+\[
+ \mathcal P_I(s,t)=\int_s^t h_I(v^d)\,\dd v,\qquad 0\le s\le t.
+\]
+
+\lead{Theorem 6.} Uniformly in all windows $0\le l<m\le CN$ and all half-open arcs $I$,
+\begin{equation}\label{h:profile}
+ D_{l,m}(I)=S\mathcal P_I(l/S,m/S)+O_{d,C}(\EE(N)).
+\end{equation}
+One may replace the error by $O_{d,C}(N^{27/41})$.
+
+\lead{Proof.} For the prefix ending at $m$, put $y=x_m$, $p=\fl y$, $b=\fr y$, $g(v)=Sv^\beta$. First count $0\le k<m$ and take $I=[0,a)$. A full interval $j\le x_k<j+a$ contains exactly $\cl{g(j+a)}-\cl{g(j)}$ such indices if $0\le j<p$. The count including the final part is
+\begin{align*}
+ &\sum_{0\le j<p}\left(\cl{g(j+a)}-\cl{g(j)}\right)\\
+ &\hspace{24mm}+\cl{g(p+\min(a,b))}-\cl{g(p)} .
+\end{align*}
+Since $p\le C^d N$, Lemma 3 applies twice with $q=1$. The two complete sums of ceiling errors both equal $p/2+O(\EE(N))$. Indeed $\cl x-x=\fr{-x}$ including at integers, and reflection preserves the discrepancy bound by taking one-sided limits. The last pair costs at most two.
+
+Replacing ceilings by their arguments therefore gives the integral of the indicator over $0\le k<m$ with error $O(\EE(N))$. Subtract $ma$, put $k=Sv$ in that integral and replace $k=0$ by $k=m$ in the discrete count at cost at most one. Differences of prefixes give windows, and differences and complements of anchored intervals give all arcs. Lemma 4 gives the alternative error. \hfill$\square$
+\newpage
+\pdfbookmark[1]{Hurwitz profile of long prefixes}{hro.15}
+\heading{The limiting profile of a long prefix}
+Consider $H_\beta(a)=Z(a)-Z(1)$ on $[0,1]$. By \eqref{h:inverse} and the bound for $R_z$, for all $y=(m/S)^d\ge1$ we have uniformly in $a$
+\begin{equation}\label{h:macro}
+ D_{0,m}([0,a))=S H_\beta(a)+O_{d,C}(S y^{\beta-1}+\EE(N)).
+\end{equation}
+If $m\asymp N$, then $y\asymp N$ and the first error is $O(1)$. For $d>208/77$ and $m/S\to\infty$ both errors are $o(S)$.
+
+\lead{One maximum.} At the endpoints $H_\beta$ is zero, and for $0<a\le1$ we have
+\[
+ H_\beta'(a)=\beta\zeta(1-\beta,a),\qquad
+ H_\beta''(a)=-\beta(1-\beta)\zeta(2-\beta,a)<0.
+\]
+Thus $H_\beta$ is strictly positive in the interior. It has a unique maximum at the unique zero of $\zeta(1-\beta,a)$. In particular $Z(1)<0$, since $Z$ has mean zero and exceeds $Z(1)$ in the interior. The star discrepancy is the uniform norm of the anchored count. The interval discrepancy is its range, by subtraction and complementation. Consequently for $d>208/77$, $m/S\to\infty$,
+\[
+ \frac{\mathcal D_0(0,m)}S,\quad\frac{\mathcal D_1(0,m)}S
+ \quad\longrightarrow\quad\max_{0\le a\le1} H_\beta(a).
+\]
+
+\lead{The sign in the lattice identity.} Integrating the left side of \eqref{h:macro} over $a$ gives $m/2-\sum_{k\le m}\fr{x_k}$. Since $\int_0^1 Z(a)\,\dd a=0$, for $m\asymp N$,
+\[
+ \sum_{k=1}^m\left(\fr{x_k}-\frac12\right)
+          =\zeta(-\beta)S+O_{d,C}(\EE(N)).
+\]
+Here the implied constant can also depend on the lower bound for $m/N$. This recovers the correction in \eqref{h:lattice}. More generally a fixed function of bounded variation, after subtraction of its mean, pairs at scale $S$ with $H_\beta'(a)\,\dd a$ in the same limiting regime. This follows by Stieltjes integration of the uniform bound, taking one-sided limits at jumps.
+\newpage
+\pdfbookmark[1]{Continuous extremal inequality}{hro.16}
+\heading{The sharp continuous inequality}
+In the remainder of the proof of Theorem 1 assume $d>208/77$. Thus $\EE(N)=o(S)$. The same proof works with Lemma 4 alone for $d>41/14$.
+
+\lead{Lemma 7.} For $0\le s\le t<\infty$ and any arc $I$,
+\[
+ \mathcal P_I(s,t)\le B .
+\]
+Equality holds exactly at $s=0$, $t=u$, $I=[0,a_*)$ up to endpoints. The absolute bound follows by replacing $I$ by its complement. The inequality is strict at $t=\infty$, with the integral understood as an improper integral.
+
+\lead{Proof.} Write $\alpha=|I|$, $A=s^d$, $Y=t^d$, $w(y)=\beta y^{\beta-1}$. In these coordinates the integral is $\int_A^Y h_I(y)w(y)\,\dd y$. Its unweighted primitive starting at $A$ satisfies
+\[
+ P(v)=\int_A^{A+v} h_I(y)\,\dd y
+       \le (1-\alpha)\min(v,\alpha)=Q(v).
+\]
+Indeed whole periods give zero, and in a final period the favorable part has length at most the smaller of that remaining length and $\alpha$.
+
+Integration by parts with the strictly decreasing weight gives
+\begin{align*}
+ \mathcal P_I(s,t)
+  &\le \int_0^{Y-A} Q'(v)w(A+v)\,\dd v\\
+  &=(1-\alpha)\big[(A+\min(Y-A,\alpha))^\beta-A^\beta\big]\\
+  &\le (1-\alpha)\alpha^\beta\le B .
+\end{align*}
+At $A=0$ the boundary term at zero vanishes because $P(v),Q(v)=O(v)$. The last function of $\alpha$ is maximized uniquely at $\alpha=\beta/(1+\beta)=a_*$.
+
+For equality we must also have $A=0$ and $Y\ge\alpha$. The integral of $(Q-P)(-w')$ must vanish, so $P=Q$ throughout by continuity. On $[0,\alpha]$ this forces the stated arc. On any further interval $P$ drops strictly below $Q$ near $\alpha$. Hence $Y=\alpha$. Direct substitution gives equality.
+\newpage
+\heading{Why the maximizing window is short}
+\lead{Control at infinity.} For $A>0$ the stronger bound in the proof of Lemma 7, also applied to the complement, gives
+\[
+ \left|\int_A^Y h_I(y)w(y)\,\dd y\right|\le \beta A^{\beta-1}
+                     \qquad(Y\ge A).
+\]
+The integral therefore converges uniformly in $I$ at infinity. In the proof with $Y=\infty$ the terminal product of the bounded primitive with $w(Y)$ vanishes. The integral of $(Q-P)(-w')$ remains, so equality would again force $P=Q$ throughout, which is impossible for $0<\alpha<1$. This completes Lemma 7. \hfill$\square$
+
+\lead{Localization.} Take a prefix of length $\fl{uS}$ and an anchored interval ending just above its last value. Its discrepancy divided by $S$ tends to $B$. By Theorem 6 and Lemma 7 this is also the limiting maximum over all windows and arcs.
+
+We need more than this maximum. For either metric, every sequence of windows with $\De(l,m)/S\to B$ satisfies
+\begin{equation}\label{h:local}
+             l/S\longrightarrow0,\qquad m/S\longrightarrow u.
+\end{equation}
+Choose arcs approaching the supremum to within $o(S)$, taking complements for negative discrepancies. By Theorem 6 their integrals approach $B$. The preceding tail bound excludes $l/S\to\infty$ even along a subsequence. Pass to a subsequence on which $l/S$ has a finite limit, $m/S$ has a limit in $[0,\infty]$, and the left ends and lengths of the arcs converge on $\TT\times[0,1]$.
+
+On a bounded range of integration the integrals converge by dominated convergence. The preimages of the limiting endpoints have measure zero. At infinity the same conclusion follows by first truncating with the uniform tail estimate. Lemma 7 now forces the two index limits in \eqref{h:local}. Since this holds for every convergent subsequence, it proves the assertion.
+
+In particular the profile of a long prefix has maximum strictly below $B$. The graph on page 1 illustrates this gap. The next step turns the asymptotic location into a statement about exact finite scores.
+\newpage
+\pdfbookmark[1]{Exact discrete comparison}{hro.18}
+\heading{The discrete comparison for all caps}
+Choose $v$ so that $u<v<d^{-1/d}$. Then $v^d<1/2$ and $d v^d<1$. For every window with $m\le vS$ the points are strictly increasing within the first turn. In this entire range the individual scores are
+\begin{equation}\label{h:one}
+ \boxed{\displaystyle
+ \De(l,m)=(m-l)\big(1-x_m+\eps x_{l+1}\big).}
+\end{equation}
+
+\lead{Proof of the local formula.} Write $n=m-l$. The right side is approached by counting all $n$ points, ending just above $x_m$ and starting at $0$ or $x_{l+1}$ as appropriate. For the star metric a negative excess in absolute value is at most $n x_m$. For arcs we may take positive excess by complementation. A wrapping arc selecting points on both sides of its omitted gap has length at least $1-x_m$ and thus excess at most $n x_m$. These bounds are strictly smaller than $n(1-x_m)$.
+
+In the remaining cases the selected points form a consecutive group of size $r\ge1$, or the excess is nonpositive. A star threshold is at least $x_{l+r}$, and the shortest span of $r$ points is $x_{l+r}-x_{l+1}$ by convexity. Hence the excess is bounded by
+\[
+ r-n(x_{l+r}-\eps x_{l+1}).
+\]
+This increases strictly up to $r=n$, since for $1\le k<m$ the mean value theorem gives $n(x_{k+1}-x_k)\le d v^d<1$. This proves \eqref{h:one} as a supremum.
+
+\lead{Proof of the exact maximum.} For fixed $n$ the prefix minimizes $x_m$ and, if $n\ge2$, uniquely minimizes the span by strict convexity. In the arc metric each singleton scores one. For $N$ large the prefix of length two beats one whenever the cap permits it. This proves \eqref{h:exact} for every $P\le vS$.
+
+At the full cap all maximizing windows lie in this range by \eqref{h:local}. The prefix polynomial in \eqref{h:exact} increases up to $uS(1+\eps S^{-d})^{1/d}$ and decreases thereafter. Both bracketing integers lie below $vS$ for large $N$. Thus every cap larger than $vS$ includes the full maximum and all its maximizers. This proves the simultaneous assertion.
+\newpage
+\pdfbookmark[1]{6. Counts near the maximum}{hro.19}
+\heading{6. How many windows nearly win?}
+\lead{Rounding the maximum.} At the full cap let $r=uS+z$ with $z=O(1)$. Taylor expansion at the critical point of $b(t)=t(1-t^d)$ gives
+\[
+ r(1-x_r)=BS-Kz^2/S+O_d(S^{-2}),
+ \qquad b''(u)=-d/u=-2K .
+\]
+Both bracketing integers for each metric have $z=O(1)$. The closest integer to $uS$ gives a lower bound, and $z^2\ge\dist(uS,\ZZ)^2$ gives the upper bound. Adding the arc correction $rS^{-d}$ proves the expansion on page 2.
+
+If $r_0,r_1$ maximize the two expressions, compare them at each other's indices to obtain
+\[
+ \frac{r_0}S\le S^{d-1}(\mathcal M_1-\mathcal M_0)\le\frac{r_1}S .
+\]
+Both bounds tend to $u$. This finishes Theorem 1 including the case of ties. \hfill$\square$
+
+\lead{Theorem 8.} For $W\ge0$ let $A_\eps(W)$ count windows at the full cap with $\Me-\De(l,m)\le W$. Count distinct index pairs, irrespective of how many arcs give the same supremum. Assume $d>208/77$. Write $x_+=\max(x,0)$. Then
+\begin{align*}
+ A_\eps(W)&\sim 2\sqrt{SW/K}
+ &&(W\to0,\ SW\to\infty),\\
+ \frac{A_\eps(W)}{\sqrt S}
+ &\longrightarrow\frac{2}{\sqrt K}
+       \sum_{l=0}^\infty\sqrt{(W-Ll)_+}
+ &&(W>0\ \text{fixed}),\\
+ A_\eps(W)&\sim\frac{4}{3L\sqrt K}\sqrt S\,W^{3/2}
+ &&(W\to\infty,\ W=o(S)).
+\end{align*}
+
+The term indexed by $l$ in the middle expression measures the contribution of windows starting at $l+1$. Each additional starting index begins to contribute on this scale when the allowed deficit crosses the next multiple of $L$. For $W$ of order $1/S$ the individual integer positions matter. Theorem 9 below describes that case.
+\newpage
+\heading{Two different costs for moving the endpoints}
+\lead{Proof of Theorem 8.} If $W=o(S)$, each window counted satisfies \eqref{h:local}, since its discrepancy divided by $S$ tends to $B$. Write $z=m-uS$. For $l=o(S)$ and $z=o(S)$ the formula \eqref{h:one} applies and yields, by Taylor expansion,
+\begin{equation}\label{h:near}
+\begin{aligned}
+ BS-\De(l,m)
+ &=Ll+K z^2/S\\
+ &\quad+O_d\left(
+    \frac{|z|^3}{S^2}+\frac{l|z|}{S}+S^{1-d}(l+1)^d\right).
+\end{aligned}
+\end{equation}
+The first error is $o(z^2/S)$ when $z\ne0$. The last two errors together are $o(l)$ for $l\ge1$ and $O(S^{1-d})$ for $l=0$. Since $\Me=BS+O(1/S)$ and $d>2$, the windows counted must satisfy
+\begin{equation}\label{h:box}
+ l=O(W+1/S),\qquad |z|=O\big(\sqrt{SW+1}\big).
+\end{equation}
+All constants can be chosen uniformly for these windows. Otherwise an offending sequence would contradict the localization and \eqref{h:near}.
+
+If $SW\to\infty$, throughout a box of the form \eqref{h:box} with any fixed implied constants the difference $\Me-\De(l,m)$ equals $Ll+K z^2/S+o(W)$ uniformly. For any fixed $0<\eta<1$, bracket the count by the two regions
+\[
+ Ll+K z^2/S\le (1\pm\eta)W,\qquad l\ge0,\quad l,m\in\ZZ .
+\]
+They lie in boxes of the required size. The conditions $l<m\le CN$ are automatic there for large $N$.
+
+For a right side $w'$ and each $0\le l\le w'/L$, the number of $m$ in the row is
+\[
+ 2\sqrt{S/K}\sqrt{w'-Ll}+O(1).
+\]
+If $W\to0$ only row zero remains. For fixed $W$ the finite sum of positive parts is continuous in $W$. For $W\to\infty$ a Riemann sum gives $\sum_l\sqrt{(w'-Ll)_+}\sim 2(w')^{3/2}/(3L)$. The row errors are negligible since $SW\to\infty$. Letting $\eta\downarrow0$ proves the three assertions. \hfill$\square$
+\newpage
+\pdfbookmark[1]{Joint law of the leading scores}{hro.21}
+\heading{The joint law of the highest scores}
+Rank the discrepancies of all windows at the full cap in decreasing order, keeping multiplicities, and write $\mathcal D_\eps^{(i)}$ for rank $i$. To define the law, sample $N$ uniformly among the positive integers up to $X$ in any one fixed arithmetic progression. Let $X\to\infty$.
+
+\lead{Theorem 9.} Fix $d>208/77$ and a positive integer $J$. For a uniform random variable $U$ on $[0,1]$, let $(Y_i)_{i\ge1}$ be the increasing rearrangement, with multiplicities, of
+\[
+                  \big\{K(j-U)^2:j\in\ZZ\big\}.
+\]
+Then for $\eps=0,1$,
+\[
+ \big(S(BS-\mathcal D_\eps^{(i)})\big)_{1\le i\le J}
+             \ \Longrightarrow\ (Y_i)_{1\le i\le J}.
+\]
+The convergence is joint. The two metrics share the same limit vector. For any fixed finite list of distinct exponents $d$, the corresponding vectors converge jointly with independent uniform variables for distinct exponents.
+
+\lead{Two consequences.} The smallest limiting deficit is $K\dist(U,\ZZ)^2$, with distribution function $\sqrt{4x/K}$ on $0\le x\le K/4$. The gap between the two best window scores satisfies
+\[
+ S(\mathcal D_\eps^{(1)}-\mathcal D_\eps^{(2)})
+             \ \Longrightarrow\ \operatorname{Uniform}[0,K].
+\]
+Indeed $Y_2-Y_1=K(1-2\dist(U,\ZZ))$. Thus the fraction of $N$ with ties for first place tends to zero in each progression.
+
+For any fixed $t>0$ the count at the finest scale satisfies
+\[
+ A_\eps(t/S)\ \Longrightarrow\
+ \#\big\{j\in\ZZ:K((j-U)^2-\dist(U,\ZZ)^2)\le t\big\}.
+\]
+At $t=0$ the count tends to one in probability by the gap law. These statements allow exceptional individual $N$ at which there is a tie.
+\newpage
+\heading{Why a shifted integer lattice appears}
+\lead{Proof of Theorem 9.} Set $V_N=\fr{uS}$. For each fixed bounded range of integers $j$, apply \eqref{h:near} with $l=0$ and $m=\fl{uS}+j$ to obtain
+\begin{equation}\label{h:micro}
+ S\big(BS-\De(0,m)\big)=K(j-V_N)^2+o(1)
+\end{equation}
+uniformly in the range. Here $S^{2-d}\to0$ is needed for the arc correction.
+
+Any $J$ distinct nearby integers give $J$ scores within $O_J(1/S)$ of the maximum. By \eqref{h:box}, every window reaching those ranks must have $l=0$ and $|m-uS|=O_J(1)$. Thus a single finite interval of integers $j$ suffices for all large $N$, chosen large enough also to contain the first $J$ limiting positions for every shift. Sorting a finite vector is continuous, even at ties. An analogous finite interval suffices for a fixed height $t/S$. For $t>0$ only finitely many shifts can put a candidate exactly at that height, since subtracting the least squared distance gives a piecewise affine function that can be constant only at zero.
+
+\lead{Equidistribution.} For distinct $d_i$ write $\theta_i=1-1/d_i$. A nontrivial integer combination of the phases $u_i N^{\theta_i}$ has a unique largest exponent $\theta$ with nonzero coefficient. Along $N=b+hn$ with fixed positive step $h$, on a sufficiently large dyadic interval $Y\le n\le2Y$ its second derivative has magnitude $\asymp Y^{\theta-2}$. The leading coefficient stays nonzero since $0<\theta<1$. By \eqref{h:second} the sum of its exponentials over any subinterval is
+\[
+             O(Y^{\theta/2}+Y^{1-\theta/2})=o(Y).
+\]
+Summation over dyadic intervals and Weyl's criterion give the uniform law on the torus. Equivalently, all nonconstant Fourier characters have mean zero in the limit, and trigonometric polynomials approximate every continuous test function there.
+
+Apply this to \eqref{h:micro} and the finite order statistics. For the counts use that the finite sets of exceptional shifts have measure zero. This proves the joint statements. \hfill$\square$
+\newpage
+\pdfbookmark[1]{7. Exact transfer and longer lists}{hro.23}
+\heading{7. An exact link between the two problems}
+The agreement of the two limiting curves in \eqref{h:inverse} has an exact finite counterpart. Let $M,q,r$ be integers satisfying $1\le r\le q\le M$. Use the notation of Theorem 5, writing $\delta_r$ for its endpoint parameter. Put
+\[
+ Y=SM^\beta,\quad m=\fl Y,\quad a=r/q,\quad
+ y_k=x_k/q,\qquad y_k^+=1+y_k-\cl{y_k}\in(0,1].
+\]
+The upper representative gives every exact multiple the value one. Then
+\begin{equation}\label{h:finite}
+ \boxed{F_r-F_q-m(\delta_r-\delta_q)
+             =\#\{1\le k\le m:y_k^+\le a\}-ma .}
+\end{equation}
+
+\lead{Proof.} Column $k$ of the floor sum counts indices $j\ge qy_k$ up to $M$ in the prescribed class. Write $y_k=h+b$ with $b=y_k^+$ and integer $h\ge0$. Among indices strictly below $qy_k$, there are $h$ positive multiples of $q$ and $h+\one_{\{a<b\}}$ indices in class $r$. Thus
+\[
+ F_r-F_q=m(n_r-n_q)-\#\{1\le k\le m:y_k^+>a\}.
+\]
+Now $\delta_r-\delta_q=n_r-n_q+a-1$ proves the identity, including $a=1$ and the cases $a=b$. \hfill$\square$
+
+For $c_0 N\le M\le CN$ the right side of \eqref{h:finite} consequently equals
+\[
+ S q^\beta\int_0^{(M/q)^\beta}
+       (\one_{[0,a)}(\fr{v^d})-a)\,\dd v
+    +O_{\beta,c_0,C}(\EE(N)q^{-\nu}).
+\]
+Indeed subtract the two equations \eqref{h:classes} and multiply by $S q^\beta$. The difference between the centered class expression and \eqref{h:finite} is exactly
+\[
+ (n_r-n_q)/2+(m-Y)(\delta_r-\delta_q)=O(1).
+\]
+Equation \eqref{h:inverse} then gives the assertion. The endpoints have measure zero in the integral. They cannot be dropped in \eqref{h:finite}.
+\newpage
+\pdfbookmark[1]{Lists beyond linear length}{hro.24}
+\heading{Longer lists of power residues}
+The comparison with the continuous profile remains useful beyond a fixed multiple of $N$. In this extension we use \eqref{h:chern}. Put
+\[
+ \gamma=\begin{cases}1& d=3\text{ or }4,\\
+                        \nu&\text{otherwise},\end{cases}
+ \qquad \nu=\frac{131}{416},\qquad \lambda=\frac{18627}{8320}.
+\]
+
+\lead{Theorem 10.} Let $d>208/77$ be fixed. For any real $P\ge N$ set $V=P/N$. For all $0\le l<m\le P$ and all arcs $I$,
+\begin{equation}\label{h:long}
+ |D_{l,m}(I)-S\mathcal P_I(l/S,m/S)|
+       \ll_d P^{2\nu} V^{\gamma(d-1)}(\log(2P))^\lambda .
+\end{equation}
+In particular take $P=N^{1+\kappa}$ with $\kappa\ge0$ fixed and
+\[
+              2\nu+\kappa\big(2\nu+\gamma(d-1)\big)<1-1/d.
+\]
+Then Theorem 1 holds simultaneously for every integer cap through $P$, and Theorems 8 and 9 hold at the full cap $\fl P$. For $d=3$ this permits $\kappa<23/1641$, and for $d=4$ it permits $\kappa<5/151$.
+
+\lead{An estimate for every $d$ in the stated range.} In the proof of Theorem 6 the number of full turns is at most
+\[
+ Z_P=(P/S)^d=P V^{d-1}.
+\]
+Repeat the root estimate on page 5, now with $q=1$ and stride $A=\cl{B_0 V^{d-1}}$ for large fixed $B_0$ depending only on $d$. For a block $(K,2K]$ set $W=S(AK)^\beta$. We have $AK\le Z_P$, $W\le P$, $K\le P$, and
+\[
+ \frac{c_\beta W}K
+ =\frac{c_\beta A S}{(AK)^{1-\beta}}
+       \ge c_\beta A V^{1-d}\ge1.
+\]
+The derivative comparisons on page 5 hold independently of $A$. Thus the cost per progression, including omitted endpoints, is $O_d(P^{2\nu}(\log(2P))^\lambda)$ after geometric summation. Multiplying by $A$ proves \eqref{h:long} with exponent $\gamma=1$ for every such $d$.
+\newpage
+\heading{Changing which curve is estimated}
+\lead{Improvement away from degrees three and four.} On the more distant part of the index range we can estimate the original powers directly. Suppose $d>208/77$ and $d\notin\{3,4\}$. On $[K,2K]$ put
+\[
+ f(x)=(x/S)^d+b,\qquad |b|\le1,\qquad W=(K/S)^d .
+\]
+For $K\ge B_1N$ with $B_1$ fixed and large, all five derivative coefficients $d(d-1)\cdots(d-i+1)$ are nonzero, and $W\to\infty$. Thus
+\[
+       K^i |f^{(i)}(x)|\asymp_d W\qquad(0\le i\le5).
+\]
+With $c_d>0$ a common lower constant, $c_d W/K=c_d(K/N)^{d-1}\ge1$ by the choice of $B_1$.
+
+Starting at the right end of any prefix through $P$, split off $(K,2K]$ as on page 5 whenever $K\ge B_1N$. The remaining prefix has length less than $2B_1N+2$, so Theorem 6 controls its discrepancy relative to the integral. On the removed part, apply \eqref{h:chern} and the sawtooth difference to bound the discrepancy itself. Since $KW=K^{d+1}/N^{d-1}$, geometric summation and the omitted endpoints cost
+\[
+        O_d\big((P^2 V^{d-1})^\nu(\log(2P))^\lambda\big).
+\]
+If any blocks were removed, the remaining prefix ends at an index at least $B_1N$. The integral beyond that point, multiplied by $S$, has size $O_d(S (B_1^d N)^{\beta-1})=O_d(1)$ by the tail bound on page 17. Differences of prefixes complete \eqref{h:long}.
+
+\lead{Consequence for maxima.} Under the strict inequality for $\kappa$ the error in \eqref{h:long} is $o(S)$. Since $P/S\to\infty$, the same compactness argument forces every near maximizer into the first turn. The comparisons there use only $d$ and $S$. This gives the simultaneous statement and leaves the expansions and laws in Section 6 unchanged. \hfill$\square$
+
+At degrees three and four the fifth derivative of the original phase vanishes. We retain the estimate from the inverse curve there. These ranges are sufficient for localization. We have no matching obstruction to longer ranges.
+\newpage
+\pdfbookmark[1]{8. Finite comparisons}{hro.26}
+\heading{8. Reproducible checks of the integer identities}
+The three companion programs use Python 3.10 or later and the standard library. The integer checks keep all comparisons exact. The displayed decimals are numerical illustrations.
+
+\lead{Rows and columns.} \texttt{check\_higher\_roots.py} computes integer roots by binary search. It compares row endpoints with the least eligible row in every nonempty column for 2,400 triples of exponent, cutoff and size, including empty sums. It checks \eqref{h:lattice} and the prime-factor expression for $Z_0$ in the integer-degree cases, including fourteen larger examples. It also checks 1,026 pairs of coefficient formulas as rational numbers.
+
+\lead{Residue classes.} \texttt{check\_transfer.py} tests \eqref{h:finite} for $1\le N\le48$, $2\le d\le6$, $M$ in $\{\max(1,\fl{N/3}),N,N+3\}$ and all $1\le r\le q\le M$. It compares direct sums in steps of $q$ with counts of the positive representatives
+\[
+      1+((k^d-1)\bmod(q N^{d-1}))
+\]
+against $r N^{d-1}$. The run checks 225,965 class identities and encounters 2,319 upper-endpoint hits, counting each hit once per $(N,d,M,q,k)$.
+
+\lead{A numerical comparison.} For $M=N=8192$, $d=3$, the columns show the largest absolute differences over all classes $r$. Here $z=M/q$. The finite shape is computed from its finite power sum and $Z$ by Euler--Maclaurin.
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+$q$ & $\max_r|G_{N,q}(r)-Z(r/q)|$ & $\max_r|G_{N,q}(r)-G_z(r/q)|$\\
+\midrule
+     8 & 0.018217129 & 0.018251290\\
+    32 & 0.007993448 & 0.008192749\\
+   128 & 0.003859251 & 0.002888977\\
+   512 & 0.004618270 & 0.001059692\\
+  2048 & 0.011118692 & 0.000331940\\
+  8192 & 0.027404083 & 0.000061035\\
+\bottomrule
+\end{tabular}
+\end{center}
+At $q=M$ each class has a single term and $G_1(a)=a^\beta-a+1/2-1/(1+\beta)$. The endpoint correction persists even when the numerical rounding error is small.
+\newpage
+\heading{Checking every window at finite size}
+For integer $d$ set $Q=N^{d-1}$. Sort the residues in a window of size $n$ as $0\le b_1\le\cdots\le b_n<Q$. The extreme positive and negative deviations of the anchored count, multiplied by $Q$, are
+\[
+ P_+=\max_i(iQ-nb_i),\qquad P_-=\max_i(nb_i-(i-1)Q).
+\]
+These come from the limits at each jump. For a tie the last index gives the largest right limit and the first gives the smallest left limit. The two scaled scores are therefore $\max(P_+,P_-)$ and $P_++P_-$.
+
+\lead{Exhaustive search.} \texttt{check\_windows.py} partitions the possible pairs $(l,m)$ into rectangles. Moving either endpoint by one changes each unscaled score by at most one, since the contribution of any one point to any fixed arc lies in $[-1,1]$. A score at the center plus the greatest coordinate distance in the sum norm is an upper bound on the rectangle. For a center with $l\ge m$, use zero there, since the distance to a valid pair bounds its length. The program keeps a margin of one to count near maximizers as well as winners. It discards a region only when the bounds exclude both metrics.
+
+On 668 small instances it compares the resulting maxima, all ties and the lists within one unit with a direct scan. On the smallest lists it also tests limiting endpoints directly. Run with \texttt{--large} to include the last row below.
+
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$N$ & $d$ & best $(l,m]$ & $Q\mathcal M_1$ & predicted & $A_1(1)$\\
+\midrule
+20   &3& $(4,18]$    & $2496$ & $1380$ &18\\
+1945 &3& $(0,98]$    & $278499732$ & $278499732$ &25\\
+2000 &3& $(0,2000]$  & $371808000$ & $300000100$ &3\\
+1225 &4& $(0,138]$   & $203631653220$ & $203631653220$ &25\\
+9334 &3& $(0,279]$   & $18248251122$ & $18248251122$ &41\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $C=1$. The predicted column is $Q$ times the right side of \eqref{h:exact} for arcs. An agreement followed by a failure illustrates why a single successful size cannot certify an eventual threshold. The flag \texttt{--figure} regenerates the two numerical curves on page 1.
+\newpage
+\pdfbookmark[1]{References}{hro.28}
+\heading{References and context}
+\begin{enumerate}[label={[\arabic*]},leftmargin=2.4em,itemsep=6pt]
+\item Marc Chamberland and Karl Dilcher, \source{https://arxiv.org/abs/2510.04387v1}{\emph{Sums of the floor function related to class numbers of imaginary quadratic fields}}, arXiv:2510.04387v1 (2025), Conjecture 7.5 and the floor sum in (1.4).
+\item Principia Math In Progress, \source{https://github.com/PrincipiaMathOrg/math-solutions/blob/a1b33719539381f690f2658716ce496d796bd7c9/site-backup/mathdb-370789/mathdb-370789-solution.tex}{\emph{The four limiting values of a square-root floor sum}}, MathDB 370789 (2026). The archived proof settles the quadratic question. Task 5 asks for a higher-root extension.
+\item Shane Chern, \source{https://doi.org/10.1017/S0004972720000349}{\emph{Correction to ‘Note on sums involving the Euler function’}}, Bulletin of the Australian Mathematical Society \textbf{103} (2021), 174--175. See \source{https://shanechern.github.io/publications/appendices/Erratum.\%20Note\%20on\%20sums\%20involving\%20the\%20Euler\%20function.pdf}{Lemma 2.1*} with $T\ge M$.
+\item M. N. Huxley, \source{https://doi.org/10.1112/S0024611503014485}{\emph{Exponential sums and lattice points III}}, Proceedings of the London Mathematical Society \textbf{87} (2003), 591--609. We use the formulation in [3].
+\item Sungjin Kim, \source{https://www.csun.edu/~sungjin/SJK_AverageOrderModn-1st\%20rev.pdf}{\emph{On the order of $a$ modulo $n$, on average}}, Theorem 2.2, for the Erd\H{o}s--Tur\'an inequality.
+\item Valentine Chiche-Lapierre, \source{https://spectrum.library.concordia.ca/id/eprint/978881/4/ChicheLapierre_MSc_F2014.pdf}{\emph{Van der Corput's Lemma in Number Theory and Analysis and its Applications to Abelian Varieties with Prescribed Groups}}, Concordia University (2014), Theorem 2.1.6.
+\item J. Vandehey, \source{https://arxiv.org/pdf/1205.0090}{\emph{Error term improvements for van der Corput transforms}}, arXiv:1205.0090, Theorem 1.1, pp.~2--3.
+\item NIST Digital Library of Mathematical Functions, \source{https://dlmf.nist.gov/25.11}{Section 25.11}, equations 25.11.4, 25.11.17 and 25.11.43.
+\item Marc Chamberland and Karl Dilcher, \source{https://arxiv.org/abs/2510.26291v1}{\emph{An alternating sum of the floor function of square roots}}, arXiv:2510.26291v1, Theorem 1.1.
+\item L. Brandolini, L. Colzani, B. Gariboldi, G. Gigante and G. Travaglini, \source{https://arxiv.org/abs/1807.07059v2}{\emph{Discrepancy for convex bodies with isolated flat points}}, arXiv:1807.07059v2.
+\end{enumerate}
+
+\lead{Relation to earlier work.} The estimates of exponential sums and sawtooth sums are tools from the literature. The rational flat point in [10] is relevant to the scale of the error. That work studies norms over translations of a convex body. Our extrema are over index windows and test arcs in a finite sequence, with the exact discrete comparison following localization.
+\end{document}

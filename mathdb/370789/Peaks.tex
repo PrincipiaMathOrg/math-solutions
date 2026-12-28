@@ -1,0 +1,787 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=26mm,headheight=15pt,headsep=9mm,footskip=13mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=0.95]{sourcesanspro}
+\usepackage{microtype,enumitem,booktabs,fancyhdr,xcolor}
+\definecolor{navy}{HTML}{142E49}
+\definecolor{teal}{HTML}{006B68}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\small\color{teal}\project}
+\fancyhead[R]{\sffamily\small\color{navy}Research note\enspace / \enspace December 2026}
+\fancyfoot[L]{\sffamily\small\color{navy}\shortname}
+\fancyfoot[R]{\sffamily\bfseries\small\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlist{leftmargin=*,itemsep=4pt,topsep=3pt,parsep=0pt}
+\newcommand{\heading}[1]{\par\addvspace{8pt}{\color{navy}\sffamily\bfseries\Large #1\par}\nopagebreak}
+\newcommand{\topline}[1]{{\color{navy}\sffamily\bfseries\fontsize{23}{25}\selectfont #1\par}\vspace{3pt}}
+\newcommand{\lead}[1]{\textcolor{teal}{\sffamily\bfseries #1}\enspace}
+\newcommand{\source}[2]{\href{#1}{#2}}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\fr}[1]{\{#1\}}
+\newcommand{\cl}[1]{\lceil #1\rceil}
+\newcommand{\ds}{\displaystyle}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\project}{QUADRATIC FLOOR SUMS\enspace / \enspace MATHDB 370789}
+\newcommand{\shortname}{Counting near the four upper endpoints}
+\hypersetup{pdftitle={Counting near the four upper endpoints},pdfsubject={Quadratic floor sums, prime discriminants and changing windows}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\AAc}{\mathcal A}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Leg}[2]{\left(\frac{#1}{#2}\right)}
+\newcommand{\gap}{\mathcal G}
+\newcommand{\ct}{\mathfrak c}
+\newcommand{\sq}{\operatorname{sq}}
+\newcommand{\Li}{\operatorname{Li}}
+\newcommand{\pr}{\mathfrak p}
+\linespread{1.23}
+\setlength{\parskip}{7pt plus 1pt minus 1pt}
+\begin{document}
+\pdfbookmark[1]{Counting near the four upper endpoints}{peak.1}
+\topline{Counting near the four upper endpoints}
+How often does a square-root floor sum come close to its largest normalized error? Let $s=N\bmod4$ and put
+\[
+ E(N)=\sum_{j=1}^{\fl{N/4}}\fl{\sqrt{jN}}-\frac{N^2-1}{12}
+                                    -\frac{1-s}{8}N .
+\]
+The four upper endpoints of $E(N)/\sqrt N$, indexed by $s=0,1,2,3$, are
+\[
+                 \frac18,\quad\frac14,\quad\frac1{4\sqrt2},
+                              \quad\frac1{12\sqrt3}.
+\]
+Only $N=4$ and $N=3$ attain their respective bounds. All four are approached along unbounded sequences.
+
+\lead{Two counting problems.} In classes $0$ and $3$ the closest other values come from a prime multiplier. In classes $1$ and $2$ a much larger family intervenes. Its multipliers have all their prime factors congruent to $1$ modulo four. We count that family exactly before studying the remaining peaks.
+
+For moduli up to $X$ the change in the remaining count occurs at a gap of order $X^{-1/4}$. The critical coefficient is an average involving quadratic $L$-values. It has a double exponential lower tail. In the two classes with the additional family the coefficient grows without bound on the other side of the transition. We describe the distribution of the cofactor of the large prime there.
+
+\lead{Scale of the closest approach.} The smallest gap outside the additional family and the two exact equalities is $X^{-1/4+o(1)}$ in every class. We give an upper bound with an explicit factor of order $1/\log\log X$ and reduce the lower-limit question to small values at prime arguments.
+
+This note develops Tasks 3 and 4 of [1], using the identities in \emph{Rays} [2] and estimates in \emph{Concentration} [3].
+\newpage
+\pdfbookmark[1]{1. Candidates and exact equality}{peak.2}
+\heading{1. A common parametrization}
+Use $U_s$ for the four endpoints on page 1 and put
+\[
+       G_s(N)=U_s-E(N)/\sqrt N,\qquad
+       N\equiv s\pmod4,\quad 1\le N\le X .
+\]
+The parameters throughout this paper are
+\[
+ \begin{array}{c|cccc}
+      s&0&1&2&3\\ \hline
+      B_s&4&1&2&3\\
+      h_s&1&2&2&2\\
+      e_s&0&1&1&0\\
+      \sqrt{B_s}\,U_s&1/4&1/4&1/4&1/12
+ \end{array}
+ \qquad B=B_s,\quad h=h_s,\quad x=\sqrt{X/B}.
+\]
+For the weighted sum of class numbers $H$ and $Z(n)=\pi H(n)/\sqrt n$ see page 6. Let $\AAc$ consist of the positive integers all of whose prime divisors are $1\bmod4$, including $1$, and put $A(x)=\#(\AAc\cap[1,x])$.
+
+\lead{Theorem 1.} Every positive integer in the class has $G_s(N)\ge0$. For $0<\eps\le1/(16\sqrt B)$, all the solutions of $G_s(N)\le\eps$ have
+\begin{equation}\label{p:cand}
+                 N=Bu^2,\qquad 1\le u\le x,\qquad (u,h)=1 .
+\end{equation}
+On these candidates the exact gap is
+\begin{equation}\label{p:gap}
+   \gap_s(u)=G_s(Bu^2)=\frac{Z(Bu^2)-Z(B)}{2\pi}
+                                  +\frac{e_s}{4\sqrt B\,u}.
+\end{equation}
+The first term vanishes exactly at $u=1$ for $s=0,3$, and exactly on $\AAc$ for $s=1,2$. The only zero gaps are at $N=4$ and $N=3$.
+
+Call the candidates where the first term vanishes the baseline. For $x\ge1$ their count in the window is
+\[
+ L_s(x,\eps)=
+  \begin{cases}
+     1 &s=0,3,\\
+     \#\{v\in\AAc:1/(4\sqrt B\,\eps)\le v\le x\} &s=1,2 .
+  \end{cases}
+\]
+Write $D_s(x,\eps)$ for the count of the remaining candidates with $\gap_s(u)\le\eps$, and $T_s=L_s+D_s$ for the full count.
+\newpage
+\pdfbookmark[1]{The counting regimes}{peak.3}
+\heading{Counts on the two sides of the transition}
+Let $\eps\to0$ as $x\to\infty$, and suppose
+\[
+         \frac{\log(\eps^{-2})}{\log x}\to\tau\in[0,\infty].
+\]
+Use $\DD_s$ for the primes not dividing $h$ if $s=0,3$, and for the primes $3\bmod4$ if $s=1,2$. Put
+\[
+      P_s(y)=\prod_{\substack{p\le y\\ p\in\DD_s}}(1-1/p),
+      \qquad c_{\AAc}=
+         \left(\frac18\prod_{p\equiv3\ (4)}(1-p^{-2})\right)^{1/2}.
+\]
+
+\lead{Theorem 2.} For $\tau=0$ we have $T_s\sim (x/h) P_s(\eps^{-2})$. For $0<\tau<1$ we have
+\[
+        T_s\sim
+        \begin{cases}
+            G(\tau)x/\log x & s=0,3,\\
+            c_{\AAc}\Psi(\tau)x/\sqrt{\log x} &s=1,2,
+        \end{cases}
+\]
+where only finitely many integrals have nonempty domains in
+\begin{align*}
+ G(\tau)&=1+\sum_{j\ge2}\frac1{j!}
+      \int_{\substack{t_i>\tau\ (i<j)\\\sum_{i<j}t_i<1-\tau}}
+       \frac1{1-\sum_{i<j}t_i}\prod_{i<j}\frac{\dd t_i}{t_i},\\
+ \Psi(\tau)&=1+\sum_{j\ge1}\frac1{2^j j!}
+      \int_{\substack{t_i>\tau\ (i\le j)\\\sum_{i\le j}t_i<1}}
+       \frac1{\sqrt{1-\sum_{i\le j}t_i}}\prod_{i\le j}\frac{\dd t_i}{t_i}.
+\end{align*}
+
+For $\tau>1$, eventually $D_s=0$ and the exact formula on page 2 gives $T_s$. In particular for $s=1,2$ the full count is asymptotic to $c_{\AAc}x/\sqrt{\log x}$ when $1<\tau<2$, and vanishes when $\tau>2$. For $s=0,3$ exactly one modulus remains when $\tau>1$.
+
+For the case $\tau=1$, write $\eps=\kappa/\sqrt x$. This is the scale $B^{1/4}X^{-1/4}$ times $\kappa$. The parameter $\kappa$ may vary with $x$.
+\newpage
+\pdfbookmark[1]{The critical profile}{peak.4}
+\heading{A profile at the critical scale}
+Write $\sigma=+,-$ for the prime classes $1,3\bmod4$, also read as $+1,-1$ in congruences. Use the pairs
+\[
+ \mathcal J_s=
+ \begin{cases}
+    \{(1,+),(1,-)\}&s=0,3,\\
+    \{(v,-):v\in\AAc\}&s=1,2.
+ \end{cases}
+\]
+For each calculation use independent fair signs $X_\ell$ at the primes. Define
+\begin{align*}
+ \LL_c&=\prod_\ell\left(1-\Leg{-c}{\ell}\frac{X_\ell}{\ell}\right)^{-1},\\
+ V_{a,\sigma}&=\sum_{\substack{c\mid a\\c\sigma\equiv 0,3\ (4)}}
+                          \sqrt{c/a}\,\LL_c .
+\end{align*}
+Take products in prime order and the same signs for every $c$ within a sum. For $z_+=\max(z,0)$ put
+\begin{equation}\label{p:C}
+     C_s(\kappa)=\sum_{(v,\sigma)\in\mathcal J_s}
+       \E\left[\left(\frac1v-
+       \left(\frac{V_{Bv^2,\sigma}}{2\pi\kappa}\right)^2\right)_+\right].
+\end{equation}
+
+\lead{Theorem 3.} The profiles $C_s$ are finite, positive and continuous for $\kappa>0$. Set
+\[
+      F_s(x,\kappa)=\frac{2\log x}{x}\,
+                          D_s(x,\kappa/\sqrt x).
+\]
+Uniformly on compact subintervals of $(0,\infty)$ we have
+$F_s(x,\kappa)=C_s(\kappa)+o(1)$. For $\kappa\to0$ we have $F_s=o(1)$.
+
+At the critical scale with $\log\kappa=o(\log x)$, every counted candidate outside the baseline eventually has the form $u=vp$ for a single prime $p\in\DD_s$, with $(v,\sigma)\in\mathcal J_s$ and $p$ of class $\sigma$. Thus \eqref{p:C} describes the main count for $s=0,3$, and a second term after the exact baseline count for $s=1,2$ when $\kappa$ is fixed.
+\newpage
+\pdfbookmark[1]{Moving windows and closest approach}{peak.5}
+\heading{Moving windows and the closest approach}
+Set
+\[
+   g_0=e^{-\gamma}\zeta(2),\qquad
+   (c_0,c_1,c_2,c_3)=\frac{g_0}{2\pi}
+        (3/2,1,1/\sqrt2,1/\sqrt3).
+\]
+Write $I(t)=I_\varnothing(t)$ for the rate function in \emph{PrimeTails} [4], with $I(t)\sim e^{t-A_0}/t$ and $A_0=\int_0^\infty(\tanh y-\one_{\{y\ge1\}})\,\dd y/y$.
+
+\lead{Theorem 4.} For $\kappa\to\infty$ with $\log\kappa=o(\log x)$,
+\[
+ F_s(x,\kappa)\sim C_s(\kappa)\sim
+ \begin{cases}
+     2 &s=0,3,\\
+     2c_{\AAc}\sqrt{2\log\kappa}&s=1,2 .
+ \end{cases}
+\]
+In classes $1,2$, condition on a uniformly sampled candidate counted by $D_s$. Then $\log v/(2\log\kappa)$ and $u/x$ converge jointly to independent variables on $[0,1]$ with distribution functions $\sqrt z$ and $z$.
+
+For $\kappa\to0$ put $t=c_s/\kappa$. We have $-\log C_s(\kappa)\sim I(t)$. If also $\log\log x-t\to\infty$, then $-\log F_s(x,\kappa)\sim I(t)$. In the latter sample the conditional probability tends to one that $u$ itself is prime, of class $+$ for $s=0$ and $-$ for $s=1,2,3$. Also $t(1-u/x)\to0$ in probability. Section 5 gives quantitative bounds on both logarithms.
+
+\lead{Theorem 5.} Let $m_s(x)$ be the smallest candidate gap outside the baseline. For large $x$ every minimizer has $u$ prime, and there is a constant $K_s$ such that
+\[
+        m_s(x)=x^{-1/2+o(1)},\qquad
+        m_s(x)\le\frac{c_s}{\sqrt x(\log\log x-K_s)} .
+\]
+For $s=1,2$ the overall minimum is on the baseline and is asymptotic to $1/(4\sqrt X)$. For $s=0,3$ the baseline consists of the single exact equality.
+\newpage
+\pdfbookmark[1]{2. The exact candidate gaps}{peak.6}
+\heading{2. The restriction to one squarefree part}
+Let $h^*(-c)$ denote the class number of the order of discriminant $-c$ multiplied by two and divided by its number of units. We call $c>0$ eligible if $c\equiv0,3\pmod4$. Use the conventions of [2],
+\begin{align*}
+ H(n)&=\sum_{\substack{c\mid n\\ c\ {\rm eligible}}}h^*(-c),&
+ Z(n)&=\pi H(n)/\sqrt n,&
+ \pi h^*(-c)&=\sqrt c\,L(1,\chi_{-c}),
+\end{align*}
+where $\chi_{-c}(j)=\Leg{-c}j$. In particular
+\[
+       H(1)=H(2)=0,\qquad H(3)=1/3,\qquad H(4)=1/2.
+\]
+Write $N=bq^2$ with $b$ squarefree. We use the complete-sum reduction [2, pp.~4, 6] and the monotonicity [2, Lemma 4],
+\begin{equation}\label{p:raw}
+    4E(N)=q-2H(N)-e_s,\qquad
+    Z(na^2)\ge Z(n),
+\end{equation}
+with equality in the latter exactly if $a=1$ or $H(na^2)=0$.
+
+\lead{Proof of Theorem 1.} In class zero $q$ is even. Thus
+$H(bq^2)/q\ge H(4b)/2\ge1/4$, and $E(N)/\sqrt N\le 1/(8\sqrt b)$. If $b\ge2$, then
+\[
+         \sqrt B\,G_s(N)\ge(1-1/\sqrt2)/4>1/16.
+\]
+In classes $1,2$, $q$ is odd and $b\equiv s\pmod4$. We have $E(N)/\sqrt N\le1/(4\sqrt b)$. For $b>B$ one has $b\ge5,6$ respectively, giving $\sqrt B\,G_s(N)>1/16$ in both cases.
+
+Finally in class $3$ we have $b\equiv3\pmod4$ and $q$ odd. For $b>3$, the term $h^*(-b)\ge1$ gives $H(bq^2)/q\ge1$. Thus $E(N)<0$ and $\sqrt B\,G_s(N)>1/12$.
+\newpage
+\heading{Baseline and active primes}
+The remaining cases are exactly \eqref{p:cand}. Here $q=2u$ for $s=0$ and $q=u$ otherwise. Substituting in \eqref{p:raw} gives \eqref{p:gap}. The first term is nonnegative. By the equality condition it vanishes only at $u=1$ when $B=3,4$. When $B=1,2$ and $u$ is odd there is no eligible divisor of $Bu^2$ precisely if $u\in\AAc$. The shift in \eqref{p:gap} is then strictly positive. This proves all claims in Theorem 1. \hfill$\square$
+
+An immediate identity for every odd $u$ is
+\begin{equation}\label{p:pair}
+                   \gap_2(u)=\gap_1(u)/\sqrt2 ,
+\end{equation}
+since the additional divisors in $2u^2$ are $2\bmod4$. We retain both indices to display the four different scales in $N$.
+
+\lead{Active primes.} These are the members of $\DD_s$ on page 3. A candidate lies outside the baseline exactly if an active prime divides $u$. For each such $p$, monotonicity gives
+\begin{equation}\label{p:siegel}
+      2\pi\gap_s(u)\ge Z(Bp^2)-Z(B)\gg_\delta p^{-1/2-\delta}
+                      \qquad(\delta>0).
+\end{equation}
+Indeed for $p\nmid2B$ use [2, Lemma 6] in the form
+\begin{equation}\label{p:increment}
+ Z(An^2p^2)-Z(An^2)\ge \sqrt{c/(Ap)}\,L(1,\chi_{-cp})
+\end{equation}
+when $p\nmid An$ is odd, $c\mid A$ and $cp$ is eligible. Here take $A=B$, $n=1$, and $c=1$ for $p\equiv3\pmod4$, $c=B$ for $p\equiv1\pmod4$ when active. Each $-cp$ so obtained is fundamental. Apply Siegel's lower bound [5]. The finitely many omitted active primes have strictly positive increment, and can be included by reducing the constant.
+\newpage
+\heading{Counting the baseline}
+We prove the two estimates
+\begin{equation}\label{p:semigroup}
+ \sum_{\substack{n\le y\\n\in\AAc}}\frac1n
+                   \sim 2c_{\AAc}\sqrt{\log y},
+   \qquad A(y)\sim c_{\AAc}y/\sqrt{\log y}.
+\end{equation}
+For $s'>1$ put $D(s')=\sum_{n\in\AAc}n^{-s'}$. Its square is
+\[
+ D(s')^2=\zeta(s')L(s',\chi_{-4})(1-2^{-s'})
+                 \prod_{p\equiv3\ (4)}(1-p^{-2s'}).
+\]
+Since $L(1,\chi_{-4})=\pi/4$, we have $D(1+w)\sim\sqrt\pi\,c_{\AAc}/\sqrt w$ as $w\downarrow0$.
+
+\lead{Harmonic sum.} For $T\to\infty$ use the finite measures on $[0,1]$
+\[
+      T^{-1/2}\sum_{n\in\AAc} n^{-1-1/T}\,
+                                       \delta_{\exp(-\log n/T)} .
+\]
+Their moments of order $j\ge0$ tend to $\sqrt\pi\,c_{\AAc}/\sqrt{j+1}$. These are the moments of the image of $c_{\AAc}v^{-1/2}e^{-v}\dd v$ on $v>0$ under $v\mapsto e^{-v}$. By polynomial approximation and convergence of total masses, the measures converge weakly. Integrate $z^{-1}\one_{\{z\ge e^{-1}\}}$, with value zero at $z=0$. Its only discontinuity has zero limiting mass. This proves the first assertion at $y=e^T$.
+
+\lead{Unweighted count.} Put
+$\psi_1(u)=\sum_{p^j\le u,\ p\equiv1\ (4),\ j\ge1}\log p$.
+The prime number theorem in progressions gives $\psi_1(u)\sim u/2$. Factoring each $n\in\AAc$ gives
+\[
+       \sum_{\substack{n\le y\\ n\in\AAc}}\log n
+            =\sum_{\substack{m\le y\\m\in\AAc}}\psi_1(y/m).
+\]
+\newpage
+\heading{Subpower windows and very small windows}
+To finish \eqref{p:semigroup}, for a fixed large $M$ use $\psi_1(y/m)\sim y/(2m)$ with relative error as small as desired for $m\le y/M$. The contribution from $m>y/M$ is at most a constant times $y$ times the difference between the harmonic sums at $y$ and $y/M$. This is $o(y\sqrt{\log y})$ for fixed $M$. Thus
+\[
+      \sum_{\substack{n\le y\\n\in\AAc}}\log n\sim c_{\AAc}y\sqrt{\log y}.
+\]
+Replacing $\log n$ by $\log y$ costs at most $\sum_{n\le y}\log(y/n)=O(y)$. This gives the second assertion.
+
+\lead{Proof of Theorem 2 for $\tau=0$.} Apply [3, Theorems 2 and 5] to $u\le x$ in the unit class modulo $h=1$ or $2$. The function $Z(Bu^2)$ has active set $\DD_s$, exponent $1/2$ and weight one at $Z(B)$. The proportion within any fixed positive multiple of $\eps$ of that value is asymptotic to $P_s(\eps^{-2})$. Mertens' formula in progressions shows that the constant multiple does not affect this equivalent.
+
+For $u>1/\eps$ the shift in \eqref{p:gap} is at most $\eps/4$. Bounding the count by two such balls and discarding at most $1/\eps=x^{o(1)}$ values gives the result. In particular the orders are $x/\log(1/\eps)$ for $s=0,3$ and $x/\sqrt{\log(1/\eps)}$ for $s=1,2$.
+
+\lead{Proof for $\tau>1$.} In \eqref{p:siegel} choose $\delta>0$ with $1+2\delta<\tau$. Since $p\le x$, every active prime gives a gap larger than $\eps$ eventually. Hence $D_s=0$. For $s=1,2$ compare the lower cutoff in $L_s$ with $x$ and use \eqref{p:semigroup}. At $\eps=\kappa/x$ with $\kappa>0$ fixed the coefficient of $c_{\AAc}x/\sqrt{\log x}$ is $(1-1/(4\sqrt B\,\kappa))_+$. At equality of the two cutoffs, only $u=x\in\AAc$ can contribute.
+\newpage
+\pdfbookmark[1]{Polynomial windows before the transition}{peak.10}
+\heading{Polynomial windows before the transition}
+\lead{The case $0<\tau<1$.} For $s=0,3$ all allowed primes are active. Apply [3, Theorems 2 and 5] at $Z(B)$ with radius $2\pi\eps$. Its weight is one and the shift is zero. The factor $h/\varphi(h)$ in [3] cancels the $1/h$ in the sample size because $\varphi(h)=1$. This gives $G(\tau)x/\log x$.
+
+For $s=1,2$ the allowed primes that are $1\bmod4$ make a different sieve necessary. For $y>2$ let $S(x,y)$ count odd $u\le x$ with no prime factor $p\equiv3\pmod4$ at most $y$. Take
+\[
+                y_\pm=\eps^{-2}(\log x)^{\pm12}.
+\]
+Both are $x^{\tau+o(1)}$. We claim that
+\begin{equation}\label{p:sieve}
+ S(x,y_+)-o(x/\log x)\le T_s
+                    \le S(x,y_-)+o(x/\log x).
+\end{equation}
+
+\lead{Upper bound.} By \eqref{p:siegel} every active prime of a counted $u$ satisfies $p\ge x^{\tau/2}$ for large $x$, taking for example $\delta=1/4$. By [3, Lemma 4], for any fixed $A>0$ the primes in this range through $x$ with $L(1,\chi_{-p})<1/\log p$ have total reciprocal mass $O_A((\log x)^{-A})$. Indeed in a dyadic block starting at $P$ use the exceptional proportion $O_A((\log P)^{-A})$ and the prime count $O(P/\log P)$, then sum over blocks.
+
+All multiples of these exceptions together cost $o(x/\log x)$ by taking $A=3$. For the other active primes \eqref{p:increment} and monotonicity give
+\[
+             \gap_s(u)\ge\frac1{2\pi\sqrt{Bp}\log p}.
+\]
+For $p\le y_-$ this exceeds $\eps$ eventually, proving the upper bound.
+\newpage
+\heading{The upper cutoff and a product of large primes}
+\lead{Lower bound in \eqref{p:sieve}.} Write $u_y$ for the part of $u$ supported on primes at most $y$. With $w_p=(1+\log p)/\sqrt p$ and $R_0(u)=\prod_{p\mid u}(1+Cw_p)$, [2, Lemma 14] gives
+\[
+  0\le Z(Bu^2)-Z(Bu_y^2)\ll R_0(u)
+                         \sum_{\substack{p\mid u\\p>y}} w_p .
+\]
+The mean of $R_0$ up to any bound is $O(1)$ by expanding the product and using $\sum_p w_p/p<\infty$. Its sum over multiples of a given prime $p$ up to $x$ is $O(x/p)$, since $R_0(pm)\le (1+Cw_p)R_0(m)$.
+
+Consequently the mean of the difference is $O(\log y/\sqrt y)$, even bounding the final sum over $p>y$ by a sum over integers. At $y=y_+$ the mean is $O(\eps/(\log x)^5)$. A member of $S(x,y_+)$ has $H(Bu_{y_+}^2)=0$. Markov's inequality and omission of $u\le1/\eps$ to control the shift lose only $o(x/\log x)$ members. This proves \eqref{p:sieve}.
+
+\lead{Expanding the sieve.} For any $y=x^{\tau+o(1)}$ write a counted integer uniquely up to ordering as $u=v p_1\cdots p_j$ with $v\in\AAc$ and $p_i>y$ all $3\bmod4$. Here $j$ stays bounded in terms of $\tau$. Repetitions cost $O(x/y)$ integers by summing $x/p^2$, so
+\begin{equation}\label{p:decomp}
+  S(x,y)=\sum_{j\ge0}\frac1{j!}
+       \sum_{\substack{p_1,\ldots,p_j>y,\ p_i\equiv3\ (4)\\
+                                  P_j=p_1\cdots p_j\le x}}
+                      A(x/P_j)+O_\tau(x/y).
+\end{equation}
+The ordered sum may include repetitions since their total weight remains bounded per integer. The term $j=0$ is $A(x)$.
+\newpage
+\heading{The boundary of the integral for the sieve}
+Let $t_i=\log p_i/\log x$ and $s_j=\sum_{i=1}^j t_i$. For fixed $0<\rho<1$, when $s_j\le1-\rho$ we have uniformly
+\[
+       A(x/P_j)\sim
+       \frac{c_{\AAc} x}{P_j\sqrt{\log x}\sqrt{1-s_j}} .
+\]
+On $[\tau/2,1]$ the measures assigning mass $1/p$ to $\log p/\log x$ for primes $p\equiv3\pmod4$ converge weakly to $\dd t/(2t)$, by the prime number theorem in progressions and partial summation. Their fixed product measures converge as well. The cutoffs $t_i>\log y/\log x$ tend to $t_i>\tau$, and all bounding hyperplanes have measure zero. This proves the asserted integral over $s_j\le1-\rho$.
+
+\lead{Uniform integrability.} On the remaining part $1-\rho<s_j\le1$ use
+\[
+                 A(z)\ll z/\sqrt{1+\log z}\qquad(z\ge1).
+\]
+Fix the first $j-1$ primes and group the last prime by
+$k\le\log(x/P_j)<k+1$. For any nonempty such group, $p_j\ge x^{\tau/2}$ and the endpoints for $p_j$ differ by a factor at most $e$. The sum of $1/p_j$ in the group is $O_\tau(1/\log x)$ by the prime number theorem. The other $j-1$ reciprocal sums are $O_\tau(1)$.
+
+After division by $x/\sqrt{\log x}$ the total boundary contribution is therefore
+\[
+      \ll_\tau\frac1{\sqrt{\log x}}
+               \sum_{0\le k\le\rho\log x}\frac1{\sqrt{1+k}}
+           \ll_\tau \sqrt\rho+\frac1{\sqrt{\log x}}.
+\]
+Letting $\rho\downarrow0$ gives $S(x,y)\sim c_{\AAc}\Psi(\tau)x/\sqrt{\log x}$. This also proves finiteness at a face where $j\tau=1$. Apply the estimate at both $y_\pm$ in \eqref{p:sieve}. This completes Theorem 2. \hfill$\square$
+\newpage
+\pdfbookmark[1]{3. The prime and its cofactor}{peak.13}
+\heading{3. The prime and its cofactor}
+Assume $\eps=\kappa/\sqrt x$ and $\log\kappa=o(\log x)$. By \eqref{p:siegel}, taking for example $\delta=1/12$, every active prime dividing a counted $u$ exceeds $x^{3/4}$ for large $x$. Thus outside the baseline there is just one such prime, to exponent one, and
+\begin{equation}\label{p:vp}
+        u=vp,\qquad p>x^{3/4},\quad v\le x^{1/4},\qquad
+                         (v,\sigma)\in\mathcal J_s .
+\end{equation}
+This deduction uses an individual lower bound. A count after excluding a sparse set of bad primes would not suffice for the smallest gaps.
+
+\lead{One prime.} For $a=Bv^2$ and $p\nmid 2a$, let
+\[
+     V_{a}(p)=
+          \sum_{\substack{c\mid a\\cp\ {\rm eligible}}}
+                           \sqrt{c/a}\,L(1,\chi_{-cp}).
+\]
+Separate the divisors of $ap^2$ by their exponent at $p$ as in [2, p.~9]. The divisors with exponent one give exactly $V_a(p)$ in the equality
+\begin{align}
+ 2\pi\sqrt p\,\gap_s(vp)&=V_a(p)+R_a(p)+\frac{\pi e_s}{2\sqrt B\,v\sqrt p},
+                                               \label{p:prime}\\
+ R_a(p)&=\frac1{\sqrt p}
+     \sum_{\substack{c\mid a\\c\ {\rm eligible}}}
+         \sqrt{c/a}\, L(1,\chi_{-c})\big(1-\chi_{-c}(p)\big).\notag
+\end{align}
+Indeed $Z(Bv^2)=Z(B)$, and the two even exponents on a term of $Z(a)$ together give the multiplier $1+(1-\chi_{-c}(p))/p$.
+
+Both error terms in \eqref{p:prime} are nonnegative. When $s=1,2$ we have $R_a(p)=0$ for every allowed $v$. In classes $0,3$ we have $v=1$ and $R_a(p)=O(p^{-1/2})$. Thus the total correction here is $O(p^{-1/2})$ uniformly over \eqref{p:vp}.
+\newpage
+\heading{The random variables at the first cofactor}
+For a finite set $S$ of primes write $Y_S$ for the law of
+\[
+             \prod_{\ell\notin S}(1-X_\ell/\ell)^{-1}.
+\]
+We also write $Y_S$ for a variable of this law. These products have all fixed positive and negative moments by the exponential moment calculation in [4, Section 2]. Each has positive probability of lying below any positive threshold by [4, Lemma 3].
+
+At $v=1$ the laws in \eqref{p:C} are particularly simple. A dash means that the pair is absent.
+\[
+ \begin{array}{c|cc}
+   s & V_{B,+} & V_{B,-}\\ \hline
+   \rule{0pt}{17pt}0 & Y_{\{2\}} & JY_{\{2\}}\\
+   1 & \text{---} & Y_\varnothing\\
+   2 & \text{---} & Y_\varnothing/\sqrt2\\
+   3 & Y_{\{3\}} & Y_\varnothing/\sqrt3
+ \end{array}
+ \qquad
+ \Prob(J=2)=\Prob(J=4/3)=1/2 .
+\]
+The factor $J$ is independent of the odd signs. For $s=0,\sigma=-$, the eligible terms in the new sum correspond to $c=1,4$. They have identical odd Euler factors, and the first, of weight $1/2$, also contains the factor $(1-X_2/2)^{-1}$. Their sum therefore has the indicated mixture.
+
+\lead{The corresponding arithmetic terms.} For $p>3$ use $L(1,\chi_{-4p})$ at $s=0$ for both signs, with the extra multiplier
+\[
+               1+\frac1{2-\chi_{-p}(2)}
+\]
+for the negative sign. For $s=3$ use $L(1,\chi_{-3p})$ for the positive sign and $L(1,\chi_{-p})/\sqrt3$ for the negative one. For $s=1,2$ use $L(1,\chi_{-p})/\sqrt B$. These follow directly from $V_B(p)$ and the exact deletion of the factor at two. Only the divisors with one factor $p$ are described by this list.
+\newpage
+\heading{Uniform bounds when the cofactor grows}
+For $s=1,2$ and $v\in\AAc$ all $c\mid v^2$ contribute to $V_{Bv^2,-}$ and no even $c$ contributes. In the sign model the terms with $c=j^2$, $j\mid v$, give
+\begin{align}
+          V_{Bv^2,-}&\ge
+            \frac{\LL_1}{\sqrt B}
+               \sum_{j\mid v}\frac jv\prod_{\ell\mid j}
+                        (1-\Leg{-1}{\ell}X_\ell/\ell)
+                        \ \ge\ \frac{\LL_1}{\sqrt B}. \label{p:modellow}
+\end{align}
+In fact the sum factors as
+\[
+    \prod_{\ell^a\parallel v}
+      \left(1+\big(1-\Leg{-1}{\ell}X_\ell\big)
+                                     \sum_{i=1}^a\ell^{-i}\right).
+\]
+This is the full square contribution. Taking $c=1$ alone would lose a factor $v$. Likewise on the arithmetic side, \eqref{p:increment} with $A=B$, $n=v$ gives
+\begin{equation}\label{p:arithlow}
+      2\pi\sqrt p\,\gap_s(vp)\ge L(1,\chi_{-p})/\sqrt B .
+\end{equation}
+
+\lead{Upper moments.} For every fixed $\eta>0$,
+\begin{equation}\label{p:mom}
+             \|V_{Bv^2,-}\|_2\ll_\eta v^\eta .
+\end{equation}
+Indeed $\|\LL_c\|_2\ll1$ uniformly in $c$ by independence and local second moments $1+O(\ell^{-2})$ at the primes not dividing $c$. Then use the triangle inequality and
+\[
+       \sum_{c\mid v^2}\frac{\sqrt c}{v}
+              =\sum_{j\mid v^2}j^{-1/2}\ll_\eta v^\eta
+\]
+by the divisor bound. For any $v$ the variable on the right of \eqref{p:modellow} has law $Y_\varnothing/\sqrt B$, regardless of the dependence among the summands.
+\newpage
+\heading{The limiting count at a fixed cofactor}
+\lead{Proof of Theorem 3.} Fix a pair $(v,\sigma)\in\mathcal J_s$. Under uniform sampling of primes $p\le x/v$ in the indicated class,
+\[
+       \big(p/x,\,V_{Bv^2}(p)\big)\ \Longrightarrow\
+                           \big(T_v,V_{Bv^2,\sigma}\big),
+\]
+where $T_v$ is uniform on $[0,1/v]$ and independent of all signs. Finitely many primes not coprime to $2Bv$ can be omitted.
+
+For clarity, the character calculation on pages 47--50 of [2] uses the shared prime signs $\Leg p\ell$. In a class modulo four they are fair for every fixed finite set of primes, including $2$, by the prime number theorem in progressions. The same holds in any fixed subinterval for $p/x$ inside $(0,1/v]$. The mean-square truncation there applies to every fixed divisor $c$, as in [3, p.~38]. Restriction to a fixed subinterval of positive relative length costs only a bounded factor. Finally the range $p/x\le b$ has limiting probability $bv$ for $0<b<1/v$, and one may let $b\downarrow0$. This proves the displayed convergence, including independence.
+
+By \eqref{p:prime} the limiting event is
+\[
+                T_v\ge \left(\frac{V_{Bv^2,\sigma}}{2\pi\kappa}\right)^2 .
+\]
+Its boundary has probability zero because $T_v$ has a density and is independent of the second coordinate. The number of primes in the class up to $x/v$ is asymptotic to $x/(2v\log x)$. Thus the count for this pair, multiplied by $2\log x/x$, tends to
+\[
+           \E\left[\left(\frac1v-
+              \left(\frac{V_{Bv^2,\sigma}}{2\pi\kappa}\right)^2\right)_+\right].
+\]
+Removing $p\le x^{3/4}$ has no effect on the limit for fixed $v$. The use of length rather than probability inside the expectation includes the factor $1/v$ from the prime count.
+\newpage
+\heading{Summation over all cofactors}
+Only classes $1,2$ require an infinite sum. By \eqref{p:modellow} and the negative moments of $\LL_1$, a summand of \eqref{p:C} is
+\[
+      \le\frac1v\,\Prob(\LL_1\le2\pi\sqrt B\,\kappa/\sqrt v)
+      \ll_r \frac1v\left(\frac{\kappa^2}{v}\right)^r
+\]
+for any fixed positive integer $r$. This gives locally uniform convergence in $\kappa$ and continuity. The terms at $v=1$ give strict positivity by page 14. Dominated convergence also gives $C_s(\kappa)\to0$ as $\kappa\downarrow0$.
+
+In the integer sample, \eqref{p:arithlow} requires
+\begin{equation}\label{p:Lcut}
+         L(1,\chi_{-p})\le 2\pi\sqrt B\,\kappa\sqrt{p/x}
+                              \le 2\pi\sqrt B\,\kappa/\sqrt v .
+\end{equation}
+Split $x^{3/4}<p\le x/v$ into dyadic intervals starting at the top, enlarging the last interval downwards. Throughout, $\log p\asymp\log x$. By [3, Lemma 4] in each interval the proportion satisfying the second bound in \eqref{p:Lcut} is
+$\ll_{r,A}(\kappa^2/v)^r+(\log x)^{-A}$.
+The sum of the interval prime counts is $O(x/(v\log x))$.
+
+Thus the part of $F_s$ from $v>M$ is bounded by a constant times
+\begin{equation}\label{p:vbound}
+          \sum_{M<v\le x^{1/4}}
+               \frac1v\left(\left(\frac{\kappa^2}{v}\right)^r
+                                            +(\log x)^{-A}\right).
+\end{equation}
+Taking $r=1,A=3$ makes the upper limit as $x\to\infty$ tend to zero as $M\to\infty$, for bounded $\kappa$. This proves pointwise convergence for fixed $\kappa>0$. Monotonicity and continuity of the limit give compact uniformity by a finite mesh. The assertion for $\kappa\to0$ follows by monotonicity at any fixed positive threshold, then letting that threshold decrease to zero. \hfill$\square$
+\newpage
+\pdfbookmark[1]{4. Growing critical windows}{peak.18}
+\heading{4. The upper side of the critical profile}
+\lead{Proof of Theorem 4 for $\kappa\to\infty$.} In classes $0,3$ the profile has just two terms. By the positive moments of the products on page 14, for every $A>0$,
+\[
+    C_s(\kappa)=2-\frac{\E V_{B,+}^2+\E V_{B,-}^2}{(2\pi\kappa)^2}
+                                              +O_A(\kappa^{-A}).
+\]
+Indeed the difference from removing the positive part is bounded by the truncated second moment above $2\pi\kappa$, divided by $(2\pi\kappa)^2$. For the actual count, \eqref{p:vp} gives an upper bound by the number of primes through $x$, with normalized limit two. Use Theorem 3 at large fixed $\kappa$ for the matching lower bound.
+
+\lead{The two infinite sums.} For $s=1,2$ put
+\[
+           M(y)=\sum_{\substack{v\le y\\v\in\AAc}}1/v
+                                  \sim 2c_{\AAc}\sqrt{\log y}.
+\]
+For $v>\kappa^2$ the bound on page 17 with $r=1$ gives $O(1)$ in total. The lower range contributes at most $M(\kappa^2)$. For fixed $0<\delta<1$ the terms with $v\le\kappa^{2(1-\delta)}$ each contribute at least
+\[
+         \frac1v\left(1-O_\eta\left(\frac{v^{1+2\eta}}{\kappa^2}\right)\right)
+\]
+by \eqref{p:mom}. Choose $\eta>0$ small enough that $(1+2\eta)(1-\delta)<1$. The factor in parentheses tends to one uniformly.
+
+It follows that the lower limit of $C_s(\kappa)/M(\kappa^2)$ is at least $\sqrt{1-\delta}$. Let $\delta\downarrow0$ to get the asserted equivalent. The same argument in the integer sample requires control of $V_{Bv^2}(p)$ for growing $v$.
+\newpage
+\heading{A uniform second moment over the sampled primes}
+Let $p$ range over primes in $(P,2P]$ in one odd class modulo four. For $1\le c\le P^{1/10}$ with $cp$ eligible throughout that class we claim
+\begin{equation}\label{p:uniformL}
+                        \|L(1,\chi_{-cp})\|_2\ll1
+\end{equation}
+with an absolute constant for large $P$. The prime $p$ does not divide $c$, so the character is nonprincipal.
+
+\lead{Short sum.} Truncate first at $Y=(\log P)^6$. In the squared mean the nonsquare products of two indices have arbitrarily small logarithmic error by Siegel--Walfisz as in [3, p.~35]. The dependence on $c$ is only through the bounded factor $\Leg{-c}{n}$. For square products the weight is bounded by
+\[
+       \sum_{\substack{m,n\ge1\\mn\ {\rm square}}}\frac1{mn}
+                               =\prod_\ell(1+O(\ell^{-2}))<\infty .
+\]
+This proves a bounded second moment for the short sum uniformly in $c$.
+
+\lead{Remainder.} For $Y<n\le T=P^{4/5}$ extend the nonnegative square on each dyadic block to the integers through $2P$ and apply [2, Lemma 9] with coefficients $\Leg{-c}{n}/n$. Summing the norms gives
+\[
+       \ll\sqrt{\log P}\left(\sqrt{\frac{\log(2Y)}{Y}}
+                                      +\sqrt{\frac{T^{13/12}}P}\right)=o(1).
+\]
+Above $T$ use partial summation and the character bound on page 14 of [2]. The error is $O((2cP)^{1/2+1/48}/T)=o(1)$ uniformly in this range. This proves \eqref{p:uniformL}.
+
+For $v=x^{o(1)}$, $P\ge x^{3/4}/2$ and $s=1,2$, every $c\mid v^2$ is now in range. The triangle inequality used for \eqref{p:mom} gives the arithmetic counterpart
+\[
+                       \|V_{Bv^2}(p)\|_2\ll_\eta v^\eta
+                         \quad(p\equiv3\bmod4).
+\]
+\newpage
+\heading{The observed cofactor distribution}
+Take $\kappa\to\infty$ with $\log\kappa=o(\log x)$ and $s=1,2$. The upper range $v>\kappa^2$ contributes $O(1)$ to $F_s$ by \eqref{p:vbound} with $r=1$, $A=3$. For $v\le\kappa^2$ the prime number theorem for the class $3\bmod4$ gives at most $(1+o(1))/v$ after normalization, uniformly in $v$, since $\log(x/v)\sim\log x$.
+
+Now fix $0<\delta<1$ and restrict to $v\in\AAc$ with $v\le\kappa^{2(1-\delta)}$. For each such $v$ fix $0<b<1$ and take
+\[
+                     b x/v<p\le x/v,\qquad p\equiv3\pmod4 .
+\]
+The condition in \eqref{p:prime} is that the right side be at most $2\pi\kappa\sqrt{p/x}\gg_b\kappa/\sqrt v\ge \kappa^\delta$ up to a fixed factor. The correction in that formula is $o(1)$. The second moment on page 19 and a bounded number of dyadic intervals show that the proportion failing the condition is
+\[
+                 O_{b,\eta}\left(v^{1+2\eta}/\kappa^2\right)=o(1)
+\]
+uniformly for $\eta$ as on page 18. Letting $b\downarrow0$ and then $\delta\downarrow0$ proves $F_s\sim M(\kappa^2)$.
+
+\lead{Joint law.} For fixed $0<z<1$ and $0<y\le1$ apply the same estimate on $v\le\kappa^{2z}$ and $b x/v<p\le y x/v$. After letting $b\downarrow0$ the normalized contribution is asymptotic to $yM(\kappa^{2z})$. Divide by $F_s$ to get the limit $y\sqrt z$. Contributions from $v>\kappa^2$ are negligible. This determines the joint law, including the claimed independence.
+
+The growth of $M$ is slow. Keeping the error term from \eqref{p:vbound} summable is what allows arbitrarily slowly increasing $\kappa$.
+\newpage
+\pdfbookmark[1]{5. The small-window rate}{peak.21}
+\heading{5. The rare peaks}
+Let $\kappa\to0$ and $t=c_s/\kappa$. In the arithmetic sample suppose $\Delta=\log\log x-t\to\infty$. We will prove
+\begin{align}
+ -\log C_s(\kappa)&=I(t)+O\big(e^{-t/10}I(t)\big),\label{p:small}\\
+ -\log F_s(x,\kappa)&=I(t)+O\big(W I(t)\big),
+             \qquad W=\exp(-\min(t,\Delta)/10).\notag
+\end{align}
+The first assertion concerns only the profile and needs no $x$ or $\Delta$. These estimates give the small-$\kappa$ assertions of Theorem 4. They compare the logarithms of the two counts to the same rate. They do not estimate their ratio.
+
+\lead{Rate with finitely many omitted primes.} For the product of law $Y_S$, the threshold for the lower tail in [4] is
+\[
+                 g_S/t,\qquad
+                 g_S=g_0\prod_{\ell\in S}(1+1/\ell).
+\]
+Removing a fixed set $S$ changes the rate by at most $|S|\log 2$. Indeed in the supremum over $r\ge0$ of $r\log(t/g_S)-M_S(r)$, where $M_S$ is the log moment generating function of $-\log Y_S$, the objective loses exactly
+\[
+         \sum_{\ell\in S}\log\left(\frac2{1+\exp(-2r\,\operatorname{arctanh}(1/\ell))}\right)
+\]
+relative to the full model. The assertion follows by comparing suprema, which are attained at positive $r$ for large $t$.
+
+\lead{Sensitivity.} By [4, Section 2] we have $I(t)\sim e^{t-A_0}/t$ and
+\[
+         I(t+w)=I(t)+O(|w|I(t))\quad (|w|\le1).
+\]
+For fixed $\xi>0$, $I(t+\xi)/I(t)\to e^\xi$. We will use this stronger distinction to locate the contributing primes inside the interval.
+\newpage
+\heading{Which prime class contributes}
+At $v=1$, write $V_{B,\sigma}$ in distribution as $aY_S$ according to the table on page 14. The probability of $V_{B,\sigma}\le 2\pi\kappa$ has parameter
+\[
+                \frac{a g_S}{2\pi\kappa} .
+\]
+For a mixture this calculation is made for each component. The least parameter in each class is exactly $t=c_s/\kappa$. It is obtained as follows:
+\[
+  \begin{array}{c|cccc}
+        s&0&1&2&3\\ \hline
+        \rule{0pt}{15pt}\sigma&+&-&-&-\\
+        a&1&1&1/\sqrt2&1/\sqrt3\\
+        S&\{2\}&\varnothing&\varnothing&\varnothing\\
+        d\ \text{in [4]}&-4&-1&-1&-1
+  \end{array}
+\]
+For $s=0$ the other sign requires parameter at least $4t/3$. Indeed its multiplier $J$ is always at least $4/3$, also for the arithmetic expression on page 14. For $s=3$ the other sign has $S=\{3\}$ and $a=1$, so its parameter is $4\sqrt3\,t/3$. The corresponding arithmetic factor uses $d=-3$ in [4].
+
+\lead{A uniform comparison.} Whenever a term requires a parameter at least $\lambda t$ with fixed $\lambda>1$, enlarge its event by using the parameter
+\[
+        t'=t+\min\big((\lambda-1)t,\Delta/2\big)
+\]
+in the arithmetic sample. This keeps $\log\log x-t'\to\infty$ while $t'-t\to\infty$ and $t'\le\lambda t$. For the model simply take $t'=\lambda t$. In either case $I(t')/I(t)\to\infty$.
+
+For primes on a dyadic interval with endpoints between $x^{3/4}/2$ and $x$, its upper endpoint $P$ has $\log\log P=\log\log x+O(1)$. The estimates of [4, Theorem 1] are therefore uniform for both $t$ and $t'$ in all such intervals. The error factor at $t$ is $O(W)$.
+\newpage
+\heading{The contribution at the least parameter}
+First consider the single term of the profile specified in the table on page 22. It is
+\[
+         \E\left[\left(1-(tY_S/g_S)^2\right)_+\right].
+\]
+It is at most $\Prob(Y_S\le g_S/t)$. With $w=e^{-t/10}$, on $Y_S\le g_S/(t+w)$ the integrand is $\gg w/t$. By [4, Lemma 3] and the sensitivity estimate on page 21, the negative logarithm of this term is $I(t)+O(w I(t))$, since $\log(t/w)=o(w I(t))$.
+
+\lead{Arithmetic sample.} Write $L_p=L(1,\chi_{dp})$ for $d$ from the same table. A prime in the indicated class is counted when
+\[
+         aL_p+O(p^{-1/2})\le 2\pi\kappa\sqrt{p/x},
+\]
+where the error from \eqref{p:prime} is nonnegative and uniformly bounded by a constant times $p^{-1/2}$. Necessarily $L_p\le g_S/t$. Apply [4, Theorem 1] to dyadic intervals down to $x^{3/4}$ as on page 22. Summing their prime counts gives the upper bound $\exp(-I(t)+O(W I(t)))$ for the normalized contribution.
+
+For the reverse bound take
+\[
+           (1-W/t)x<p\le x,\qquad L_p\le g_S/(t+4W).
+\]
+These conditions suffice for large $x$. Indeed $(1+4W/t)^{-1}\le1-2W/t$ eventually, and the correction after division by $2\pi\kappa$ is $O(t/\sqrt x)=o(W/t)$. The interval has length $x^{1-o(1)}$. By [4, Theorem 1] the normalized contribution is at least
+\[
+         (1+o(1))\frac{W}{t}\,
+                           \exp\big(-I(t)+O(W I(t))\big).
+\]
+The same interval theorem used there, with modulus four, gives the prime count. Since $\log(t/W)=o(W I(t))$ the two bounds give the asserted precision.
+\newpage
+\heading{Why the other terms are negligible}
+For the other sign at $v=1$, page 22 and [4] bound both the profile term and the normalized prime count by $\exp(-A I(t))$ for every fixed $A>0$ eventually. The geometric lengths in the dyadic bound sum to $O(x)$.
+
+\lead{Cofactors $v>1$ in classes $1,2$.} Such $v\in\AAc$ satisfy $v\ge5$. In the model, \eqref{p:modellow} requires
+\[
+          \LL_1\le 2\pi\sqrt B\,\kappa/\sqrt v
+                                      =g_0/(t\sqrt v).
+\]
+Its probability is $O_A(\exp(-A I(t)))$ for every fixed $A$ by page 22. It is also $O(v^{-2})$ by the fourth negative moment. Bound the probability by the geometric mean of these two estimates, multiply by $1/v$ and sum. Taking $A$ large, the result is $O(\exp(-3 I(t)))$.
+
+In the prime sample use \eqref{p:Lcut}. On each dyadic interval the required proportion is bounded by both
+\[
+       O_A\big(\exp(-A I(t))\big),\qquad
+       O\big(v^{-2}+(\log x)^{-6}\big).
+\]
+The first estimate comes from [4] with $\lambda=\sqrt5$ and the relaxation on page 22. The second comes from [3, Lemma 4] with the actual threshold. After taking the geometric mean and summing dyadic lengths for each $v$, the normalized total is
+\[
+     \ll_A e^{-A I(t)/2}
+            \sum_{5\le v\le x^{1/4}}\frac1v
+                                 \big(v^{-1}+(\log x)^{-3}\big)
+       \ll_A e^{-A I(t)/2}.
+\]
+In particular the possible logarithmic error was kept inside the geometric mean. An additive error of a fixed inverse power of $\log x$ alone would be too large for some of the windows considered here.
+
+Combining these estimates with page 23 proves \eqref{p:small} and the assertions about the prime class and the cofactor in the small window.
+\newpage
+\heading{Location inside the window}
+On the remaining prime class with $v=1$, if $p/x\le1-\xi/t$ for fixed $\xi>0$ then \eqref{p:prime} requires the larger parameter
+\[
+                     \frac{t}{\sqrt{p/x}}\ge t+\xi/2 .
+\]
+By the dyadic upper bound its normalized contribution is at most
+$\exp(-(e^{\xi/2}+o(1))I(t))$. Dividing by \eqref{p:small} proves convergence of $t(1-u/x)$ to zero in probability. This finishes Theorem 4. \hfill$\square$
+
+\lead{A quantitative form.} In fact there is a fixed $M>0$ such that, under the same conditioning and for large $x$,
+\[
+       \Prob\left(t(1-u/x)>M W\right)\ll \exp(-W I(t)).
+\]
+To see this use the same argument with $t+MW/2$. For parameters in $[t,t+1]$ the error bounds for the logarithm of the prime probability are uniform and $O(W I(t))$, with constant independent of $M$. This follows from the definition of $W$ and the uniformity in [4]. On this interval $I'(z)\ge I(t)/2$ eventually by [4, Section 2]. Choose $M$ sufficiently large to absorb the constants in the upper estimate and the lower bound for the count. Then take $x$ large so $MW/2\le1$. The other prime class and larger cofactors have the smaller bounds on page 24.
+
+\lead{Why precision in the exponent matters.} At the first-order level $\kappa\log\log(1/F_s)$ tends to $c_s$. This alone would not distinguish the two radii at parameters $t$ and $t+\xi/2$. The comparison with $I(t)$ makes the difference visible.
+
+The same two logarithmic estimates \eqref{p:small} have inverse-power expansions with the coefficients of [4, Theorem 2]. For the profile every fixed order is valid. For the arithmetic sample it suffices at order $J$ to take $\Delta\ge10(J+1)\log t$, so the transfer error is within the stated remainder.
+\newpage
+\pdfbookmark[1]{6. The closest nonbaseline candidate}{peak.26}
+\heading{6. The closest candidate outside the baseline}
+\lead{Proof of Theorem 5.} Theorem 3 with any fixed $\kappa>0$ ensures that $m_s(x)\le\kappa/\sqrt x$ for large $x$. For any fixed $\delta>0$, \eqref{p:siegel} gives $m_s(x)\gg_\delta x^{-1/2-\delta}$. This proves the power of $x$.
+
+For the stronger upper bound, suppose along a sequence that
+\[
+        D(x)=\log\log x-\frac{c_s}{\sqrt x\,m_s(x)}
+                              \longrightarrow+\infty .
+\]
+Take $t=\log\log x-D(x)/2$. Then $t\ge(\log\log x)/2$, $t\to\infty$ and $\log\log x-t\to\infty$. Formula \eqref{p:small} shows that $D_s(x,c_s/(t\sqrt x))$ is positive eventually. This implies $c_s/(\sqrt x\,m_s(x))\ge t$, a contradiction. Thus $D(x)$ is bounded above, with no numerical bound claimed.
+
+\lead{Every minimizing multiplier is prime.} For classes $0,3$ this follows directly by strict monotonicity under divisibility, using an active prime factor. For $s=1,2$ take a minimizing $u=vp$ as in \eqref{p:vp}, which applies by the fixed-window bound above. Suppose $v>1$ and let $q$ be any prime factor of $v$. By monotonicity and \eqref{p:increment}, now with $A=Bp^2$, $n=1$, $c=p$ and new prime $q$,
+\[
+ \gap_s(vp)-\gap_s(p)
+       \ge \frac1{\sqrt B}\left(\frac{h^*(-pq)}{2pq}-\frac1{4p}\right).
+\]
+Here $q\equiv1\pmod4$ and $p\equiv3\pmod4$, so $-pq$ is fundamental. By Siegel the first term in parentheses is $\gg_\eta (pq)^{-1/2-\eta}$. Since $pq\le x$ and $p>x^{3/4}$, any fixed $0<\eta<1/4$ makes this larger than $1/(4p)$ eventually. This contradicts minimality.
+\newpage
+\heading{The overall minimum and the prime lower limit}
+For classes $1,2$ the largest $v\in\AAc$ up to $x$ is asymptotic to $x$, by \eqref{p:semigroup} applied at $x$ and at $(1-\delta)x$ for each fixed $\delta>0$. Its shift is asymptotic to $1/(4\sqrt B\,x)=1/(4\sqrt X)$, smaller than $m_s(x)$ eventually. Every noncandidate has a fixed positive separation by the proof of Theorem 1. In the other two classes only one point is on the baseline. This finishes Theorem 5. \hfill$\square$
+
+\lead{What is left about the minimum.} Put $a(x)=\sqrt x\log\log x$. Then
+\begin{equation}\label{p:liminf}
+ \liminf_{x\to\infty} a(x)m_s(x)
+      =\liminf_{\substack{p\to\infty\\p\in\DD_s}}
+                              a(p)\gap_s(p)
+      \le\limsup_{x\to\infty} a(x)m_s(x)\le c_s .
+\end{equation}
+For the first inequality between the two lower limits take $x=p$. For the reverse one take any minimizing prime $p_x$. It tends to infinity since $m_s(x)\to0$ and the individual gaps are positive. Use $a(x)\ge a(p_x)$ for large $x$. The last bound follows from Theorem 5.
+
+In particular for $s=1$ the prime lower limit on the right of the equality in \eqref{p:liminf} is
+\[
+       \frac1{2\pi}\liminf_{\substack{p\to\infty\\p\equiv3\ (4)}}
+                             (\log\log p)L(1,\chi_{-p}).
+\]
+The shift tends to zero after multiplication by $a(p)$. The upper bound with the constant $c_1$ supplies many small values but cannot exclude individual smaller ones. An asymptotic equivalent for $m_s(x)$ at this precision remains open in this argument.
+\newpage
+\heading{Relations between the four classes}
+At the same bound $x$ for the multipliers, \eqref{p:pair} gives
+\[
+                        m_2(x)=m_1(x)/\sqrt2
+\]
+whenever both minima exist. Two more comparisons follow from prime minimization. For $p>3$, $p\equiv3\pmod4$, let $\chi=\chi_{-p}(2)$. Then
+\begin{align*}
+ \gap_0(p)&=\frac{3-\chi}{2}
+                   \left(\gap_1(p)-\frac1{4p}\right)+\frac1{4p},\\
+ \gap_3(p)&=\frac{\gap_1(p)}{\sqrt3}
+                       -\frac{1+2\chi_{-3}(p)}{12p\sqrt3}.
+\end{align*}
+Indeed $H(p^2)=h^*(-p)$ and the conductor formula gives
+\begin{align*}
+   H(4p^2)&=p/2+1+(3-\chi)h^*(-p),\\
+   H(3p^2)&=p/3+(1-\chi_{-3}(p))/3+h^*(-p).
+\end{align*}
+Substitution into \eqref{p:gap} proves the identities. Applying them at a minimizing prime of class $1$ gives, for all sufficiently large $x$,
+\[
+       m_0(x)\le 2m_1(x),\qquad
+       m_3(x)\le (1+o(1))m_1(x)/\sqrt3.
+\]
+In the second inequality the correction is negligible by \eqref{p:siegel} since the minimizing prime tends to infinity. The comparisons are in one direction because classes $0,3$ may also use $p\equiv1\pmod4$.
+
+\lead{Different notions of a nearest point.} The small-window result selects the prime class with overwhelming probability among all points in the window. The minimization argument only gives an individual prime. In particular the prime attaining $m_0(x)$ need not be assigned the sign of the dominant population by that argument.
+\newpage
+\pdfbookmark[1]{7. Exact finite checks}{peak.29}
+\heading{7. Exact finite checks}
+The script \texttt{check\_peaks.py} compares the original floor sum with the class-number formula. For every $N\le12{,}000$ it computes $E(N)$ by integer square roots and exact rational subtraction. To test a gap bound it first checks the sign before squaring. The 180 candidates give the following counts, equal to those obtained by direct search over all the moduli.
+\[
+   \begin{array}{c|rrrr}
+    \sqrt B\,G_s(N)\le &s=0&s=1&s=2&s=3\\ \hline
+    \rule{0pt}{15pt}1/16&4&27&18&8\\
+    1/25&2&23&14&5\\
+    1/50&1&18&12&2\\
+    1/100&1&13&8&1\\
+    1/500&1&0&0&1
+   \end{array}
+\]
+The exact equalities occur at $3,4$. All comparisons in the second table use the common cutoff $u\le2{,}000$, so the bound on $N$ now depends on $s$. The baseline column includes all baseline multipliers, irrespective of the window. The next column counts only the others within $\sqrt B\,\gap_s(u)\le1/16$. The two right columns give one nearest point outside the baseline.
+\[
+ \begin{array}{c|rr|rr}
+    s&\text{Baseline}&\text{Other points in window}
+                             &u&\sqrt B\,\gap_s(u)\\ \hline
+    \rule{0pt}{15pt}0&1&281&1873&6/1873\\
+    1&236&293&1867&11/7468\\
+    2&236&293&1867&11/7468\\
+    3&1&312&1867&5/3734
+ \end{array}
+\]
+The script tests $1{,}204$ one-prime expansions for $5\le p\le2{,}000$, including the $154$ cases of the two-adic multiplier on page 14 and both cross-class identities on page 28. It also compares the expansion into primes and a cofactor, retaining repeated primes, with direct sieving at eight cutoffs through $20{,}000$. There are $2{,}072$ members of $\AAc$ in that range.
+\newpage
+\pdfbookmark[1]{References and scope}{peak.30}
+\heading{Sources and proof dependencies}
+{\small
+\begin{enumerate}[label={[\arabic*]},leftmargin=2.5em,itemsep=10pt]
+\item Principia Math In Progress, \source{https://github.com/PrincipiaMathOrg/math-solutions/blob/a1b33719539381f690f2658716ce496d796bd7c9/site-backup/mathdb-370789/mathdb-370789-solution.tex}{\emph{The four limiting values of a square-root floor sum}}, MathDB 370789 (2026), Tasks 3 and 4. The original question is from Marc Chamberland and Karl Dilcher, \source{https://arxiv.org/abs/2510.04387v1}{\emph{Sums of the floor function related to class numbers of imaginary quadratic fields}}, Section 7.
+\item \emph{Joint limits under square dilations}, companion manuscript \texttt{Rays.pdf}. We use the finite identities, the monotonicity and increment lemmas, the second-moment bounds, the majorant on page 25 and the finite-dimensional prime limit on pages 47--50.
+\item \emph{Concentration}, companion manuscript \texttt{Concentration.pdf}. See Theorems 2 and 5 for the two noncritical sieve formulas and Lemma 4 for the lower-tail bound with an arbitrary power of the logarithm.
+\item \emph{Quadratic tails at prime arguments}, companion manuscript \texttt{PrimeTails.pdf}. The small-window estimate uses the comparison of both logarithms in Theorem 1, the sensitivity calculation in Section 2 and the model bound in Lemma 3.
+\item Hugh L. Montgomery and Robert C. Vaughan, \emph{Multiplicative Number Theory I. Classical Theory}, Cambridge University Press (2007), \source{https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/15.0_pp_358_396_Primes_in_arithmetic_progressions_II.pdf}{Theorem 11.14 and Corollary 11.19}.
+\end{enumerate}
+}
+\lead{Scope.} The Lean development \texttt{Ray.lean} accompanying [2] verifies the literal floor identity, the upper bounds, strictness in classes one and two and the two equality cases in classes zero and three. The uniform separation outside \eqref{p:cand} and the analytic counting results in this note are proved in the text. The finite comparisons on page 29 are checks of the arithmetic.
+
+The use of Siegel's theorem makes the starting point for the eventual prime minimization ineffective. The constants in \eqref{p:liminf} bound the upper limits. We have not obtained matching individual lower bounds.
+\end{document}
