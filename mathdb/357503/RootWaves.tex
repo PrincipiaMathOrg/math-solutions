@@ -1,0 +1,554 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt,headsep=9mm,footskip=13mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=0.95]{sourcesanspro}
+\usepackage{microtype,enumitem,booktabs,fancyhdr,xcolor}
+\definecolor{navy}{HTML}{142E49}
+\definecolor{teal}{HTML}{006B68}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\small\color{teal}\project}
+\fancyhead[R]{\sffamily\small\color{navy}Research note\enspace / \enspace December 2026}
+\fancyfoot[L]{\sffamily\small\color{navy}\shortname}
+\fancyfoot[R]{\sffamily\bfseries\small\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlist{leftmargin=*,itemsep=4pt,topsep=3pt,parsep=0pt}
+\newcommand{\heading}[1]{\par\addvspace{8pt}{\color{navy}\sffamily\bfseries\Large #1\par}\nopagebreak}
+\newcommand{\topline}[1]{{\color{navy}\sffamily\bfseries\fontsize{23}{25}\selectfont #1\par}\vspace{3pt}}
+\newcommand{\lead}[1]{\textcolor{teal}{\sffamily\bfseries #1}\enspace}
+\newcommand{\source}[2]{\href{#1}{#2}}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\fr}[1]{\{#1\}}
+\newcommand{\cl}[1]{\lceil #1\rceil}
+\newcommand{\ds}{\displaystyle}
+\allowdisplaybreaks[1]
+\raggedbottom
+
+\newcommand{\subheading}[1]{\par\addvspace{6pt}{\color{navy}\sffamily\bfseries\large #1\par}\nopagebreak}
+
+\newcommand{\project}{ENTROPY POLYNOMIALS\enspace / \enspace 357503}
+\newcommand{\shortname}{Root counts for growing exponents}
+\hypersetup{pdftitle={Root counts for growing exponents},pdfsubject={The zeros of the entropy polynomials of Yuster and Wakhare}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\one}{\mathbf 1}
+
+\linespread{1.065}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\begin{document}
+\pdfbookmark[1]{Root counts for growing exponents}{rwa.1}
+\topline{Root counts for growing exponents}
+Let $k>r\ge1$ be integers. In the regime $k/r\to\infty$ the number of roots of Wakhare's entropy polynomial in $(0,1)$ satisfies
+\[
+           \boxed{\displaystyle
+                N_{k,r}\sim\sqrt{\frac{k}{2\log\log(k/r)}} .}
+\]
+This holds both with and without multiplicity. For $r=1$ it gives the asymptotic count for Yuster's polynomial. In this case we also locate the successive pairs, including those about to merge, and give a rounding rule with at most one uncertain pair.
+
+Put $t=x/(1-x)$. At each positive integer $n$ a summand in a multisection of a binomial series is close to its maximum. The roots come in pairs in the gaps between the integers. The transition occurs when the value at the middle of a gap becomes too large for roots to exist.
+
+The upper bound needs control of all the roots in a gap. We prove it by comparing the first two moments of probability distributions on two lattices. For a growing denominator the more closely spaced lattice can still be very sparse on the scale of a single peak. The moment argument treats this case too.
+
+\pdfbookmark[1]{1. Statement and context}{rwa.2}
+\heading{1. Statement and context}
+\lead{Theorem 1.}
+For $p=r/k\to0$, the displayed equivalent holds without any coprimality assumption. Eventually no positive integer $t$ gives a root, and each gap $n<t<n+1$ for $n=0,1,\ldots$ contains either no roots, two simple roots or a double root.
+
+For every fixed $\eps>0$, all gaps with $n+1\le(1-\eps)\sqrt{k/(8\log\log(k/r))}$ have two simple roots, and those with $n+1\ge(1+\eps)\sqrt{k/(8\log\log(k/r))}$ are empty.
+
+\lead{Background.}
+Yuster [1, Conjecture 3.9] and Wakhare [2, Conjecture 2] proposed two-root bounds to prove an entropy inequality. Ho [3] proved that inequality directly. Kang [4] certified four roots at $k=48$, $r=1$. An anonymous preprint [5] proves unboundedness, with a lower bound of order $\sqrt{k/\log k}$ for $r=1$ and $\sqrt r$ when $k/r$ ranges over a compact subinterval of $(1,\infty)$. It uses the sampled weights and compares peaks with intervening values. We use the same starting point.
+
+Our results here give matching lower and upper bounds with the leading constant for $k/r\to\infty$. Sections 6--9 refine this for $r=1$. The companion paper [6] treats the classification of all pairs with exactly two roots. All logarithms are natural.
+
+\newpage
+\pdfbookmark[1]{2. Two lattice sums}{rwa.3}
+\heading{2. Two lattice sums}
+Let $\alpha$ be the unique positive solution of
+\[
+      \alpha^r(1+\alpha)^{k-r}=1,\qquad
+      p=r/k,\qquad \lambda=\alpha/p,\qquad L=\log\lambda.
+\]
+As $p\to0$, $\lambda\sim\log(1/p)$ and $L\sim\log\log(1/p)$. Indeed
+\[
+ \log(1/p)=\log\lambda+(1/p-1)\log(1+p\lambda).
+\]
+This increasing right side forces $\lambda\to\infty$. Since $p\lambda<1$, first use $\log(1+p\lambda)\ge p\lambda/2$ to get $\lambda=O(\log(1/p))$, then expand. In particular $p\ge1/k$ gives $\lambda=O(\log k)$. See also [2, Lemma 17].
+
+For $x=t/(1+t)\in(0,1)$ set
+\[
+ T_j=\binom{k+j}k x^j,\qquad
+ W_q(u)=\frac q{u+q}T_{ku},\qquad
+ S_q=\sum_{u\in q\ZZ_{\ge0}}W_q(u)\qquad(q=p,1).
+\]
+We use the quotient
+\[
+                  R(t)=\lambda S_1/S_p .                         \tag{1}
+\]
+For $b=kq$, the polynomial $h_{k,b}$ of [2, (1.3)] equals $(1-x^b)^k S_q$. Indeed $\binom{k+bj}k/(j+1)$ is a polynomial of degree $k-1$ in $j$, as the factor $bj+b$ cancels the denominator. Multiplication by $(1-x^b)^k$ takes $k$th differences and gives the stated formula.
+
+\pdfbookmark[2]{Normalization and scale}{rwa.4}
+\subheading{Normalization of the roots}
+In this notation Wakhare's polynomial [2, (1.4)] is
+\[
+ p_{k,r}(x)=r(1-x^r)^k(1-x^k)^k S_p\big(R(t)-1\big).           \tag{2}
+\]
+All factors outside the parentheses are strictly positive on the open interval. At $r=1$, the identities
+\[
+ S_p=\frac{(1-x)^{-k}-1}{kx},\qquad
+ p_{k,1}(x)=\frac{(-1)^{k+1}}k(1-x)^k p_k(x)
+\]
+give the correspondence with Yuster's $p_k$. See [5, Lemma 2.2] or [6]. Thus the transformations preserve all multiplicities of interest. We have $R(0)=\lambda$ by continuity.
+
+\lead{The mode and the scale.}
+Write
+\[
+         s=s(t)=\sqrt{t(1+t)/k},\qquad M=T_{\fl{kt}}.
+\]
+Successive ratios give a maximum at this index. The peak in the coordinate $u=j/k$ has width comparable to $s$. Set
+\[
+ I_u(t)=(1+u)\log\frac{1+t}{1+u}-u\log\frac tu
+\]
+with the continuous value at zero. This function vanishes to second order at $u=t$, and
+\[
+ \partial_t I_u(t)=\frac{t-u}{t(1+t)},\qquad
+ \partial_u^2 I_u(t)=\frac1{u(1+u)} .                          \tag{3}
+\]
+For $ku\ge1$ integral, Stirling's formula gives
+\[
+ T_{ku}(1-x)^k=\sqrt{\frac{1+u}{2\pi k u}}\,
+       e^{-kI_u(t)}\exp\big(O(1/k+1/(ku))\big).                \tag{4}
+\]
+
+\newpage
+\pdfbookmark[1]{3. Concentration on either lattice}{rwa.5}
+\heading{3. Concentration on either lattice}
+\lead{Lemma 2.}
+Take $t\ge1/7$, $k$ sufficiently large and $q=p$ or $1$. For $d=|u-t|/s$ and $\psi(d)=\min(d^2,\sqrt{k}\,d)$ there are absolute constants $a,A>0$ such that
+\[
+       W_q(u)\le \frac{A q M}{1+t}\, e^{-a\psi(d)} .             \tag{5}
+\]
+For $t/2\le u\le 2t$ we also have
+\[
+       W_q(u)\ge \frac{a q M}{1+t}\, e^{-A d^2}.                \tag{6}
+\]
+
+\lead{Proof.}
+In the comparable range, (3)--(4) give $kI_u(t)\asymp d^2$. The prefactor in (4) is comparable to $M(1-x)^k$ by applying (4) also at $\fl{kt}/k$, within $1/k$ of $t$. Here $u+q\asymp1+t$. This proves both estimates in that range.
+
+For $u>2t$, convexity and the bound at $2t$ yield $kI_u(t)\gg k(u-t)/t$, enough for (5). For $u<t/2$, use
+\[
+ \frac q{u+q}\le\frac{kq}{u+1},\qquad
+             \frac{T_{ku}}{1+u}=\binom{k+ku-1}{k-1}x^{ku}.
+\]
+The latter sequence increases up to index $\fl{(k-1)t}$ in the variable $ku$. Thus we can bound it by its value at $\cl{kt/2}$. The comparable-range estimate there gives $O(Me^{-a'k}/(1+t))$. Absorb the factor $k$ and decrease $a$ to get (5), including $u=0$.
+
+\pdfbookmark[2]{The sums and their moments}{rwa.6}
+\subheading{The sums and their moments}
+Summing (5) and using the integral bound for a decreasing function on either side of $t$, we obtain
+\[
+ S_q\le\frac{C M(q+s)}{1+t},\qquad
+ S_p\ge\frac{c M(p+s)}{1+t}\exp\big(-C(1+(p/s)^2)\big).         \tag{7}
+\]
+For the second bound use (6) on the $p$-lattice within distance $p+s$ of $t$. This interval lies in $[t/2,2t]$ for large $k$ because $p\to0$ and $s/t=O(k^{-1/2})$.
+
+Write $\EE_q$ for expectation under the weights $W_q(u)/S_q$. As $s\to0$, uniformly along sequences with $t\ge1/7$,
+\[
+                         \EE_p (u-t)^2=o(1).                    \tag{8}
+\]
+Indeed for fixed small $\delta>0$, the sum of $W_p(u)(1+(u-t)^2)$ on $|u-t|\ge\delta$ is
+\[
+      O\left(\frac{M(p+s)}{1+t}\exp(-c\delta^2/s^2)\right).
+\]
+Use half the exponent in (5) for summation and the other half for the exponential bound, since $s\sqrt k$ is bounded below. The integral after scaling is bounded because $\psi(d)\ge d$ for $d\ge1$. Divide by the lower bound in (7), use $p\to0$, and then let $\delta\downarrow0$.
+
+This argument allows $p/s$ to tend to infinity. The mass can concentrate on just one or two points of the $p$-lattice. We will only need concentration within every \emph{fixed} distance of $t$.
+
+\newpage
+\pdfbookmark[1]{4. At most two roots in a gap}{rwa.7}
+\heading{4. At most two roots in a gap}
+For $t\ge1/2$ and $s\ge c_0>0$, (6) at the nearest positive integer and, for $s\ge1$, throughout $|u-t|\le s$, gives
+\[
+                       R(t)\gg_{c_0}\lambda .
+\]
+Use (7) for the denominator. When $1/2\le t<1$ the nearest positive integer is still within the range of (6). For $s<1$ the same lower bound with a constant depending on $C_0$ holds if a positive integer is within $C_0s$ of $t$.
+
+Thus at any sequence of roots with $t\ge1/2$,
+\[
+                   s\to0,\qquad \dist(t,\ZZ)/s\to\infty.       \tag{9}
+\]
+In particular all positive integers have $R(t)>1$ eventually, uniformly over the integers.
+
+\lead{The first gap.}
+On $1/7\le t\le1/2$ we have $R(t)<1$ eventually. Indeed the full $1$-lattice has distance at least $1/7$ from $t$. Equations (5) and (7) give $R(t)\ll\lambda\sqrt{k}\exp(-c k+Ckp^2)$, tending to zero.
+
+For $x\le1/8$, equivalently $t\le1/7$, we have
+\[
+       S_1=1+O(2^{-k}),\qquad x S_1'(x)=O(k2^{-k}).
+\]
+Here the prime is in $x$. Use $T_k\le(4x)^k$ and the successive ratios beyond $k$. At a root $S_p\ge\lambda$, so $x S_p'(x)/S_p\ge r(1-1/\lambda)$. Thus all roots here are downward crossings of level one, and the endpoint signs imply exactly one such root.
+
+\pdfbookmark[2]{Convexity between peaks}{rwa.8}
+\subheading{Convexity between peaks}
+Use $z=k\log x$ as independent variable and let $\mu_q=\EE_q u$, $V_q=\EE_q(u-\mu_q)^2$. All derivatives below are in $z$. Since $x^{ku}=e^{zu}$, differentiation of the convergent sums gives
+\[
+ \frac{R'}R=\mu_1-\mu_p,\qquad
+ \frac{R''}R=\EE_1\big[(u-\mu_p)^2\big]-V_p.                   \tag{10}
+\]
+Indeed differentiating a mean gives its variance, and the second identity follows by adding the square of the first.
+
+In any gap with a root at $t\ge1/2$, (9) gives $s=o(1)$ throughout the part of that gap in $t\ge1/2$. This follows from the formula for $s$ on points at distance at most one from the root. By (8) we have $\mu_p=t+o(1)$ and $V_p=o(1)$. When $\dist(t,\ZZ)\ge1/4$, (10) therefore gives $R''>0$. The assertion is uniform, as any sequence of failures would violate (8)--(10).
+
+\lead{Near an integer.}
+We claim that at a root with $|t-n|\le1/4$, $n\ge1$, the sign of $R'$ is the sign of $n-t$. This will exclude any additional crossings in the parts of the gap not covered by convexity.
+
+Put
+\[
+ s_n=\sqrt{n(n+1)/k},\qquad l(v)=\log\frac{v}{1+v},\qquad
+             b=k\big(l(t)-l(n)\big).
+\]
+Here $s_n=o(1)$ by (9), $|b|\ll s_n^{-2}$ by differentiation, and $t\ne n$.
+
+\newpage
+\pdfbookmark[2]{The mean on the integer lattice}{rwa.9}
+\subheading{The mean on the integer lattice}
+First, for some absolute $c>0$,
+\[
+                     |\mu_1-n|\ll e^{-c/s_n^2}.              \tag{11}
+\]
+For $j\ge0$ the log of the ratio of the weights at $j+1,j$ is
+\[
+       k l(t)-\sum_{i=1}^k l(j+i/k)+\log\frac{j+1}{j+2}.       \tag{12}
+\]
+For $j\ge n$ the average in the sum is at least $\int_n^{n+1}l(v)\dd v$ by monotonicity. This integral exceeds $l(n+1/4)$ by at least
+\[
+        \frac{9l'(n+1)-l'(n)}{32}\gg\frac1{n(n+1)}.
+\]
+Indeed $l'$ is decreasing. On the interval of length $3/4$ to the right use slope $l'(n+1)$, and on the interval of length $1/4$ to the left use $l'(n)$. The ratio $l'(n)/l'(n+1)=(n+2)/n$ is at most three.
+
+For $j<n$ the average is at most $l(n-1/2+1/(2k))$ by concavity. This is below $l(n-1/4)$ by at least a constant times $1/(n(n+1))$ for large $k$.
+
+Consequently both tails away from $n$ decay at least geometrically with ratio $\exp(-c/s_n^2)$ after absorbing the bounded last term in (12). This includes the term at zero when $n=1$. Summing the absolute first moment about $n$ proves (11).
+
+\pdfbookmark[2]{The sign of the crossing}{rwa.10}
+\subheading{The sign of the crossing}
+Write $\Delta=1/(1+|b|)$ and take first $t>n$. Then
+\[
+ \begin{aligned}
+ \sum_{u\le n+\Delta}W_p(u)&\ll(p+s_n)W_1(n),\\
+ \sum_{u<n}(n-u)W_p(u)&\ll\Delta(p+s_n)W_1(n).
+ \end{aligned}                                                  \tag{13}
+\]
+To see this, bound the ratios $W_p(u)/W_1(n)$ at $t=n$ by (5), then multiply each by $e^{b(u-n)}$ to get the ratio at $t$. The multiplier is at most $\mathrm e$ in the first sum. In the second use $v e^{-bv}\ll\Delta$ for $v=n-u\ge0$ when $b\ge1$. For $0<b<1$, sum the bound (5) with the factor $v$ directly, since $s_n\le1$ and $\Delta\ge1/2$.
+
+At a root $S_p=\lambda S_1\ge\lambda W_1(n)$. With $\eta=C(p+s_n)/\lambda=o(1)$, (13) bounds the probability of $u\le n+\Delta$ by $\eta$ and $\EE_p\max(n-u,0)$ by $\eta\Delta$. Thus $\mu_p-n\ge(1-2\eta)\Delta$. For $t<n$ reverse the sides in (13) and obtain $n-\mu_p\ge(1-o(1))\Delta$. This dominates (11) since $|b|\ll s_n^{-2}$. Equation (10) proves the claim.
+
+In each gap all crossings in the initial quarter are downward, and all in the last quarter upward. In the first gap use the separate result on $t\le1/2$. The intervening part is strictly convex in $z$ if roots there or in the last quarter are possible. With both endpoints below one it has no roots, with just one below it has at most one, and otherwise at most two counting multiplicity. Crossings on the quarter boundaries have strict slope as well. Together with the endpoint signs this gives the alternatives of Theorem 1.
+
+\newpage
+\pdfbookmark[1]{5. Counting the occupied gaps}{rwa.11}
+\heading{5. Counting the occupied gaps}
+For $n\ge1$ put
+\[
+          c_n=n+1/2,\qquad D(t)=\frac{k}{8t(1+t)},\qquad
+          D_n=D(c_n).
+\]
+We first show $R(c_n)<1$ for all gaps with $D_n\ge(1+\eps)L$ for fixed $\eps>0$ and all sufficiently large $k$. If $n$ stays bounded, (5) and (7) give the same exponentially small estimate as for $1/7\le t\le1/2$, now with constants depending on a bound for $n$.
+
+Suppose $n\to\infty$. By (3)--(4), the two terms of $S_1$ at $n,n+1$ for $t=c_n$ are at most
+\[
+       \frac{C M}{1+c_n}\exp\big(-D_n(1+O(1/n))\big).
+\]
+Indeed $kI_{n}(c_n)$ and $kI_{n+1}(c_n)$ both equal $D_n(1+O(1/n))$. Subsequent weights on either side decrease at least geometrically with ratio $e^{-aD_n}$ by (12), since $t$ is at least $1/2$ to the right of $n$ and to the left of $n+1$. Using (7) gives
+\[
+           R(c_n)\ll\lambda\sqrt{D_n}\,
+                  \exp\big(-(1-o(1))D_n+O(p^2 D_n)\big)=o(1).
+\]
+So every such gap contains two simple roots. In the first gap $R(1/2)<1$ and the same conclusion holds.
+
+\pdfbookmark[2]{The last possible gap}{rwa.12}
+\subheading{The last possible gap}
+Conversely, when $D_n\le(1-\eps)L$, suppose that roots occur along an infinite sequence. Then $s\to0$ by (9), $n\to\infty$, and at a root the nearest integer term has $kI_u(t)\le D_n(1+O(1/n))$ by (3) since $|u-t|\le1/2$. Thus
+\[
+           R(t)\gg\frac{\lambda}{p+s}\exp(-D_n(1+O(1/n)))
+                  \longrightarrow\infty
+\]
+by (4) and (7), a contradiction. These two tests and $L\sim\log\log(k/r)$ prove Theorem 1.
+
+\lead{What the count measures.}
+The spacing of the peaks is one in $t$, and their width near the last gap is of order $1/\sqrt{L}$. At half a step the cost in the exponent is about $1/(8s^2)$. The leading threshold is set by $\log\lambda$. The prefactor and the contribution of the neighboring peak affect the position of the last pair.
+
+For the rest of the paper we take $r=1$. We will first locate the roots in the gaps strictly before the transition, then treat those in a shrinking relative neighborhood of the transition. The analysis gives a rounding rule for the number of occupied gaps. In the rule it matters that one uses the sum over the whole integer lattice, even though at the transition the nearest two terms already give a relative error tending to zero.
+
+\newpage
+\pdfbookmark[1]{6. The successive pairs for Yuster}{rwa.13}
+\heading{6. The successive pairs for Yuster}
+For $r=1$ set
+\[
+     x_n=\frac n{n+1},\quad s_n=\sqrt{\frac{n(n+1)}k},\quad
+     B_n=\log\frac{\lambda x_n}{\sqrt{2\pi}\,s_n}\quad(n\ge1).
+\]
+Write $t_n^-<t_n^+$ for the two roots on either side of the integer $n$ when the gaps are occupied with two simple roots. Thus the pair in the gap $(n,n+1)$ consists of $t_n^+,t_{n+1}^-$. In the first gap use $t_0^+$ for its first root.
+
+\lead{Theorem 3.}
+For $k\to\infty$ we have
+\[
+                    k t_0^+=L+\log L+o(1).                   \tag{14}
+\]
+For every fixed $0<\eps<1$, uniformly on
+$1\le n\le(1-\eps)\sqrt{k/(8L)}$,
+\[
+               t_n^\pm=n\pm s_n\sqrt{2B_n}
+                              +o\big(s_n/\sqrt{B_n}\big).     \tag{15}
+\]
+To return to $x$, apply the increasing map $t\mapsto t/(1+t)$. For example at fixed $n\ge1$ the distance in $x$ from $x_n$ to either neighboring root is asymptotic to
+\[
+                \sqrt{\frac{n}{(1+n)^3}\frac{\log k}{k}} .
+\]
+The last gaps require a different formula, given in Theorem 4.
+
+\pdfbookmark[2]{The first root and the peak heights}{rwa.14}
+\subheading{The first root and the peak heights}
+\lead{Proof.}
+Since $S_p=((1-x)^{-k}-1)/(kx)$ here, a root with $x\le1/8$ satisfies
+\[
+          (1-x)^{-k}=1+\lambda kx\big(1+O(2^{-k})\big).
+\]
+Testing $kx=L/2,2L$ puts the first root between these points for large $k$. Taking logs there gives $kx=L+\log(kx)+o(1)$ and hence $kx=L+\log L+o(1)$. This also proves (14), since $k(t-x)=O(L^2/k)$.
+
+Throughout $t\ge1/2$ we have
+\[
+ R(t)=\frac{\lambda k x}{1-(1+t)^{-k}}
+           \sum_{j\ge0}\frac{T_{kj}(1-x)^k}{j+1}.             \tag{16}
+\]
+The summand at $j=n\ge1$ including the prefactor is
+\[
+             \frac{x}{x_n}\exp\big(B_n-kI_n(t)+O(1/k)\big)     \tag{17}
+\]
+uniformly by (4). In the range of (15), $B_n\to\infty$ uniformly and $B_n=O(\log k)$. For any fixed real $h$ consider
+\[
+                      t=n\pm s_n\sqrt{2(B_n+h)}.
+\]
+The displacements are at most $1/2-c_\eps$ in absolute value. Indeed $s_n\le(1-\eps+o(1))/\sqrt{8L}$, and $s^2(L-\log s+C)$ is increasing on this range for every fixed $C$ and large $k$.
+
+\newpage
+\pdfbookmark[2]{Uniformity of the displacements}{rwa.15}
+\subheading{Uniformity of the displacements}
+At the test points $|t-n|/n=O(\sqrt{(\log k)/k})$. Integrating (3) gives
+\[
+        kI_n(t)=B_n+h+O\big((\log k)^{3/2}/\sqrt k\big).
+\]
+The ratios of other integer weights to the weight at $n$ sum to $o(1)$. To check this, take any sequence of indices. On a bounded subsequence the displacement tends to zero and the argument for (11) applies. Along $n\to\infty$ the average of $l$ in (12) for $j=n$ and $j=n-1$ is
+\[
+        l(n)+l'(n)\left(\pm\frac12+O(1/k+1/n)\right),
+\]
+respectively, by Taylor expansion. The margin $c_\eps$ therefore gives geometric decay with ratio at most $\exp(-c'_\eps/s_n^2)$ on either side. For the other values of $j$ use monotonicity of $l$ and the bounded last term of (12).
+
+Consequently at both test points $R(t)=e^{-h+o(1)}$, uniformly. With $h$ successively a fixed positive and a fixed negative number as close to zero as desired, these tests bracket the two neighboring roots. The intervening half-integer has $R<1$ by Section 5 on either side, so the brackets select the indicated roots. This proves (15).
+
+For fixed $n$, $2B_n\sim\log k$. The example in $x$ then follows by multiplying by the derivative $1/(1+n)^2$. This completes the proof of Theorem 3.
+
+\pdfbookmark[1]{7. Transition and rounding}{rwa.16}
+\heading{7. Transition and rounding}
+For $D>0$ put
+\[
+ \Theta_D(v)=2\sqrt{D/\pi}\!
+       \sum_{j\in\ZZ+1/2}\!\exp\big(-4D(j-v)^2\big),
+ \qquad M_0(D)=\Theta_D(0).
+\]
+For large $k$, let $D_*$ solve $\lambda M_0(D_*)=1$ on $D>1$ and define
+\[
+           Q=\sqrt{\frac{k}{8D_*}+\frac14},\qquad
+           F(c)=\log\left(\lambda\frac{c}{1+c}M_0(D(c))\right).
+\]
+Let $C$ be the root of $F(C)=0$ near $Q-1/2$. The definition makes sense by the estimates below. In particular
+\[
+ \begin{aligned}
+ D_*&=L+\tfrac12\log L+\log(4/\sqrt\pi)+o(1),\\
+ C+1/2&= Q+1/(2D_*)+O(1/D_*^2).
+ \end{aligned}                                                 \tag{18}
+\]
+
+\lead{Theorem 4.}
+Eventually the occupied gaps are consecutive, starting at zero. For some absolute $A>0$ and $\delta_k=A D_*/Q\to0$, a gap with midpoint $c_n$ has two simple roots if $c_n<C-\delta_k$ and has none if $c_n>C+\delta_k$. At most one gap is left undecided by this rule. It may contain two simple roots, a double root or no root.
+
+Equivalently the number of occupied gaps is
+\[
+                 m(k)=\fl{C+1/2+O(D_*/Q)} .                  \tag{19}
+\]
+Counting multiplicity gives $2m(k)$ roots. There are at least $2m(k)-1$ distinct roots.
+
+\newpage
+\pdfbookmark[2]{Location of a merging pair}{rwa.17}
+\subheading{Location of a merging pair}
+\lead{Theorem 4, continued.}
+For any occupied gaps with $D_n/L\to1$ put $D=D_n$ and let $y_n\in[0,D]$ solve
+\[
+          \log\cosh y_n-\frac{y_n^2}{4D}=\max(0,-F(c_n)).
+                                                                    \tag{20}
+\]
+Their two roots in increasing order, repeated in case of equality, are
+\[
+                         c_n\pm\frac{y_n+o(1)}{4D}.           \tag{21}
+\]
+Together with (14)--(15) this covers every position, in the sense of asymptotics along sequences. For example when $-F(c_n)\to h\ge0$ is bounded, $y_n\to\operatorname{arcosh}(e^h)$.
+
+\lead{The reference point.}
+The terms of $M_0$ decrease strictly for $D\ge1$, and
+\[
+ \begin{aligned}
+ M_0(D)&=4\sqrt{D/\pi}\,e^{-D}\big(1+O(e^{-8D})\big),\\
+ (\log M_0)'(D)&=-1+1/(2D)+O(e^{-8D})
+ \end{aligned}                                                  \tag{22}
+\]
+by summing the terms from $|j|\ge3/2$ and their derivatives. This proves existence and uniqueness of $D_*$ and gives its expansion in (18) by taking logarithms.
+
+Writing $c_0'=Q-1/2$, we have $D(c_0')=D_*$ and $F(c_0')=\log(c_0'/(1+c_0'))=-1/c_0'+O(1/(c_0')^2)$.
+
+\pdfbookmark[2]{A local estimate for the minimum}{rwa.18}
+\subheading{A local estimate for the minimum}
+For $c\asymp Q$,
+\[
+             F'(c)=\frac{2D(c)}{c}
+                         \big(1+O(1/D(c)+1/c)\big).            \tag{23}
+\]
+This follows by differentiating $D(c)$ and using (22). Thus $C$ is well defined in this range, and the mean value theorem gives the claimed expansion for $C$.
+
+\lead{Lemma 5.}
+When $D=D_n\sim L$, write $c=c_n$ and $v=t-c$. Then
+\[
+ \begin{aligned}
+ \log R(c+v)&=F(c)+\log\frac{\Theta_D(v)}{M_0(D)}
+                          +O(D/c)\qquad (|v|\le1/4),\\
+ \log\min_{|v|\le1/2}R(c+v)&=F(c)+O(D^2/c^2).
+ \end{aligned}                                                   \tag{24}
+\]
+The sharper second estimate matters for the narrow uncertainty interval in Theorem 4. A first-order correction cancels by symmetry.
+
+\lead{Proof.}
+All estimates below can be made uniform on $L/2\le D\le2L$, except where $D\sim L$ is explicitly used. For $|v|\le1/4$ the terms in (16) have integer indices $c+j$ with $j\in\ZZ+1/2$ and $j\ge-c$. We first keep $|j|\le c^{1/10}$. The omitted terms are negligible relative to $e^{F(c)}$ to every fixed power of $1/c$. Indeed (5) gives an exponential loss at least $a D c^{1/5}$ in their sum, up to polynomial factors in $k$, while $D=O(\log\log k)$ and $c\asymp\sqrt{k/L}$. The same truncation works for the Gaussian series with any fixed polynomial factor.
+
+\newpage
+\pdfbookmark[1]{8. The cancellation at a midpoint}{rwa.19}
+\heading{8. The cancellation at a midpoint}
+Put $a_c=(2c+1)/(2c(c+1))$. For the retained terms we have
+\[
+\begin{split}
+ kI_{c+j}(c+v)
+   &=8D\int_j^v (u-j)
+       \left(1-2a_c u+O(u^2/c^2)\right)\dd u\\
+   &=4D(v-j)^2-\tfrac83D a_c(v-j)^2(2v+j)
+                          +O\left(D(1+|j|)^4/c^2\right).
+\end{split}                                                       \tag{25}
+\]
+Here we used (3) and expanded $c(c+1)/((c+u)(c+1+u))$. The additional prefactors in (17), relative to the common factor $2\lambda x(c)\sqrt{D/\pi}$ with $x(t)=t/(1+t)$, are
+\[
+        \frac{x(c+v)}{x(c)}\frac{s(c)}{s(c+j)}e^{O(1/k)}
+             =1-a_c j+O((1+j^2)/c^2).
+\]
+Consequently after division by this common factor the term in (16) is
+\[
+ e^{-4D(j-v)^2}
+ \left(1+a_c P(j,v)+O\left((D/c)^2(1+|j|)^6\right)\right),
+\quad
+ P(j,v)=-j+\tfrac83D(v-j)^2(2v+j).                             \tag{26}
+\]
+The estimate follows by expanding the exponential, since $D(1+|j|)^3/c=o(1)$ in the retained range.
+
+The normalized Gaussian weights here have bounded moments of every fixed order, uniformly for $|v|\le1/4$, by comparison to the nearest term. Summing (26) gives the first part of (24).
+
+\pdfbookmark[2]{The error near the minimum}{rwa.20}
+\subheading{The error near the minimum}
+Write $\xi=4Dv$. By pairing opposite indices,
+\[
+           \frac{\Theta_D(v)}{M_0(D)}
+                   \ge e^{-\xi^2/(4D)}\cosh\xi .             \tag{27}
+\]
+Indeed $\cosh(2j\xi)\ge\cosh\xi$ for $|j|\ge1/2$. For $1\le|\xi|\le D$ the log of the right side is at least $(\log\cosh 1-1/4)|\xi|$ by convexity of $\log\cosh$. For $|\xi|\le1$ it is at least $a\xi^2$ for large $D$, by the second derivative of $\log\cosh$.
+
+For $|\xi|\le1$ the first-order correction in (26), averaged with the normalized weights, is $O((D/c)|\xi|)$. In fact $P(j,0)$ is odd in $j$. Within the pair $j,-j$ the difference of the two weights divided by their sum is $\tanh(2j\xi)$, bounded in absolute value by $2|j\xi|$. Also $|P(j,v)-P(j,0)|\ll D(1+|j|)^2|v|$. Use the same moment bounds as above.
+
+Thus $\log R(c+v)-F(c)$ for $|\xi|\le1$ is bounded below by
+\[
+             a\xi^2-O\big((D/c)|\xi|+(D/c)^2\big)
+                          \ge -O((D/c)^2).
+\]
+At $\xi=0$ it is $O((D/c)^2)$. On $1/4\le |v|\le1/2$ the nearest term of (16) alone gives a log of at least $L-D(1+O(1/c))/4+O(\log D)$ by (17). This exceeds $F(c)$ by order $D$. Together with (27) this proves the second estimate of (24).
+
+\newpage
+\pdfbookmark[1]{9. The last occupied gaps}{rwa.21}
+\heading{9. The last occupied gaps}
+\lead{Proof of Theorem 4.}
+By Section 5 only sequences with $D_n/L\to1$ can be problematic for the proposed rounding rule. Along such a sequence $c_n\sim Q$. Equations (23)--(24) show that whenever $|c_n-C|>A D_*/Q$ for a sufficiently large absolute $A$, the minimum has log of the sign of $c_n-C$. In fact the slope of $F$ throughout the intervening segment is comparable to $D_*/Q$, so this separation dominates the error in (24). This proves (19) and consecutiveness, since the uncertainty interval eventually has length less than one and the midpoints have spacing one.
+
+To prove (21), every root in this transition range has $|v|=o(1)$. Otherwise (17) at the nearest integer, using (3), would give a term of log at least $L-(1-\eta)D+O(\log D)$ for some fixed $\eta>0$. This tends to infinity. For $|v|=o(1)$ the two terms at $\pm1/2$ dominate the series in (24) with relative error $o(1)$. Thus at any such root
+\[
+         \log\cosh|\xi|-\xi^2/(4D)=-F(c_n)+o(1).              \tag{28}
+\]
+The function $h(y)=\log\cosh y-y^2/(4D)$ increases from zero on $[0,D]$ for large $D$, with $h'(y)\gg\min(y,1)$. This follows from $h'(y)=\tanh y-y/(2D)$. Also $h(D)\gg D$ and $F(c_n)=o(D)$, so (20) has a unique solution.
+
+\pdfbookmark[2]{Separation and monotonicity}{rwa.22}
+\subheading{Separation and monotonicity}
+Now (28) and the derivative bound give $\big||\xi|-y_n\big|=o(1)$, even when $y_n\to0$. When $y_n$ stays bounded away from zero, (24) at $v=0$ gives $R(c_n)<1$, so the two roots are on opposite sides of the midpoint. When $y_n\to0$ either sign gives the accuracy in (21). This completes the proof.
+
+\lead{Corollary 6.}
+For all sufficiently large $k$, $m(k+1)-m(k)$ is zero or one. Each occupied gap at $k$ has two simple roots at $k+1$. If $K_j$ is the first integer $k$ with at least $j$ occupied gaps, then
+\[
+ K_j=8j^2\left(\log\log j+\tfrac12\log\log\log j
+                         +\log(8/\sqrt\pi)+o(1)\right).        \tag{29}
+\]
+
+\lead{Proof.}
+For $r=1$ we have $\lambda=k\alpha_k$, and $\alpha_k$ decreases with $k$ by its defining equation. Also
+\[
+ 1<\frac{\alpha_k}{\alpha_{k+1}}
+   =\frac{(1+\alpha_{k+1})^{k}}{(1+\alpha_k)^{k-1}}\le1+\alpha_k.
+\]
+Hence $L$ changes by $O((\log k)/k)$ in one step. By (22) so does $D_*$. It follows that the change in $Q$ is $O(Q(\log k)/k)=o(1)$. The rounding estimate (19) now bounds the absolute change in $m$ by one.
+
+\newpage
+\pdfbookmark[2]{Persistence of the pairs}{rwa.23}
+\subheading{Persistence of the pairs}
+Consider any sequence of occupied gaps at $k$. If they are strictly before the transition in the sense $D_n/L\ge1+\eta$ for some fixed $\eta>0$, the sign at the midpoint persists at $k+1$ by Section 5. This includes the first gap by the separate test there. It remains by subsequences to treat $D_n\sim L$.
+
+In this case choose $|t-c_n|\le1/4$ with $R_k(t)\le1$, where the subscript denotes the integer parameter. Such a point exists by the proof of (24). At this same $t$, each term in (16) at $k+1$ divided by its counterpart at $k$ is at most
+\[
+                (1+1/k)^2\exp\big(-I_j(t)+O(1/k)\big).
+\]
+Indeed use $\alpha_{k+1}<\alpha_k$ for the prefactor and (4) for the weight when $j\ge1$. At $j=0$ the ratio of the weights is exactly $(1+t)^{-1}$. Uniformly over all $j\ge0$ we have $I_j(t)\gg L/k$ by (3), since $t$ is at distance at least $1/4$ from each integer and the minimum over integers is at a neighbor of $t$. Thus $R_{k+1}(t)<1$. By Theorem 1 this gives two simple roots, proving persistence.
+
+The counts are unbounded by Theorem 1. Each fixed $k$ has only finitely many roots, so $K_j\to\infty$. Therefore at $k=K_j$ we have $m(k)=j$ eventually. Then (18)--(19) give $k/(8j^2)=D_*+o(1)$. Indeed $Q=j+O(1)$ and $D_*/j\to0$. Thus $k\sim8j^2\log\log j$ and $L=\log\log j+\log2+o(1)$. Substituting in (18) proves (29).
+
+\pdfbookmark[2]{Scope and references}{rwa.24}
+\subheading{Scope and references}
+The results concern polynomial roots in the open interval. They do not change the entropy inequality proved in [3]. The rounding comparison uses the implicit values of $D_*$ and $C$. The truncated expansions (18) do not resolve the stated uncertainty interval. We give neither an explicit value of $A$ nor a starting $k$. The comparison leaves at most one last gap to test for large $k$. We have not ruled out a double root there. The monotonicity in Corollary 6 is eventual and refers to $r=1$.
+
+\lead{References.}
+\begin{enumerate}[label={[\arabic*]}]
+\item R.~Yuster. \emph{Almost $k$-union closed set systems}.
+\source{https://arxiv.org/pdf/2302.12276v1\#page=9}{arXiv:2302.12276v1}, Conjecture 3.9.
+\item T.~Wakhare. \emph{Iterated entropy derivatives and binary entropy inequalities}. J. Approx. Theory \textbf{307} (2025), 106143.
+\source{https://doi.org/10.1016/j.jat.2025.106143}{doi:10.1016/j.jat.2025.106143}.
+See \source{https://arxiv.org/pdf/2312.14743v2\#page=2}{arXiv:2312.14743v2}, Conjecture 2.
+\item B.~S. Ho. \emph{A generalization of Boppana's entropy inequality}.
+\source{https://arxiv.org/abs/2601.19327}{arXiv:2601.19327}.
+\item M.~Kang. \emph{Four interior roots in Yuster's entropy polynomial}.
+\source{https://doi.org/10.5281/zenodo.23718195}{Zenodo 23718195} (2026).
+\item Anonymous. \emph{The two-root conjectures of Yuster and Wakhare fail with unboundedly many roots}. Version 0.1.0-candidate.
+\source{https://doi.org/10.5281/zenodo.24735481}{Zenodo 24735481} (2026). See Theorems A--C and Section 7.
+\item \emph{Which entropy polynomials have two roots?} Companion paper, MathDB 357503.
+\end{enumerate}
+
+\end{document}
