@@ -1,0 +1,431 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt,headsep=9mm,footskip=13mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=0.95]{sourcesanspro}
+\usepackage{microtype,enumitem,booktabs,fancyhdr,xcolor}
+\definecolor{navy}{HTML}{142E49}
+\definecolor{teal}{HTML}{006B68}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\small\color{teal}\project}
+\fancyhead[R]{\sffamily\small\color{navy}Research note\enspace / \enspace December 2026}
+\fancyfoot[L]{\sffamily\small\color{navy}\shortname}
+\fancyfoot[R]{\sffamily\bfseries\small\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlist{leftmargin=*,itemsep=4pt,topsep=3pt,parsep=0pt}
+\newcommand{\heading}[1]{\par\addvspace{8pt}{\color{navy}\sffamily\bfseries\Large #1\par}\nopagebreak}
+\newcommand{\topline}[1]{{\color{navy}\sffamily\bfseries\fontsize{23}{25}\selectfont #1\par}\vspace{3pt}}
+\newcommand{\lead}[1]{\textcolor{teal}{\sffamily\bfseries #1}\enspace}
+\newcommand{\source}[2]{\href{#1}{#2}}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\fr}[1]{\{#1\}}
+\newcommand{\cl}[1]{\lceil #1\rceil}
+\newcommand{\ds}{\displaystyle}
+\allowdisplaybreaks[1]
+\raggedbottom
+
+\newcommand{\subheading}[1]{\par\addvspace{6pt}{\color{navy}\sffamily\bfseries\large #1\par}\nopagebreak}
+
+\newcommand{\project}{POLYNOMIAL SUPPORT\enspace / \enspace 366795}
+\newcommand{\shortname}{Missing coefficients of polynomials with fixed roots}
+\hypersetup{pdftitle={Missing coefficients of polynomials with fixed roots},pdfsubject={Uniform interval estimates, multiplicity differences and powers of polynomials}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\rank}{\operatorname{rank}}
+\linespread{1.065}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\begin{document}
+\pdfbookmark[1]{Missing coefficients of polynomials with fixed roots}{msc.1}
+\topline{Missing coefficients of polynomials\\with fixed roots}
+Fix a finite nonempty set $A\subset\CC^\times$ of $s$ allowed roots. Allow arbitrary multiplicities $m_\alpha\ge0$, and write
+\[
+ f(X)=\prod_{\alpha\in A}(1-X/\alpha)^{m_\alpha}=\sum_{j=0}^N c_j X^j,
+ \qquad \supp f=\{0\le j\le N:c_j\ne0\}.
+\]
+Write $B$ for the least common multiple of the orders of the roots of unity among the ratios $\alpha/\beta$, $\alpha,\beta\in A$. A residue modulo $B$ is \emph{occupied} if it contains at least one element of $\supp f$. Let $\mathcal R(f)$ be the set of occupied residues.
+
+\lead{Theorem 1.}
+In every interval $I\subseteq[0,N]$ of $T\ge1$ consecutive integers,
+\[
+  \boxed{\ \#\{j\in I:c_j=0,\ j\bmod B\in\mathcal R(f)\}
+                     \ \ll_A\ T^{\,1-1/(s+1)} .\ }
+\]
+The implied constant is independent of the multiplicities and of the position and length of the interval. In particular
+\[
+            |\supp f|=\frac{|\mathcal R(f)|}B(N+1)
+                         +O_A\big((N+1)^{1-1/(s+1)}\big).
+\]
+
+\pdfbookmark[2]{Which residue classes occur?}{msc.2}
+\subheading{Which residue classes occur?}
+Put $\xi=\exp(2\pi\ii/B)$ and $\Omega=\bigcup_{i=0}^{B-1}\xi^i A$, extending the multiplicities by zero outside $A$.
+
+\lead{Theorem 2.}
+For fixed $A$, the occupied set $\mathcal R(f)$ is determined by the truth values of the finite list of equalities
+\[
+     m_\alpha-m_\beta=k,\qquad \alpha,\beta\in\Omega,\qquad
+     |k|\le (|\Omega|-1)\binom{B-1}{2},\qquad k\in\ZZ .
+\]
+In particular if the multiplicities are nonnegative integer-valued polynomials of a parameter tending to infinity, the occupied set eventually stabilizes.
+
+\lead{Example.}
+With $f=(1+X)(1+X^3)^m$, $m\ge1$, the allowed roots can be taken to be the three cube roots of $-1$. Here $B=3$ and the support misses the entire class $2\bmod3$ although the exponents in the support have gcd one. By contrast, for powers of a \emph{fixed} polynomial with nonzero constant term and exponent gcd one, every class is eventually occupied. We give the proof in Section 8, together with a multivariate application.
+
+\newpage
+\pdfbookmark[1]{1. From missing coefficients to a recurrence}{msc.3}
+\heading{1. From missing coefficients to a recurrence}
+A root of multiplicity $m$ forces at least $m+1$ nonzero coefficients when the root is nonzero [1]. We seek a bound close to the whole degree range when the root set stays fixed. A precedent is the estimate of Krasikov and Litsyn [2, Theorem 8] on integral zeros of binary Krawtchouk polynomials. Their argument bounds the number of pairs of zeros at a fixed distance by using a recurrence. With more roots we will need to control configurations of more than two zeros. There is a further issue when an entire progression vanishes.
+
+We first prove Theorem 1 with $A$ the set of actual roots, so $m_\alpha>0$. In fact the proof allows any multiple $B$ of the specified orders. There are finitely many subsets of the allowed set, so the uniform statement follows by taking a maximum. A constant polynomial is immediate. For $s=1$ the binomial theorem gives full support.
+
+\lead{A recurrence of fixed order.}
+Set
+\[
+  Q(X)=\prod_{\alpha\in A}(1-X/\alpha),\qquad
+  R(X)=XQ(X)\frac{f'(X)}{f(X)} .
+\]
+Both have degree at most $s$, and $Q_0=1$, $R_0=0$, $R_s=NQ_s$, where subscripts denote coefficients. Equating coefficients in $XQf'=Rf$ gives
+\[
+           \sum_{k=0}^s\big((j-k)Q_k-R_k\big)c_{j-k}=0.       \tag{1}
+\]
+With $c_j=0$ outside $[0,N]$ the identity holds for every integer $j$.
+
+\pdfbookmark[2]{Rows that express every shift}{msc.4}
+\subheading{Rows that express every shift}
+Starting with the state $(c_j,\ldots,c_{j+s-1})^{\mathsf T}$, use (1) in either direction. For any integer $t$ this produces a row $V_t(j)$ over $\CC(j)$ expressing $c_{j+t}$ in terms of the state. The first $s$ rows are the coordinate rows.
+
+Forward steps $t\ge s$ divide by $j+t$. Backward steps $t<0$ use (1) at $j+t+s$ and divide by $Q_s(j+t-N)$. Thus every row is defined at every integer $0\le j\le N$, even if the state overlaps the zero extension.
+
+For $0\le t\le D$, the rows have common denominator
+\[
+                     \prod_{m=s}^D(j+m)
+\]
+and numerator degrees at most $D$. This follows inductively because each step uses coefficients of degree at most one and adds a single linear denominator. More explicitly, after clearing through step $t-1$ all degrees are at most $\max(0,t-s)$. Clearing through step $t$ raises this by at most one. The resulting degree control will be useful only after proving that the relevant minors do not vanish identically.
+
+\newpage
+\pdfbookmark[1]{2. Integral solutions and the relevant dimension}{msc.5}
+\heading{2. Integral solutions and the relevant dimension}
+For a negative integer $j$ and $\alpha\in A$, integrate along the segment from $0$ to $\alpha$:
+\[
+   \int_0^\alpha X^{-j-1} f(X)\dd X
+      =\alpha^{-j} U_\alpha(j),\qquad
+    U_\alpha(j)=\sum_{\ell=0}^N\frac{c_\ell\alpha^\ell}{\ell-j}.
+\]
+Each $U_\alpha$ is a nonzero rational function, as its term at $\ell=0$ has a pole at zero. These integrals solve (1) on the negative integers. Indeed the differential of $X^{-j}Q(X)f(X)$ integrates to zero by its endpoint values. Its derivative is
+\[
+        X^{-j-1} f(X)\big(-jQ(X)+XQ'(X)+R(X)\big),
+\]
+which gives (1) after reversal of the overall sign.
+
+Introduce the rows of length $s$
+\[
+                 W_t(j)=\big(\alpha^{-t}U_\alpha(j+t)\big)_{\alpha\in A}
+\]
+and let $D(j)$ have rows $W_0(j),\ldots,W_{s-1}(j)$. For each fixed $t\in\ZZ$ we obtain
+\[
+                           W_t(j)=V_t(j)D(j).                \tag{2}
+\]
+To see this, use the recurrence on the integrals for sufficiently negative $j$, then divide the $\alpha$ column by $\alpha^{-j}$. Both sides are now rational functions agreeing at infinitely many arguments.
+
+\pdfbookmark[2]{The relevant dimension}{msc.6}
+\subheading{A rank bound for all multiples of the period}
+Divide each column of $D(j)$ by $U_\alpha(j)$. As $j\to\infty$, the entry in row $t$ tends to $\alpha^{-t}$. The limiting Vandermonde matrix is invertible, so $D(j)$ is invertible over $\CC(j)$. Thus (2) preserves all ranks of collections of rows.
+
+Group the roots according to the value of $\alpha^{-B}$. In each group $G$ choose a basis for the rational functions $U_\alpha$ over the constant field $\CC$, using a subset of the functions. Write
+\[
+       r_G=\dim_{\CC}\Span_{\CC}\{U_\alpha:\alpha\in G\},
+       \qquad r=\sum_G r_G,\qquad 1\le r\le s .
+\]
+For $t\in B\ZZ$ the exponential factor $\alpha^{-t}$ is constant within $G$. Every constant column relation in that group holds on every such row $W_t$. The rank of all the rows $V_t$ for $t\in B\ZZ$ over $\CC(j)$ is therefore at most $r$.
+
+We next find a fixed multiple $L$ of $B$ such that \emph{any} $r$ rows with distinct nonnegative shifts in $L\ZZ$ attain this rank. The integer $L$ will depend on the allowed roots, independently of the coefficients $c_j$, of the choice of bases and of $r$.
+
+\newpage
+\pdfbookmark[1]{3. A common progression for evaluation matrices}{msc.7}
+\heading{3. A common progression for evaluation matrices}
+\lead{Lemma 3.}
+There is a positive multiple $L$ of $B$ with the following property. For the distinct numbers $\mu_G=\alpha^{-L}$, $\alpha\in G$, choose nonnegative integers $q_G$ with $1\le q=\sum_G q_G\le s$. At any integers $0\le t_1<\cdots<t_q$ the $q$ columns
+\[
+             \big(\mu_G^{t_i}t_i^k\big)_{1\le i\le q},
+                   \qquad G,\quad 0\le k<q_G                         \tag{3}
+\]
+are independent, with $t^0=1$ also at $t=0$.
+
+\emph{Proof.}
+The groups defined by equality of $\alpha^{-B}$ remain distinct after taking any common multiple $L$ of $B$. Otherwise some cross-group ratio would be a root of unity whose order had not been included in $B$.
+
+Map the finitely generated algebra $\QQ[\alpha,\alpha^{-1}:\alpha\in A]$ to a number field $K$ by taking a maximal ideal. The residue field is finite over $\QQ$ by Zariski's lemma [3]. Every image of $\alpha$ is nonzero. Choose a prime
+\[
+                         p>\binom s2+2
+\]
+large enough that all images and their inverses belong to $R=\mathcal O_K\otimes_{\ZZ}\ZZ_{(p)}$. This excludes only finitely many additional primes by clearing denominators. Here $\ZZ_{(p)}$ inverts the integers prime to $p$.
+
+\pdfbookmark[2]{A polynomial quotient before specialization}{msc.8}
+\subheading{A polynomial quotient before specialization}
+The ring $R/pR$ is finite and nonzero because the ring of integers $\mathcal O_K$ is a free $\ZZ$-module of finite positive rank. Choose $L$ divisible by $B$ and by the orders of the images of all $\alpha$ in the unit group of $R/pR$. The images in $K$ of the numbers $\alpha^{-L}$ are then in $1+pR$. These images need not remain distinct.
+
+For $z=(z_1,\ldots,z_q)$ write $\mathcal V(z)=\prod_{i<j}(z_j-z_i)$. The quotient
+\[
+                S_t(z)=\frac{\det(z_j^{t_i})_{i,j=1}^q}{\mathcal V(z)}
+\]
+is an integer polynomial since the numerator is alternating. We show that $S_t$ is nonzero on \emph{every} list of $q$ arguments from $\{\alpha^{-L}:\alpha\in A\}$, with repetitions allowed. It suffices to prove nonvanishing after the map to $K$.
+
+For a list in $1+pR$ put $z_j=1+u_j$, so $u_j\in pR$. The finite Cauchy--Binet expansion is
+\[
+    S_t(1+u)=\sum_{0\le d_1<\cdots<d_q\le t_q}
+             \det\left(\binom{t_i}{d_j}\right)
+             \frac{\det(u_j^{d_i})}{\mathcal V(u)}.            \tag{4}
+\]
+Each quotient here is a polynomial identity before evaluation.
+
+\newpage
+\pdfbookmark[1]{4. Divisibility and coalescing arguments}{msc.9}
+\heading{4. Divisibility and coalescing arguments}
+For $d_i=i-1$ the term in (4) is
+\[
+                 A_t=\mathcal V(t)\bigg/\prod_{i=0}^{q-1}i!\ne0 .
+\]
+Divide all terms by $A_t$ in $K$. We claim that every other normalized term belongs to $pR$, regardless of divisibility of $\mathcal V(t)$ by $p$.
+
+Put $m=\sum_i d_i-\binom q2$, positive for all other terms. The last quotient of (4) is an integral homogeneous polynomial of degree $m$, so its value is in $p^m R$. Multiplying column $j$ of the binomial determinant by $d_j!$ gives falling factorials, hence a determinant divisible by $\mathcal V(t)$ as a polynomial over $\ZZ$. Cancel this factor \emph{symbolically}. The only possible denominators that remain divide $\prod_i d_i!$. The exponent of $p$ there is at most
+\[
+           \sum_i\sum_{k\ge1}\left\lfloor\frac{d_i}{p^k}\right\rfloor
+           \ \le\ \frac{m+\binom q2}{p-1}<m.
+\]
+Thus $S_t(1+u)/A_t\in 1+pR$, proving the claim and the required nonvanishing. The integer $L$ was chosen before $q$ and the indices $t_i$.
+
+\pdfbookmark[2]{Repeated arguments}{msc.10}
+\subheading{Repeated arguments}
+Give the value $\mu_G$ to a block of $q_G$ arguments of $S_t$ in the original field $\CC$. Since arguments in distinct blocks differ, only the Vandermonde factors internal to each block vanish.
+
+For clarity, perturb each block to $\mu_G+z_\ell$ and expand every column in the perturbation. By alternation the first possible total degree in that block is $\binom{q_G}{2}$. Its part of that degree uses the distinct derivative orders $0,\ldots,q_G-1$ and contributes the Vandermonde in the $z_\ell$ times the determinant with columns
+\[
+                \left(\binom{t_i}{k}\mu_G^{t_i-k}\right)_{i=1}^q,
+                           \qquad 0\le k<q_G .
+\]
+Doing this in all blocks and cancelling the internal Vandermondes shows that the latter determinant equals the specialized $S_t$ times the product of all cross-block differences, up to the order of the columns. Both factors are nonzero.
+
+Multiplying the columns by $\mu_G^k$ and passing from the binomial basis to the monomials by an invertible triangular change gives (3). This finishes Lemma 3. \hfill$\square$
+
+In the special case of a single group one can take $L=B$ directly. Then (3) is an ordinary Vandermonde after scaling the rows.
+
+\newpage
+\pdfbookmark[1]{5. Independence of shifted rational solutions}{msc.11}
+\heading{5. Independence of shifted rational solutions}
+\lead{Lemma 4.}
+For the $L$ of Lemma 3, let $0\le t_1<\cdots<t_r$. Then the rows $V_{Lt_i}(j)$ are independent over $\CC(j)$ and span all $V_t(j)$ for $t\in B\ZZ$.
+
+\emph{Proof.}
+It suffices by (2) and the upper rank bound to show that the $r$ columns selected in Section 2 give a nonzero determinant on these rows of $W$. In a single group all the phases are $\mu_G^{t_i}$. We may therefore change the basis of rational functions by constant operations. Clearing a common denominator and reducing the numerator polynomials by degree, obtain functions with distinct leading exponents $e$ at infinity within that group. Normalize their leading terms to be $j^e$.
+
+Consider one such rational function $U$. After dividing its column by $j^e$, we have the formal expansion
+\[
+        j^{-e}U(j+Lt)=\sum_{\nu\ge0} j^{-\nu}P_\nu(t),
+   \quad \deg P_\nu\le\nu,\quad
+          [t^\nu]P_\nu(t)=\binom e\nu L^\nu .
+\]
+Indeed a term $a_k j^{e-k}$ of the Laurent expansion contributes
+$a_k\binom{e-k}{\nu-k}(Lt)^{\nu-k}$ to $P_\nu$ for $k\le\nu$, and $a_0=1$. This uses polynomial binomial coefficients also for negative $e$. The full column includes the additional row factor $\mu_G^t$.
+
+\pdfbookmark[2]{The first possible term}{msc.12}
+\subheading{The first possible term of the determinant}
+Expand the normalized determinant by multilinearity. Within a group of size $r_G$, sort the selected orders $\nu$ increasingly. The $k$th order, starting at $k=1$, must be at least $k-1$ for a nonzero contribution. Otherwise the first $k$ columns would be evaluations of polynomials of degree below $k-1$, multiplied by the same row factors.
+
+Consequently the first possible order in $1/j$ is $\sum_G\binom{r_G}{2}$. At that order each group uses $0,\ldots,r_G-1$ in some order. The lower powers of $t$ in each $P_\nu$ make no contribution, since they repeat degrees already required by smaller orders. Summing over the assignments of the orders in a group gives precisely the determinant of the leading coefficient matrix
+\[
+                   \left(\binom{e_\ell}{k}L^k\right)_{
+                          0\le k<r_G,\ 1\le\ell\le r_G}.
+\]
+It is nonzero by the Vandermonde formula in the distinct $e_\ell$. The coefficient at the first possible order is therefore, up to sign, the product of these determinants and the evaluation determinant (3) with $q_G=r_G$. It is nonzero by Lemma 3. This proves Lemma 4. \hfill$\square$
+
+\newpage
+\pdfbookmark[1]{6. Counting exceptional starts}{msc.13}
+\heading{6. Counting exceptional starts}
+Fix integers $0=t_1<t_2<\cdots<t_r\le H$, where $H\ge1$. Among $0\le j\le N$ lying in occupied residues modulo $B$, consider those satisfying
+\[
+                         c_{j+Lt_i}=0\quad(1\le i\le r).        \tag{5}
+\]
+There are at most $rLH$ such starts. Indeed, select a nonzero minor of the $r$ rows of Lemma 4 and clear the common row denominator from Section 1 with $D=LH$. The resulting polynomial is nonzero, of degree at most $rLH$.
+
+At an integer start where this polynomial is nonzero, the $r$ rows remain independent. They still span every row of shift in $B\ZZ$, because all augmented minors of size $r+1$ vanish identically and none of the rows has a pole there. If (5) held, applying these rows to the state at $j$ would then give $c_{j+t}=0$ for every $t\in B\ZZ$, in both directions. This would contradict occupation of the residue of $j$. Hence each exceptional start is a root of the polynomial.
+
+When $r=1$ the row at shift zero is already a nonzero coordinate row at every $j$. The same argument shows that no coefficient in an occupied residue can vanish in $[0,N]$.
+
+\pdfbookmark[2]{The local estimate and a finite test}{msc.14}
+\subheading{The local estimate and a finite test}
+Assume $r\ge2$. Split $I$ by residues modulo $L$ and split each resulting progression into blocks of $H$ successive positions, allowing a shorter last block. Ignore all positions in unoccupied residues modulo $B$. There are at most $T/H+L$ blocks.
+
+In each block remove disjoint $r$-tuples of zero positions until fewer than $r$ remain. Each removed tuple has the form (5) and there are at most $H^{r-1}$ offset patterns. Thus the number of zero positions counted in Theorem 1 is at most
+\[
+                  (r-1)(T/H+L)+r^2 L H^r .
+\]
+Taking $H=\lfloor T^{1/(r+1)}\rfloor$ gives $O_A(T^{1-1/(r+1)})$, and $r\le s$. This proves Theorem 1. \hfill$\square$
+
+\lead{Corollary 5.}
+With $D=s(s-1)L$, the coefficients through index
+\[
+                   K=(B-1)+BD+(s-1)L
+\]
+suffice to identify every occupied class. If $N<K$ use the whole polynomial. Otherwise, for a residue $b\in[0,B-1]$ look at the $D+1$ starts $b+Bq$ with $0\le q\le D$ and offsets $0,L,\ldots,(r-1)L$. Were all entries zero in an occupied class, they would exceed the degree bound $r(r-1)L$ for this fixed pattern. The case $r=1$ is immediate. One $L$ can be taken for all subsets of $A$ by the choice in Lemma 3.
+
+\newpage
+\pdfbookmark[1]{7. A finite test on the multiplicities}{msc.15}
+\heading{7. A finite test on the multiplicities themselves}
+We now prove Theorem 2. If $B=1$ the constant coefficient suffices. For $B\ge2$ put $P_i(X)=f(\xi^i X)$, $0\le i<B$. The coefficient projection gives
+\[
+         b\notin\mathcal R(f)
+               \quad\Longleftrightarrow\quad
+         \sum_{i=0}^{B-1}\xi^{-ib}P_i(X)=0 .                   \tag{6}
+\]
+We first bound the multiplicity differences in a minimal dependence, using a polynomial Wronskian estimate of the type underlying bounds for vanishing sums over function fields [4].
+
+Let $h$ of the polynomials form a minimally dependent set of indexed columns over $\CC$. Thus $h\ge2$, and any $h-1$ form a basis of the same span. Their Wronskians are nonzero scalar multiples of one another. Nonvanishing follows by changing a polynomial basis to one with distinct degrees and taking the leading determinant of falling factorials. Write $W$ for any of these Wronskians and $D_h=\binom{h-1}2$ for the sum of the derivative orders.
+
+At $\gamma\in\Omega$ the orders of the $h$ polynomials are $v_i(\gamma)=m_{\xi^i\gamma}$, with $i$ running over the chosen columns. Omit an index where this number is smallest. In the resulting Wronskian, the total reduction in order by differentiation is at most $D_h$ in each nonzero determinant term.
+
+\pdfbookmark[2]{Separating the rotations}{msc.16}
+\subheading{Separating the rotations}
+It follows that
+\[
+ \ord_\gamma W\ge\sum_i v_i(\gamma)-\min_i v_i(\gamma)-D_h .
+\]
+Sum over $\Omega$ and use $\deg W\le(h-1)N-D_h$. Since each polynomial has degree $N$ and all its roots in $\Omega$, this gives
+\[
+       N-\sum_{\gamma\in\Omega}\min_i v_i(\gamma)
+            \le (|\Omega|-1)D_h\le C,\quad
+           C=(|\Omega|-1)\binom{B-1}2 .
+\]
+Each of the $h$ multiplicity vectors exceeds their componentwise minimum by a nonnegative vector with coordinate sum at most $C$. All pairwise coordinate differences thus have absolute value at most $C$.
+
+Make a graph on the $B$ rotations, joining two precisely when the latter bound holds at every coordinate. The recorded equalities of Theorem 2 determine this graph. Every minimal dependence lies in one component. Every linear relation is a sum of minimal ones, by subtracting a multiple of a relation of minimal support within its support to eliminate at least one coordinate, then iterating. Thus (6) holds exactly when its restrictions to the components all hold.
+
+Along an edge the recorded differences determine $P_i/P_j$ exactly, since both polynomials have constant term one. Multiplying along paths recovers all ratios within a component. Dividing its relation by one polynomial therefore settles that component. This proves Theorem 2, including stabilization since each polynomial equality is eventually always true or always false. \hfill$\square$
+
+\newpage
+\pdfbookmark[1]{8. Powers and products in separate variables}{msc.17}
+\heading{8. Powers and products in separate variables}
+\lead{Corollary 6.}
+Let $P\in\CC[X]$ have degree $D>0$, $P(0)\ne0$ and $s$ distinct roots. Suppose that the positive indices in its support have gcd one. For all sufficiently large $M$, every interval $I\subseteq[0,DM]$ of $T$ consecutive integers has
+\[
+                \#(I\setminus\supp P^M)\ll_P T^{\,1-1/(s+1)}.
+\]
+In particular $|\supp P^M|=DM+1-O_P(M^{1-1/(s+1)})$.
+
+\emph{Proof.}
+Normalize the constant term to one. Distinct rotations of $P$ by $B$th roots of unity are distinct polynomials, since equality would force a common divisor larger than one for all positive support indices. Their multiplicity vectors therefore differ somewhere. Taking $M$th powers multiplies that difference by $M$. For $M>C$ the graph of Section 7 has no edges, so (6) cannot hold. Apply Theorem 1. \hfill$\square$
+
+For gcd $g>1$ write $P(X)=\widetilde P(X^g)$ and apply the corollary on the progression of multiples of $g$. For a nonzero constant polynomial there is just one term. Multiplication by a monomial merely translates the support. Thus the leading term for fixed nonconstant $P$ with nonzero constant coefficient is always $DM/g$.
+
+The order of the quantifiers matters. One fixes $P$ and lets $M$ grow. If the input polynomial varies with the degree and the exponent stays fixed, a dense input can have a sparse power [5].
+
+\pdfbookmark[2]{A multivariate consequence}{msc.18}
+\subheading{A multivariate consequence}
+\lead{Theorem 7.}
+Take $m\ge1$ polynomials $P_i\in\CC[X]$ with $P_i(0)\ne0$, of degrees $d_i$, at least one positive. Let $s$ count the distinct roots in their union and $g$ be the gcd of all positive support indices over the family. For
+\[
+                       F=\sum_{i=1}^m Y_i P_i(X)
+\]
+in independent variables, one has
+\[
+             \boxed{\
+           |\supp F^M|=\frac{\sum_{i=1}^m d_i}{g\,m!}\,M^m
+                          +O_F\big(M^{\,m-1/(s+1)}\big) .\ }
+\]
+The same holds after setting $Y_1=1$. In the latter case $M$ and the other $Y$ exponents still determine the omitted exponent.
+
+If the $P_i$ have integer coefficients, set $Y_1=1$ and evaluate $X,Y_2,\ldots,Y_m$ at $n$th powers of different primes. This gives an integer linear recurrence. Its $M$th power has rank $|\supp F^M|$ since the exponent tuples give distinct bases and the corresponding exponential sequences are independent even on a tail. This relates the estimate to the power ranks in [6,7].
+
+\newpage
+\pdfbookmark[1]{9. Counting the exceptional slices}{msc.19}
+\heading{9. Counting the exceptional slices}
+Normalize each $P_i$ by its constant term. The normalization scales a whole slice by a single nonzero constant. Substituting $X^g$ for a new variable preserves the number of terms and divides all degrees by $g$. The reduced family has at most $s$ distinct roots, so it suffices to prove the claim with $g=1$. The case $m=1$ follows from Corollary 6. Assume $m\ge2$.
+
+Write $A$ for the union of the root sets and use the same $B,\xi,\Omega,C$ as before. For each weak composition $a_1+\cdots+a_m=M$, the corresponding slice of $F^M$ is, up to a nonzero scalar and the $Y$ monomial,
+\[
+                   f_a(X)=\prod_i P_i(X)^{a_i},
+                 \qquad N_a=\deg f_a=\sum_i d_i a_i .
+\]
+Consider two distinct rotations by $B$th roots of unity. At least one $P_i$ changes between them, since otherwise the order of the quotient of the rotations would divide every positive support index. At some fixed coordinate of $\Omega$ the difference of the two rotated multiplicities of $f_a$ is therefore a nonzero linear form
+\[
+                          L(a)=\sum_i l_i a_i
+\]
+with integer coefficients. Adjacency of these rotations in the graph of Section 7 requires $|L(a)|\le C$. The coordinate and form can be chosen separately for each pair of rotations.
+
+\pdfbookmark[2]{Summation of the main term}{msc.20}
+\subheading{Summation of the main term}
+If all $l_i$ are equal, their common value is nonzero and the inequality fails for all large $M$. Otherwise fix the entries apart from two with unequal coefficients. Their sum is prescribed, and the inequality leaves only $O_F(1)$ choices. Hence at most $O_F((M+1)^{m-2})$ compositions can give an edge, including the union over all pairs.
+
+Each exceptional slice costs $O_F(M+1)$ terms by its degree. For every other slice all Fourier projections are nonzero and Theorem 1 gives
+\[
+         |\supp f_a|=N_a+1+O_F\big((M+1)^{1-1/(s+1)}\big).
+\]
+The same estimate is immediate if $N_a=0$. There are $\binom{M+m-1}{m-1}$ slices, and by symmetry
+\[
+                    \sum_a N_a=\bigg(\sum_i d_i\bigg)\binom{M+m-1}m .
+\]
+Both the exceptional cost and the sum of the constant terms are $O_F(M^{m-1})$. Summation and restoration of the factor $1/g$ in the degree give Theorem 7. \hfill$\square$
+
+For $(1+X)+Y(1-X)$ this gives $M^2+O(M^{5/3})$ terms. The next section identifies what the earlier one-row bounds already imply for this example.
+
+\newpage
+\pdfbookmark[1]{10. Binary rows, precedents and scope}{msc.21}
+\heading{10. Binary rows, precedents and scope}
+For $0\le i\le N$ take $f=(1-X)^i(1+X)^{N-i}$. Its coefficients are the binary Krawtchouk entries $K_j(i;N)$. The allowed roots are $\pm1$, so $s=2$ and $B=L=2$. The constant coefficient is one, and the linear coefficient $N-2i$ is nonzero away from $i=N/2$. Hence in any noncentral row both residue classes occur. In an interval of length $T$ it follows that
+\[
+                       \#\{j\in I:K_j(i;N)=0\}\ll T^{2/3}.
+\]
+For even $N$ the central row is $(1-X^2)^{N/2}$ and its even coefficients are all nonzero. Summing gives $O(N^{5/3})$ missing entries in the entire grid.
+
+\lead{Prior work on the binary bound.}
+Krasikov and Litsyn [2, Section 4] already used the distance between two integral zeros and the degree of a polynomial propagated by the three-term recurrence to derive a bound of order $N^{2/3}$ per noncentral row, with additional dependence on the degree. Transposition of the binary grid preserves the zero pattern, by the usual binomial normalization. The resulting global order of magnitude as an upper bound therefore also follows from that work. Our general theorem gives this order with two roots as a special case.
+
+\pdfbookmark[2]{What the local argument adds}{msc.22}
+\subheading{What the local argument adds}
+With $s$ fixed roots the recurrence (1) has order $s$, and counting pairs is in general insufficient. The integral solutions identify the dimension that matters on each progression. Lemma 3 supplies a single spacing for all choices of $r$ positions, and Lemma 4 verifies the required minors even when several roots have the same power. The result separates the classes forced to vanish as a whole from the remaining exceptions, uniformly over the multiplicities and on every interval.
+
+For the binary grid, Theorem 1 by itself does not distinguish between zero and a bounded number of additional missing entries in a row. A companion note [8] gives complete zero patterns for a specified set of grid sizes by a different argument. The full classification remains open here.
+
+Theorems 1 and 2 also distinguish two questions about varying powers. For fixed $P$ the proportion of missing coefficients after accounting for the exponent gcd tends to zero. Neither estimate implies that the number missing is eventually periodic. For instance, a putative exceptional trinomial in the rank-three reduction of [9] would have to have sublinearly many missing coefficients yet fail this periodicity test.
+
+\lead{Finite checks.}
+The accompanying program \texttt{support\_checks.py} tests the transfer identity, residue patterns and several families of products in exact arithmetic. The uniform statements above follow from the polynomial and determinant arguments.
+
+\newpage
+\pdfbookmark[1]{11. References}{msc.23}
+\heading{11. References}
+\begin{enumerate}[label={[\arabic*]},itemsep=7pt]
+\item S.~Mattarei. \emph{Root multiplicities and number of nonzero coefficients of a polynomial}.\newline\source{https://arxiv.org/abs/math/0512239}{arXiv:math/0512239}, revised 2006. See also the \source{https://doi.org/10.1142/S0219498807002338}{journal version}.
+\item I.~Krasikov and S.~Litsyn. \emph{On integral zeros of Krawtchouk polynomials}. \source{https://doi.org/10.1006/jcta.1996.0038}{J. Combin. Theory Ser. A \textbf{74} (1996), 71--99}. See the distance argument in Section 4, Theorem 8.
+\item The Stacks Project Authors. \source{https://stacks.math.columbia.edu/tag/00FV}{Hilbert Nullstellensatz, Theorem 10.34.1, Tag 00FV}. We use the finiteness of the residue extension at a maximal ideal in a finitely generated algebra over a field.
+\item W.~D.~Brownawell and D.~W.~Masser. \emph{Vanishing sums in function fields}. \source{https://doi.org/10.1017/S0305004100066184}{Math. Proc. Cambridge Philos. Soc. \textbf{100} (1986)}. The specialized polynomial estimate required here is proved directly in Section 7.
+\item S.~Korsky. \emph{Subpolynomial bounds for powers of dense polynomials}. \source{https://hexagonmath.org/pdf/2612.01645v1}{Preprint 2612.01645v1}, 13 December 2026.
+
+\pdfbookmark[2]{Dependence between the results}{msc.24}
+\item E.~Rowland and J.~Sistos Barr\'on. \emph{Complexity of powers of a constant-recursive sequence}. \source{https://arxiv.org/abs/2501.14643v1}{arXiv:2501.14643v1} (2025), Sections 2 and 5.
+\item Principia Math in Progress. \emph{A recurrence whose power ranks detect perfect squares}. \source{https://github.com/PrincipiaMathOrg/math-solutions/blob/a1b33719539381f690f2658716ce496d796bd7c9/site-backup/mathdb-366795/mathdb-366795-solution.tex}{MathDB 366795}, 28 September 2026. The example in Section 10 is Task 4.
+\item \emph{Binary Krawtchouk zeros on a set of density above two thirds}. Companion note, \texttt{BinaryZeros.pdf}.
+\item \emph{Perfect powers in the ranks of simple recurrences}. Companion paper, \texttt{PowerRanks.pdf}, Section 8.
+\end{enumerate}
+
+\subheading{Dependence between the results}
+The proofs here do not assume any results of the companion papers. The rank interpretation of a support size in Section 8 needs only independence of exponentials with distinct nonzero bases. To see this directly, a relation on a tail evaluated at as many consecutive indices as there are bases gives an invertible Vandermonde matrix after scaling each column. An annihilating polynomial in the shift must therefore vanish at every surviving base, and the product of their linear factors suffices.
+
+\end{document}
