@@ -1,0 +1,499 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt,headsep=9mm,footskip=13mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=0.95]{sourcesanspro}
+\usepackage{microtype,enumitem,booktabs,fancyhdr,xcolor}
+\definecolor{navy}{HTML}{142E49}
+\definecolor{teal}{HTML}{006B68}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\small\color{teal}\project}
+\fancyhead[R]{\sffamily\small\color{navy}Research note\enspace / \enspace December 2026}
+\fancyfoot[L]{\sffamily\small\color{navy}\shortname}
+\fancyfoot[R]{\sffamily\bfseries\small\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlist{leftmargin=*,itemsep=4pt,topsep=3pt,parsep=0pt}
+\newcommand{\heading}[1]{\par\addvspace{8pt}{\color{navy}\sffamily\bfseries\Large #1\par}\nopagebreak}
+\newcommand{\topline}[1]{{\color{navy}\sffamily\bfseries\fontsize{23}{25}\selectfont #1\par}\vspace{3pt}}
+\newcommand{\lead}[1]{\textcolor{teal}{\sffamily\bfseries #1}\enspace}
+\newcommand{\source}[2]{\href{#1}{#2}}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\fr}[1]{\{#1\}}
+\newcommand{\cl}[1]{\lceil #1\rceil}
+\newcommand{\ds}{\displaystyle}
+\allowdisplaybreaks[1]
+\raggedbottom
+
+\newcommand{\subheading}[1]{\par\addvspace{6pt}{\color{navy}\sffamily\bfseries\large #1\par}\nopagebreak}
+
+\newcommand{\project}{ENTROPY POLYNOMIALS\enspace / \enspace 357503}
+\newcommand{\shortname}{Which entropy polynomials have two roots?}
+\hypersetup{pdftitle={Which entropy polynomials have two roots?},pdfsubject={An exact classification for all integer pairs of Wakhare}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\one}{\mathbf 1}
+
+\linespread{1.065}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\begin{document}
+\pdfbookmark[1]{Which entropy polynomials have two roots?}{ert.1}
+\topline{Which entropy polynomials\\have two roots?}
+For integers $k>r\ge1$, consider the entropy polynomial $p_{k,r}$ of Wakhare [1, Conjecture 2]. We count its roots in $(0,1)$. Exactly \textbf{167 pairs} have just two roots, of which \textbf{119 pairs} are coprime. All their roots in the interval are simple.
+
+\lead{Theorem 1.}
+Take $a(k)$ from the following table. There are exactly two roots if and only if $1\le r<a(k)$. In every other case there are at least four distinct roots.
+\[
+\begin{array}{c|rrrrrr}
+ k&2\text{--}10&11&12&13\text{--}16&17\text{--}22&23\text{--}27\\
+ \hline
+ a(k)&k&8&6&7&6&5\\[3pt]
+ k&28\text{--}32&33\text{--}38&39\text{--}47&\ge48&&\\
+ \hline
+ a(k)&4&3&2&1&&
+\end{array}
+\]
+In particular every $k\ge48$ fails the two-root conjecture for \emph{every} admissible $r$. Three fixed rational points, together with the limiting signs at the endpoints, suffice in this entire range.
+
+The first pair with six roots is $(31,30)$. For $r=1$, Yuster's case, the first failure is $k=48$, as already found in [4, 5].
+
+\pdfbookmark[1]{1. The finite rows and the questions}{ert.2}
+\heading{1. The finite rows and the questions}
+Here is the rest of the exact count through $k=47$. Within these rows, $a(k)\le r<b(k)$ means exactly four roots, and $b(k)\le r<k$ means exactly six. All roots in the interval are simple.
+\[
+\begin{array}{c|rrrrrr}
+ k & 2\text{--}30&31&32\text{--}35&36\text{--}43&44\text{--}46&47\\
+ \hline
+ b(k)& k&30&28&27&26&25
+\end{array}
+\]
+We do not extend the second table beyond $47$. For example the number of roots is unbounded already with $r=1$ [5].
+
+\lead{Prior work.}
+Yuster [2] and Wakhare [1] proposed a root-count approach to a binary entropy inequality. Ho [3] has since proved the inequality. Kang [4] gave a certificate of at least four roots for $k=48,r=1$. The MathDB source [6] gives a counterexample at $50,1$. An anonymous preprint [5, Theorem C] gives the exact counts through $k=24$ and the $r=1$ counts through $48$, including minimality. We check these counts independently.
+
+Theorem 1 answers Task 5 of [6] and the threshold question in [5, Section 7]. The threshold is one from $48$ on, so $k/a(k)=k$ there. The second table answers the six-root question of [5]. The companion notes [7, 8] address growth and location. The statements concern polynomial roots and leave the entropy inequality unchanged.
+
+\newpage
+\pdfbookmark[1]{2. A common normalization}{ert.3}
+\heading{2. A common normalization}
+Take $\alpha=\alpha_{k/r}$ from [1], the unique positive solution of
+\[
+         \alpha^r(1+\alpha)^{k-r}=1,\quad
+                       p=r/k,\quad\lambda=\alpha/p.
+\]
+The defining left side increases strictly from zero to infinity. For $1\le b\le k$ put
+\[
+ \begin{split}
+ h_{k,b}(x)&=\sum_{j=0}^{k-1} x^{bj}
+          \sum_{v=0}^j(-1)^{j-v}\binom k{j-v}\frac1{v+1}\binom{k+bv}k,\\
+ T_n&=\binom{k+n}k x^n,\qquad
+                 S_b=\sum_{j\ge0}\frac{T_{bj}}{j+1}.
+ \end{split}
+\]
+Here $S_b$ is indexed by the \emph{integer} step $b$, whereas the companion notes use the step $b/k$ in scaled coordinates.
+
+For $0<x<1$ we have $h_{k,b}(x)=(1-x^b)^k S_b$. Indeed $P_b(j)=\binom{k+bj}k/(j+1)$ is a polynomial of degree $k-1$ in $j$. Cancel the factor $bj+b$ in the numerator. The remaining leading coefficient is $b^k/k!$. Thus $k$th differences vanish, and multiplication by $(1-x^b)^k$ leaves precisely the displayed coefficients. This is the series representation in [1, Theorem 4] and [5, Lemma 2.1].
+
+It follows that Wakhare's polynomial [1, (1.4)] is
+\[
+\begin{aligned}
+ p_{k,r}(x)&=k\alpha (1-x^r)^k h_{k,k}(x)-r(1-x^k)^k h_{k,r}(x)\\
+            &=r(1-x^r)^k(1-x^k)^k (\lambda S_k-S_r).
+\end{aligned}                                                     \tag{1}
+\]
+
+\pdfbookmark[2]{Endpoints and parameter bounds}{ert.4}
+\subheading{Endpoints and parameter bounds}
+By the leading term of $P_b$,
+\[
+ S_b\sim\frac{b^k(k-1)!}{k!(1-x^b)^k}
+                 \sim\frac1{k(1-x)^k}\qquad(x\uparrow1).
+\]
+For instance expand the polynomial in the binomial basis and sum each term by the geometric series. At zero $S_b=1$. Thus $\lambda S_k/S_r$ tends to $\lambda$ at both endpoints.
+
+\lead{Lemma 2.}
+For $0<p<1$ we have
+\[
+  1+(1-p)/8<\lambda<1/p,\qquad
+       \lambda\le1+(1-p)\quad\text{when }p\ge1/2.               \tag{2}
+\]
+Indeed $\alpha<1$. The strictly increasing function
+$G(z)=\log(pz)+(1/p-1)\log(1+pz)$ vanishes at $\lambda$. Use
+\[
+ \log p\le -(1-p)-(1-p)^2/2,\qquad
+ \log(1+p)\le p-p^2/4
+\]
+by integration or differentiation. They give $G(1)\le-(1-p)(1/2-p/4)<-(1-p)/4$. Since $G'(z)\le2$ for $z\ge1$, this proves the lower bound. Finally $\alpha>p$ gives
+\[
+ 1/\alpha=(1+\alpha)^{1/p-1}\ge1+(1/p-1)\log(1+p).
+\]
+For $p\ge1/2$ use $\log(1+p)\ge1/3\ge (1-p)/(2-p)$ to obtain $\lambda\le1/(p+(1-p)\log(1+p))\le2-p$.
+
+\newpage
+\pdfbookmark[1]{3. Three signs for every large pair}{ert.5}
+\heading{3. Three signs for every large pair}
+\lead{Theorem 3.}
+For all $k\ge48$ and $1\le r<k$,
+\[
+ \begin{array}{c|ccc}
+   x&1/4&1/2&3/5\\\hline
+ \sgn(\lambda S_k-S_r)&-&+&-
+ \end{array}                                                     \tag{3}
+\]
+Together with (1)--(2) and the limiting endpoint signs, this forces four distinct roots, one in each open gap.
+
+We prove (3) first for $k\ge512$. Put
+\[
+       f_x(u)=(1+u)\log(1+u)-u\log u+u\log x .
+\]
+For integers $0<n<N$,
+\[
+ \log\frac{T_n}{T_N}=\sum_{j=n+1}^N\log\frac{j/k}{x(1+j/k)}
+               \ge k\big(f_x(n/k)-f_x(N/k)\big).               \tag{4}
+\]
+Use the right sum for the increasing function $-f_x'$. The following strict lower bounds for $f_x(u)-f_x(v)$ follow by concavity from the two endpoints in each row.
+\[
+\begin{array}{cccl}
+ x&v&\text{range of }u&\text{lower bound}\\ \hline
+ 1/4&1 &[1/4,1/2]&1/4\\
+ 3/5&2 &[6/5,15/8]&1/100\\
+ 3/5&2 &[11/8,13/8]&1/40
+\end{array}                                                      \tag{5}
+\]
+Section 5 gives rational checks for all six inequalities. We will use also $\binom{2k}k\ge4^k/(2\sqrt k)$, by induction from $k=1$ and $(2k+1)/(2k+2)\ge\sqrt{k/(k+1)}$.
+
+\pdfbookmark[2]{The sign at one quarter}{ert.6}
+\subheading{The sign at one quarter}
+Suppose $x=1/4$. Then
+\[
+ \frac1{2\sqrt k}\le T_k\le1,\qquad
+             S_k\le1+\frac{T_k}{2(1-2^{-k})}<2.
+\]
+Indeed the consecutive ratios of $T_n$ from $n=k$ onward are at most $1/2$.
+
+If $p<1/2$ choose $j=\cl{k/(4r)}$. Then $k/4\le rj\le k/2$. For $r\ge k/4$ this uses $j=1$, and otherwise the rounding adds less than $k/4$. Thus by (4)--(5)
+\[
+        T_{rj}>e^{k/4}T_k>2k^2,\qquad j+1\le k .
+\]
+Consequently $S_r>\lambda S_k$ by $\lambda<k$.
+
+If $p\ge1/2$ put $h=k-r$. The first ratio $T_{k-1}/T_k$ is two, and each remaining downward step as far as $r$ has ratio $4n/(k+n)\ge4/3$. Thus
+\[
+          T_r/T_k\ge 2(4/3)^{h-1}\ge 1+2h/3.
+\]
+Using (2) and the term at $j=1$ gives
+\[
+ 2(S_r-\lambda S_k)\ge
+      -\frac{2h}k+T_k\left(1+\frac{2h}3-
+                         \frac{1+h/k}{1-2^{-k}}\right)>0 .
+\]
+Indeed the parentheses are at least $h/2$ since $(1+h/k)/(1-2^{-k})\le1+3h/k$ for $k\ge512$, and $T_k/2\ge1/(4\sqrt k)>2/k$.
+
+\newpage
+\pdfbookmark[2]{The sign at one half}{ert.7}
+\subheading{The sign at one half}
+Now $x=1/2$. The maximum is $T_{k-1}=T_k$ and
+\[
+                \sum_{n\ge0}T_n=2^{k+1}\le4\sqrt k\,T_k.
+\]
+First let $p\le3/4$. For $m=\fl{3k/4}$,
+\[
+ \log(T_m/T_k)\le-\sum_{n=m+1}^k(k-n)/(2k)\le-k/64+1/16 .
+\]
+Indeed $T_{n-1}/T_n=2n/(k+n)$, at most $6/7$ for $n\le m$. Thus the part of $S_r$ with $rj\le3k/4$ is at most $7e^{-k/64+1/16}T_k$.
+
+For $rj>3k/4$ we have $j\ge2$ and the weight is at most $\min(1/3,p/(p+3/4))$. For any nonnegative summable unimodal sequence the sum sampled at step $r$ is at most its maximum plus its whole sum divided by $r$. Indeed integrate the number of samples in each superlevel interval, at most one plus its cardinality divided by $r$. It follows that
+\[
+\begin{split}
+ \frac{S_r}{T_k}
+ &\le 7 e^{-k/64+1/16}
+       +\min\left(\tfrac13,\tfrac p{p+3/4}\right)
+                               \left(1+\frac4{p\sqrt k}\right)\\
+ &\le 7 e^{-k/64+1/16}+\tfrac13+\frac{32}{9\sqrt k}<\tfrac12 .
+\end{split}
+\]
+The product attains its maximum at $p=3/8$ since it increases up to that point and decreases afterwards. This proves $S_r<\lambda S_k$.
+
+\pdfbookmark[2]{The large steps at one half}{ert.8}
+\subheading{The large steps at one half}
+If $p>3/4$ the tail from $2r$ onwards has consecutive $T_n$ ratios at most $5/6$. Thus
+\[
+             S_r\le1+T_k/2+2T_{2r}.
+\]
+Put $N=\cl{3k/2}\le7k/4$. Then $T_{2r}\le T_N$ and
+\[
+ \log(T_N/T_k)\le-\sum_{n=k+1}^N(n-k)/(2N)\le-k/28.
+\]
+Consequently
+\[
+        S_r/T_k-1/2\le2\sqrt k\,2^{-k}+2e^{-k/28}
+                                  <1/(16k).
+\]
+The bound $\lambda>1+1/(8k)$ in (2) now suffices.
+
+\pdfbookmark[1]{4. The sign at three fifths}{ert.8a}
+\heading{4. The sign at three fifths}
+At $x=3/5$ we have
+\[
+                      S_k<\tfrac{17}{50} T_{2k}.               \tag{6}
+\]
+Indeed $T_k>100$ and $R_k=T_{2k}/T_k>100$ at $k=512$, and they increase thereafter. For $T_k$ the ratio in $k$ is $6(2k+1)/(5(k+1))$. For $R_k$ it is
+\[
+              \frac{9(3k+1)(3k+2)}{20(2k+1)^2}.
+\]
+For indices from $2k$ onward the consecutive ratios in $n$ are at most $9/10$. Hence $S_k/T_{2k}$ is at most
+\[
+ \frac1{10000}+\frac1{200}+\frac13+
+                 \frac{(9/10)^k}{1-(9/10)^k}<\frac{17}{50}.
+\]
+
+\newpage
+\pdfbookmark[2]{Finding a larger term in the other sum}{ert.9}
+\subheading{Finding a larger term in the other sum}
+We finish the argument for $x=3/5$ by three choices of a sample in $S_r$.
+
+\lead{If $p\ge7/8$.}
+Write $h=k-r$. In walking down from $2k$ to $2r$ the ratios $T_{n-1}/T_n=5n/(3(k+n))$ are at least $35/33$. Thus
+\[
+ \frac{T_{2r}}{T_{2k}}\ge(35/33)^{2h}\ge1+4h/33
+                               >\tfrac{51}{50}(1+h/k).
+\]
+By (2) and (6), $S_r\ge T_{2r}/3>\lambda S_k$.
+
+\lead{If $1/4\le p<7/8$.}
+Take $j=\cl{6/(5p)}\le5$. When $p\le5/8$, $jp<6/5+5/8<15/8$. Otherwise $j=2$ and $jp<7/4$. Thus $6/5\le jp\le15/8$ and (4)--(5) give
+\[
+                   T_{rj}/T_{2k}>e^{k/100}>24\ge(j+1)\lambda.
+\]
+
+\lead{If $0<p<1/4$.}
+Take $j$ nearest to $3/(2p)$, so $11/8\le jp\le13/8$. We now get
+\[
+    T_{rj}/T_{2k}>e^{k/40}>
+       \tfrac{17}{50} k(13k/8+1)\ge\tfrac{17}{50}\lambda(j+1).
+\]
+Again $S_r>\lambda S_k$ in both cases. This proves (3) for $k\ge512$.
+
+\pdfbookmark[1]{5. Checking the inequalities}{ert.10}
+\heading{5. Checking the inequalities}
+The elementary numerical inequalities used so far can be checked without floating point. For (5) use
+\[
+ \log a=2\sum_{i=0}^{39}\frac{z^{2i+1}}{2i+1}+E,\qquad
+   z=\frac{a-1}{a+1},\qquad |E|\le\frac{2|z|^{81}}{81(1-z^2)}.
+\]
+Use $113/5<\sqrt{512}<23$ and bound $e^u$ for $u>0$ from below by its series through degree $100$. At $k=512$ this gives
+\[
+\begin{gathered}
+ e^{k/4}>4k^{5/2},\qquad
+ 7e^{-k/64+1/16}+\tfrac13+32/(9\sqrt k)<\tfrac12,\\
+ 2\sqrt{k}\,2^{-k}+2e^{-k/28}<1/(16k),\\
+ e^{k/100}>24,\qquad e^{k/40}>\tfrac{17}{50}k(13k/8+1).
+\end{gathered}
+\]
+They persist by monotonicity. Indeed $e^{k/4}/k^{5/2}$ and $e^{k/40}/k^2$ increase, and $k^{3/2}2^{-k}$ and $ke^{-k/28}$ decrease, as their logarithmic derivatives show. The remaining checks in (6) are rational, with the displayed ratios giving monotonicity.
+
+The function \texttt{analytic} in \texttt{entropy\_large.py} performs the six endpoint comparisons of (5) and these checks. The uniform argument needs only those finite comparisons and the inequalities of Sections 2--4.
+
+\newpage
+\pdfbookmark[2]{The finite window for the three signs}{ert.11}
+\subheading{The finite window for the three signs}
+It remains to prove (3) for $48\le k\le511$. There are $129224$ pairs including those with a common factor. Here is the full procedure of \texttt{entropy\_large.py}.
+
+For each of $x=a/b$ equal to $1/4,1/2,3/5$ use the integers
+\[
+       U_n=b^{4k}T_n=\binom{k+n}k a^n b^{4k-n},
+                       \qquad 0\le n\le4k .
+\]
+Start with $U_0=b^{4k}$ and form the next value by multiplying by $(k+n)a$ and dividing by $nb$ at step $n$. All divisions here are exact. To bound $b^{4k}S_j$ for $j=r,k$ use
+\[
+ \begin{gathered}
+ d=\fl{4k/j},\quad
+ A_j=\sum_{v=0}^d\fl{U_{jv}/(v+1)},\qquad
+ B_j=A_j+d+1+3U_{4k}.
+ \end{gathered}
+\]
+Then $A_j\le b^{4k}S_j\le B_j$, because the consecutive ratios in $T_n$ beyond $4k$ are at most $3/4$ even for the largest $x$.
+
+For a negative sign prove $\lambda<A_r/B_k$. For a positive sign prove $\lambda>B_r/A_k$. First try (2), including $1/p$ as an upper bound. This suffices at $1/4$ and $1/2$ for every pair, and leaves $1083$ comparisons at $3/5$.
+
+\pdfbookmark[2]{Refining a comparison and recovering Yuster}{ert.12}
+\subheading{Refining a comparison and recovering Yuster}
+For a comparison of $\lambda$ with $c$, take $d=1024$ and $m=\fl{drc/k}$. Compare
+\[
+ m^r(d+m)^{k-r},\qquad (m+1)^r(d+m+1)^{k-r}
+\]
+with $d^k$. If the first is larger, $\lambda<c$. If the second is smaller, $\lambda>c$. These implications follow from monotonicity in the definition of $\alpha$. In every remaining case this resolves the required sign strictly. The total is $387672$ strict interior signs. This completes Theorem 3.
+
+\lead{Connection with Yuster.}
+For $r=1$ define $B(x)=(1-(1-x)^k)/x$ and $J(x)=(1-x^k)/(1-x)$. Summing the binomial series after division by $j+1$ gives
+\[
+       S_1=\frac{(1-x)^{-k}-1}{kx},\qquad h_{k,1}=B(x)/k .
+\]
+The polynomial in [2, Corollary 3.7] has the form
+\[
+        p_k(x)=(-1)^k\big(B(x)J(x)^k-k^2\alpha h_{k,k}(x)\big)
+\]
+by [5, Lemma 2.2] or the calculation in [6]. Indeed the coefficients of $S_k$ are $\binom{kj+k-1}{k-1}$ at indices $kj$. Inserting these expressions in (1) gives
+\[
+                p_{k,1}(x)=\frac{(-1)^{k+1}}k(1-x)^k p_k(x).
+\]
+Thus the interior multiplicities coincide. The finite count below independently confirms the minimum $48$ in Task 2.
+
+\newpage
+\pdfbookmark[1]{6. A small exact certificate}{ert.13}
+\heading{6. A small exact certificate}
+For each $2\le k\le47$, $1\le r<k$, and for $(48,1)$, we check a lower and an upper bound independently of each other. We give all the inputs and the test, implemented in \texttt{entropy\_small.py}.
+
+Put $M=\operatorname{lcm}(1,\ldots,k)$ and take the forward differences
+\[
+         c_{b,i}=\Delta^i (M P_b)(0),\qquad 0\le i<k .
+\]
+These are positive integers. Indeed the entries $M P_b(j)$ initially used for $0\le j<k$ are integers. After cancellation of $j+1$ the polynomial $P_b(j)$ is a positive constant times a product of $k-1$ factors $bj+l$ with $1\le l\le k$, $l\ne b$. Its ordinary coefficients are positive, and taking a forward difference preserves positivity up to the new degree.
+
+From $M P_b(j)=\sum_i c_{b,i}\binom ji$ and the generating series of $\binom ji$ it follows that
+\[
+ \begin{aligned}
+ H_b(u,v)&=\sum_{i=0}^{k-1}c_{b,i}u^{bi}(v^b-u^b)^{k-1-i}\\
+         &= M v^{b(k-1)}h_{k,b}(u/v),\\
+ J_b(u,v)&=\sum_{i=0}^{b-1}u^i v^{b-1-i}.
+ \end{aligned}                                                  \tag{7}
+\]
+Use $J_b=(v^b-u^b)/(v-u)$ off the diagonal. At $u=v$ its value is $b v^{b-1}$. These formulas involve only nonnegative quantities for $0\le u\le v$.
+
+\pdfbookmark[2]{The two homogeneous forms}{ert.14}
+\subheading{The two homogeneous forms}
+Define $N=(k+r)(k-1)$ and
+\[
+       F=v^{k-r}J_r(u,v)^k H_k(u,v),\qquad
+       G=J_k(u,v)^k H_r(u,v).
+\]
+These forms of degree $N$ satisfy
+\[
+           k\alpha F-rG=M v^N\frac{p_{k,r}(u/v)}{(1-u/v)^k}.   \tag{8}
+\]
+This follows from the first line of (1). The quotient at the right extends across $u=v$ by the same identity. This removes the common vanishing factor at one. For $v>0$ the combination $k\alpha F-rG$ is positive at $u=0$ and $u=v$ by Section 2 or direct evaluation.
+
+For $\alpha$, bisect $[0,1]$ to find a bracket $(m/d,(m+1)/d)$ with $d=2^{72}$. Check the two strict inequalities
+\[
+              m^r(m+d)^{k-r}<d^k<(m+1)^r(m+1+d)^{k-r}.
+\]
+For any nonnegative integers $f,g$, certify the sign of $k\alpha f-rg$ as positive if $kmf>rdg$ and negative if $k(m+1)f<rdg$. For $f=g=0$ the sign is zero. The checker stops if none of the tests applies.
+
+\lead{Lower bound.}
+Evaluate (8) with $v=200$ and $u$ ranging in order over
+\[
+           0,50,109,114,120,122,123,125,136,144,145,147,148,200.
+\]
+No sign is zero. Each variation gives a distinct interior root by continuity. For the first six-root pair see the explicit witnesses on page 9.
+
+\newpage
+\pdfbookmark[2]{Upper bounds on any rational interval}{ert.15}
+\subheading{Upper bounds on any rational interval}
+On an interval $(a/b,c/d)$ with $0\le a/b<c/d\le1$ and positive denominators, substitute
+\[
+                   u=c+a y,\qquad v=d+b y .
+\]
+The map $y\mapsto u/v$ takes $(0,\infty)$ bijectively onto the interval with nonzero derivative. By (8) and Descartes' rule of signs, the number of roots there with multiplicity is at most the variations in the coefficients of $k\alpha F-rG$, ignoring zeros.
+
+Both $F,G$ have nonnegative integer coefficients in $y$. In fact $u,v,v-u$ do, and $v^j-u^j=(v-u)J_j(u,v)$. Now use (7) and the positive $c_{b,i}$. This makes it possible to read the entire list of coefficients from a single large integer evaluation of each form.
+
+\lead{Coefficient extraction.}
+For the two univariate polynomials after substitution, choose the least positive $w$ such that
+\[
+                   B=256^w>\max(F(1),G(1)).
+\]
+Every coefficient belongs to $[0,B)$ because each polynomial has nonnegative coefficients. The $N+1$ base-$B$ digits of $F(B),G(B)$, padded by leading zeros, are the exact coefficient lists. Apply the same sign comparisons as on page 7, now digit by digit. Each digit consists of $w$ bytes in the program.
+
+For $1019$ of the $1082$ pairs tested, the full-interval upper bound already agrees with the lower bound. In the other $63$ cases one cut suffices. Check the sign at the cut itself and add the two variation bounds. All comparisons at the cuts are strict.
+
+\pdfbookmark[2]{All cutoff choices and totals}{ert.16}
+\subheading{All cutoff choices and totals}
+Use $20/27$ for $(31,29)$ and $8/11$ for $(35,27)$. For the other cases needing a cut, try $1/2,3/5,2/3,5/7$ in order and stop when equality with the lower bound is reached. The counts of the cuts selected are
+\[
+\begin{array}{c|rrrrrr}
+ \text{cut}&1/2&3/5&2/3&5/7&20/27&8/11\\\hline
+ \text{cases}&48&10&1&2&1&1 .
+\end{array}
+\]
+The following counts include $(48,1)$ in the middle column.
+\[
+\begin{array}{c|rrr}
+ &\multicolumn{3}{c}{\text{roots certified}}\\
+ \text{full variations}&2&4&6\\\hline
+ 2&139&0&0\\
+ 4&28&678&0\\
+ 6&0&35&202
+\end{array}
+\]
+The upper bounds count multiplicities and the lower bounds give distinct roots. Since the two agree, every root counted in this computation is simple. The checks compare the count for each pair to both tables on page 1. Omitting $(48,1)$ leaves
+\[
+\begin{array}{c|rrr|r}
+   &2&4&6&\text{pairs}\\\hline
+ \text{all through }47&167&712&202&1081\\
+ \text{coprime through }47&119&443&133&695 .
+\end{array}
+\]
+Combined with Theorem 3 this proves Theorem 1. In particular the first failures in lexicographic order at $k=11$ have $r=8,9,10$, in agreement with [5].
+
+\newpage
+\pdfbookmark[1]{7. A compact witness for six roots}{ert.17}
+\heading{7. A compact witness for six roots}
+At $(k,r)=(31,30)$ the parameter is determined by $\alpha^{30}(1+\alpha)=1$. Use
+\[
+  97752^{30}\cdot197752<10^{155}<97753^{30}\cdot197753
+\]
+to get $97752<10^5\alpha<97753$. From (7)--(8), the sign at $x=u/v$ is that of $\alpha-30G/(31F)$. Seven evaluations give
+\[
+\begin{array}{c|r|c}
+       u/v & \fl{10^5\cdot30G/(31F)} & \sgn p_{31,30}(u/v)\\
+       \hline
+       0 &96774 &+\\
+       1/3 &145033 &-\\
+       1/2 &96995 &+\\
+       2/3 &98651 &-\\
+       5/7 &97135 &+\\
+       20/27 &97757 &-\\
+       3/4 &97742 &+
+\end{array}
+\]
+Thus each successive interval contains a root. The global Descartes count for this pair is six without any cut. This proves there is exactly one root in each of the six intervals, all simple.
+
+\lead{Reproduction.}
+Run \texttt{python entropy\_small.py --jobs 4} and \texttt{python entropy\_large.py}. The first implements (7)--(8) and checks the tables and the seven evaluations above. Use \texttt{--list} to print every small pair with its count, full variation bound and cut. Use \texttt{--pair 31 30} for just the corresponding count. The optional \texttt{gmpy2} package accelerates large integer products. The program also works with Python integers.
+
+\lead{Formal scope.}
+For this pair \texttt{SixRoots.lean} proves existence and uniqueness of $\alpha$ and exactly six interior roots with nonzero derivative. It starts from the original coefficient sum, scaled by $31!$, and uses $2048$ bits per coefficient block.
+
+\pdfbookmark[2]{References and scope}{ert.18}
+\subheading{References and scope}
+\begin{enumerate}[label={[\arabic*]}]
+\item T.~Wakhare. \emph{Iterated entropy derivatives and binary entropy inequalities}. J. Approx. Theory \textbf{307} (2025), 106143.
+\source{https://doi.org/10.1016/j.jat.2025.106143}{doi:10.1016/j.jat.2025.106143}.
+See \source{https://arxiv.org/pdf/2312.14743v2\#page=2}{arXiv:2312.14743v2}, Conjecture 2.
+\item R.~Yuster. \emph{Almost $k$-union closed set systems}.
+\source{https://arxiv.org/pdf/2302.12276v1\#page=9}{arXiv:2302.12276v1}, Conjecture 3.9.
+\item B.~S. Ho. \emph{A generalization of Boppana's entropy inequality}.
+\source{https://arxiv.org/abs/2601.19327}{arXiv:2601.19327}.
+\item M.~Kang. \emph{Four interior roots in Yuster's entropy polynomial}.
+\source{https://doi.org/10.5281/zenodo.23718195}{Zenodo 23718195} (2026).
+\item Anonymous. \emph{The two-root conjectures of Yuster and Wakhare fail with unboundedly many roots}. Version 0.1.0-candidate.
+\source{https://doi.org/10.5281/zenodo.24735481}{Zenodo 24735481} (2026).
+\item Principia Math In Progress. \emph{Four roots of Yuster's entropy polynomial at $k=50$}. \source{https://github.com/PrincipiaMathOrg/math-solutions/blob/a1b33719539381f690f2658716ce496d796bd7c9/site-backup/mathdb-357503/mathdb-357503-solution.tex}{MathDB 357503}, 18 September 2026.
+\item \emph{Root counts for growing exponents}. Companion paper.
+\item \emph{Root counts for bounded exponents}. Companion paper.
+\end{enumerate}
+The finite tests are exact integer computations. The passage to all $k$ uses the analytic bounds in Sections 2--5. The result classifies the two-root property, without giving an exact count in every larger case.
+
+\end{document}

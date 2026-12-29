@@ -1,0 +1,753 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt,headsep=9mm,footskip=13mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=0.95]{sourcesanspro}
+\usepackage{microtype,enumitem,booktabs,fancyhdr,xcolor}
+\definecolor{navy}{HTML}{142E49}
+\definecolor{teal}{HTML}{006B68}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\small\color{teal}\project}
+\fancyhead[R]{\sffamily\small\color{navy}Research note\enspace / \enspace December 2026}
+\fancyfoot[L]{\sffamily\small\color{navy}\shortname}
+\fancyfoot[R]{\sffamily\bfseries\small\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlist{leftmargin=*,itemsep=4pt,topsep=3pt,parsep=0pt}
+\newcommand{\heading}[1]{\par\addvspace{8pt}{\color{navy}\sffamily\bfseries\Large #1\par}\nopagebreak}
+\newcommand{\topline}[1]{{\color{navy}\sffamily\bfseries\fontsize{23}{25}\selectfont #1\par}\vspace{3pt}}
+\newcommand{\lead}[1]{\textcolor{teal}{\sffamily\bfseries #1}\enspace}
+\newcommand{\source}[2]{\href{#1}{#2}}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\fr}[1]{\{#1\}}
+\newcommand{\cl}[1]{\lceil #1\rceil}
+\newcommand{\ds}{\displaystyle}
+\allowdisplaybreaks[1]
+\raggedbottom
+
+\newcommand{\subheading}[1]{\par\addvspace{6pt}{\color{navy}\sffamily\bfseries\large #1\par}\nopagebreak}
+
+\newcommand{\project}{ENTROPY POLYNOMIALS\enspace / \enspace 357503}
+\newcommand{\shortname}{Root counts for bounded exponents}
+\hypersetup{pdftitle={Root counts for bounded exponents},pdfsubject={Phase effects, heat flow and an asymptotic maximum for the entropy polynomials}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\one}{\mathbf 1}
+
+\linespread{1.065}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\begin{document}
+\pdfbookmark[1]{Root counts for bounded exponents}{rsc.1}
+\topline{Root counts for bounded exponents}
+Let $N_{k,r}$ count roots of Wakhare's entropy polynomial in $(0,1)$, for integers $k>r\ge1$. We give the growth law when $k/r$ stays bounded. All results hold both for distinct roots and with multiplicities.
+
+On compact subintervals of $1<k/r<\infty$ the count has order $\sqrt k$. At fixed rational $k/r$ we give an asymptotic equivalent using the time at which two zeros of a heat equation meet. The leading constant can change even along coprime sequences approaching the same rational exponent. We describe this dependence on the rate of approach.
+
+When $k/r\to1$, put
+\[
+             B=\min\left\{\log\frac{k}{k-r},\,\frac{\log k}{2}\right\}.
+\]
+Then
+\[
+                  \boxed{\displaystyle N_{k,r}\sim
+                                      \frac{\sqrt{2k B}}{\pi}.}
+\]
+In particular the maximum over all $r<k$ is asymptotic to $\sqrt{k\log k}/\pi$. The same maximum equivalent holds under a coprimality restriction. Theorem 6 sharpens this to a second-order law and characterizes denominators within $o(\sqrt{k/\log k})$ of the maximum in root count.
+
+\pdfbookmark[1]{1. The three ranges}{rsc.2}
+\heading{1. The three ranges}
+Write $p=r/k$, so the exponent of the entropy inequality is $1/p$. We use the notation and elementary concentration bounds of [1]. That paper handles $p\to0$, proving $N_{k,r}\sim\sqrt{k/(2\log\log(1/p))}$ in that range. Here we treat the two other ranges.
+
+\lead{Theorem 1.}
+Uniformly on every compact subinterval of $0<p<1$, we have $N_{k,r}\asymp\sqrt k$. Theorem 5 gives the leading constants along convergent sequences with specified phase behavior.
+
+\lead{Theorem 2.}
+If $p\to1$ as $k\to\infty$, then $N_{k,r}\sim\sqrt{2kB}/\pi$ with $B$ as on the first page. The two assertions there about the maxima also hold.
+
+The uniform lower bound in Theorem 1 was proved in [2, Theorem A]. Section 7 of that preprint asks for the true growth order at fixed ratios. The main difficulty in an upper bound is that estimates on the size of an oscillation do not alone control how many roots it can have. We will use two tools for this. One is a bound for all roots up to a given point by repeated differentiation. The other is the behavior of multiple zeros under the heat equation.
+
+The arithmetic classification of the two-root case, including the first six-root pair, is in [3]. The entropy inequality motivating the conjectures of Wakhare [4] and Yuster [5] was proved by Ho [6].
+
+\newpage
+\pdfbookmark[1]{2. Two expressions for the sums}{rsc.3}
+\heading{2. Two expressions for the sums}
+Let $\alpha^r(1+\alpha)^{k-r}=1$, $\alpha>0$, and $\lambda=\lambda(p)=\alpha/p$. We use [3, Lemma 2], in particular
+\[
+               \lambda>1+(1-p)/8,\qquad \lambda<1/p.          \tag{1}
+\]
+Set $x=t/(1+t)$, $s=\sqrt{t(1+t)/k}$ and for $q=p$ or $1$ put
+\[
+ T_j=\binom{k+j}{k}x^j,\qquad
+ W_q(u)=\frac{q}{u+q}T_{ku},\qquad
+ S_q=\sum_{u\in q\ZZ_{\ge0}}W_q(u).
+\]
+As in [1, (2)], the roots to count are those of $\lambda S_1-S_p$ for $0<t<\infty$, with the same multiplicities. Write
+\[
+\begin{aligned}
+ C_q(t)&=k(1-x)^k\sum_{u\in q\ZZ_{\ge0}}\frac{q}{1+u}T_{ku},\\
+ E_p(t)&=k(1-x)^k S_p-C_p(t),\\
+ F(t)&=k(1-x)^k(\lambda S_1-S_p)
+           =\lambda C_1(t)-C_p(t)-E_p(t).
+\end{aligned}                                                  \tag{2}
+\]
+The correction $E_p(t)$ is nonnegative for real $t>0$. The advantage of $C_q$ is its exact expansion in $qk$ terms. For $m$ running once through the residue classes modulo $qk$,
+\[
+ C_q(t)=\sum_m Z_{m}(1/q),\qquad
+ Z_m(u)=\left(1+t(1-e^{2\pi\ii m u/k})\right)^{-k}.           \tag{3}
+\]
+
+\pdfbookmark[2]{Controlling the correction}{rsc.4}
+\subheading{Controlling the correction}
+Indeed $T_j/(1+j/k)=\binom{k+j-1}{k-1}x^j$. Apply the roots of unity filter to the series for $(1-x)^{-k}$ and multiply by $(1-x)^k$. The factor $kq$ in (2) cancels the averaging factor. We choose representatives $-qk/2<m\le qk/2$ in (3).
+
+Suppose $p\ge p_0>0$, and put $\eta=1-p$. For $t\ge1$,
+\[
+             0\le E_p(t)\le
+               2\eta C_p(t)/t+O_{p_0}\big(k\eta e^{-c k}\big)   \tag{4}
+\]
+for an absolute $c>0$. Indeed each term of $C_p$ in (2) is multiplied by $\eta/(p+u)$ to obtain the corresponding term of $E_p$. Use $2\eta/t$ for $u\ge t/2$ and $\eta/p_0$ elsewhere.
+
+For the smaller indices use the probability distribution
+\[
+              \PP(J=j)=(1-x)^k\binom{k+j-1}{k-1}x^j .
+\]
+The portion of $C_p$ on those indices is at most $k\PP(J<kt/2)$. By the generating series,
+\[
+ \begin{split}
+ \PP(J<kt/2)
+ &\le e^{k/8}\EE e^{-J/(4t)}
+        =e^{k/8}\big(1+t(1-e^{-1/(4t)})\big)^{-k}\\
+ &\le e^{k/8}(1+7/32)^{-k}.
+ \end{split}
+\]
+Use $1-e^{-a}\ge a-a^2/2$ at $a=1/(4t)$. The last bound decays exponentially, proving (4).
+
+\newpage
+\pdfbookmark[1]{3. Counting a prefix}{rsc.5}
+\heading{3. Counting all roots up to a given point}
+\lead{Lemma 3.}
+Fix $c,C>0$. For $c\sqrt k\le T\le C\sqrt{k\log k}$, the number of roots with $0<t\le T$, counted with multiplicities, is at most
+\[
+                             2T+o(T)
+\]
+uniformly over all $1\le r<k$.
+
+\lead{Proof.}
+Use $z=k\log x$ as variable, and write $D=\dd/\dd z$, so a term with index $u$ is a constant times $e^{uz}$. Set
+\[
+       J=\cl{(1+k^{-1/8})T},\qquad
+       P(u)=\prod_{j=0}^{J}(u-j)^2 .
+\]
+The operator $P(D)$ multiplies each term in $\lambda S_1-S_p$ by $P(u)$. The series converge locally normally on $\Re z<0$, also after any fixed number of differentiations for a given $k$. All surviving terms from $-S_p$ are negative. All surviving terms from $\lambda S_1$ have integral indices $u>J$.
+
+We show that a \emph{single} negative term dominates the entire remaining positive sum at $t=T$. Indeed $[T,T+2]$ contains two consecutive multiples of $p$ since $p<1$. At least one is nonintegral. Pick such a $v$. Every distance to an integer is at least $1/k$. Thus $P(v)\ge k^{-2J-2}$.
+
+\pdfbookmark[2]{One surviving negative term}{rsc.6}
+\subheading{Comparison with the differentiated tail}
+Use $s=s(T)$, $M=T_{\fl{kT}}$ evaluated at $t=T$. By [1, Lemma 2], applicable here since its individual term estimates hold for all $p$,
+\[
+ \begin{aligned}
+ P(v)W_p(v)&\gg \frac{M}{1+T} k^{-2J-3},\\
+ \lambda P(u)W_1(u)&\ll \frac{M}{1+T} k(u+1)^{2J+2}
+          e^{-a\min(d^2,\sqrt k d)},\qquad d=(u-T)/s,\ u>J .
+ \end{aligned}
+\]
+Here $s\gg1$, $v-T\le2$, $p\ge1/k$ and $\lambda\le k$. In $J<u\le2T$ the exponent in the second line is at most $-a' k^{3/4}$, which absorbs $O(J\log k)$ and the summation. For $u>2T$ the exponent is at most $-a''ku/T$. Uniformly there,
+\[
+       J\log(u+1)=o(ku/T)
+\]
+by monotonicity of $\log(1+u)/u$ and $J\log k=o(k)$. The remaining geometric tail is exponentially small in $k$.
+
+The comparison persists as $z$ decreases since every surviving positive exponent exceeds $J>T+2\ge v$ for large $k$. Hence $P(D)(\lambda S_1-S_p)<0$ throughout the interval. Each factor $D-j$ costs at most one zero by Rolle's theorem applied to $e^{-jz}$ times the current function. Counting on arbitrary finite subintervals gives the bound $2J+2$. \hfill$\square$
+
+\newpage
+\pdfbookmark[1]{4. Local limits}{rsc.7}
+\heading{4. Local limits}
+For the next three sections let $p$ stay in a compact subinterval of $(0,1)$. For real $t>0$, $u=1$ or $1/p$ and $|m|\le k/(2u)$,
+\[
+ |Z_m(u)|=\big(1+4t(1+t)\sin^2(\pi m u/k)\big)^{-k/2}
+       \le(1+16m^2s^2/k)^{-k/2}.                               \tag{5}
+\]
+When $|m|\le\sqrt k/(8s)$ this is at most $\exp(-6m^2s^2)$, by $\log(1+v)\ge3v/4$ for $0\le v\le1/4$. Otherwise it is exponentially small in $k$. Consequently $F(t)=\lambda-1+o(1)$ as $s\to\infty$ by (2)--(4). By (1) there are no roots for $t\ge C\sqrt k$ with $C$ sufficiently large.
+
+Suppose now that $p\to q\in(0,1)$, $n$ is a positive integer,
+\[
+      n/\sqrt k\to y>0,\qquad n/p\bmod 1\to\theta\in\RR/\ZZ .
+\]
+Then locally uniformly for $v\in\mathbb C$,
+\[
+ \begin{split}
+ F(n+v)&\longrightarrow H(y,v;q,\theta)\\
+       &:=\lambda(q)G_y(v)-G_{y/q}(\theta+v/q),\\
+ G_y(v)&=\sum_{m\in\ZZ}e^{-2\pi^2m^2 y^2+2\pi\ii m v}
+       =\frac1{\sqrt{2\pi}y}\sum_{j\in\ZZ}e^{-(v-j)^2/(2y^2)} .
+ \end{split}                                                    \tag{6}
+\]
+The last identity follows by computing Fourier coefficients of the periodized Gaussian and analytic continuation.
+
+\pdfbookmark[2]{Complex convergence}{rsc.8}
+\subheading{Control off the real line}
+Indeed for bounded $v$, $t=n+v$, fixed $m$ and $u=1$ or $1/p$, Taylor expansion in (3) gives
+\[
+  Z_m(u)=\exp\left(2\pi\ii m t u-2\pi^2 m^2u^2t(1+t)/k
+                                      +O_m(k^{-1/2})\right).
+\]
+This gives precisely the two phases in (6). To justify summation let $D(t)=1+t(1-e^{2\pi\ii m u/k})$. The change $D(t)-D(n)$ has modulus $O(|m|/k)$ and also $O(|D(n)|/n)$, since $|D(n)|\ge1$. Thus the loss in the modulus bound (5) with $t=n$ is at most
+\[
+                       \exp\big(O(\min(|m|,\sqrt k))\big).
+\]
+The summable Gaussian bound and the exponentially small tail still apply, with adjusted constants.
+
+For the correction use the nonnegative series before normalization. For bounded $v$ we have $|x|<1$ and
+\[
+ |E_p(t)|\le
+ \left(\frac{|1-x|}{1-|x|}\right)^k E_p\left(\frac{|x|}{1-|x|}\right),
+ \qquad
+ \frac{|1-x|}{1-|x|}
+   =\frac{|1+t|+|t|}{1+2\Re t}=1+O(k^{-1}).
+\]
+The prefactor after raising to the $k$th power remains bounded. The real argument on the right is asymptotic to $n$. Its $C_p$ is bounded by (5), so (4) gives $E_p(t)=o(1)$. The parameter $\lambda(p)$ is real analytic on $(0,1)$ by the implicit function theorem. This proves (6).
+
+\newpage
+\pdfbookmark[1]{5. A single merging time}{rsc.9}
+\heading{5. A single merging time}
+\lead{Lemma 4.}
+There is a positive real analytic function $Y_q(\theta)$ of $q\in(0,1)$ and $\theta\in\RR/\ZZ$. In $0<v<1$, the function $H(y,v;q,\theta)$ of (6) has
+\[
+ \begin{array}{c|l}
+ 0<y<Y_q(\theta)&\text{two simple zeros}\\
+ y=Y_q(\theta)&\text{one double zero}\\
+ y>Y_q(\theta)&\text{no zeros}.
+ \end{array}
+\]
+The two endpoint values are always positive.
+
+\lead{Proof.}
+Fix $q,\theta$. For real $w$, $G_{y/q}(w)\le G_{y/q}(0)<G_y(0)$ by the Fourier series. This gives strict positivity at both endpoints. For large $y$, $H$ tends uniformly to $\lambda(q)-1>0$.
+
+For small $y$ use the real Gaussians in (6). After multiplying by $\sqrt{2\pi}y$, the positive centers are all integers with mass $\lambda(q)$. The negative centers $q(j-\theta)$ have mass $-q$. Combine coincident centers, leaving positive mass at each integer. Write $d$ and $1-e$ for the first and last negative centers strictly between 0 and 1. There is at least one since $q<1$, and $0<d,e\le q$.
+
+Outside small fixed neighborhoods of $d/2$ and $1-e/2$ the signs from left to right are $+,-,+$. In the middle, the centers $d$ and $1-e$ beat the nearest positive endpoint in distance. On the outside the nearest endpoint beats every negative center.
+
+\pdfbookmark[2]{Initial crossings and heat flow}{rsc.10}
+\subheading{The two initial crossings}
+These comparisons have a uniform positive gap in squared distances on each of the three closed pieces. Thus the discarded terms are exponentially small relative to a closest term, even after summation. For example, outside $[-3,4]$ one can sum a Gaussian majorant on each fixed lattice after retaining half the squared distance in the exponent.
+
+Near $d/2$ the two closest centers are 0 and $d$, with respective masses $a>0$ and $-q$. On a sufficiently small fixed closed neighborhood, all other centers have squared distance greater than \emph{both} by a fixed margin. Divide out the Gaussian at zero. The sign is that of
+\[
+                 a-q\exp\big(d(v-d/2)/y^2\big)+O(e^{-c/y^2}).
+\]
+The derivative of the error is also exponentially small with a smaller $c>0$, by the same Gaussian bounds. At any zero the derivative is negative for sufficiently small $y$. There is exactly one such zero, by the opposite signs at the ends. Reflecting the argument gives exactly one simple zero near $1-e/2$.
+
+\lead{The heat equation.}
+Set $\tau=y^2/2$ and write $U(\tau,v)=H(y,v;q,\theta)$. The Fourier series show that
+\[
+                        U_\tau=U_{vv}.
+\]
+In the second series the derivative in $v$ introduces the factor $1/q$ twice. The series are locally analytic in all the real parameters for $y>0$. We next give the local argument that controls every subsequent collision.
+
+\newpage
+\pdfbookmark[2]{Splitting of a multiple zero}{rsc.11}
+\subheading{What a multiple zero does}
+Suppose $U(\tau_0,\cdot)$ has a zero of order $m\ge2$ at $v_0\in(0,1)$. For real $h\to0$ through a fixed sign $\sigma$, Taylor expansion gives
+\[
+ \frac{U(\tau_0+h,v_0+\sqrt{|h|}\,z)}{|h|^{m/2}}
+  \ \longrightarrow\
+  \partial_v^m U(\tau_0,v_0)
+       \sum_{j=0}^{\fl{m/2}}\frac{\sigma^j z^{m-2j}}{j!(m-2j)!}.   \tag{7}
+\]
+The convergence is uniform on compact complex $z$-sets. Indeed a term with $j$ time and $l$ space derivatives has weight $2j+l$ and its derivative equals the spatial derivative of that order by the equation.
+
+For $\sigma=-1$ the polynomial sum in (7), times $m!$, is
+\[
+            (-2)^m e^{z^2/4}\frac{\dd^m}{\dd z^m}e^{-z^2/4}.
+\]
+This follows by expanding $e^{z w-w^2}$ at $w=0$. It has $m$ simple real zeros. One can induct by Rolle's theorem between consecutive zeros of the previous derivative of the Gaussian and on the two exterior intervals, using decay at both infinities. The first derivative has just the zero at 0. For $\sigma=+1$, rotation $z\mapsto\ii z$ and multiplication by a nonzero constant give the other polynomial. Hence all zeros are simple and purely imaginary, with only the possible zero at the origin real.
+
+\pdfbookmark[2]{Uniqueness of the transition}{rsc.12}
+\subheading{Uniqueness and analyticity of the transition}
+Take disjoint small disks about the limiting zeros in (7). By Rouché's theorem each picks up one simple zero for small $|h|$. Conjugation preserves the zeros, so the ones near real simple zeros are real. A fixed small disk in the original $v$-plane about $v_0$ contains exactly $m$ zeros with multiplicity, again by Rouché's theorem. Thus the rescaling accounts for every nearby zero.
+
+At any fixed time there are finitely many real zeros in $[0,1]$ by analyticity and endpoint positivity. Away from small neighborhoods of these zeros none appear under a sufficiently small perturbation. Simple zeros persist. Consequently times with a multiple zero are isolated, and there are finitely many on a compact time interval in $(0,\infty)$. Each such time strictly reduces the number of real zeros as time increases through it.
+
+Starting with two and ending with none, there is just one event. It is a double zero, since any multiplicity $m$ needs $m$ preceding real zeros. At this event $H_{vv}>0$ by endpoint positivity and the absence of any other zero. Also $H_y=yH_{vv}>0$. The system $H=H_v=0$ has nonsingular Jacobian in $(y,v)$. The implicit function theorem and uniqueness give real analyticity and periodicity of $Y_q(\theta)$, proving Lemma 4. \hfill$\square$
+
+In particular, $Y_q$ is uniformly bounded above and away from zero as $q$ ranges over a compact subinterval of $(0,1)$.
+
+\newpage
+\pdfbookmark[1]{6. Leading constants}{rsc.13}
+\heading{6. The constants at fixed and varying ratios}
+\lead{Theorem 5.}
+Let $p=r/k\to q\in(0,1)$. For either root-count convention, if $q$ is irrational, then
+\[
+                  \frac{N_{k,r}}{\sqrt k}\longrightarrow
+                        2\int_0^1Y_q(\theta)\dd\theta .           \tag{8}
+\]
+For $q=a/b$ in lowest terms set $\Delta_k=\sqrt k(1/p-b/a)$. If $|\Delta_k|\to\infty$, (8) still holds. If $\Delta_k\to\delta\in\RR$, the limit instead is
+\[
+              \frac2a\sum_{j=0}^{a-1}\int_0^\infty
+                   \one_{\{y<Y_q(j/a+\delta y)\}}\dd y .         \tag{9}
+\]
+In particular at a fixed rational ratio, or when $p=q+o(k^{-1/2})$, the limit is
+\[
+                         \frac2a\sum_{j=0}^{a-1} Y_q(j/a).
+\]
+Every sequence with $p\to q$ has a subsequence in one of these regimes. The expressions need not agree for different regimes.
+
+\lead{Proof.}
+Choose $0<c<C$ and examine the gaps $[n,n+1]$ in the $t$ variable with $c\le n/\sqrt k\le C$. In each such gap, for all sufficiently large $k$ the endpoints are positive and there are at most two real zeros with multiplicity. This follows by taking subsequences in (6). Every real zero of the limit is simple or double, so small disks about its real zeros contain a total of at most two complex zeros by Rouché's theorem.
+
+\pdfbookmark[2]{The empirical phase distribution}{rsc.14}
+\subheading{From individual gaps to the count}
+Outside these disks uniform convergence excludes further real zeros. Write $y_n=n/\sqrt k$ and $\theta_n=n/p\bmod 1$. Away from any fixed neighborhood of
+\[
+                    \{(y,\theta):y=Y_q(\theta)\},
+\]
+the count is exactly $2\one_{\{y_n<Y_q(\theta_n)\}}$, by the same compactness argument and persistence of the two simple real zeros when present.
+
+Give each $(y_n,\theta_n)$ mass $1/\sqrt k$ on the strip. In the cases of (8) these measures converge weakly to $\dd y\dd\theta$. Indeed test against $e^{2\pi\ii h\theta}$ on any subinterval in $y$. For fixed integral $h\ne0$ the sum after normalization is
+\[
+               O\big(1/(\sqrt k\,\dist(h/p,\ZZ))\big)=o(1)
+\]
+by geometric summation. For rational $q$ with $a\mid h$ use $\sqrt k\,\dist(h/p,\ZZ)=|h\Delta_k|$ eventually. The zero mode counts the interval length in the limit. Approximation by trigonometric polynomials and step functions suffices.
+
+In (9), split $n$ into its classes modulo $a$. The phases are $n b/a+y_n\Delta_k$ modulo one. Riemann sums give the limiting measure
+\[
+                 \frac1a\sum_{j=0}^{a-1}\dd y\,
+                      \delta_{(j/a+\delta y)\bmod1}(\dd\theta).
+\]
+Multiplication by $b$ permutes the classes.
+
+\newpage
+\pdfbookmark[1]{Removing the cutoffs}{rsc.15}
+\heading{Removing the cutoffs}
+The boundary graph has zero measure for every one of these limits. For the product measure this follows from Fubini. For (9) the function
+\[
+                        y-Y_q(j/a+\delta y)
+\]
+is analytic and cannot vanish identically since $Y_q$ is bounded. Hence its zeros are isolated. Thus the exceptional gaps in any sufficiently small closed neighborhood of the graph have arbitrarily small limiting upper mass. They contribute at most two roots each.
+
+Take $C$ sufficiently large that the tail contains no roots and that $C>\max Y_q$. Lemma 3 bounds the omitted initial portion by $2c\sqrt k+o(\sqrt k)$, using $T=c\sqrt k+1$. Now let $c\downarrow0$. Integration of the gap counts gives (8)--(9). This proves Theorem 5. Since $Y_q$ is bounded above and away from zero on compact parameter ranges, Theorem 1 follows by taking subsequences. \hfill$\square$
+
+\heading{7. Two coprime sequences with different limits}
+Let $k$ tend to infinity through odd primes. The choices
+\[
+ r_0=(k-1)/2,\qquad r_1=(k-1)/2-\fl{k^{3/4}}
+\]
+give positive integers less than $k$ for large $k$. Both are coprime to $k$ and $p\to1/2$ in both cases. Yet the limits $L_0,L_1$ in Theorem 5 satisfy
+\[
+ \begin{aligned}
+ 0.68986669&<L_0<0.68986670,\\
+ 0.689762&<L_1<0.689764.
+ \end{aligned}                                                   \tag{10}
+\]
+Indeed $\Delta_k\to0$ and $\Delta_k\to+\infty$, respectively. We give details of the strict separation and the enclosures.
+
+\pdfbookmark[2]{The symmetric merging point}{rsc.16}
+\subheading{The symmetric merging point}
+Here $q=1/2$, $\lambda=\sqrt5-1$. Use $z=e^{-2\pi^2 y^2}$ and
+\[
+ \begin{split}
+ D(z)&=\lambda\bigg(1+2\sum_{m\ge1}(-1)^m z^{m^2}\bigg)
+                    -1-2\sum_{m\ge1}z^{4m^2},\\
+ C(z)&=\sqrt{-2\log z}/\pi=2y .
+ \end{split}
+\]
+At $\theta=0$ symmetry forces the double zero to be at $v=1/2$. At this point $H=D(z)$. Conversely any zero of $D$ is a double zero in $v$ by symmetry and Lemma 4. Write $z_0$ for the unique solution of $D(z)=0$ in $(0,1)$. It lies between $0.09550739283$ and $0.09550739284$.
+
+For $0<z\le1/10$ let $R(z)=\sum_{m\ge2}m^2 z^{m^2}$. Then
+\[
+              R(z)\le 4z^4/(1-3z^5)<z .                        \tag{11}
+\]
+Bound successive ratios by $3z^5$. With $w=2\pi(v-1/2)$,
+\[
+             G_y(v)-G_y(1/2)\ge 2(z-R(z))(1-\cos w)
+\]
+by $1-\cos(mw)\le m^2(1-\cos w)$. Thus at $z=z_0$ the first comb has a strict minimum at $1/2$. The second is maximal only at an integral phase. For nonintegral $\theta$ it follows that $H$ is strictly positive throughout the gap at this $y$. Hence $Y_{1/2}(\theta)<Y_{1/2}(0)$, already proving $L_1<L_0$.
+
+\newpage
+\pdfbookmark[2]{Quantitative phase shift}{rsc.17}
+\subheading{A quantitative bound for the phase shift}
+For arbitrary $\theta$ put $z_\theta=\exp(-2\pi^2Y_{1/2}(\theta)^2)$, $\phi=2\pi\theta$ and $A=1-\cos\phi$. For $z\le1/10$, set
+\[
+      K(z)=\lambda(z-R(z)),\qquad J(z)=z^4+R(z^4).
+\]
+With $y=C(z)/2$, we have
+\[
+ \begin{split}
+   D(z)+2z^4\frac{K(z)}{K(z)+4z^4}A
+   &\le \min_{0\le v\le1}H(y,v;1/2,\theta)\\
+   &\le D(z)+2J(z)A .
+ \end{split} \tag{12}
+\]
+Indeed $v=1/2$ and the multiple-angle bound give the upper estimate. For the lower one use (11) for the first comb and keep just the first harmonic of the loss from the maximum of the second. The excess over $D$ is at least
+\[
+           4K(z)\sin^2(w/2)+4z^4\sin^2(\phi/2+w).
+\]
+By the addition formula,
+\[
+ |\sin(\phi/2)|\le|\sin(\phi/2+w)|+2|\sin(w/2)|.
+\]
+Cauchy--Schwarz proves (12).
+
+Put $l=0.09550739$ and $u=0.09565$. The upper bound in (12) is negative at $u$, even with $A=2$. Therefore $l<z_0\le z_\theta<u$. At $z_\theta$ the middle expression in (12) vanishes by Lemma 4.
+
+\pdfbookmark[2]{Rational enclosures}{rsc.18}
+\subheading{Numerical enclosures by rational arithmetic}
+On $[l,u]$ the following bounds suffice.
+\[
+ \begin{gathered}
+ 2.4704<-D'(z)<2.4706,\qquad
+ 1.5354<-C'(z)<1.5384,\\
+ K(z)>0.1176,\qquad J(z)\le u^4+\frac{4u^{16}}{1-3u^{20}}.
+ \end{gathered}
+\]
+For the first derivative take the terms of index 1 and 2 from the first comb, and index 1 from the second. The absolute error in
+\[
+            -D'(z)\simeq\lambda(2-8z^3)+8z^3
+\]
+is at most $18\lambda u^8/(1-3u^7)+32u^{15}/(1-3u^{20})$. For the other derivative use $-C'(z)=1/(\pi z\sqrt{-2\log z})$.
+
+Apply the mean value theorem twice to (12) at $z_\theta$. Using $D(z_0)=0$ and the bounds above gives
+\[
+  0.0001031\,A\le C(z_0)-C(z_\theta)\le0.0001043\,A.             \tag{13}
+\]
+The integral of $A$ over the phase circle is one. Since $L_0=C(z_0)$ and $L_1=\int_0^1 C(z_\theta)\dd\theta$, integration proves (10).
+
+All displayed interval checks in this section are reproduced by \texttt{python entropy\_heat.py}. This uses integer fractions, geometric remainders for the combs, the power series for $\operatorname{arctanh}$ for logarithms, and Machin's formula for $\pi$. The analytical bounds handle the full circle without any quadrature.
+
+\newpage
+\pdfbookmark[1]{8. Nearly equal exponents}{rsc.19}
+\heading{8. Nearly equal exponents}
+Now let $p\to1$. For this and the next sections set
+\[
+ \begin{gathered}
+ \eta=1-p,\quad A=\log(1/\eta),\quad B=\min(A,\tfrac12\log k),\\
+ T=\sqrt{kB/(2\pi^2)},\qquad E=\exp(-2\pi^2s^2),\qquad
+ V=\sqrt{k\log k}.
+ \end{gathered}
+\]
+We have $B\to\infty$ and $\eta\ge1/k$. By (1), $\lambda-1\asymp\eta$. For fixed $0<\delta<1/3$ consider first the window
+\[
+                            \delta T\le t\le V.
+\]
+There $s^2\to\infty$ uniformly. From (4)--(5) we have $C_1=1+o(1)$, $C_p=1+o(1)$ and $E_p=o(\eta)$. To control their difference on the smaller scale $\eta$ write
+\[
+ F=(\lambda-1)C_1-E_p
+     +2\Re\big(Z_1(1)-Z_1(1/p)\big)
+     +O\big(\min(1,\eta t)e^{-24s^2}\big).                     \tag{14}
+\]
+Indeed for $1\le u\le1/p$ and $2\le |m|\le r/2$, (5) still holds. Differentiating (3) gives
+\[
+            |\partial_u Z_m(u)|\le2\pi |m|t\, |Z_m(u)|
+\]
+since the denominator has modulus at least one.
+
+\pdfbookmark[2]{Cancellation of the harmonics}{rsc.20}
+\subheading{Cancellation of the harmonics}
+For each common mode use both this derivative bound and the sum of the two endpoint moduli. For $2\le|m|\le\sqrt{k}/(8s)$ the sum of the resulting estimates is
+\[
+       O\left(\min(1,\eta t)\sum_{m\ge2}m e^{-6m^2s^2}\right)
+                   =O\big(\min(1,\eta t)e^{-24s^2}\big).
+\]
+All other modes in the tails, including unmatched ones at the end of the shorter summation interval, have exponentially small total in $k$. They can be absorbed since $\eta t\ge1/k$ and $s^2=O(\log k)$. This proves (14).
+
+For the first harmonic, uniformly over $1\le u\le1/p$,
+\[
+ Z_1(u)=\exp\big(2\pi\ii t u-2\pi^2s^2u^2+\rho(u)\big),
+ \qquad
+        |\rho|+|\partial_u\rho|\ll \frac{t(1+t)^2}{k^2}=o(1).
+                                                                    \tag{15}
+\]
+Expand $-k\log(1+t(1-e^{2\pi\ii u/k}))$ to second order. The error bound holds on a fixed complex neighborhood of $[1,2]$, since $t/k=o(1)$. Cauchy's estimate gives the derivative bound. Equations (14)--(15) therefore give
+\[
+    |Z_1(1)-Z_1(1/p)|\ll E\min(1,\eta t),
+\]
+using again the derivative bound and the endpoint moduli. Keeping the factor $\min(1,\eta t)$ is essential when $k-r$ stays bounded.
+
+\newpage
+\pdfbookmark[1]{9. The cutoff and the oscillation}{rsc.21}
+\heading{9. The upper cutoff and the main oscillation}
+For $(1+\delta)T\le t\le V$ we have
+\[
+                     E\min(1/\eta,t)=o(1).
+\]
+Indeed $E\le e^{-(1+\delta)^2B}$. If $B=A$ use $1/\eta=e^B$. Otherwise use $t\le V=e^B\sqrt{\log k}$. Since $24>2\pi^2$, (14)--(15) give $F=(\lambda-1)(1+o(1))>0$. For $t\ge V$, (5) at $|m|=1$ and monotonicity bound \emph{every} nonconstant mode by
+\[
+            (1+16\log k/k)^{-k/2}=k^{-8+o(1)} .
+\]
+There are at most $2k$ such terms in total. Use $\eta\ge1/k$ and (4) to conclude positivity there too. Lemma 3 gives
+\[
+                         N_{k,r}\le 2(1+\delta)T+o(T).          \tag{16}
+\]
+
+\lead{Below the cutoff.}
+In $\delta T\le t\le(1-\delta)T$ we have
+\[
+              \eta s^2=o(1),\qquad E\min(1/\eta,t)\to\infty
+\]
+uniformly. The first assertion uses $\eta B\le\eta A\to0$. For the second, $1/\eta\ge e^B$, $t\ge\delta T\gg_\delta e^B$ and $E\ge e^{-(1-\delta)^2B-o(1)}$. Thus the constant term in (14) is negligible on the scale $E\min(1,\eta t)$.
+
+\pdfbookmark[2]{Resolving the frequencies}{rsc.22}
+\subheading{Resolving the two nearly equal frequencies}
+On $1\le u\le1/p$ the function
+\[
+                Q(u)=Z_1(u)/E-e^{2\pi\ii tu}
+\]
+is $o(1)$ and satisfies $Q'(u)=o(t)$ uniformly in this window. In fact the remaining exponent in (15) after factoring $E e^{2\pi\ii tu}$ has size $O(\eta s^2)+o(1)$ and derivative $O(s^2)+o(1)=o(t)$. Subtract at the endpoints and use both estimates. Then
+\[
+ \begin{split}
+  F(t)&=4E\sin(\pi t(1+1/p))\sin(\pi t(1/p-1))\\
+      &\hspace{1cm}{}+o\big(E\min(1,\eta t)\big).
+ \end{split} \tag{17}
+\]
+This estimate retains a useful relative error even if the two frequencies differ by order $1/k$.
+
+\lead{Counting crossings.}
+Let $\beta=1/p-1\sim\eta$. Sample at all grid points
+\[
+           t_j=\frac{j+1/2}{2+\beta},\qquad
+                  \delta T\le t_j\le (1-\delta)T.
+\]
+The first sine in (17) alternates between $1$ and $-1$. Fix $0<\epsilon<1/4$. Discard a point if
+\[
+            |\sin(\pi\beta t_j)|\le\epsilon\min(1,\eta t_j).
+\]
+At every remaining point the sign is determined by the main term for large $k$. The number of discarded points is $O(\epsilon T+\beta T+1)$, with an absolute implied constant.
+
+\newpage
+\pdfbookmark[1]{10. Extremal count}{rsc.23}
+\heading{10. The maximum over all denominators}
+To verify the discard estimate, if $\beta T<1/2$ then $|\sin(\pi\beta t)|\ge2\beta t$ on the window, so nothing is discarded. Otherwise each discard lies within $\epsilon/(2\beta)$ of a zero of the second sine. There are $O(1+\beta T)$ relevant zeros and each neighborhood contains $O(1+\epsilon/\beta)$ grid points. Since $1/\beta\le2T$, this proves the estimate.
+
+Each pair of originally consecutive grid points that both remain and straddle no zero of the second sine gives a distinct root by (17). Removing each point loses at most two pairs. The zeros of the second sine cost $O(1+\beta T)$ more. Thus
+\[
+          N_{k,r}\ge 2(1-2\delta)T-O(\epsilon T)-o(T).
+\]
+First let $k\to\infty$, then $\epsilon,\delta\downarrow0$. Together with (16) this gives $N_{k,r}\sim 2T$ for both conventions.
+
+\lead{Extremal count.}
+For $r=k-1$ we have $B=(\log k)/2$, giving the lower bound $\sqrt{k\log k}/\pi$ to first order even under coprimality. On any subsequence of maximizing pairs, pass to a further subsequence with $p$ convergent. At limit zero use [1, Theorem 1], and in the open interval use Theorem 1 here. Both give $o(\sqrt{k\log k})$. At limit one the equivalent just proved and $B\le(\log k)/2$ give the required upper bound. This proves Theorem 2. \hfill$\square$
+
+\pdfbookmark[1]{Extremizing sequences and references}{rsc.24}
+\heading{Which sequences attain the leading term?}
+In fact the proof gives the equivalence
+\[
+        N_{k,r}\sim\frac{\sqrt{k\log k}}\pi
+           \quad\Longleftrightarrow\quad
+        \limsup_{k\to\infty}\frac{\log(k-r)}{\log k}\le\frac12 .
+\]
+Necessity follows since the limit $p=1$ is forced and we then need $B/(\log k)\to1/2$. The right side forces $p\to1$ and this condition on $B$, proving sufficiency. In particular many sequences are asymptotically extremal. The exact maximizing denominator at finite $k$ is a separate question.
+
+\heading{11. How close are the largest counts?}
+To go beyond the first-order criterion set
+\[
+ L=\log k,\quad a_k=(1-p)\sqrt{kL},\quad c_0=1-\log 2,\quad
+ W_{k,r}=\frac{\pi^2N_{k,r}^2}{k}-L-\log L .
+\]
+Here $L$ denotes $\log k$ throughout Sections 11--14. Define
+\[
+ \operatorname{sinc}(z)=\frac{\sin z}{z},\qquad
+ S(a)=|\operatorname{sinc}(a/2)|,\qquad
+ \operatorname{sinc}(0)=1,\quad S(\infty)=0.
+\]
+
+\lead{Theorem 6.}
+If $a_k\to a\in[0,\infty]$, then for both counting conventions
+\[
+                W_{k,r}\longrightarrow
+                     2\log\frac{2 S(a)}{c_0},                 \tag{18}
+\]
+where $\log0=-\infty$. Thus even within the first-order extremal range there are losses that depend on how close $r$ is to $k$. At $a=2\pi,4\pi,\ldots$ the centered quantity $W_{k,r}$ tends to $-\infty$.
+
+\newpage
+\pdfbookmark[2]{The extremal expansion}{rsc.25}
+\subheading{The extremal expansion}
+\lead{Corollary 7.}
+Let $M_k$ be the maximum of $N_{k,r}$ over $1\le r<k$, or the corresponding maximum over coprime pairs. Then
+\[
+      \boxed{\displaystyle
+          \frac{\pi^2M_k^2}{k}=\log k+\log\log k
+                     +2\log\frac2{1-\log 2}+o(1).}             \tag{19}
+\]
+Among the allowed denominators we have
+\[
+        M_k-N_{k,r}=o\big(\sqrt{k/\log k}\big)
+          \quad\Longleftrightarrow\quad
+               k-r=o\big(\sqrt{k/\log k}\big).
+\]
+
+\lead{Deduction.}
+The choice $r=k-1$ gives $a=0$. Any maximizing sequence has a subsequence on which $a_k$ converges in $[0,\infty]$. Since $S(a)<1$ for every $a>0$, the limit must be zero. This argument applies to every subsequence and proves (19). The loss criterion follows in the same way by factoring $M_k^2-N_{k,r}^2$ and using $M_k\asymp\sqrt{k\log k}$. \hfill$\square$
+
+\lead{Proof of Theorem 6.}
+By subsequences we may suppose $p$ converges. If its limit is less than one, Theorem 1 here and [1, Theorem 1] give $N_{k,r}=O(\sqrt k)$, as required for $a=\infty$. Hence suppose $p\to1$. Continue to use $\eta,\beta,E,V$ from Sections 8--10. The equation
+\[
+            p\log\alpha+(1-p)\log(1+\alpha)=0
+\]
+gives $\alpha=1-\eta\log 2+O(\eta^2)$ near $p=1$, so $\lambda=1+c_0\eta+O(\eta^2)$.
+
+\pdfbookmark[1]{12. The second-order upper cutoff}{rsc.26}
+\heading{12. The second-order upper cutoff}
+For any fixed real $d$ put
+\[
+              U(d)=\frac{\sqrt{k(L+\log L+d)}}{2\pi}.
+\]
+At $t=U(d)$, uniformly on compact $d$-intervals,
+\[
+                    4\pi tE(t)=2e^{-d/2}+o(1).                 \tag{20}
+\]
+This follows from $2\pi^2 s^2=(L+\log L+d)/2+o(1)$. Moreover $tE(t)$ is decreasing from here on.
+
+For $U(d)\le t\le V$, (14)--(15) apply. The derivative estimate for $Z_1$ gives
+\[
+      2|Z_1(1)-Z_1(1/p)|\le 4\pi\beta t E(1+o(1)).
+\]
+The sum of modes $|m|\ge2$ in (14) is $o(\eta)$ since $t e^{-24s^2}=o(1)$. Hence $F>0$ beyond $U(d')$ for a sufficiently large fixed $d'>d$, also using Section 9 for $t>V$.
+
+For $t=U(u)$ with $d\le u\le d'$, if $a=\infty$ then $E/\eta=O(1/a_k)=o(1)$. Thus $F/\eta\to c_0$ there. If $a<\infty$, then $\eta s^2=o(1)$ and the argument for (17) applies, since the error in the harmonic difference uses only this condition and (15). Retaining the constant term gives
+\[
+   F/\eta=c_0+2e^{-u/2}\operatorname{sinc}(a/2)
+                  \sin(\pi(2+\beta)t)+o(1).                    \tag{21}
+\]
+Indeed $\pi\beta t\to a/2$ uniformly, and $\beta/\eta\to1$.
+
+\newpage
+\pdfbookmark[1]{13. The first part of the count}{rsc.27}
+\heading{Counting at the smaller error scale}
+Take $d$ strictly above the right side of (18). Equations (20)--(21) and the case $a=\infty$ show that $F>0$ for every $t\ge U(d)$. The proof of Lemma 3 gives the explicit upper bound
+\[
+                N_{k,r}\le 2\cl{(1+k^{-1/8})U(d)}+2 .
+\]
+Since $L k^{-1/8}\to0$, this gives $\limsup W_{k,r}\le d$. This finishes the proof when $S(a)=0$.
+
+Suppose henceforth $a<\infty$ and $S(a)>0$. Choose $d$ strictly \emph{below} the right side of (18) and denote $U=U(d)$. We need at least
+\[
+                         2U-o(\sqrt{k/L})                      \tag{22}
+\]
+distinct roots. A fixed fractional loss at either end of the interval, as in Section 9, would be too large. We start at $t_0=\sqrt k/L$ and use almost the entire range up to $U$.
+
+\heading{13. The first part of the count}
+For any large fixed $R$, uniformly in $t_0\le t\le2R\sqrt k$, we claim
+\[
+                 F(t)/(\eta t)=-G'_s(t)+o_R(s^{-2}).            \tag{23}
+\]
+Here the prime is the derivative in the argument of the periodic function, with $s$ \emph{held fixed}. In this range $1/L\le s\le3R$ and (5) gives $C_q=O_R(1/s)$ for both $q$. The terms $(\lambda-1)C_1$ and $E_p$ contribute $O_R(1/(s t))+O(k e^{-c k})$ after normalization by $\eta t$, by (4).
+
+\pdfbookmark[2]{Uniform approximation of the derivative}{rsc.28}
+\subheading{The derivative of the Gaussian comb}
+In (3) discard $|m|>L^2$. By (5) the loss even before normalization is $O_R(k e^{-c L^2})$, and $\eta\ge1/k$. For $|m|\le L^2$ and $1\le u\le1+\beta$, write
+\[
+    P_m(u)=2\pi\ii m t u-2\pi^2m^2s^2u^2,\qquad
+    Z_m(u)=\exp(P_m(u)+\rho_m(u)).
+\]
+As in (15), $|\rho_m|+|\partial_u\rho_m|\ll_R (1+|m|)^3/\sqrt k$. Therefore, for an absolute $C$,
+\[
+ \sum_{|m|\le L^2}
+  \left|\frac{\partial_u Z_m(u)}{t}-2\pi\ii m e^{P_m(u)}\right|
+     \ll_R \frac1{st}+\frac{L^C}{\sqrt k}.
+\]
+Indeed differentiating the Gaussian amplitude contributes at most a constant times $\sum_m m^2s^2 e^{-2\pi^2m^2s^2}/t$. For any fixed $j\ge0$, the sum of $|m|^j e^{-2\pi^2m^2s^2}$ is $O_{R,j}(s^{-1-j})$ by an integral comparison.
+
+Replacing $u$ by 1 in $2\pi\ii m e^{P_m(u)}$ costs in total
+\[
+         O_R(\beta t/s^3+\beta/s^2)=o_R(s^{-2})
+\]
+by the same bounds and $\beta t/s=O(1/\sqrt L)$. Integrate in $u$ from 1 to $1+\beta$ and use $\beta/\eta\to1$. Restoring the Gaussian tail and accounting for the minus sign in $C_1-C_p$ proves (23).
+
+\newpage
+\pdfbookmark[2]{Two signs near each integer}{rsc.29}
+\subheading{Two signs near each integer}
+Put $b(s)=\min(s,1/4)$. For some $c_R>0$,
+\[
+                         -G_s'(b(s))\ge c_R s^{-2}
+                     \qquad(0<s\le3R).                         \tag{24}
+\]
+For $s\le1/4$, differentiate the real Gaussians in (6). After multiplying by $\sqrt{2\pi}s^2$ the term at zero contributes $e^{-1/2}$. The sum of all negative terms in absolute value is at most
+\[
+             \sum_{j\ge1}3j e^{-9j^2/2}
+             \le \frac{3 e^{-9/2}}{(1-e^{-9/2})^2}< e^{-1/2}.
+\]
+Indeed $j/s-1\ge3j$, and $z e^{-z^2/2}$ is decreasing there. For $1/4\le s\le3R$ use the Fourier series
+\[
+              -G_s'(1/4)=4\pi\sum_{m\ge1}m e^{-2\pi^2m^2s^2}
+                                             \sin(\pi m/2).
+\]
+Its odd terms alternate with strictly decreasing magnitudes. Positivity and compactness give (24).
+
+For every integer $n$ with $[n-1/4,n+1/4]\subset[t_0,R\sqrt k]$, take a point on each side solving
+\[
+                t=n-b(s(t)),\qquad t=n+b(s(t)),
+\]
+respectively. Such points exist by continuity. By (23)--(24), periodicity and symmetry, the first gives negative sign and the second positive sign. Thus there are at least $2(R\sqrt k-t_0)-O(1)$ distinct zeros there.
+
+\pdfbookmark[1]{14. Counting up to the refined cutoff}{rsc.30}
+\heading{14. Counting up to the refined cutoff}
+For $R\sqrt k\le t\le U$ the estimates in (14)--(15) give, with $C$ an absolute constant,
+\[
+ \begin{split}
+ F(t)={}&(\lambda-1)C_1-E_p
+       +4E\sin(\pi(2+\beta)t)\sin(\pi\beta t)\\
+       &{}+O\left(E\eta t\left(k^{-1/2}L^C
+                                +e^{-(24-2\pi^2)s^2}\right)\right).
+ \end{split}                                                   \tag{25}
+\]
+Indeed the tail argument for (14) works whenever $s\ge1$ here. For the first harmonic,
+\[
+ e^{-2\pi^2s^2(u^2-1)+\rho(u)}-1
+\]
+and its derivative divided by $t$ are $O(k^{-1/2}L^C)$ for $1\le u\le1+\beta$, by (15), $s^2=O(L)$ and $\eta=O(1/\sqrt{kL})$. Multiply by $e^{2\pi\ii tu}$ and integrate the derivative of the error across the $u$-interval to obtain (25).
+
+Use the grid $t_j=(j+1/2)/(2+\beta)$ from Section 9. Fix a small $\epsilon>0$. On $[R\sqrt k,(1-\epsilon)U]$, $tE$ exceeds a positive power of $k$ for large $k$ by monotonicity and its value at the right endpoint. Also $(\lambda-1)C_1-E_p=O(\eta)$. When $\beta t\le1/2$, the second sine is at least $2\beta t$. Choose $R$ sufficiently large, independently of $k$, so the exponential error in (25) cannot affect the sign at these grid points.
+
+\newpage
+\pdfbookmark[2]{Controlling the nodes}{rsc.31}
+\subheading{Controlling the nodes}
+Still before $(1-\epsilon)U$, if $\beta t>1/2$ then $s^2\gg L$ since $\beta=O(1/\sqrt{kL})$. Both errors inside the large parentheses in (25) are now $o(L^{-2})$. Discard grid points in this part with
+\[
+                         \dist(\beta t,\ZZ)\le L^{-2}.
+\]
+Since $\beta U=O(1)$ there are only boundedly many relevant nodes. When we have any such points $\beta>1/(2U)$, so the total cost is $O(1+U/L^2)$ grid points. At all others the main term determines the sign by (25), since $\eta t=O(1)$ and $tE$ exceeds a positive power of $k$.
+
+Any two originally consecutive grid points that survive have opposite signs unless they straddle one of the boundedly many nodes. This proves the required count on this middle range, with a loss $O(1+U/L^2)$.
+
+\lead{The final range.}
+For $(1-\epsilon)U\le t\le U$, (25) gives uniformly
+\[
+ F(t)/\eta = c_0+o(1)+4\pi t E
+  \left(\operatorname{sinc}(\pi\beta t)\sin(\pi(2+\beta)t)+o(1)\right).
+\]
+Since $\pi\beta U\to a/2$ and $S(a)>0$, taking $\epsilon$ small enough ensures that the sinc factor has fixed sign and magnitude at least $S(a)-\gamma$, for any prescribed sufficiently small $\gamma>0$. Choose it so $2e^{-d/2}(S(a)-\gamma)>c_0$. This is possible by the choice of $d$. By (20) and monotonicity of $tE$ the grid signs alternate throughout this final range.
+
+\pdfbookmark[2]{Conclusion and references}{rsc.32}
+\subheading{Conclusion and scope}
+Each sign change just counted gives a distinct root. The grid has $2+\beta$ points per unit length up to an endpoint error. Combining the three ranges, allowing a bounded loss at their junctions, gives
+\[
+        N_{k,r}\ge 2U-2t_0-O(1+U/L^2)=2U-o(\sqrt{k/L}).
+\]
+This is (22). Hence $\liminf W_{k,r}\ge d$. Letting $d$ increase to the right side of (18) completes the proof. \hfill$\square$
+
+Theorem 6 distinguishes sequences with different finite losses and detects a divergent loss in the normalization of (18). At zeros of the sinc factor it gives no rate for this divergence. The second-order law does not identify the exact maximizing denominator, or imply that all finite pairs have only simple roots. Our upper bounds include multiplicity and the lower bounds count distinct roots.
+
+\heading{References}
+\begin{enumerate}[label={[\arabic*]}]
+\item \emph{Root counts for growing exponents}. Companion paper.
+\item Anonymous. \emph{The two-root conjectures of Yuster and Wakhare fail with unboundedly many roots}. Version 0.1.0-candidate. \source{https://doi.org/10.5281/zenodo.24735481}{Zenodo 24735481} (2026).
+\item \emph{Which entropy polynomials have two roots?} Companion paper.
+\item T.~Wakhare. \emph{Iterated entropy derivatives and binary entropy inequalities}. J. Approx. Theory \textbf{307} (2025), 106143. \source{https://arxiv.org/pdf/2312.14743v2\#page=2}{arXiv:2312.14743v2}, Conjecture 2.
+\item R.~Yuster. \emph{Almost $k$-union closed set systems}. \source{https://arxiv.org/pdf/2302.12276v1\#page=9}{arXiv:2302.12276v1}, Conjecture 3.9.
+\item B.~S. Ho. \emph{A generalization of Boppana's entropy inequality}. \source{https://arxiv.org/abs/2601.19327}{arXiv:2601.19327}.
+\end{enumerate}
+
+\end{document}
