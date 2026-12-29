@@ -1,0 +1,820 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt,headsep=9mm,footskip=13mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=0.95]{sourcesanspro}
+\usepackage{microtype,enumitem,booktabs,fancyhdr,xcolor}
+\definecolor{navy}{HTML}{142E49}
+\definecolor{teal}{HTML}{006B68}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\small\color{teal}\project}
+\fancyhead[R]{\sffamily\small\color{navy}Research note\enspace / \enspace December 2026}
+\fancyfoot[L]{\sffamily\small\color{navy}\shortname}
+\fancyfoot[R]{\sffamily\bfseries\small\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlist{leftmargin=*,itemsep=4pt,topsep=3pt,parsep=0pt}
+\newcommand{\heading}[1]{\par\addvspace{8pt}{\color{navy}\sffamily\bfseries\Large #1\par}\nopagebreak}
+\newcommand{\topline}[1]{{\color{navy}\sffamily\bfseries\fontsize{23}{25}\selectfont #1\par}\vspace{3pt}}
+\newcommand{\lead}[1]{\textcolor{teal}{\sffamily\bfseries #1}\enspace}
+\newcommand{\source}[2]{\href{#1}{#2}}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\fr}[1]{\{#1\}}
+\newcommand{\cl}[1]{\lceil #1\rceil}
+\newcommand{\ds}{\displaystyle}
+\allowdisplaybreaks[1]
+\raggedbottom
+
+\newcommand{\subheading}[1]{\par\addvspace{6pt}{\color{navy}\sffamily\bfseries\large #1\par}\nopagebreak}
+
+\newcommand{\project}{CYCLOTOMIC GENERATING FUNCTIONS\enspace / \enspace 358386}
+\newcommand{\shortname}{Counting unimodal and log-concave cyclotomic products}
+\hypersetup{pdftitle={Counting unimodal and log-concave cyclotomic products},pdfsubject={The leading logarithmic asymptotic for elements and minimal generators}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\gap}{\mathcal D}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\dist}[1]{\left\|#1\right\|}
+\linespread{1.065}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\begin{document}
+\pdfbookmark[1]{Counting cyclotomic products}{cge.1}
+\topline{Counting unimodal and log-concave\\cyclotomic products}
+Consider monic integer polynomials with constant term one, nonnegative coefficients and all roots roots of unity. Impose either unimodality or log-concavity without internal zeros. Write $a_D$ for the number of degree-$D$ polynomials that cannot be factored into two nonconstant members of the chosen class.
+
+For both classes we obtain
+\[
+             \boxed{\displaystyle
+      \log a_D\sim\frac{\sqrt{105\,\zeta(3)\,D}}{\pi}.}
+\]
+This is the leading logarithmic asymptotic of Boyd and Montgomery for unrestricted cyclotomic products. It persists if all prime-index factors are excluded in even degree. In odd degree we can require a single copy of $\Phi_2$ and exclude all other prime indices.
+
+The same formula holds for the number of elements. It gives the logarithmic growth in Problem 49 of Billey and Swanson and in the two corresponding generator counts of their Problem 50. It also yields an equivalent for the logarithm in Task 5 of MathDB 358386.
+
+The lower bound uses independent multiplicities on polynomials of the form $\Phi_a(z^d)$. Some of these have signed coefficients. We prove an average inequality for their moduli, control the other angles by a product of arbitrarily small relative degree, and use Fourier inversion to obtain strict log-concavity away from the ends. Two different choices at the ends force irreducibility in the two monoids.
+
+\pdfbookmark[1]{1. The counting theorem}{cge.2}
+\heading{1. The counting theorem}
+A \emph{basic cyclotomic generating function} is a polynomial as on the first page. Denote the monoid of these polynomials by $\Phi^+$. Its members are products of $\Phi_n$ with $n\ge2$, uniquely by irreducibility. The root $1$ is excluded by positivity at $1$. Each such product is reciprocal.
+
+Write $\UU=\Phi^{\mathrm{uni}}$ for the unimodal members and $\LL=\Phi^{\mathrm{lcc}}$ for those with no internal zeros satisfying
+\[
+           p_j^2\ge p_{j-1}p_{j+1}\qquad (0<j<D),
+           \qquad P(z)=\sum_{j=0}^D p_j z^j.
+\]
+An atom of a monoid is a nonunit with no factorization into two nonunits of that monoid. The atoms are its unique minimal generating set, by additivity of degree. We use natural logarithms.
+
+\lead{Theorem 1.}
+For $\MM=\UU,\LL$ let $n_D(\MM)$ count elements of degree $D$ and $a_D(\MM)$ count atoms of that degree. Put
+\[
+ K=\zeta(2)\prod_p\left(1+\frac1{p(p-1)}\right)
+   =\frac{\zeta(2)^2\zeta(3)}{\zeta(6)}
+   =\frac{105\,\zeta(3)}{4\pi^2}.
+\]
+Then as $D$ tends to infinity through all integers,
+\[
+ \log n_D(\MM)\sim\log a_D(\MM)\sim 2\sqrt{KD}.             \tag{1}
+\]
+The same holds with the prime-index restrictions of the first page. For the lower bound on $a_D(\UU)$ one can impose $p_1=1$. For $a_D(\LL)$ one can require strict inequalities at every interior index.
+
+The two assertions concern atoms in their respective monoids. A factorization with a factor outside the chosen class has no bearing on its atom test.
+
+\newpage
+\pdfbookmark[2]{Consequences and strategy}{cge.3}
+\subheading{Consequences and proof strategy}
+Let $N(D)$ be the number of nonconstant unimodal members of degree at most $D$ without a prime-index factor. Every such degree is even because $\varphi(n)$ is even for $n>2$. Theorem 1 and the unrestricted upper bound below give
+\[
+        \log N(D)\sim 2\sqrt{KD},\qquad 2\sqrt K=3.57608\ldots. \tag{2}
+\]
+For the lower bound take just the largest even degree at most $D$. The same argument applies to either class and its atoms. Inclusion gives the same logarithmic growth for all elements of $\Phi^+$. The proof does not count atoms of $\Phi^+$.
+
+\lead{Why the construction needs care.}
+The unrestricted product can have negative coefficients. A product positive at $1$ can even have larger modulus at $-1$. Correcting this at one angle leaves the behavior on the rest of the circle undetermined.
+
+We use a scale $m$ proportional to $\sqrt D$. An index $n$ near $m$ is split into its part $a$ supported on small primes and its remaining part $d$. The label $n$ contributes $\Phi_a(z^d)$, of cost $d\varphi(a)$. This preserves nearly all the available entropy and postpones the first nonconstant coefficient to a positive multiple of $m$.
+
+The main analytic step is a positive average of angular logarithmic differences at angles $x/m$. An integer dilation in its proof controls the signs from M\"obius inversion. A finite collection of further factors handles larger angles and smaller radii.
+
+We first secure all estimates with fixed parameters. We then fill the degree exactly, enforce the two atom tests, and only at the end send the loss in the exponential rate to zero.
+
+\pdfbookmark[1]{2. Upper bound and prime model}{cge.4}
+\heading{2. An upper bound and a prime model}
+We include a short proof of the upper bound to identify the constant that must be recovered. Let $g(n)=n/\varphi(n)$ and $g_P(n)$ be the product of $(1-1/p)^{-1}$ over $p\mid n$, $p\le P$. On a probability space take independent integer valuations $V_p$ with
+\[
+ \PP(V_p\ge j)=p^{-j}\quad(j\ge0),\qquad
+ G_P=\prod_{\substack{p\le P\\V_p>0}}(1-1/p)^{-1},\qquad G=\lim_P G_P.
+\]
+For any fixed $q>0$, independence gives
+\[
+ \EE G^q=\prod_p\left(1+\frac{(1-1/p)^{-q}-1}{p}\right)<\infty.
+\]
+In particular $G$ is finite almost surely, $K=\zeta(2)\EE G$, and the same product bounds the average of $g(n)^q$ up to any $y\ge1$. Indeed expand over squarefree divisors and use $\fl{y/d}\le y/d$. The expansion at $q=1$ gives
+\[
+ \frac1y\sum_{n\le y}\big(g(n)-g_P(n)\big)\le\EE(G-G_P)\to0. \tag{3}
+\]
+
+\lead{Counting indices.}
+For $R\ge1$, the indices $n>Rx$ with $\varphi(n)\le x$ number $O(x/R)$. On $2^j Rx<n\le2^{j+1}Rx$ use $g(n)>2^jR$ and the second moment bound, then sum over $j\ge0$.
+
+For fixed $P$, the count for $g_P(n)\ge n/x$ is $x\EE G_P+O_P(1)$ by periodicity and the Chinese remainder theorem. This is a lower bound for the unrestricted count.
+
+\newpage
+\pdfbookmark[2]{Unrestricted partitions}{cge.5}
+\subheading{The unrestricted partition product}
+On $n\le Rx$, outside at most $Rx\EE(G-G_P)/\gamma$ exceptions by (3), the original condition implies $n/x\le g_P(n)+\gamma$. Periodicity gives an upper bound $x(\EE G_P+\gamma)+O_P(1)$ for the latter count. Let $x\to\infty$, then $P\to\infty$, $\gamma\downarrow0$ and $R\to\infty$. Thus
+\[
+ A(x)=\#\{n\ge2:\varphi(n)\le x\}\sim x\EE G,\quad A(x)\ll x.
+\]
+
+For $t>0$, write
+\[
+ Z(t)=\prod_{n\ge2}(1-e^{-t\varphi(n)})^{-1},\qquad
+ B(t)=\sum_{n\ge2}e^{-t\varphi(n)}.
+\]
+By integration,
+\[
+ t B(t)=\int_0^\infty t A(v/t)e^{-v}\dd v\longrightarrow \EE G
+       \quad(t\downarrow0).
+\]
+Since $t B(t)$ is bounded for all $t>0$, dominated convergence yields
+\[
+ t\log Z(t)=\sum_{j\ge1}\frac{jt B(jt)}{j^2}\longrightarrow K.
+\]
+
+Each multiset of factors of degree at most $D$ contributes at least $e^{-tD}$ to $Z(t)$. With $t=\sqrt{K/D}$ there are at most
+\[
+                  \exp\big((2\sqrt K+o(1))\sqrt D\big)       \tag{4}
+\]
+such multisets. This argument includes products of signed factors with no coefficient restrictions and gives all the upper bounds required.
+
+\pdfbookmark[1]{3. Independent multiplicities}{cge.6}
+\heading{3. The independent choices}
+Fix $0<\delta<1<2<C$, a prime cutoff $P$ and positive integers $A,U$. They will eventually be chosen to approximate the limiting integrals, then held fixed while $m\to\infty$. For each integer $n$ in $[\delta m,Cm]$ put
+\[
+     a=\prod_{p\le P}p^{v_p(n)},\qquad d=n/a,\qquad t=n/m.
+\]
+Keep the label $n$ only if $a$ is composite and $a\le A$. For retained labels take independent multiplicities, using $y=d\varphi(a)/m$,
+\[
+ \PP(b_n=j)=\frac{e^{-jy}}{Z_U(y)},\qquad
+ Z_U(y)=\sum_{l=0}^U e^{-ly},\qquad 0\le j\le U.
+\]
+Form the reciprocal polynomial
+\[
+                    F(z)=\prod_n\Phi_a(z^d)^{b_n}.           \tag{5}
+\]
+All products and sums over labels use the retained labels.
+
+\lead{Distinctness and the two ends.}
+Since $(a,d)=1$, an order $l$ satisfies $l/(l,d)=a$ precisely for $l=ae$ with $e\mid d$. All roots here are simple before taking powers. Thus
+\[
+                 \Phi_a(z^d)=\prod_{e\mid d}\Phi_{ae}(z).
+\]
+These indices are composite. The largest is $n$ and occurs once. At the largest label where two arrays differ, their multiplicities of $\Phi_n$ differ after canceling the common higher labels. This stays true after multiplying either product by any factors of indices below $\delta m$.
+
+Every $d$ is at least $\delta m/A$. Hence $F(0)=1$ and $[z^j]F=0$ for $1\le j<\delta m/A$. Also $\deg F$ is even.
+
+\newpage
+\pdfbookmark[2]{Cost and information}{cge.7}
+\subheading{The limiting cost and information}
+Write $f_U(y)$ for the mean of our capped geometric law. Its entropy, the mean negative logarithm of the selected probability, is
+\[
+ h_U(y)=\log Z_U(y)+y f_U(y).
+\]
+As $U\to\infty$ these functions increase to
+\[
+ f(y)=\frac1{e^y-1},\qquad
+ h(y)=-\log(1-e^{-y})+y f(y).
+\]
+The monotonicity of $f_U$ in $U$ follows by adding a new largest value. Also $h'(y)=yf'(y)<0$.
+
+For the model of Section 2 use $a_P=\prod_{p\le P}p^{V_p}$. Let $\chi$ indicate the restrictions $\delta\le t\le C$ and $a_P\le A$ composite. Each fixed retained type $a$ is a union of residue classes of density $\PP(a_P=a)$, by specifying the exact valuations. On it $y=t/G_P$ with $G_P=a/\varphi(a)$. Thus as $m\to\infty$,
+\[
+ \begin{split}
+ \frac{\deg F}{m^2}&\ \longrightarrow\
+   \EE\int_0^\infty\chi\,\frac{t}{G_P} f_U(t/G_P)\dd t,\\
+ \frac{-\log\PP(\text{selected array})}{m}&\ \longrightarrow\
+   \EE\int_0^\infty\chi\, h_U(t/G_P)\dd t .
+ \end{split} \tag{6}
+\]
+Here and below these empirical limits hold in probability. The expectations are Riemann sums on finitely many types. The variances are $O(1/m)$ by independence, since each scaled sum is $1/m$ times a sum of $O(m)$ uniformly bounded terms for fixed truncations.
+
+\pdfbookmark[2]{Uniform bounds on the labels}{cge.8}
+\subheading{Removing the truncations in the integrals}
+In the limiting integrals we can first let $A\to\infty$ for each $P$. Then take $P,U,C\to\infty$ and $\delta\downarrow0$. Almost surely infinitely many primes are present by independence and divergence of $\sum_p1/p$. Hence $a_P$ is eventually composite. Since $y f(y)$ is decreasing in $y>0$, integrable majorants in (6) are $(t/G)f(t/G)$ and $h(t/G)$.
+
+The two limits in (6) consequently approach
+\[
+ \EE G\int_0^\infty u f(u)\dd u=K,\qquad
+ \EE G\int_0^\infty h(u)\dd u=2K.                           \tag{7}
+\]
+Indeed $\int_0^\infty u f(u)\dd u=\int_0^\infty-\log(1-e^{-u})\dd u=\zeta(2)$ by the geometric and logarithmic series. Thus a single finite choice of the truncations suffices for any prescribed accuracy.
+
+\lead{Uniform bounds.}
+For $q=1/2,2$, with probability tending to one,
+\[
+       \frac1m\sum_n b_n t^q \sum_{k\mid a} k^{-q}\ \le M,   \tag{8}
+\]
+for an absolute $M\ge1$ independent of all truncations. Use the same concentration argument for fixed parameters. The limiting mean is at most
+\[
+ \left(\int_0^\infty u^q f(u)\dd u\right)
+ \EE\left[G^{q+1}\prod_{p:V_p>0}(1-p^{-q})^{-1}\right].
+\]
+The integral converges for $q>0$. The Euler factors in the expectation are $1+O_q(p^{-2}+p^{-1-q})$, giving a finite bound. Choose $M$ strictly larger than both bounds.
+
+\newpage
+\pdfbookmark[1]{4. A logarithmic difference}{cge.9}
+\heading{4. A logarithmic difference}
+For a product $Q$ positive on $0<r\le1$, put $r=e^{-s/m}$ and define
+\[
+ \gap_Q(s,x)=\log\frac{Q(r)}{|Q(r e^{\ii x/m})|},
+       \qquad s\ge0,\quad 0\le x\le\pi m.
+\]
+A zero in the denominator gives $+\infty$. The differences add under multiplication. Each is nonnegative for polynomials with nonnegative coefficients.
+
+Put $g_0(w)=\log(\sinh(w/2)/(w/2))$ with the branch vanishing at zero. Away from zero we use only its real part, the logarithm of the modulus. For $s>0$, $x\ge0$ and $u>0$ write
+\[
+ \begin{split}
+ H_{s,x}(u)&=g_0(su)-\Re g_0((s-\ii x)u)\\
+ &=\frac12\log\frac{1+(x/s)^2}
+                 {1+\sin^2(xu/2)/\sinh^2(su/2)}.
+ \end{split} \tag{9}
+\]
+Thus $0\le H_{s,x}(u)\le\frac12\log(1+(x/s)^2)$. Moreover
+\[
+             H_{s,x}(j u)\ge H_{s,x}(u)
+                    \quad(j=1,2,\ldots),                  \tag{10}
+\]
+because $|\sin(jv)|\le j|\sin v|$ and $\sinh(jw)\ge j\sinh w$ for $w\ge0$. This integer scaling inequality will allow us to sum a signed expansion.
+
+At small arguments we have, uniformly for $(s+x)u$ sufficiently small,
+\[
+ H_{s,x}(u)=\frac{x^2u^2}{24}+O\big(x^2(s+x)^2u^4\big).      \tag{11}
+\]
+This follows by taking real parts in the even Taylor series. The difference in every term contains $x^2$. The expansion extends to $s=0$.
+
+\pdfbookmark[2]{Lemma 2. An average sign}{cge.10}
+\subheading{The sign lemma}
+M\"obius inversion gives
+\[
+ \Phi_a(z^d)=\prod_{k\mid a}(1-z^{n/k})^{\mu(k)}.
+\]
+Each factor $1-z^{n/k}$ contributes $H_{s,x}(t/k)-\frac12\log(1+(x/s)^2)$ to the difference. As $a>1$, the constant terms cancel. Thus
+\[
+ \gap_F(s,x)=\sum_n b_n\sum_{k\mid a}\mu(k)H_{s,x}(t/k)       \tag{12}
+\]
+for $s>0$. The inner sum can have either sign. We first treat the unrestricted limiting mean.
+
+Write $k\mid\omega$ for a squarefree integer all of whose prime divisors satisfy $V_p>0$. This convention includes $k=1$.
+
+\lead{Lemma 2.}
+Fix $s>0$, $x\ge0$, and put $H=H_{s,x}$. Then
+\[
+ \begin{split}
+ S(s,x)&=\EE\int_0^\infty f(t/G)
+                     \sum_{k\mid\omega}\mu(k)H(t/k)\dd t\\
+       &\ge \frac{3}{25}\int_0^\infty H(t)\frac{e^{-t/2}}2\dd t .
+ \end{split} \tag{13}
+\]
+In particular the mean is positive for $x>0$.
+
+\lead{Convergence.}
+For fixed $s,x$, (9) and (11) give $H(u)\ll_{s,x}u^2$. Absolute convergence follows from $\sum k^{-2}<\infty$ and
+\[
+       \EE\int_0^\infty t^2 f(t/G)\dd t
+            =\EE G^3\int_0^\infty u^2 f(u)\dd u<\infty .
+\]
+We prove the inequality by expanding over finite prime sets.
+
+\newpage
+\pdfbookmark[2]{Dilation operators}{cge.11}
+\subheading{A product of dilation operators}
+Truncate the prime model to a finite initial segment $\mathcal P$ containing $2$, in $G$ and in $\omega$. Also replace $f(v)$ by
+\[
+ f_{\mathcal P}(v)=\sum_{\substack{l\ge1\\p\mid l\Rightarrow p\in\mathcal P}}e^{-lv}.
+\]
+The truncated integral $S_{\mathcal P}$ approaches $S$ by the majorant just given. Write $T_c h(t)=h(ct)$ for dilation and $I=T_1$.
+
+Change variables from $t$ to $ku$ in the term indexed by $k$. An absent prime contributes $(1-1/p)I$. A present prime contributes $p^{-1}T_{1-1/p}$ if omitted from $k$, and $-T_{p-1}$ if included, the latter using the Jacobian factor $p$. Independence gives
+\[
+ \begin{split}
+ S_{\mathcal P}&=\int_0^\infty H(t)
+                 \left(\prod_{p\in\mathcal P}C_p\right)e^{-t}\dd t,\\
+ C_p&=\left((1-p^{-1})I+p^{-1}T_{1-1/p}-T_{p-1}\right)
+                                  \sum_{j\ge0}T_{p^j}.
+ \end{split}                                                   \tag{14}
+\]
+Indeed the geometric dilation sums produce $f_{\mathcal P}$ from the exponential. All operators commute. These finite-prime expansions are absolutely integrable since $H$ is bounded and $\sum_{j\ge0}p^{-j}$ converges for each prime.
+
+We have $C_2=T_{1/2}/2$. For odd primes, write $C_p=A_p-D_p$, where
+\[
+ \begin{split}
+ A_p&=(1-p^{-1})I+p^{-1}T_{1-1/p},\\
+ D_p&=(1-p^{-1})(T_{1-1/p}-I)\sum_{j\ge1}T_{p^j}.
+ \end{split}
+\]
+This follows by shifting the geometric sum by one index.
+
+\pdfbookmark[2]{Mixed differences}{cge.12}
+\subheading{Controlling all mixed differences}
+Let $B$ be the integral in (14) with $C_p$ replaced by $A_p$ at every odd prime. Each such replacement in the product of $A_p$'s amounts to averaging exponentials, with the new rate at most the old one. In particular $B\ge\int H(t)e^{-t/2}\dd t/2$.
+
+Expand (14) over subsets $E$ of odd primes where $D_p$ is used. Fix $l=|E|\ge1$. Apply the other $A_p$ first. For each resulting exponential $e^{-ct}/2$ and each choice of $j_p\ge1$, the $l$ differences are an integral in logarithmic scale of $(y\partial_y)^l e^{-y}/2$. The integration box has side lengths $\log(p/(p-1))$ and
+\[
+              y\ge ct\prod_{p\in E}(p-1)p^{j_p-1}.
+\]
+Use the bounds
+\[
+ |(y\partial_y)^l e^{-y}|\le M_l e^{-y/2},\qquad
+ M_1=2/e,\quad M_l=l!/(\log 2)^l\quad(l\ge2).
+\]
+The first follows by maximization. For the others use Cauchy's estimate on $|w|=\log 2$ for $\exp(-y e^w)$. On this circle $\Re e^w\ge1/2$, since for $0<b\le1$ the derivative of $\Re\exp(b e^{\ii v})$ on $[0,\pi]$ is $-b e^{b\cos v}\sin(v+b\sin v)\le0$.
+
+Crucially $N=\frac12\prod_{p\in E}(p-1)p^{j_p-1}$ is a positive integer. By (10),
+\[
+ \int_0^\infty H(t)e^{-cNt}\dd t
+     \le \frac1N\int_0^\infty H(t)e^{-ct}\dd t .
+\]
+This compares every differentiated term with the original exponential at the same rate $c$.
+
+\newpage
+\pdfbookmark[2]{A rational bound for the error}{cge.13}
+\subheading{A numerical margin with rational bounds}
+Sum over $j_p\ge1$ and average over the remaining $A_p$. Inserting the omitted $A_p$ in the undifferentiated integral can only increase it. The absolute contribution of $E$ is therefore bounded by
+\[
+ 2M_l B\prod_{p\in E}\lambda_p,\qquad
+ \lambda_p=\frac{\log(p/(p-1))}{p-1}.
+\]
+Indeed $(1-1/p)\sum_{j\ge1}((p-1)p^{j-1})^{-1}=1/(p-1)$.
+
+Write $a=\lambda_3$, $b=\sum_{p\ge5}\lambda_p$, $R=\log 2$. The elementary symmetric sum of order $l$ in the $\lambda_p$, multiplied by $l!$, is at most $b^l+la b^{l-1}$ by separating the prime $3$. The total absolute error divided by $B$ for $x>0$ is bounded by
+\[
+ \frac{4(a+b)}e+
+ 2\left(\frac{(b/R)^2}{1-b/R}
+             +\frac aR\left((1-b/R)^{-2}-1\right)\right)<\frac{22}{25}.
+                                                               \tag{15}
+\]
+For clarity, $a<203/1000$ by seven terms of the alternating series for $\log(1+1/2)$. With $u_p=1/(p-1)$,
+\[
+ b\le \frac1{100}+\sum_{5\le p\le101}
+                  (u_p^2-u_p^3/2+u_p^4/3)<\frac18.
+\]
+The tail uses $\sum_{n\ge102}(n-1)^{-2}<1/100$. Substitute these bounds, $R>69/100$ and $e>1359/500$ into (15). The resulting fraction is $340060342/399120633$.
+
+Thus $S_{\mathcal P}\ge(3/25)B$. The case $x=0$ is immediate. Passing to the limit proves Lemma 2.
+
+\pdfbookmark[1]{5. Compact ranges}{cge.14}
+\heading{5. From the mean to individual products}
+\lead{Lemma 3.}
+For any fixed $X\ge1$ one can take sufficiently broad fixed truncations in (5) so that with probability tending to one,
+\[
+ \gap_F(s,x)\ge c_X m x^2
+                    \qquad(0\le s,x\le X),                  \tag{16}
+\]
+where $c_X>0$. This can be done simultaneously with (8) and any prescribed accuracy in (7).
+
+\lead{The part with $s$ away from zero.}
+First take a fixed $0<\rho<1$ and $\rho\le s\le X$, $0\le x\le X$. On this rectangle the kernels $H_{s,x}(u)/x^2$ extend continuously to $x=0$ and are bounded by $C_{\rho,X}u^2$, by (9) and (11). For fixed truncations the empirical quantity $\gap_F(s,x)/(m x^2)$ converges uniformly in probability to
+\[
+ \EE\int_0^\infty\chi f_U(t/G_P)
+      \sum_{k\mid a_P}\mu(k)\frac{H_{s,x}(t/k)}{x^2}\dd t.     \tag{17}
+\]
+Indeed the compact domain for $t$ and finitely many retained types give a common modulus of continuity for the scaled sums. Use the argument of (6) on a fixed finite net at any required accuracy.
+
+In the truncation limit (17) tends uniformly to $S(s,x)/x^2$, using the continuous extension at zero. For each prime pattern the omitted divisor terms tend to zero in the uniform norm by $\sum k^{-2}<\infty$. An integrable majorant for the norm is $C_{\rho,X}\zeta(2)t^2 f(t/G)$.
+
+By Lemma 2 the limit has a positive lower bound $b_X$ independent of $\rho$. In (13) integrate only over $u$ in a fixed small interval away from zero where (11) gives $H_{s,x}(u)\ge x^2 u^2/48$ throughout.
+
+\newpage
+\pdfbookmark[2]{Radial comparison}{cge.15}
+\subheading{Approaching the unit circle}
+The formula with separate logarithms in (12) can be singular on $s=0$. Instead, center the polynomial by its degree. For a product $Q$ of cyclotomic factors put
+\[
+ L_Q(s,x)=\log |Q(e^{(-s+\ii x)/m})|+\frac{s\deg Q}{2m}.
+\]
+This is nondecreasing in $s\ge0$, since each squared root distance, after centering, is $2\cosh(s/m)-2\cos(x/m-\alpha)$ for some root angle $\alpha$. This comparison holds also at zeros.
+
+For a single label $Q=\Phi_a(z^d)$ one has
+\[
+ L_Q(v,0)-L_Q(0,0)=\sum_{k\mid a}\mu(k)g_0(vt/k)
+                  \ \ll\ v^2t^2.                              \tag{18}
+\]
+The equality follows from the divisor product by factoring $1-e^{-w}$ as $w e^{-w/2}\sinh(w/2)/(w/2)$ and comparing with its limit. For the bound use $0\le g_0(w)\ll w^2$ on $w\ge0$ and $\sum k^{-2}<\infty$.
+
+For $0\le s\le v$ we now have
+\[
+ \gap_Q(s,x)\ge\gap_Q(v,x)-O(v^2t^2).                         \tag{19}
+\]
+At $v=\max(s,x)>0$ the bound $H_{v,x}(u)\ll x^2 u^2$ follows from (11) for $vu$ small and $H_{v,x}(u)\le x^2/(2v^2)$ otherwise. Consequently
+\[
+              \gap_Q(s,x)\ge -C_1 x^2 t^2                     \tag{20}
+\]
+for an absolute $C_1$. Indeed if $s\ge x$ no radial change is needed. If $s<x$ the cost in (19) is $O(x^2t^2)$.
+
+\pdfbookmark[2]{The small square}{cge.16}
+\subheading{The small square and its complement}
+Choose an absolute small $c>0$. For a single label with $t\le T$ and $s,x\le c/T$, (11) gives
+\[
+ \gap_Q(s,x)=\frac{x^2t^2}{24}\prod_{p\mid a}(1-p^{-2})
+                        +O(c^2 x^2t^2)\ge c_1 x^2t^2
+\]
+with an absolute $c_1>0$, using $\prod_{p\mid a}(1-p^{-2})\ge1/\zeta(2)$. The identity extends to $s=0$ here by continuity.
+
+For sufficiently broad truncations there is a fixed absolute $b>0$ such that, with probability tending to one,
+\[
+ \frac1m\sum_{1\le t\le2} b_n t^2\ge b,\qquad
+ \frac1m\sum_{t>T} b_n t^2\le \frac{b c_1}{2 C_1}.
+\]
+Indeed the first limiting integral is positive. For the second choose $T>2$ so large that the tail of $\EE\int t^2 f(t/G)\dd t$ is below half the required bound. In each case use concentration with fixed parameters.
+
+Thus (20) and the small-argument estimate prove (16) on $s,x\le x_0=c/T$. For $x\ge x_0$, $s\le\rho$, sum (19) with $v=\rho$. By (8) the loss is at most $C_2 M m\rho^2$ for an absolute $C_2$.
+
+Choose $0<\rho<x_0$ with $C_2M\rho^2<b_X x_0^2/4$. Then take the truncations broad enough for the bound on $[\rho,X]\times[0,X]$ to hold with constant $b_X/2$, simultaneously with the other requirements. This proves Lemma 3. The choices of $T,x_0,\rho$ precede the final choices of the truncations.
+
+\newpage
+\pdfbookmark[1]{6. Remaining angles}{cge.17}
+\heading{6. A bound on the remaining angles}
+For now $X$ can be any fixed number at least $2$. The estimates in this section will let us choose it large enough before selecting the labels.
+
+Put $T=\max(s,x)\ge1$. For $s\ge1$ we have
+\[
+ 0\le H_{s,x}(u)
+   \ll (uT)^{1/2}\log(2T)\,(x/T)^2.                            \tag{21}
+\]
+If $uT\le1/4$, use (11), increasing the absolute constant if necessary. If $uT>1/4$, use $H\le x^2/(2s^2)$ for $x\le s$ and $H\le\frac12\log(1+x^2)$ for $x\ge s$.
+
+By (8) at $q=1/2$ and (12), we get
+\[
+ \gap_F(s,x)\ge -C_3 M m T^{1/2}\log(2T)\,(x/T)^2.             \tag{22}
+\]
+The same bound holds for $s<1\le x$. Compare with $s=1$ by (19) and use (8) at $q=2$ to absorb the extra $O(Mm)$. The constant $C_3$ is independent of all truncations.
+
+\lead{A second bound after fixing the labels.}
+For these fixed truncations, there is also a constant $C_4$ with
+\[
+                    \gap_F(s,x)\ge-C_4m                       \tag{23}
+\]
+for all $s,x$. Indeed for $s\ge1$ the arguments of the finitely many $\Phi_a$ in (5) have modulus at most $e^{-\delta/A}<1$. Both their moduli and their reciprocals are bounded there. Sum over at most $Cm$ labels of multiplicity at most $U$ and again compare with $s=1$ for the remaining radii.
+
+\pdfbookmark[2]{Lemma 4. Positive factors}{cge.18}
+\subheading{Positive factors at a chosen scale}
+For $p=2,3$ let
+\[
+ V_{p,k}(z)=\Phi_p(z^{pk})=\sum_{j=0}^{p-1}z^{pkj},\qquad
+ B_h=\prod_{k=1}^{h} V_{2,k}V_{3,k},\qquad
+ W_h=\prod_{k=2}^{h} V_{2,k}V_{3,k}.
+\]
+All their indices are composite. A root of $V_{p,k}$ has order dividing $p^2k$ but not $pk$, so its $p$-adic valuation is at least two.
+
+\lead{Lemma 4.}
+For $h$ large and $s h/m\le1$, with $\theta=x/m\in[0,\pi]$,
+\[
+    \gap_{B_h}(s,x)\ge\gap_{W_h}(s,x)
+                 \ge c_2 h\min(1,h^2\theta^2).               \tag{24}
+\]
+For each factor, normalize the weights $r^{pkj}$ to a probability vector. The probabilities for $j=0,1$ are bounded below by absolute constants. The squared modulus of the normalized factor is therefore at most $1-c_3\dist{pk\theta/(2\pi)}^2$, using distance to the nearest integer.
+
+Since $\dist{u}\le\dist{2u}+\dist{3u}$, it suffices to bound $\sum_{k=2}^h\dist{k\theta/(2\pi)}^2$ below. For $\theta\le10/h$, restrict to $k\le h/10$ and sum squares to get $\gg h^3\theta^2$. For $\theta>10/h$, use
+\[
+ \left|\sum_{k=2}^h e^{\ii k\theta}\right|
+          \le\frac{1}{\sin(\theta/2)}\le\frac{\pi}{\theta}
+\]
+and $1-\cos(2\pi v)\ll\dist v^2$. This gives $\gg h$ and proves the lemma.
+
+\newpage
+\pdfbookmark[2]{A correction of small relative degree}{cge.19}
+\subheading{A correction of small relative degree}
+Fix an absolute $C_5$ sufficiently large and let
+\[
+ T_j=2^j X,\quad h_j=\fl{m/T_j},\quad
+ R_j=\cl{C_5 M T_j^{3/2}\log(2T_j)},\quad
+ W=\prod_{j=0}^J W_{h_j}^{R_j}.
+\]
+Write $Y=T_J$. We take $J$ finite, independent of $m$, but may choose it after all truncations. For $X\le T=\max(s,x)\le Y$ use the first $T_j\ge T$. Since $T_j\le2T$, (24) gives
+\[
+ \gap_{W_{h_j}^{R_j}}(s,x)\gg C_5 M m\, T^{1/2}\log(2T)(x/T)^2.
+\]
+The implied constant is absolute for all sufficiently large $m$. Thus $C_5$ can be chosen to cover twice the possible loss in (22) at this scale. All other factors of $W$ have nonnegative differences.
+
+The cost can be estimated before $J$ is known. Since $\deg W_h\le 4h(h+1)$, for large $m$,
+\[
+ \frac{\deg W}{m^2}\ll
+ M\sum_{j\ge0}\frac{\log(2T_j)}{\sqrt{T_j}}
+                   \ll M\frac{\log(2X)}{\sqrt X}.             \tag{25}
+\]
+The constants are independent of $J$ and the label truncations.
+
+Now take $Y$ large enough that the last scale alone covers $2C_4m$ when $x\ge Y$ and $s\le Y$. This is possible by (24), as the resulting lower bound is $\gg M m\sqrt Y\log(2Y)$. Combining (16), (22) and (23), we obtain
+\[
+          \gap_{FW}(s,x)\ge c_Y m\min(1,x^2)
+                 \qquad(0\le s\le Y,\ 0\le x\le\pi m).       \tag{26}
+\]
+
+\pdfbookmark[2]{Small radii}{cge.20}
+\subheading{Small radii and local derivatives}
+Choose $0<\eta<1$, let $h=\fl{\eta m}$, and include $B_h$. Increase $Y$ if necessary so that $Y\ge2/\eta$. On $s\ge Y$, for fixed label data there are $c,C'>0$ with
+\[
+ \gap_F(s,x)\ge-C'm e^{-cs}\min(1,x^2).                       \tag{27}
+\]
+Indeed each label has argument $e^{(-s+\ii x)d/m}$ with $\delta/A\le d/m\le C$. The logarithms of the finitely many $\Phi_a$ are analytic near zero and vanish there. Their values and their first three derivatives in $x$ after substitution are $O(e^{-cs})$ uniformly in $x$. The first derivative of the real part at zero angle vanishes. This proves (27) by Taylor's formula for $x\le1$ and the value bound otherwise.
+
+For $s\ge Y$ with $m/s$ sufficiently large, apply (24) to the first $\fl{m/s}$ pairs of $B_h$. Their difference is at least
+\[
+                c_4(m/s)\min(1,(x/s)^2).
+\]
+By (27), after further enlarging $Y$ this dominates twice the possible loss, since $s^3e^{-cs}\to0$. Enlarging $J$ leaves (25) valid.
+
+Consequently, along any sequence with $s=o(m)$, putting $L=m/(1+s)$ and $\theta=x/m$, we have
+\[
+        \gap_{FW B_h}(s,x)\ge c_5 L\min(1,L^2\theta^2)        \tag{28}
+\]
+throughout the circle, by (26) and the preceding estimate. Here $L\to\infty$. All subsequent constants may depend on the fixed choices. Any additional factors with nonnegative coefficients preserve (28).
+
+\newpage
+\pdfbookmark[1]{7. A coefficient estimate}{cge.21}
+\heading{7. The coefficient estimate}
+Let $P_*$ be $FWB_h$ times further factors $V_{p,i}$ for $p=2,3$, $i\le m$, and a fixed reciprocal polynomial with positive coefficients and constant term one. Assume the total multiplicities of these digits, including $W B_h$, are bounded independently of $m$. The bound may be arbitrarily large but fixed.
+
+\lead{Lemma 5.}
+Along any such sequence of products with $j\to\infty$ and $j\le\deg P_*/2$, the three coefficients at $j-1,j,j+1$ are eventually positive, and strict log-concavity holds at $j$.
+
+\lead{Choosing a radius.}
+For $s\in[0,m]$ put $r=e^{-s/m}$. Choose $s$ with
+\[
+                         r P_*'(r)/P_*(r)=j.                 \tag{29}
+\]
+The left side is continuous and equals half the degree at $s=0$ by reciprocity. It is bounded whenever $s\ge c m$ for any fixed $c>0$. Indeed the contribution from the labels is $O(m^2e^{-c' s})$ by the argument for (27), that of the digits is $O_c(\sum_{i\ge1} i e^{-2ci})$, and the fixed factor has bounded logarithmic derivative. This proves existence for large $m$ and forces $s=o(m)$.
+
+We require neither the positivity of the coefficients being estimated nor a probabilistic interpretation of $P_*$ at this step. All factors are positive on the real radius, and (28) is already available. Define
+\[
+ \sigma^2=(r\partial_r)^2\log P_*(r).
+\]
+Letting $\theta\to0$ in (28) gives $\sigma^2\gg L^3$, because the real quadratic term of the logarithmic difference is $\sigma^2\theta^2/2$.
+
+\pdfbookmark[2]{Expansion at the chosen radius}{cge.22}
+\subheading{Expansion at the chosen radius}
+For $k=2,3$ and $|\theta|\le c_6/L$ we claim
+\[
+     \left|\partial_\theta^k\log P_*(r e^{\ii\theta})\right|
+                            \ll L^{k+1}.                     \tag{30}
+\]
+A local logarithm suffices. For $s\le Y$, the finitely many label types have a common zero-free neighborhood in $x=m\theta$ around zero, since $d/m$ is bounded and the positive real arguments form a compact set. Summing over $O(m)$ bounded-multiplicity labels and changing variables gives $O(m^{k+1})$. Here $m\asymp L$. For $s\ge Y$ the same contribution is $O(m^{k+1}e^{-cs})$ by the derivative estimate for (27), which is $O(L^{k+1})$.
+
+Each digit contributes $O(i^k)$ for $i\le 4L$, on choosing $c_6$ sufficiently small. Its argument in $\Phi_p$ then stays uniformly away from every zero, including when $r$ approaches one. For $i>4L$ with $i\le m$ we have $s>3$ and $si/m\ge 3i/(4L)$. The power series near zero gives $O(i^k e^{-i/L})$. Summation proves (30), since the fixed factor contributes $O(1)$.
+
+It follows that $\sigma^2\asymp L^3$. Put
+\[
+ \Psi(\theta)=e^{-\ii j\theta}
+                  P_*(r e^{\ii\theta})/P_*(r).
+\]
+By (29), (30) and the real Taylor coefficients of the logarithm on the radius, for each fixed real $v$,
+\[
+ \log\Psi(v/\sigma)=-v^2/2+O(L^4 |v|^3/\sigma^3)
+                      \longrightarrow -v^2/2                 \tag{31}
+\]
+using the branch vanishing at zero.
+
+\newpage
+\pdfbookmark[2]{Fourier inversion and curvature}{cge.23}
+\subheading{Curvature by a single Fourier inversion}
+Write $p_l=[z^l]P_*$ and normalize the three entries by
+\[
+ v_b=\frac{p_{j+b}r^{j+b}}{P_*(r)}
+     =\frac1{2\pi}\int_{-\pi}^{\pi}
+               \Psi(\theta)e^{-\ii b\theta}\dd\theta,
+                  \qquad b=-1,0,1.
+\]
+For $|\theta|\le1/L$ the bound (28) gives a Gaussian majorant $e^{-c_7 v^2}$ after the change of variables $v=\sigma\theta$. For $1/L<|\theta|\le\pi$ the integral is $O(e^{-c_5L})$, negligible even after multiplication by $\sigma^3$. We obtain from (31)
+\[
+   \sigma v_b\longrightarrow\frac1{\sqrt{2\pi}},\qquad
+   \sigma^3(2v_0-v_{-1}-v_1)\longrightarrow\frac1{\sqrt{2\pi}}.
+                                                               \tag{32}
+\]
+For the second limit insert the multiplier $2-2\cos\theta$ before rescaling. Then $\sigma^2(2-2\cos(v/\sigma))\le v^2$ and the pointwise limit is $v^2$. This gives the second Gaussian moment with no need to subtract separate asymptotic expansions.
+
+All three entries are eventually positive and $v_0$ exceeds the arithmetic mean of its neighbors. Hence $v_0^2>v_{-1}v_1$. The powers of $r$ and the common denominator cancel, giving the desired strict inequality for $p_j$. This proves Lemma 5.
+
+The sequence formulation is uniform over all the permitted arrays. Indeed any sequence of exceptional indices tending to infinity in the left half would itself be an admissible choice of $j$ in the proof. Reciprocity treats the right half.
+
+\pdfbookmark[1]{8. Forcing irreducibility}{cge.24}
+\heading{8. Two ways to force irreducibility}
+In both classes a nonconstant member has $p_1\ge1$. In $\UU$, this follows from reciprocity and the endpoint value one. In $\LL$, it follows from the absence of internal zeros. Thus a unimodal member with $p_1=1$ is an atom of $\UU$.
+
+For $\LL$ we use a different constraint. Suppose the linear coefficients of two nonconstant factors in $\LL$ are $u,v$. Then their quadratic coefficients are at most $u^2,v^2$, taking any coefficient above the degree to be zero. For $l=u+v$ their product satisfies
+\[
+             p_2\le u^2+uv+v^2=l^2-uv\le l^2-l+1 .
+\]
+Thus
+\[
+               p_1=l\ge3,\qquad p_2=l^2-1                   \tag{33}
+\]
+forces a member of $\LL$ to be an atom. The slack of one in (33) allows strict log-concavity at $j=1$.
+
+\lead{A fixed seed.}
+For use in both constructions put
+\[
+ C_*(z)=\Phi_4(z)^5\Phi_8(z)\Phi_9(z)^3\Phi_{25}(z)\Phi_{30}(z).
+\]
+It is reciprocal of degree $60$ with initial coefficients $1,1,5$. Its coefficients through the midpoint are
+\[
+ \begin{gathered}
+ 1, 1, 5, 7, 13, 21, 29, 41, 57, 68, 89, 101, 118,\\
+130, 144, 153, 162, 170, 177, 180, 197, 198, 217,\\
+229, 241, 260, 273, 285, 299, 300, 308.
+ \end{gathered}
+\]
+by multiplication. Only positivity, the first three coefficients and the displayed factors will be needed. No minimality assertion is used in the analytic argument.
+
+\newpage
+\pdfbookmark[2]{Ascending prefix for unimodal atoms}{cge.25}
+\subheading{The ascending end for unimodal atoms}
+For even degree use $C_*$ as the fixed factor. For odd degree use $1+z$. Let $Q$ include $B_h$ and all further digits, including $W$ and the degree adjustment of Section 10. The product $P_*=F Q$ times the chosen fixed factor has linear coefficient one for all sufficiently large $m$.
+
+We check the ascending prefix explicitly. Through degree $2h$, cancellation in the formal power series ring gives
+\[
+ B_h\equiv
+ \prod_{\substack{i\ge1\\2\nmid i}}(1-z^{2i})^{-1}
+ \prod_{\substack{i\ge1\\3\nmid i}}(1-z^{3i})^{-1}
+                         \pmod{z^{2h+1}}.                    \tag{34}
+\]
+Indeed $V_{p,i}=(1-z^{p^2 i})/(1-z^{pi})$, and omitted terms in the two infinite products of digits start above degree $2h$.
+
+For odd degree the first denominator $1-z^2$ cancels $(1-z)(1+z)$. For even degree put $R=\Phi_{25}\Phi_{30}$. The two first denominators give
+\[
+ \begin{split}
+ \frac{(1-z)R}{(1-z^2)(1-z^3)}
+   &=\frac{\Phi_6 R}{1-z^6}\\
+   &=\frac{1+z^{10}+z^{15}+z^{20}+z^{30}}{1-z^6}.
+ \end{split}
+\]
+Here $\Phi_6\Phi_{30}=1-z^5+z^{10}$ by multiplication. The remaining factors of $C_*$ and the extra digits have nonnegative coefficients. Choose $2\eta<\delta/A$, so $F$ has no effect through $2h$.
+
+Thus in both parities $(1-z)P_*$ has nonnegative coefficients through $2h$. Lemma 5 gives positive, strictly log-concave coefficients beyond this prefix up to the middle. Reciprocity and the decreasing successive ratios there give unimodality, hence atomhood in $\UU$.
+
+\pdfbookmark[1]{9. A strictly log-concave end}{cge.26}
+\heading{9. A strictly log-concave end}
+For $\LL$ let $e\in\{0,1\}$ be the desired parity. Let $Q$ be any of the positive digit products just described, with the additional condition that $V_{2,1}=1+z^2$ occurs exactly once. Thus $[z]Q=0$ and $[z^2]Q=1$.
+
+For a large positive integer $H$, put
+\[
+ \begin{split}
+ l&=H+e,\qquad
+ b=l^2-1-5H-\binom H2-eH-1,\\
+ A_H(z)&= C_*(z)^H (1+z)^e (1+z^2)^b Q(z).
+ \end{split}                                                  \tag{35}
+\]
+Then $b=H^2/2+O(H)$ is eventually positive. By the first three coefficients of $C_*$, (33) holds for $A_H$.
+
+\lead{Lemma 6.}
+For fixed $\eta>0$ and a fixed bound on the digit multiplicities in $Q$, the coefficients of $A_H$ are strictly log-concave and positive for all sufficiently large $H$, uniformly in $m$ with $h=\fl{\eta m}\ge1$ and in all such $Q$ containing $B_h$.
+
+The uniformity matters. Lemma 5 by itself leaves a bounded strip that can depend on the fixed factor. We must choose one value of $H$ that works even within this strip.
+
+\lead{Fixed positions.}
+For fixed $j$, along any choices of $m$ and $Q$,
+\[
+ H^{-j}[z^j]A_H\longrightarrow
+                   u_j=[z^j]\exp(z+z^2/2).
+\]
+Indeed $C_*(z/H)^H$ tends coefficientwise to $e^z$ and $(1+z^2/H^2)^b$ to $e^{z^2/2}$. The coefficients of $Q$ up to any fixed degree are uniformly bounded, since only bounded indices can contribute.
+
+\newpage
+\pdfbookmark[2]{Moving positions in the end estimate}{cge.27}
+\subheading{The limiting ratios and a moving position}
+The positive coefficients $u_j$ satisfy $u_0=u_1=1$ and $ju_j=u_{j-1}+u_{j-2}$ for $j\ge2$. Set $q_j=u_{j-1}/u_j$ for $j\ge1$. Then
+\[
+     q_1=q_2=1,\qquad q_{j+1}=\frac{j+1}{1+q_j}.
+\]
+Let $\alpha_j>0$ solve $\alpha_j^2+\alpha_j=j+1$. We have $q_1=\alpha_1$ and $q_2<\alpha_2$. The two-step map is increasing. If $q_j\le\alpha_j$, then
+\[
+ q_{j+2}\le\frac{j+2}{1+\alpha_j}
+             =\alpha_j+\frac1{1+\alpha_j}=:v,\qquad
+ v^2+v=j+3-\frac{\alpha_j}{(1+\alpha_j)^2}.
+\]
+Hence $q_j<\alpha_j$ for $j\ge2$, equivalently $q_j<q_{j+1}$. This proves strict log-concavity at each fixed $j\ge2$ in the limit. At $j=1$ use (33) directly.
+
+\lead{Positions tending to infinity.}
+Take a sequence with $H,j\to\infty$ and $j\le\deg A_H/2$. Choose $r=e^{-\lambda}\in(0,1]$ so that the mean of the distribution with probabilities proportional to $r^k[z^k]A_H$ is $j$. This mean increases continuously from zero to half the degree with $r$, by the variance identity.
+
+Realize this distribution as a sum of independent variables, one per copy of each factor in (35). Put $T=Hr$ and $L=\min(h,1/\lambda)$, using $L=h$ when $\lambda=0$. We now allow either or both scales to grow.
+
+\pdfbookmark[2]{Two sources of variance}{cge.28}
+\subheading{Two sources of variance}
+Let $\sigma^2$ be the variance of the tilted sum, and $\beta$ the sum of the individual third absolute centered moments. With constants depending only on the fixed data we have
+\[
+ \begin{split}
+ j&\ll 1+T+T^2+L^2,\\
+ \sigma^2&\asymp T+T^2+L^3 \qquad (T+L\to\infty),\\
+ \beta&\ll 1+T+T^2+L^4 .
+ \end{split}                                                   \tag{36}
+\]
+Each $C_*$ contributes variance comparable to $r$ and first and third absolute moments $O(r)$, using its constant and linear terms and fixed degree. Each $1+z^2$ contributes variance comparable to $r^2$ and moments $O(r^2)$. Use $b\sim H^2/2$.
+
+For the digits of $Q$, the raw moment of order $k=1,2,3$ is $O(i^k e^{-2\lambda i})$ per copy. Sum up to $m=O_\eta(h)$, or use the infinite sum when $1/\lambda<h$. The bound is $O(1+L^{k+1})$ in both cases, and centering costs at most a constant factor for the upper bounds. For $i\le L$ the first two digit probabilities are bounded below, so the baseline gives variance $\gg L^3$ when $L\ge1$.
+
+Thus $T+L\to\infty$ and $\beta/\sigma^3\to0$. The centered characteristic function $\Psi$ of the sum satisfies
+\[
+                  \Psi(v/\sigma)\longrightarrow e^{-v^2/2}.
+\]
+Indeed the sum of third-order remainders at a fixed $v$ is $O_v(\beta/\sigma^3)$. The largest individual variance divided by $\sigma^2$ is at most $(\beta/\sigma^3)^{2/3}$. Multiplying the expansions gives the limit.
+
+\newpage
+\pdfbookmark[2]{Uniform control of the two arcs}{cge.29}
+\subheading{Uniform control of the two arcs}
+For $|\theta|\le\pi$ the characteristic function satisfies
+\[
+ |\Psi(\theta)|\le C'\exp\!\left[-c'\left(
+ T\theta^2+T^2\sin^2\theta+\min(L,L^3\theta^2)\right)\right].    \tag{37}
+\]
+The first term follows from the probabilities of $0,1$ for the $C_*$ copies. The second comes from the probabilities of $0,2$ in the $b$ quadratic copies. For the third apply the argument of Lemma 4 to $i\le L$ using $\lambda i\le1$. The constant $C'$ absorbs bounded $L$.
+
+For $|\theta|>\pi/2$ the exponent in magnitude is $\gg T+L$ when the scales grow, so the contribution is negligible after multiplication by $\sigma^3$. For $|\theta|\le\pi/2$ and $|\theta|L\le1$ we have an upper bound $C'e^{-c''\sigma^2\theta^2}$ by (36).
+
+On the remaining arc $1/L<|\theta|\le\pi/2$ the exponent in magnitude is at least a constant times
+\[
+             L+\frac{T^2}{L^2}\gg L+T^{2/3}.
+\]
+Split according as $L\ge T^{2/3}$ or $L<T^{2/3}$. This again absorbs every fixed power of $\sigma$. The Gaussian range, in the variable $v=\sigma\theta$, exhausts the line since $\sigma/\max(1,L)\to\infty$.
+
+The two conclusions of (32) now hold for $A_H$ by exactly the same inversion. They give positivity and strict log-concavity along every sequence of growing positions. Together with the fixed positions and reciprocity this proves Lemma 6 by contradiction.
+
+After choosing one such $H$, the conclusions cover the prefix unaffected by $F$. Lemma 5 applies to the remaining positions with the seed in (35) fixed. Thus the full product belongs to $\LL$ and (33) makes it an atom there.
+
+\pdfbookmark[1]{10. Exact degree and order of choices}{cge.30}
+\heading{10. Hitting each degree}
+We spell out the order of choice to keep the two limiting arguments separate. Let $0<\eps<1$.
+
+\begin{enumerate}
+\item Fix $M$ as in (8), then choose $X$ so large that (25) costs less than $\eps m^2$ in degree for large $m$, for every fixed $J$.
+\item Choose the label data as in Lemma 3 so that, in addition to (8) and (16), we have with probability tending to one
+\[
+ \left|\deg F/m^2-K\right|<\eps,\qquad
+       -\log\PP(\text{selected array})>(2K-\eps)m .          \tag{38}
+\]
+This uses (6) and (7).
+\item Choose $\eta>0$ with $4\eta<\delta$, $2\eta<\delta/A$ and $4\eta^2<\eps$. Thus $\deg B_h=4h(h+1)<\eps m^2$ eventually. Choose the finite $J$ as in Section 6, including the condition $Y\ge 2/\eta$.
+\item Select a fixed upper bound $B_0\ge2$ for the extra binary multiplicities used to fill the degree, with $B_0\eta^2>8\eps$. All digit multiplicities are now bounded. For $\LL$ choose $H$ in (35) large enough for both parities by Lemma 6.
+\end{enumerate}
+
+For a specified degree $D$, now set
+\[
+                 m=\left\lfloor\sqrt{\frac D{K+5\eps}}\right\rfloor .
+\]
+Let $P_0$ consist of $FWB_h$ and the fixed factor for the class and parity, including $(1+z^2)^b$ in (35) for $\LL$. That fixed factor costs $O(1)$ in degree. The residual $D-\deg P_0$ is even and lies between $\eps m^2$ and $7\eps m^2$ for all sufficiently large $D$.
+
+\newpage
+\pdfbookmark[2]{Filling and counting}{cge.31}
+\subheading{Filling and counting}
+For $h\ge3$ and $B_0\ge2$ let $S_h=\sum_{i=2}^h i$. Every integer in
+\[
+                           [2,B_0 S_h-2]
+\]
+is $\sum_{i=2}^h i u_i$ with $0\le u_i\le B_0$ integral. For $h=3$, $B_0=2$ the interval is $[2,8]$, directly covered by the two weights $2,3$. Increasing this cap by one permits shifts $0,2,3,5$ of the previous interval, which overlap and cover the new one. For the step from $h$ to $h+1$, use all shifts by $j(h+1)$ for $0\le j\le B_0$. Consecutive intervals overlap or touch since $h+1\le B_0 S_h-3$.
+
+Now $(D-\deg P_0)/2$ belongs to this interval by the choice of $B_0$. Multiply by $\prod_{i=2}^h V_{2,i}^{u_i}$ to reach degree $D$. No additional $V_{2,1}$ occurs. The parity conditions on prime indices hold since only the prescribed odd-degree factor introduces a prime index.
+
+All choices of the filling preserve the coefficient arguments. They also preserve distinctness across different arrays in (38). Indeed after canceling the fixed factors common to two arrays, every index in either filling is at most $4h<\delta m$. Use the largest differing label as in Section 3.
+
+The good event has probability $1-o(1)$ and each of its outcomes has probability at most $\exp(-(2K-\eps)m)$. Consequently
+\[
+      \liminf_{D\to\infty}\frac{\log a_D(\MM)}{\sqrt D}
+           \ge \frac{2K-\eps}{\sqrt{K+5\eps}} .
+\]
+Send $\eps\downarrow0$ and use (4). This proves Theorem 1 with all its restrictions.
+
+\pdfbookmark[2]{Scope and sources}{cge.32}
+\subheading{Scope and sources}
+Theorem 1 identifies the leading term of the logarithm. It does not estimate the quotient of the two counting functions themselves. In particular, equality of the logarithmic rates with the unrestricted one leaves open the relative frequency of the coefficient restrictions.
+
+The proof gives the asymptotic in the presence of the strongest prime-index exclusion compatible with the parity of the degree. The source example for Conjecture 48 in [3] is of degree $66$. The smaller seed in Section 8 can be checked by direct multiplication. The independent degree-minimum question is treated in the companion finite census.
+
+\lead{References.}
+\begin{enumerate}[label={[\arabic*]}]
+\item S.~C. Billey and J.~P. Swanson.
+\emph{Cyclotomic generating functions}.
+Electronic Journal of Combinatorics \textbf{31} (2024), no.~4, P4.4.
+\source{https://doi.org/10.37236/12687}{doi:10.37236/12687}.
+See also \source{https://arxiv.org/pdf/2305.07620v3\#page=33}{arXiv:2305.07620v3, p.~33}, Conjecture 48 and Problems 49--50.
+\item D.~W. Boyd and H.~L. Montgomery.
+\emph{Cyclotomic partitions}.
+In \emph{Number Theory} (Banff, Alberta, 1988), pp.~7--25.
+De Gruyter, Berlin, 1990. The leading logarithmic constant for unrestricted products appears also in [1], immediately before Problem 49.
+\item Principia Math In Progress.
+\source{https://principia-math.com/api/ws/files/cf1f684c9877f63c2815a2bdc4528745}{\emph{A unimodal cyclotomic generating function with no prime-index cyclotomic factor}}.
+MathDB 358386, 27 September 2026. See the proposed Task 5.
+\end{enumerate}
+
+The accompanying exact checks cover the rational bounds in (15), the finite seed, dilation identities and the elementary degree adjustment. The limiting arguments are analytic.
+
+\end{document}
