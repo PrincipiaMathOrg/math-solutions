@@ -1,0 +1,561 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt,headsep=9mm,footskip=13mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=0.95]{sourcesanspro}
+\usepackage{microtype,enumitem,booktabs,fancyhdr,xcolor}
+\definecolor{navy}{HTML}{142E49}
+\definecolor{teal}{HTML}{006B68}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\small\color{teal}\project}
+\fancyhead[R]{\sffamily\small\color{navy}Research note\enspace / \enspace December 2026}
+\fancyfoot[L]{\sffamily\small\color{navy}\shortname}
+\fancyfoot[R]{\sffamily\bfseries\small\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlist{leftmargin=*,itemsep=4pt,topsep=3pt,parsep=0pt}
+\newcommand{\heading}[1]{\par\addvspace{8pt}{\color{navy}\sffamily\bfseries\Large #1\par}\nopagebreak}
+\newcommand{\topline}[1]{{\color{navy}\sffamily\bfseries\fontsize{23}{25}\selectfont #1\par}\vspace{3pt}}
+\newcommand{\lead}[1]{\textcolor{teal}{\sffamily\bfseries #1}\enspace}
+\newcommand{\source}[2]{\href{#1}{#2}}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\fr}[1]{\{#1\}}
+\newcommand{\cl}[1]{\lceil #1\rceil}
+\newcommand{\ds}{\displaystyle}
+\allowdisplaybreaks[1]
+\raggedbottom
+
+\newcommand{\subheading}[1]{\par\addvspace{6pt}{\color{navy}\sffamily\bfseries\large #1\par}\nopagebreak}
+
+\newcommand{\project}{CYCLE RESTRICTIONS\enspace / \enspace 350721}
+\newcommand{\shortname}{The positivity boundary for signed derangements}
+\hypersetup{pdftitle={The positivity boundary for signed derangements},pdfsubject={Cycle restrictions, variable identifications and the top degree}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\cyc}{\operatorname{cyc}}
+\newcommand{\ex}{\operatorname{EXCv}}
+\newcommand{\rl}{\operatorname{RLMv}}
+\newcommand{\im}{\operatorname{im}}
+\linespread{1.065}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\begin{document}
+\pdfbookmark[1]{The positivity boundary for signed derangements}{ccu.1}
+\topline{The positivity boundary for\\signed derangements}
+Given a permutation $\pi$ of $[n]$, write $R$ for its right-to-left minimum \emph{values} and $E$ for its excedance \emph{values}. With $p_v=\pi^{-1}(v)$ these are
+\[
+ R=\{v:p_v>p_u\text{ for all }u<v\},\qquad E=\{v:p_v<v\}.
+\]
+In particular $R\cap E=\varnothing$, since a record position $p_v$ must be at least $v$. For $2\le k\le n$, let
+\[
+ P_{n,k}=\sum_{\pi:\,\text{all cycles have length at least }k}
+    (-1)^{\cyc(\pi)-1}x_R y_E,\qquad x_R=\prod_{v\in R}x_v,
+\]
+and similarly for $y_E$. This is the sign in the published Conjecture 5.2.1 of Alexandersson and Getachew Kebede [1]. Write $B_{n,k}(X,Y)$ for the substitution $x_i=X,\ y_i=Y$.
+
+\lead{Theorem 1.}
+Every coefficient of $P_{n,k}$ is nonnegative if and only if
+\[
+                  k=2\qquad\text{or}\qquad n\le 2k+1 .
+\]
+In the remaining range at least $n-2k-1$ distinct coefficients are $-1$, and at least one is $+1$. An injection explains the last two positive cases $n=2k,2k+1$.
+
+\pdfbookmark[2]{What survives identification?}{ccu.2}
+\subheading{What survives identification?}
+\lead{Theorem 2.}
+The first negative coefficients of $B_{n,k}$ occur at $(14,3)$. The entire homogeneous part of degree $14$ there has coefficient sum $-40$. Thus \emph{no} scheme of variable identifications, even across the two alphabets, restores coefficientwise positivity for all $n,k$.
+
+For fixed $k\ge3$ and $r\ge1$, the coefficient
+\[
+                    [X^rY^{n-r}]B_{n,k}
+\]
+is eventually a polynomial in $n$. Its leading coefficient is positive for $r\le k$ and negative for $r\ge k+1$. Thus for each such $k$ every sufficiently large $n$ fails even the bivariate test. Dropping the $R$-statistic by setting $x_i=1$ does restore positivity for all $n,k$, with the $y_i$ still distinct.
+
+\lead{Context.}
+The September note [4] gives $(8,3)$. The November manuscript [5] already gives a negative coefficient for all $n\ge8$ at $k=3$. Section 1 extends that family to every failing cutoff. Sections 2--4 prove the positive boundary, settle the unsigned support question after [1, Eq.~(23)] and describe the missing partners in two published cancellations. Sections 5--8 prove Theorem 2. We keep the journal's normalization throughout. The earlier formulation [2] has a different overall sign and allows $k=1$.
+
+\newpage
+\pdfbookmark[1]{1. A coefficient for every failing cutoff}{ccu.3}
+\heading{1. A coefficient for every failing cutoff}
+Fix $a,b\ge k\ge3$ with $n=a+b+2$. Put $A=a+1$, $B=a+2$ and prescribe
+\[
+ R=\{1,A\}\cup\{a+3,\ldots,n-1\},\qquad
+ E=\{2,\ldots,a\}\cup\{B,n\}.
+\]
+First impose only the derangement condition. The value $2$ must be in the first position. Inductively, $v\in\{2,\ldots,a\}$ has to be in position $v-1$, since $p_v<v$ and all earlier positions are taken. At the other end, $p_v>v$ for $v\in\{a+3,\ldots,n-1\}$. Descending induction gives $p_v=v+1$ there.
+
+The open positions are $a,\ldots,a+3$ and the unused values are $1,A,B,n$. Value $A$ must be in one of the last two positions and $B$ in one of the first two. Also $p_1<p_A$. These conditions suffice. The nonexcedance values are in increasing order, hence every such value is a minimum from the right.
+
+\lead{Six possibilities.}
+The fixed strings give paths $1\to2\to\cdots\to a$ and $n\to n-1\to\cdots\to a+3$. Following the four remaining arrows gives the cycle lengths below.
+
+\begin{center}
+\begin{tabular}{@{}clll@{}}
+\toprule
+Row&Middle entries&Cycle lengths&Weight at cutoff $k$\\
+\midrule
+1&$1,\ B,\ A,\ n$&$a,2,b$&excluded\\
+2&$1,\ B,\ n,\ A$&$a,b+2$&$-1$\\
+3&$B,\ 1,\ A,\ n$&$a+2,b$&$-1$\\
+4&$B,\ 1,\ n,\ A$&$n$&$+1$\\
+5&$B,\ n,\ 1,\ A$&$a+1,b+1$&$-1$\\
+6&$n,\ B,\ 1,\ A$&$n$&$+1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Only the first row is lost. The other five sum to $-1$. Taking $k\le a\le n-k-2$ gives $n-2k-1$ different monomials, distinguished by the second smallest member of $R$. The choice $a=b=3$ recovers [4]. The choice $b=3$, $a=n-5$ at $k=3$ recovers [5].
+
+The opposite sign occurs at $E=\{2,\ldots,n\}$. The same forced prefix determines the whole word $2,3,\ldots,n,1$. Its sole cycle contributes $+1$.
+
+\lead{Why the sign matters.}
+Since $\operatorname{sgn}(\pi)=(-1)^{n-\cyc(\pi)}$, the journal factor $(-1)^{n-1}$ gives the weight in the table. Both signs occur once $n\ge2k+2$ and $k\ge3$, independently of which overall sign is chosen.
+
+\newpage
+\pdfbookmark[1]{2. The last two positive cases}{ccu.5}
+\heading{2. The last two positive cases}
+At $k=2$, Theorem 1.0.1 of [1] gives
+\[
+                P_{n,2}=\sum_{i=1}^{n-1}x_1\cdots x_i y_{i+1}\cdots y_n .
+\]
+For $n<2k$ every admissible permutation is a single cycle. Suppose then that $n=2k$ or $2k+1$ and $k\ge3$. Each negative term is from two cycles of sizes $k$ or $k+1$. We inject these permutations into the $n$-cycles preserving $R$ and $E$.
+
+Name the cycle containing $1$ by $A$ and the other by $B$. Write $b=\min B$ and $s=|B|$. Read $A$ in cycle order from $1$.
+
+\lead{Overlapping ranges.}
+If $A$ reaches above $b$, let $i$ precede the first such entry. Thus $i<b<\pi(i)$, and also $\pi(b)>b$. Interchange the images in rows $i,b$. Both images remain excedances. Every nonexcedance between the two rows is smaller than both images. Its suffix-minimum test therefore remains unchanged. Rows outside the interval see the same suffix sets or have the same status for the same reason.
+
+\lead{Separated ranges.}
+Otherwise $A=[b-1]$ and $B=[n]\setminus A$ as sets. Take $i=b-1$ and again interchange the images. At these adjacent rows the smaller image $\pi(i)<i$ crosses only the larger image $\pi(b)>b$. It keeps its suffix-minimum status. Both images keep their excedance status.
+
+\pdfbookmark[2]{Recovering the splice}{ccu.6}
+\subheading{Recovering the splice}
+In either case the swap joins two cycles. Write the resulting cycle $\tau$ as $w_1,\ldots,w_n$ from $w_1=1$. If $w_\ell=i$ and $e=\ell+s$, then
+\[
+ w_1,\ldots,w_\ell<b,\qquad
+ w_{\ell+1},\ldots,w_{e-1}>b,\qquad w_e=b .
+\]
+Indeed the splice inserts all of $B$, ending at $b$. Also $\tau(b)>b$ in the overlapping case, while $w_\ell=b-1$ and $\tau(b)<b$ in the separated case.
+
+Suppose two preimages give $(\ell,s,b)$ and $(\ell',s',b')$. If $\ell<\ell'$, the second prefix includes $w_{\ell+1}>b$, so $b'>b$. But $e'=\ell'+s'\ge e$, since $|s-s'|\le1$. Equality gives $b=b'$. If $\ell'<e<e'$, then $b=w_e>b'$, again impossible.
+
+The remaining possibility $\ell'\ge e$ forces $\ell'=e=k+1$, since $\ell'\le k+1$ and $e\ge k+1$. The entire second $A'$ is its prefix. Hence the case is separated and $w_{\ell'}$ is its maximum, contrary to $w_{\ell+1}>b=w_{\ell'}$. Thus $\ell=\ell'$.
+
+If $s<s'$ then $s'=s+1$. Now $b>b'$ and $\tau(b)=b'$, so the first splice was separated. This gives $w_\ell=b-1\ge b'$, impossible in the second prefix. We recover both swapped rows $w_\ell,b$ uniquely. This proves the injection and completes Theorem 1. \hfill$\square$
+
+\newpage
+\pdfbookmark[1]{3. Which monomials can occur?}{ccu.7}
+\heading{3. Which monomials can occur?}
+For this section forget signs. The support already attained by the $n$-cycles is the entire support of the derangements. In particular it is independent of $k$.
+
+\lead{Forest code.}
+Use the subexcedant function of [1, Section 2]. For $i=1,\ldots,n$, if $f(i)=i$ start a new cycle at $i$. If $f(i)<i$ insert $i$ immediately before $f(i)$ in its cycle. Deleting the largest label recovers the last step. Edges $i\to f(i)$ for nonroots give a forest whose components are exactly the sets of cycle vertices.
+
+Write $I=\im f$. In a derangement, each $v\in I$ has at least one proper child. A root without one would be a singleton. The position $p_v$ of such a $v$ is its last proper child, since each insertion before $v$ replaces its predecessor. Every $v\notin I$ keeps its initial predecessor, smaller than $v$. Thus
+\[
+       E=[n]\setminus I,\qquad
+       R=\{\text{strict right-to-left minimum values of the word }f\}.
+\]
+Indeed the last occurrences of the labels in $I$ are exactly their positions $p_v$. Smaller labels outside $I$ cannot affect the record test for $v\in I$. These are the corresponding properties in [1, Propositions 2.0.4--2.0.7].
+
+\lead{Support criterion.}
+Color each value by $R$, $D=I\setminus R$ or $E$. We must have $1\in R$ and $n\in E$. Among $2,\ldots,n-1$ the last non-$R$ color, if any, must be $E$.
+
+For necessity, a terminal interval of $I$ ending at $n-1$ forces $f(v+1)=v$ throughout that interval, by descending induction. All these values belong to $R$.
+
+Conversely take any allowed coloring. Put $f(1)=f(2)=1$. If every interior color is $R$, set $f(v+1)=v$ for $2\le v<n$. Otherwise let $e$ be the last non-$R$ interior value and put, for $2\le v<n$,
+\[
+ f(v+1)=
+ \begin{cases}
+ v & v>e\text{ or }v\in D,\\
+ \max\{r\in R:r<v\}&\text{otherwise}.
+ \end{cases}
+\]
+All entries after the first point strictly backwards, giving one tree and one cycle. Each $r\in R$ below $e$ occurs at the next $R$ or at $e$ (in the index $v$), with no smaller value later. Every entry from $D$ is followed by a smaller entry at the next $R$ or at $e$. No $E$ occurs in the image. This realizes the coloring.
+
+\lead{Counting.}
+Give a distinct monomial weight $X^{|R|}Y^{|E|}$ once, regardless of its multiplicity. The generating polynomial is
+\[
+ X^{n-1}Y+\sum_{e=2}^{n-1} X^{n-e}Y^2(1+X+Y)^{e-2}.
+\]
+At $X=Y=1$ it gives $(3^{n-2}+1)/2$, or A124302$(n-1)$ [6]. This proves the observation following [1, Eq.~(23)]. For example, five terms occur at $n=4$. The printed example there uses the label $4$ despite saying $n=3$.
+
+\newpage
+\pdfbookmark[1]{4. The edge removed by the involutions}{ccu.9}
+\heading{4. The edge removed by the involutions}
+Let $m_1=1<\cdots<m_\ell$ be the image labels of the forest code, and $d(v)$ the number of proper children. Find the first $j<\ell$ with
+\[
+          f(m_{j+1})=m_{j+1}
+       \qquad\text{or}\qquad d(m_j)\ge2. \tag{1}
+\]
+If no such $j$ exists, leave the code fixed. Otherwise set $h=m_{j+1}$ and toggle $f(h)$ between $h$ and $j$.
+
+\lead{Prefix lemma.}
+At an inactive test $i$ after an inactive prefix we have $m_i=i$ and its only child is $i+1=m_{i+1}$. Indeed $m_1=1$. Inductively the earlier labels have used their only children. Since $m_{i+1}$ is not a root its parent must be $i$. If $i+1<m_{i+1}$, the label $i+1$ is outside the image and also must have parent $i$. This would give two children.
+
+Consequently $m_j=j$ at the first active test, and $f(h)$ is either $h$ or $j$. When no test succeeds the image is $[\ell]$, the first $\ell$ vertices form a chain, and every remaining vertex attaches to $\ell$. These are the $n-1$ matchless codes of [1]. Each gives one cycle and one of the monomials of $P_{n,2}$.
+
+\pdfbookmark[2]{The two states of the edge}{ccu.10}
+\subheading{The two states of the edge}
+With the edge attached, (1) requires at least two proper children of $j$. With it detached, $j$ still has a proper child, and $h$ has a proper child in both states. Thus both codes are derangements and their image sets agree. The earlier tests remain inactive and the same test is active in the two states. This is an involution, changing the number of components by one.
+
+All image labels below $j$ have already had their final occurrence by position $j$. Hence $j$ is a suffix minimum value in both states. The later proper child of $h$ preserves the last occurrence of $h$. Since no image label lies strictly between $j$ and $h$, these changes leave every other suffix-minimum test unchanged as well. Both $R$ and $E$ are preserved.
+
+\lead{The four cases of [1, Section 3.1].}
+For $j=1$ the detached and attached cases are respectively $A_2,B_2$. For $j\ge2$ the inactive prefix gives $f^{-1}(1)=\{1,2\}$ and $f(j)=j-1$.
+\begin{itemize}
+\item If $h>j+1$, then $f(j+1)=j$. The attached case is $D_j$. The detached case is $C_j$ when $d(j)\ge2$ and $A_{j+1}$ otherwise.
+\item If $h=j+1$, the attached case is $D_j$ and the detached case is $A_{j+1}$.
+\end{itemize}
+Earlier indices cannot trigger a case, by the prefix lemma. The priority here is by the smallest eligible index, so these cases give exactly the map $\Psi$ in [1].
+
+\newpage
+\pdfbookmark[2]{The recursive use of Pei and Zeng}{ccu.11}
+\subheading{The recursive use of Pei and Zeng}
+The same edge describes the pairing obtained from [3, Lemma 3] and the reduction immediately following (3.8) there. The first test is inactive precisely when $2$ is the sole child of $1$ and $2$ has a child of its own. In permutation language this says
+\[
+                        \pi(1)>2,\qquad\pi(2)=1.
+\]
+Indeed the last child of $1$ is its predecessor and $\pi(1)=2$ is equivalent to $2\notin I$. Deleting $1$ from its cycle, then relabeling, gives the code on $2,\ldots,n$ with $2$ made a root. Thus the smaller instance removes the first inactive test.
+
+After $j-1$ contractions the next image label after $1$ is $h'=h-j+1$. The first $h'-2$ rows are forced to be $2,\ldots,h'-1$. The next row cannot give $h'$, since $h'$ is not an excedance. The swap of [3, Lemma 3] therefore exchanges rows $h'-1,h'$.
+
+This swap is the toggle on the reduced code. Before inserting $h'$, the predecessor of $1$ is $h'-1$, with the same interpretation for $h'=2$. Inserting $h'$ before $1$ or making it a root interchanges exactly those two images. Later insertions act on values by left multiplication, commuting with that row swap on the right. Lifting through the contractions gives (1). The matchless words contract down to a cyclic shift $2,3,\ldots,m,1$, the terminal case.
+
+\pdfbookmark[2]{Which partners are lost?}{ccu.12}
+\subheading{Which partners are lost?}
+In a nontrivial orbit, start with the attached forest. In its component of size $t$ containing $j$, let $b$ count the subtree rooted at $h$. Detaching splits this component into pieces of sizes $b$ and $t-b$, both at least two. All other components stay fixed. The only orbits with just one admissible member have
+\[
+   \text{all attached component sizes}\ \ge k,\qquad \min(b,t-b)<k.
+\]
+For $k=3$, a piece must be a pair. The detached subtree is a pair exactly when $h$ has a single child which is a leaf. The remainder is a pair exactly when $j=1$ and the remainder is a root with one leaf, since otherwise it contains the prefix $1,\ldots,j$ and a further proper child of $j$.
+
+At fixed $R,E$, let $A_o,A_e$ count the indicated attached forests with odd and even component counts. Let $\delta=1$ for $R=[i]$, $E=[n]\setminus[i]$, $1\le i<n$, and zero otherwise. The coefficient and the magnitude of its negative part are
+\[
+                 \delta+A_o-A_e,\qquad \max(0,A_e-A_o-\delta).
+\]
+In Section 1, the pairs are $(1,3),(2,4),(5,6)$ by the swap at rows $a,a+1$. Losing row 1 leaves row 3 with sign $-1$. The formula allows the surviving members of different orbits to cancel one another.
+
+\newpage
+\pdfbookmark[1]{5. A simultaneous obstruction at size 14}{ccu.13}
+\heading{5. A simultaneous obstruction at size 14}
+An identification here sends each variable to an indeterminate, possibly the same one for several variables. It preserves total degree. For $B_{14,3}$ the coefficients $[X^rY^{14-r}]$ are
+\[
+\begin{array}{c|rrrrrrr}
+ r&1&2&3&4&5&6&7\\ \hline
+ &1&25&218&686&281&-1460&-1162\\[2pt]
+ r&8&9&10&11&12&13&\\ \hline
+ &244&662&351&98&15&1&
+\end{array}
+\]
+Their sum is $-40$. Even after sending \emph{all} variables to $Z$ the coefficient of $Z^{14}$ is negative. Any identification with a nonnegative result would stay nonnegative under this final substitution, a contradiction.
+
+\lead{Direct certificate.}
+In degree $n$, each nonexcedance value is a suffix minimum. Generate words from left to right. In row $i$, among unused values choose any $v>i$, or the smallest unused value if it is $<i$. This gives each derangement of degree $n$ once, since a deficiency must be smaller than everything still unused. On completion traverse the cycles and discard the word if a cycle has length below $k$.
+
+There are $137\,811\,817$ completed words at $n=14$ before this last filter. The numbers left for $k=3$, in order of one to four cycles, are
+\[
+ 27\,644\,437,\quad42\,822\,463,\quad16\,496\,722,\quad1\,318\,736 .
+\]
+Their alternating sum certifies the obstruction directly.
+
+\pdfbookmark[2]{Which identifications lose information?}{ccu.14}
+\subheading{Which identifications lose information?}
+There is also a local test for retaining a single coefficient. In degree $n$ choose $R$ or $E$ independently on each interior label, with $1\in R$ and $n\in E$. All such choices occur before signs by Section 3. For an identification, use the new indeterminates as vertices of a directed multigraph. At each interior label draw an edge from its chosen indeterminate to the other possible one.
+
+Another degree-$n$ term of the unsigned support has the same image precisely when some nonempty set of edges can be reversed with the same number of tails at each vertex. Equivalently the original orientation contains a directed cycle, allowing loops and opposite parallel edges. Indeed a balanced nonempty set contains a cycle, and any directed cycle can be reversed. Lower degrees cannot contribute.
+
+Thus an acyclic orientation for any of the witnesses in Section 1 certifies a surviving coefficient $-1$. Every degree-$n$ monomial is isolated if and only if the underlying undirected multigraph is a forest, since any undirected cycle can be oriented cyclically. This applies when only one alphabet is identified internally. In particular, replacing just the $x_i$ by $X$ or just the $y_i$ by $Y$ still fails for every $k\ge3$, $n\ge2k+2$.
+
+\newpage
+\pdfbookmark[1]{6. A short recurrence for all degrees}{ccu.15}
+\heading{6. A short recurrence for all degrees}
+Here is a second certificate, including minimality. Read vertices in increasing order, drawing $i\to\pi(i)$. The open components on vertices already read are directed paths. Each has a missing incoming edge at its start and a missing outgoing edge at its end. Order these paths by the \emph{future predecessor} of their starts.
+
+The state $w=(w_1,\ldots,w_h)$ records their lengths in vertices in this order. Start at the empty list with weight one. At vertex $j$ apply all the following choices, retaining multiplicities even for equal lengths.
+\begin{enumerate}
+\item If both neighbors are future, insert a new path of length one anywhere in the list. Pay $X$ at the last position, one otherwise.
+\item If only the successor is future, extend any path at its end by one, retaining its position. Pay $Y$.
+\item If only the predecessor is future, extend the first path at its start by one and reinsert it anywhere among the others. Pay $X$ at the last position, one otherwise.
+\item If both neighbors are earlier, join the end of path $i$ through $j$ to the start of path 1. For $i>1$ replace $w_i$ by $w_i+1+w_1$ and remove the first path, paying $Y$. For $i=1$ close and remove that path, paying $-Y$, only if $w_1+1\ge k$.
+\end{enumerate}
+The negative of the empty-state weight after $n$ steps is $B_{n,k}$.
+
+\pdfbookmark[2]{Why the recurrence is exact}{ccu.16}
+\subheading{Why the recurrence is exact}
+When $j$ supplies an incoming edge it has to serve the first path. When it needs a future predecessor, this predecessor sets a record precisely at the end of the list, since all resolved predecessors are at most $j$. An earlier predecessor makes $j$ an excedance value. Every derangement prescribes each insertion rank and each joining choice. Conversely a history ending empty reconstructs all edges, with one minus sign per closed cycle. This proves the recurrence.
+
+Lengths may be capped at $k-1$. States with more paths than remaining vertices cannot return to empty. We may also drop any state containing two paths of length at least $k-1$. Fix the first two such paths and interchange the future images of their ends in each completion. Both images remain excedances, and all nonexcedances at rows between the ends lie below both. The pending incoming edges are unchanged. This reverses sign, and any split gives each piece an entire long path and at least one future vertex. Thus the deleted completions cancel.
+
+\lead{Exact check.}
+For all $91$ pairs $2\le k\le n\le14$, running the recurrence with and without the last deletion gives the same polynomials. The only negative coefficients are the two in Section 5. The accompanying \texttt{cycle\_queue.py} computes these finite sums. It also checks every coefficient through $n=8$ by direct enumeration. The independent recursion \texttt{cycle\_count.cpp} gives the whole degree-$n$ row for each of the 91 pairs.
+
+\newpage
+\pdfbookmark[1]{7. The eventual polynomial and its sign}{ccu.17}
+\heading{7. The eventual polynomial and its sign}
+Fix $k\ge3$, let $q$ be the number of nonexcedance values, and put
+\[
+ F_{n,k,q}(X)=[Y^{n-q}]B_{n,k}(X,Y),\qquad
+ a_{n,k,r}=[X^r]F_{n,k,r}(X).
+\]
+The next theorem includes every coefficient at fixed $q$. Its leading-term statement concerns the top degree, where $q=r$.
+
+\lead{Theorem 3.}
+For $q\ge1$ and $n>(k-1)q$, the polynomial $F_{n,k,q}$ is polynomial in $n$ of degree at most $(k-1)(q-1)$. For $r\ge2$ write
+\[
+ u=r-1,\quad h=k-2,\quad d_1=hu,\quad d_2=(k-1)(r-2),
+ \qquad C=\frac{2^u(hu)!}{(h!)^u u!}.
+\]
+For $r\ge3$ let $H$ count partitions of $[d_2]$ into $r-2$ blocks of size $k-1$ whose minima and maxima are in the same order and whose largest minimum is less than their smallest maximum. Set $H=0$ for $r=2$.
+Then $a_{n,k,1}=1$, and for $r\ge2$,
+\[
+ a_{n,k,r}=
+ C\binom n{d_1}-H\binom n{d_2}
+       + O_{k,r}\big(n^{\max(d_1,d_2)-1}\big).
+ \tag{2}
+\]
+In particular the larger exponent governs except at $r=k$, where $C>H$.
+
+\pdfbookmark[2]{Remove the short cycles}{ccu.18}
+\subheading{Remove the short cycles by inclusion and exclusion}
+Call a cycle short if its length belongs to $[2,k-1]$. Sum first over unordered collections $S$ of disjoint short cycles on $t$ labels. On their complement $A$ of size $m=n-t$ take an unrestricted derangement $\tau$. The signs reduce to
+\[
+                  (-1)^{|S|}(-1)^{|S|+\cyc(\tau)-1}
+                  =(-1)^{\cyc(\tau)-1}.
+\]
+Indeed for each full derangement we are selecting any subset of its short cycles. Always compute records in the full permutation. Call the arrows $p_v\to v$ with $p_v>v$ descending. Their targets are precisely the nonexcedance values. A smaller excedance value has position smaller than itself, so only descending arrows enter the record test at a descending target.
+
+Let $s$ be the number of descending arrows in $A$, leaving $q-s$ in $S$. Each cycle contains at least one, whence
+\[
+             t\le(k-1)(q-s).
+\]
+For $n>(k-1)q$ the set $A$ is nonempty, and only $s\ge1$ can contribute. From now on all indices in $A$ refer to its \emph{local ranks}, retaining their actual positions relative to the external labels when testing records.
+
+\newpage
+\pdfbookmark[2]{A determinant with two choices at each step}{ccu.19}
+\subheading{A determinant with two choices at each step}
+Fix the descending arrows in $A$. Let their targets be $i_1<\cdots<i_s$ and their sources $p_1<\cdots<p_s$, initially allowing any matching that goes strictly downward. Here $p_a$ denotes a sorted source rank. Let the remaining row ranks be $j_1<\cdots<j_{m-s}$ and remaining target ranks $e_1<\cdots<e_{m-s}$.
+
+Since all remaining arrows point up, the signed sum over them, up to a fixed sign, is
+\[
+                    \det\big(\one_{j_a<e_b}\big)_{a,b}.
+\]
+The record weight is fixed. Interchanging two images reverses sign, so the relative signs are exactly determinant signs. The rows are nested suffixes of ones. Unless they have successively $0,1,\ldots,m-s-1$ zeros the determinant vanishes. Otherwise it is one. The required pattern is
+\[
+ j_a<e_a\le j_{a+1}\quad(a<m-s),\qquad j_{m-s}<e_{m-s}. \tag{3}
+\]
+In terms of the descending ranks this becomes
+\[
+ i_1=1,\quad i_s<m,\quad p_s=m,\qquad
+ p_a\in\{i_{a+1}-1,i_{a+1}\},\quad p_a>i_a\quad(a<s).
+ \tag{4}
+\]
+In particular the matching is forced in increasing order. The first source is at most $i_2$, so only $i_1$ is available, and we continue inductively.
+
+\pdfbookmark[2]{Proof of the pattern and sign}{ccu.20}
+\subheading{Proof of the pattern and sign}
+To see the equivalence, scan ranks from left to right. At a target $e_a$ a row must already be waiting. At a row $j_a$ start a wait only after the previous one has ended, possibly at this very same rank. This is exactly (3). The number waiting after a rank is
+\[
+   \#\{\text{rows }j\text{ seen}\}-\#\{\text{targets }e\text{ seen}\}
+  =\#\{i\text{ seen}\}-\#\{p\text{ seen}\}.
+\]
+It is zero or one. The first rank is $i_1=1$ and cannot be a descending source. After each $i_a$ one row is waiting. Between successive $i$'s every rank is an $e$, so a wait may end without immediate replacement only just before the next $i$, or at $m$ after the last one. This gives (4), and the same scan verifies (3) from (4).
+
+\lead{Cuts.}
+The assignment $j_a\mapsto e_a$ is the unique surviving upward assignment in (3). Call $p_a=i_{a+1}-1$ a cut. It separates successive intervals of local ranks. Within each interval follow the descending arrows from its last vertex through the selected $i$'s in reverse order to its first vertex. The upward assignment connects that first vertex through all remaining vertices in increasing order back to the last. Thus each interval forms one cycle and the normalized sign is $(-1)^{\#\text{cuts}}$.
+
+\newpage
+\pdfbookmark[2]{Why a fixed row is polynomial}{ccu.21}
+\subheading{Why a fixed row is polynomial}
+Keep the relative order of the $t$ external labels fixed. They divide the elements of $A$ into $t+1$ gaps, possibly empty. Whenever $i_{a+1}$ has an unselected element of $A$ immediately before it in the same gap, both choices in (4) are available. Switching between them crosses no external source. The order of all descending sources, and hence every record test, stays fixed. Pair the two choices, holding all other cuts fixed. Their signs cancel.
+
+It follows that only selections in which the $i$'s form an initial segment \emph{of each gap} need be considered. In each gap specify the number of selected ranks there and whether a nonempty tail of unused ranks follows. The total selected is $s$. These finite data specify all comparisons in (4), including whether a cut is available, as well as the order of all sources and targets relative to the external labels.
+
+Reject a choice if $i_1\ne1$ or $i_s=m$. If there are $L$ nonempty tails, their positive lengths sum to $n-t-s$. We have $n>t+s$, so $L\ge1$ is necessary. The multiplicity of the data is
+\[
+                         \binom{n-t-s-1}{L-1}.
+\]
+This counts every choice of the external labels too. For a nonnegative upper entry smaller than the lower entry the polynomial gives zero as required. Since $L-1\le t\le(k-1)(q-1)$, this proves polynomiality and its degree bound.
+
+\pdfbookmark[2]{The leading term with a single internal descent}{ccu.22}
+\subheading{The leading term with a single internal descent}
+Now take $q=r$. All descending targets must be records, so the full descending matching must be increasing. For $r=1$ the unique word is $2,\ldots,n,1$. Suppose $r\ge2$ and $s=1$. The sole internal descending arrow runs from $\max A$ to $\min A$.
+
+Each external descending arrow must have either its target to the left of $\min A$ or its source to the right of $\max A$. More precisely, targets on the left have sources below $\max A$, and all other targets must have sources on the right. At least $u=r-1$ external vertices are therefore outside $[\min A,\max A]$. These occupy an initial and a final segment of $[n]$, in only boundedly many ways.
+
+There are at most $t-u\le hu=d_1$ freely placed labels. To reach $d_1$ requires $u$ cycles of size $k-1$, each with exactly one descending arrow, hence increasing around the cycle until the return to its minimum. Each has just one exterior label. For a fixed split of the exterior vertices and a fixed choice of $d_1$ interior labels we count these cycles next.
+
+\newpage
+\pdfbookmark[2]{The positive constant}{ccu.23}
+\subheading{The positive constant}
+Let $a$ of the exterior labels be on the left, $u-a$ on the right. The extrema $\min A$ and $\max A$ are then fixed. Partition the $d_1=hu$ chosen interior labels into $a$ left and $u-a$ right groups of size $h$, unordered within each class. Assign the left groups to the left labels by increasing group maximum, the right groups to the right labels by increasing group minimum. This is necessary and sufficient for the increasing matching. All left targets precede $\min A$, while the right sources follow $\max A$.
+
+There are
+\[
+ \frac{(hu)!}{(h!)^u a!(u-a)!}
+\]
+assignments. Summing over $a$ gives $C$. The choice of interior labels contributes $\binom{n-u-2}{d_1}$, and the sign is positive. All other cases with $s=1$ have at most $d_1-1$ free labels, giving a total
+\[
+                    C\binom n{d_1}+O_{k,r}(n^{d_1-1}).
+\]
+
+\lead{Two or more internal descents.}
+For $s\ge2$ the gap argument bounds the degree by $t\le (k-1)(r-s)$. For $r\ge3$, equality with $d_2$ requires $s=2$ and $r-2$ increasing cycles of size $k-1$. For $r=2$ the entire $s=2$ contribution is bounded, already within the error in (2).
+
+\pdfbookmark[2]{The negative constant}{ccu.24}
+\subheading{The negative constant}
+Assume $r\ge3$ and $s=2$, $t=d_2$. We can suppose at least two elements of $A$ in every gap around the $t$ external labels. Missing this condition costs $O_{k,r}(n^{t-1})$ choices, each of bounded weight by the gap argument.
+
+The first and last labels are now in $A$. In (4) the second target $i_2$ cannot be the second element of $A$, since $p_2=m$ must follow every external source and some external target would then follow $i_2$. Hence $i_2$ must be the first element of $A$ after an external label. The two choices for $p_1$ cancel unless this label is an external source.
+
+All external targets must precede $i_2$. All external sources must follow $p_1$, since $i_1$ is the very first label. Thus $i_2$ must come immediately after the \emph{first} external source. The choice $p_1=i_2$ fails, while $p_1=i_2-1$ works precisely when all external minima precede all external maxima and their two orders agree. This one cut gives sign $-1$.
+
+We obtain $-H\binom n{d_2}+O_{k,r}(n^{d_2-1})$. Such partitions exist. For instance, take $r-2$ consecutive labels for each layer, use $k-1$ successive layers, and put labels of the same rank within the layers into one block. This proves (2).
+
+\newpage
+\pdfbookmark[2]{The sign threshold and a consequence}{ccu.25}
+\subheading{The sign threshold and a consequence}
+Since $d_1-d_2=k-r$, the sign for $r\ne k$ follows at once. When $r=k$ put $d=d_1=d_2$. Even the number $T$ of \emph{all} partitions into $k-2$ blocks of size $k-1$ satisfies
+\[
+ T=\frac{d!}{((k-1)!)^{k-2}(k-2)!},\qquad
+ \frac CT=\frac{2^{k-1}(k-1)^{k-3}}{(k-2)!}>1.
+\]
+Indeed $(k-2)!$ has only $k-3$ factors greater than one. This proves $C>H$ and finishes Theorem 3. \hfill$\square$
+
+\lead{Examples.}
+For $k=3$ the matching pairs the first $r-2$ labels with the last $r-2$ in order, so $H=1$ for $r\ge3$. For every fixed $r\ge4$ we get
+\[
+           a_{n,3,r}=-\frac{n^{2r-4}}{(2r-4)!}+O_r(n^{2r-5}).
+\]
+At $k=4$ the values of $H$ at $r=5,6$ are respectively $44,550$. The onset of the eventual sign can occur well after the first bivariate failure. For instance $a_{14,3,4}=686$, even though two other entries in its row are already negative.
+
+\pdfbookmark[2]{Large individual negative coefficients}{ccu.26}
+\subheading{Large individual negative coefficients}
+The asymptotic statement forces much larger negative coefficients in the original variables than the examples in Section 1.
+
+\lead{Corollary 4.}
+Fix $k\ge3$. For every $M>0$ and every sufficiently large $n$ there is a monomial of $P_{n,k}$ of degree $n$ with coefficient less than $-n^M$.
+
+\lead{Proof.}
+Fix $r>k$. The coefficient $a_{n,k,r}$ is a sum over just $\binom{n-2}{r-1}$ choices of $R$, since $1\in R$, $n\in E$ and the two sets partition $[n]$. Some coefficient is at most their average. By (2) this average is
+\[
+ -\left(\frac{H(r-1)!}{d_2!}+o(1)\right)
+                   n^{(k-1)(r-2)-(r-1)} .
+\]
+Choose $r$ so that the exponent exceeds $M$. \hfill$\square$
+
+More generally, any identification keeping the two alphabets disjoint can be followed by the substitution to $X,Y$. Thus for every fixed $k\ge3$ all such identifications fail for every sufficiently large $n$. For identifications that mix the alphabets, Section 5 gives a simultaneous obstruction at $(14,3)$. It does not assert an eventual sign for the sum of an entire degree after mixing the alphabets.
+
+\newpage
+\pdfbookmark[1]{8. Omitting the minimum statistic}{ccu.27}
+\heading{8. Omitting the minimum statistic}
+Put $Q_k(S)=P_{|S|,k}(\mathbf1,\mathbf y)$ on a finite ordered label set $S$, keeping the labels of the indeterminates. Use zero for a nonempty set smaller than the cutoff and $Q_k(\varnothing)=-1$. The weight $w(\pi)=y_E$ is a product over cycles, because deleting other cycles preserves every comparison between the two ends of an arrow.
+
+\lead{Proposition 5.}
+All coefficients of $Q_k(S)$ for $S\ne\varnothing$ are nonnegative. In fact
+\[
+               Q_{k+1}(S)\ \ge_{\rm coeff}\ Q_k(S)
+                     \qquad(|S|>k\ge2).
+\]
+
+\lead{Proof.}
+The base case $k=2$ follows from [1]. For the induction step use
+\[
+ Q_{k+1}(S)=\sum_{\mathcal C}w(\mathcal C)
+               Q_k\big(S\setminus\operatorname{supp}\mathcal C\big),
+\]
+where $\mathcal C$ ranges over unordered collections of disjoint $k$-cycles on $S$, including the empty collection. In each full permutation with cycles of length at least $k$ the selected $k$-cycles bring one minus sign each relative to the full normalized sign. Summing over their subsets leaves only permutations with no $k$-cycles.
+
+The empty collection gives $Q_k(S)$. By induction all other terms have nonnegative coefficients except possibly those covering $S$ completely.
+
+\pdfbookmark[2]{Absorbing the full covers}{ccu.28}
+\subheading{Absorbing the full covers}
+Each full cover by $m\ge2$ cycles subtracts one copy of its monomial. Omitting any one of those cycles gives a nonempty partial collection and leaves precisely $k$ labels. On these $Q_k$ is a sum of individual $k$-cycle weights with sign $+1$, including the omitted cycle. The full cover is determined by the partial collection and that summand. Thus these $m$ compensating contributions are distinct and cannot be used by another cover. This proves monotonicity, hence positivity. \hfill$\square$
+
+The argument works for any multiplicative cycle weights with nonnegative coefficients once positivity at the initial cutoff is known on every nonempty set. A global record statistic need not have this property, as records from different cycles can invalidate one another.
+
+\lead{All variables set to one.}
+For $n\ge k$ write $b_j=[z^j]\exp(\sum_{i=1}^{k-1}z^i/i)$ and take $b_j=0$ for negative indices. The exponential formula for signed cycles gives
+\[
+ P_{n,k}(\mathbf1,\mathbf1)
+ =-n![z^n]\exp\Big(-\sum_{i\ge k}z^i/i\Big)
+ = n!(b_{n-1}-b_n)=(n-1)!\,b_{n-k}>0.
+\]
+The last equality follows by subtracting successive recurrences $j b_j=\sum_{i=1}^{k-1} b_{j-i}$. Together with Sections 5--7 this finishes Theorem 2. \hfill$\square$
+
+\newpage
+\pdfbookmark[1]{9. Exact bivariate thresholds at 3 and 4}{ccu.29}
+\heading{9. Exact bivariate thresholds at 3 and 4}
+\lead{Corollary 6.}
+For $k=3$ the bivariate polynomial $B_{n,3}$ has a negative coefficient exactly for $n\ge14$. For $k=4$ the corresponding threshold is $n\ge23$.
+
+\lead{Proof.}
+Use the recurrence of Section 6 in all degrees through the first failures. For $k=3$ Section 5 gives the two entries at size 14. For $k=4$ there are no negative entries through size 22. At size 23 the negative entries are
+\[
+              a_{23,4,13}=-19\,229\,778,\qquad
+              a_{23,4,14}=-11\,324\,931 .
+\]
+For the infinite tails let $r>k$ and $b>(k-1)r$. Write $\Delta f(n)=f(n+1)-f(n)$ and $d=(k-1)(r-2)$. Theorem 3 gives the exact Newton expansion
+\[
+       a_{b+j,k,r}=\sum_{i=0}^d\binom ji\,\Delta^i a_{b,k,r}
+                    \qquad (j\ge0),
+\]
+where differences act on the size index. Thus $d+1$ consecutive values suffice to certify all larger sizes.
+
+For $(k,r,b)=(3,5,15)$ the differences of orders $0,\ldots,6$ are
+\[
+                      -560,\ -1681,\ -1249,\ -523,\ -131,\ -18,\ -1.
+\]
+In particular all sizes $n\ge15$ have a negative coefficient.
+
+\pdfbookmark[2]{The certificate at cutoff four}{ccu.30}
+\subheading{The certificate at cutoff four}
+At $k=4$, take $r=13$ on $23\le n\le39$. Direct recurrence gives
+\[
+                 \max_{23\le n\le39} a_{n,4,13}=-19\,229\,778.
+\]
+For $(k,r,b)=(4,8,40)$ we have $d=18$. The differences satisfy
+\[
+ a_{40,4,8}=-1\,651\,658\,063\,744\,871,\qquad
+ \max_{0\le i\le18}\Delta^i a_{40,4,8}=\Delta^{18}a_{40,4,8}=-176\,120 .
+\] Hence the whole Newton expansion is strictly negative. \hfill$\square$
+
+\lead{Reproducing the arithmetic.}
+The script \texttt{cycle\_tails.py} prints the 17 intermediate values and both difference lists. To evaluate $a_{n,k,r}$, keep only steps paying $X$, $Y$ or $-Y$ in Section 6. A step of degree zero would make degree $n$ unattainable. Track the exponent of $X$ and drop values above the target. With $n$ steps the remaining exponent is forced to be $n-r$.
+
+The proof of the degree bound in Section 7 is essential for this check. There is no presumption that a negative term at one size persists at the next. Nor does the argument determine the first bivariate failure at each $k\ge5$.
+
+\newpage
+\pdfbookmark[1]{10. Scope and references}{ccu.31}
+\heading{10. Scope and references}
+The distinction between individual monomials, bivariate coefficients and a total-degree sum is essential here. The first unrestricted failure at $(8,3)$ has an isolated coefficient $-1$, while $[X^4Y^4]B_{8,3}=74$. A total-degree obstruction works later, at $(14,3)$. The eventual result uses the order of the descending arrows, and permits $k$ and $r$ fixed independently of $n$.
+
+\lead{Verification.}
+The classification in Theorem 1, the support criterion, the cancellation formula and the polynomial theorem have direct proofs. The obstruction of degree 14, the assertions of first occurrence and the finite differences use exact finite computations with recurrences given here. The additional script \texttt{cycle\_checks.py} compares the two source pairings, checks the support and cancellation formula through size 9, and checks the injection independently on the balanced pairs of cycles through size 11.
+
+\lead{Prior work.}
+The source question in [4] builds on [1--3]. The single example in [4] and the family for $k=3$ in [5] are prior results. The two parameters in Section 1 make the example work on the whole negative range. The positive boundary, aggregation and size asymptotics require separate arguments.
+
+\pdfbookmark[2]{References}{ccu.32}
+\subheading{References}
+\begin{enumerate}[label={[\arabic*]}]
+\item P.~Alexandersson and F.~Getachew Kebede. \emph{An involution on derangements preserving excedances and right-to-left minima}. Australas. J. Combin. \textbf{86}(3) (2023), 387--413.
+\source{https://ajc.maths.uq.edu.au/pdf/86/ajc_v86_p387.pdf\#page=25}{Journal, p.\ 411}, Conjecture 5.2.1 and Eq.~(23).
+\item P.~Alexandersson and F.~Getachew Kebede. Earlier version, \source{https://arxiv.org/abs/2105.08455v3}{arXiv:2105.08455v3}, Conjecture 40.
+\item Y.~Pei and J.~Zeng. \emph{Counting derangements with signed right-to-left minima and excedances}. \source{https://arxiv.org/abs/2206.11236v2}{arXiv:2206.11236v2} (2023).
+\item Principia Math In Progress. \emph{A counterexample to signed cycle-restriction positivity}. \source{https://github.com/PrincipiaMathOrg/math-solutions/blob/a1b33719539381f690f2658716ce496d796bd7c9/site-backup/mathdb-350721/mathdb-350721-solution.tex}{MathDB 350721}, 18 September 2026.
+\item \emph{A negative coefficient for every $n\ge8$ in the Alexandersson--Kebede cycle-restricted sum}. Draft \source{https://mathdb.com/pdf/2611.00054v1}{MathDB 2611.00054v1}, 7 November 2026.
+\item OEIS Foundation. \source{https://oeis.org/A124302}{The On-Line Encyclopedia of Integer Sequences, A124302}.
+\end{enumerate}
+
+\end{document}
