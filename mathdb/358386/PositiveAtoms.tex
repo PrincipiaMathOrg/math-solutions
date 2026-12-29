@@ -1,0 +1,1070 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt,headsep=9mm,footskip=13mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=0.95]{sourcesanspro}
+\usepackage{microtype,enumitem,booktabs,fancyhdr,xcolor}
+\definecolor{navy}{HTML}{142E49}
+\definecolor{teal}{HTML}{006B68}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\small\color{teal}\project}
+\fancyhead[R]{\sffamily\small\color{navy}Research note\enspace / \enspace December 2026}
+\fancyfoot[L]{\sffamily\small\color{navy}\shortname}
+\fancyfoot[R]{\sffamily\bfseries\small\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlist{leftmargin=*,itemsep=4pt,topsep=3pt,parsep=0pt}
+\newcommand{\heading}[1]{\par\addvspace{8pt}{\color{navy}\sffamily\bfseries\Large #1\par}\nopagebreak}
+\newcommand{\topline}[1]{{\color{navy}\sffamily\bfseries\fontsize{23}{25}\selectfont #1\par}\vspace{3pt}}
+\newcommand{\lead}[1]{\textcolor{teal}{\sffamily\bfseries #1}\enspace}
+\newcommand{\source}[2]{\href{#1}{#2}}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\fr}[1]{\{#1\}}
+\newcommand{\cl}[1]{\lceil #1\rceil}
+\newcommand{\ds}{\displaystyle}
+\allowdisplaybreaks[1]
+\raggedbottom
+
+\newcommand{\subheading}[1]{\par\addvspace{6pt}{\color{navy}\sffamily\bfseries\large #1\par}\nopagebreak}
+
+\newcommand{\project}{CYCLOTOMIC GENERATING FUNCTIONS\enspace / \enspace 358386}
+\newcommand{\shortname}{Atoms in the nonnegative cyclotomic monoid}
+\hypersetup{pdftitle={Atoms in the nonnegative cyclotomic monoid},pdfsubject={Counting the minimal generators in all exact degrees}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\gap}{\mathcal D}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Acal}{\mathcal A}
+\newcommand{\Bcal}{\mathcal B}
+\newcommand{\pos}{\Phi^+}
+\newcommand{\vol}{\operatorname{vol}}
+\linespread{1.065}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\begin{document}
+\pdfbookmark[1]{Atoms in the nonnegative cyclotomic monoid}{pga.1}
+\topline{Atoms in the nonnegative\\cyclotomic monoid}
+How many monic polynomials of degree $D$ with nonnegative integer coefficients, constant term one and only roots of unity as roots are indecomposable under multiplication within that class?
+
+Writing $a_D$ for their number, we prove
+\[
+          \boxed{\displaystyle
+          \log a_D\sim\frac{\sqrt{105\,\zeta(3)\,D}}{\pi}.}
+\]
+The result holds in every sufficiently large degree, including odd degrees. On the appropriate parity one may even prescribe any fixed multiplicity at $-1$. Potential factors may have arbitrarily many internal zeros.
+
+Our construction tunes the central coefficients of one parity almost to zero. Near the center we see a Gaussian and a second term from the opposite point on the unit circle. In odd degree this second term is a derivative of a Gaussian. At a critical amplitude one of the two parity densities has an isolated quadratic zero.
+
+A positive factorization would express that density as a sum of convolutions. We first rule out factors of comparable variance. To exclude even very small factors we use a nonnegative test function whose Fourier transform has compact support.
+
+\pdfbookmark[1]{1. The counting theorem}{pga.2}
+\heading{1. The counting theorem}
+Denote the class on the first page by $\pos$. Its members are the basic cyclotomic generating functions of Billey and Swanson [1]. They are reciprocal products of cyclotomic polynomials $\Phi_n$ with $n\ge2$, by irreducibility and positivity at one. An atom is a nonunit which has no factorization into two nonunits of $\pos$. By induction on degree, the atoms form its unique minimal generating set.
+
+\lead{Theorem 1.}
+Put $K=105\zeta(3)/(4\pi^2)$. If $a_D$ counts atoms of $\pos$ of degree exactly $D$, then
+\[
+            \log a_D\sim2\sqrt{KD}\qquad(D\to\infty).           \tag{1}
+\]
+The same holds if we require that the multiplicity of $\Phi_2$ be $D\bmod 2$, and that every other irreducible cyclotomic factor have evaluations at $(1,-1)$ in
+\[
+                    \{(1,1),(3,1),(1,5)\}.                   \tag{2}
+\]
+One can require in addition that the coefficients be positive throughout and have a strict interior local minimum, hence fail unimodality. The counts of elements and both cumulative counts through degree $D$ have the same leading logarithmic term.
+
+This treats the remaining generator count in Problem 50 of [1] on the logarithmic scale. The companion note [2] proves the assertions for the unimodal and log-concave monoids and provides the entropy estimates we use here. Their atoms could in principle split in $\pos$. The proof below deals directly with all nonnegative factors.
+
+\newpage
+\pdfbookmark[2]{Structure of the argument}{pga.3}
+\subheading{Structure of the argument}
+We write $P=(1+z)^\ell Q$ with $\ell\in\{0,1\}$ and $Q$ a product of factors as in (2). The ratio $Q(-1)/Q(1)$ is a power of five divided by a power of three. This has two uses. It permits approximation of a prescribed amplitude, and it prevents any nonconstant nonnegative divisor of $Q$ from having equal values at $1$ and $-1$.
+
+\begin{itemize}
+\item Sections 2--4 prove an irreducibility criterion. We require a limiting pair of densities, exponential decay away from two short arcs and one sufficiently small coefficient in the central range.
+\item Sections 5--6 give an angular estimate for two explicit polynomials. We use it at several scales to preserve the number of independent choices in [2].
+\item Sections 7--11 construct the products at the desired degree, prove the angular bounds and control all coefficients outside a fixed central window.
+\item The last step adjusts the two variances together in increments of $16$. The first product with strictly positive coefficients then meets the criterion.
+\end{itemize}
+
+All asymptotic parameters other than the scale $m$ are fixed during each construction. They can depend on the desired accuracy in the exponential rate. The scale satisfies $m\asymp\sqrt D$. A useful distinction is between the order $m$ of the largest root orders and the order
+\[
+                              L=m^{3/2}
+\]
+of the standard deviation of the coefficient distribution. All logarithms are natural.
+
+\pdfbookmark[1]{2. Two transforms}{pga.4}
+\heading{2. Two transforms}
+For a product $Z$ of degree $n$, put
+\[
+ \Acal_Z(t)= e^{-\ii nt/2}\frac{Z(e^{\ii t})}{Z(1)},\qquad
+ \Bcal_Z(t)= e^{-\ii nt/2}\frac{Z(-e^{\ii t})}{Z(1)} .
+\]
+Both transforms are multiplicative. If $Z$ is nonnegative, its coefficient law assigns probability $Z_j/Z(1)$ to $J=j$, with $Z_j=[z^j]Z$. Then $\Acal_Z$ is the characteristic function of $T=J-n/2$, and $\Bcal_Z$ uses the additional weight $(-1)^J$.
+
+For $Z=(1+z)^b Z_0$, $b=0,1$, $Z_0(-1)>0$, put
+\[
+ V_Z=\left.\frac{\dd^2}{\dd u^2}\log Z(e^u)\right|_{u=0},
+ \quad W_Z=\left.\frac{\dd^2}{\dd u^2}\log Z_0(-e^u)\right|_{u=0},
+ \qquad a_Z=\frac{Z_0(-1)}{2^b Z_0(1)L^b}.
+\]
+For $Z$ nonnegative, $V_Z=\EE T^2$. When $b=0$, $a_Z W_Z=\EE[(-1)^J T^2]$ by reciprocity. Define $J_h(n)=n^h\prod_{p\mid n}(1-p^{-h})$. Then
+\[
+ V_Z=\frac1{12}\sum_{\Phi_n\mid Z}^{*} J_2(n),\qquad
+ \EE T^4=3 V_Z^2-\frac1{120}\sum_{\Phi_n\mid Z}^{*}J_4(n).    \tag{3}
+\]
+Stars count copies. The moment identity is used only for nonnegative products.
+
+\newpage
+\pdfbookmark[2]{Centered expansions}{pga.5}
+\subheading{Expansions of the centered products}
+Indeed the centered logarithm of $\Phi_n(e^u)/\Phi_n(1)$ is
+\[
+ \sum_{d\mid n}\mu(n/d)\log\frac{\sinh(du/2)}{du/2}
+ =\frac{J_2(n)}{24}u^2-\frac{J_4(n)}{2880}u^4+O(n^6|u|^6)
+\]
+for $n|u|$ sufficiently small, by the divisor identity. Use the analytic branch at zero and $\sum_{d\mid n}d^6\le n^6\zeta(6)$. Summing and expanding the exponential proves (3). In particular $V_Z\asymp\sum^* n^2$, since $J_2(n)\ge n^2/\zeta(2)$.
+
+Under $z\mapsto-z$ the index $n>2$ changes to $2n$ for odd $n$, to $n/2$ for $n\equiv2\bmod4$ and stays fixed for $4\mid n$, as is seen on primitive roots. Thus
+\[
+              V_{Z_0}/3\le W_Z\le 3V_{Z_0}.                  \tag{4}
+\]
+If every index is at most $C m$, then for real $|t|\le c/m$ with $c$ sufficiently small in terms of $C$,
+\[
+\begin{split}
+ \Acal_Z(t)&=\exp\big(-V_Zt^2/2+O(m^2 V_Zt^4)\big),\\
+ \Bcal_Z(t)&=a_Z\big(-2\ii L\sin(t/2)\big)^b
+                 \exp\big(-W_Zt^2/2+O(m^2 W_Zt^4)\big).
+\end{split}                                                  \tag{5}
+\]
+In the second identity the sign and phase come from
+$e^{-\ii t/2}(1-e^{\ii t})=-2\ii\sin(t/2)$.
+
+\pdfbookmark[2]{The parity densities}{pga.6}
+\subheading{A necessary inequality for either parity}
+Suppose $V_Z/L^2\to v>0$, $W_Z/L^2\to w>0$ and $a_Z\to a$ along a sequence with fixed $b$. For bounded $y$, (5) gives
+\[
+  \Acal_Z(y/L)\to e^{-v y^2/2},\qquad
+  \Bcal_Z(y/L)\to a(-\ii y)^b e^{-w y^2/2}.                  \tag{6}
+\]
+On $|y|\le c\sqrt m$ both are bounded by $C'(1+|y|)e^{-c' y^2}$. Write $g_v(x)=(2\pi v)^{-1/2}\exp(-x^2/(2v))$.
+
+If the coefficients are nonnegative, the subprobability measures of $T/L$ on the two parities converge weakly to measures of densities
+\[
+                  \frac12\big(g_v\pm a g_w^{(b)}\big).        \tag{7}
+\]
+The plus sign is for even $J$. Indeed the transforms are the half-sum and half-difference in (6). Bounded second moments give tightness, and Fourier uniqueness identifies every subsequential limit. We use the transform with exponent $+\ii xy$ and inverse with $-\ii xy$. Both densities must be nonnegative everywhere by continuity.
+
+For $v>w>0$ this is equivalent to $a\le A_b(v,w)$, where
+\[
+ A_0(v,w)=\sqrt{w/v},\qquad
+ A_1(v,w)=\sqrt{\mathrm e}\,\frac wv\sqrt{v-w}.               \tag{8}
+\]
+For $b=0$ maximize $g_w/g_v$ at zero. For $b=1$ maximize $|x|g_w/(w g_v)$ at $|x|=\sqrt{vw/(v-w)}$. All these maxima are nondegenerate. At equality each zero of either density is isolated with positive second derivative.
+
+\newpage
+\pdfbookmark[1]{3. An irreducibility criterion}{pga.7}
+\heading{3. A criterion for irreducibility}
+\lead{Proposition 2.}
+Consider a sequence of products $P=(1+z)^\ell Q\in\pos$, with $\ell=0$ or $1$ fixed, $\deg P=D$, $m\to\infty$ and $L=m^{3/2}$. Assume (2) for every irreducible factor of $Q$ and an index bound $Cm$ for all factors. Suppose
+\[
+ \frac{V_P}{L^2}\to v,\qquad \frac{W_P}{L^2}\to w,\qquad
+        v>w>0,\qquad a_P\to A_\ell(v,w).
+\]
+Assume that for each sufficiently small fixed $c>0$ there is $c'>0$ such that, eventually,
+\[
+ \frac{|P(e^{\ii t})|}{P(1)}\le e^{-c'm}
+          \qquad\text{if }\operatorname{dist}(t,\pi\ZZ)\ge c/m.   \tag{9}
+\]
+Finally suppose there is a sequence of indices $j$ with
+\[
+    x_j=(j-D/2)/L=O(1),\qquad
+                0\le L P_j/P(1)=O(m^{-3}).                  \tag{10}
+\]
+Then $P$ is an atom of $\pos$ for all sufficiently large $m$.
+
+\lead{The size requirement.}
+Convergence to a density with a zero would give only $o(1)$ in (10). The bound $O(m^{-3})$ lets us treat factors whose variance might grow arbitrarily slowly. The proof first controls factors of comparable variance and then tests a putative large factor in a shrinking neighborhood of $x_j$.
+
+\pdfbookmark[2]{Finding the contact point}{pga.8}
+\subheading{Finding the contact point}
+Assume infinitely many counterexamples. Along a subsequence of them take $x_j\to x_*$ and fixed $\sigma=(-1)^j$. Define
+\[
+            g_+=g_v,\qquad g_-=A_\ell(v,w)g_w^{(\ell)},
+            \qquad f=g_++\sigma g_- .
+\]
+Using Fourier inversion on one interval of length $2\pi$ around the two arcs, we obtain
+\[
+ \frac{L P_j}{P(1)}
+ =\int_{|y|\le c\sqrt m}
+ \left(\Acal_P(y/L)+\sigma\Bcal_P(y/L)\right)
+                 e^{-\ii x_j y}\frac{\dd y}{2\pi}
+        +O(L e^{-c'm}).                                      \tag{11}
+\]
+The second arc uses $z=-e^{\ii y/L}$, so its coefficient extraction supplies exactly $(-1)^j$. By (5)--(6) the integral tends to $f(x_*)$. Consequently
+\[
+               f(x_*)=0,\qquad f''(x_*)>0,\qquad
+               \sigma g_-(x_*)=-g_+(x_*)<0 .                \tag{12}
+\]
+
+\lead{A proposed factorization.}
+Write $P=XY$ with both factors nonunits in $\pos$. Unique factorization places the single $\Phi_2$, when present, in one factor, which we call $X$. For $\ell=0$ choose $V_X\ge V_Y$. In either case $Y$ has even degree. Write
+\[
+                      b=\frac{Y(-1)}{Y(1)},\qquad a_P=b a_X.
+\]
+By (2), $Y(1)=3^h$ and $Y(-1)=5^k$ for nonnegative integers $h,k$. Positivity gives $0<b\le1$. Equality would force $Y(1)=1$ and hence $Y=1$. Thus $b<1$.
+
+\newpage
+\pdfbookmark[2]{Comparable variances}{pga.9}
+\subheading{Why the second factor must be small}
+For $\ell=0$ we have $V_X\ge V_P/2$ and $a_X\le1$. For $\ell=1$, the coefficient law of $X$ satisfies
+\[
+        a_X L=\frac{|X'(-1)|}{X(1)}
+               =\big|\EE[(-1)^J T]\big|\le\sqrt{V_X},
+\]
+since $X(-1)=0$. In both cases $a_X\ge a_P$, $V_X\le V_P$ and $a_P$ has a positive limit. Thus $V_X\asymp L^2$, $a_X\asymp1$ and $b$ is bounded away from zero. Pass to limits in the amplitudes and the variances divided by $L^2$.
+
+Suppose $V_Y/L^2$ has positive limit. Then (4) gives a positive limit for $W_Y/L^2$ as well. Both $X$ and $Y$ therefore have limiting parity densities as in (7). Each is nonnegative, real analytic and either identically zero or positive almost everywhere.
+
+For the product, the two parity measures are obtained by adding independent centered variables and their parities. Weak convergence preserves the convolution identities. Each limiting density of $P$ is the sum of two convolutions of limiting densities of $X$ and $Y$. The identities hold at every point by continuity.
+
+The convolution of any two of the nonzero densities is strictly positive at every point by integration. Therefore a parity density of $P$ that is zero anywhere must vanish identically. This contradicts (12). We conclude that
+\[
+                       V_Y=o(L^2),\qquad W_Y=o(L^2).
+\]
+
+\pdfbookmark[2]{Parity and the fourth moment}{pga.10}
+\subheading{Parity and the fourth moment}
+Additivity now gives $V_X/L^2\to v$ and $W_X/L^2\to w$. The limiting inequality (8) for $X$, together with $a_P=b a_X\to A_\ell(v,w)$, forces $b\to1$.
+
+In fact $V_Y\to\infty$. If it stayed bounded along a subsequence, the sum of the squares of all its indices with multiplicity would stay bounded by (3). There would be only finitely many choices of $Y$, none having $b=1$. Put
+\[
+             u=V_Y/L^2,\qquad d=1-b,\qquad
+             u,d\to0,\quad m^{-3}=o(u).                      \tag{13}
+\]
+We also need $W_Y/V_Y\to1$. For the coefficient law of $Y$, reciprocity within each parity gives
+\[
+         0\le V_Y-bW_Y=2\EE[T^2\one_{\{J\text{ odd}\}}]
+                 \le\sqrt{6d}\,V_Y,                           \tag{14}
+\]
+using $\PP(J\text{ odd})=d/2$, Cauchy's inequality and $\EE T^4\le3V_Y^2$ from (3). This proves the required ratio.
+
+Both transforms of $Y$ are real by even degree and reciprocity. In particular, for all real $y$,
+\[
+ |1-\Acal_Y(y/L)|\le u y^2/2,\qquad
+ |1-\Bcal_Y(y/L)|\le d+u y^2/2.                              \tag{15}
+\]
+Use $1-\cos t\le t^2/2$ in both expectations. These inequalities will control the error even when $y$ grows.
+
+\newpage
+\pdfbookmark[1]{4. Testing a small convolution factor}{pga.11}
+\heading{4. Testing a small convolution factor}
+Choose a nonnegative even Schwartz function $k$ of integral one with $\widehat k$ supported in $[-1,1]$. For example, square the inverse transform of a nonzero real even smooth function supported in $[-1/2,1/2]$, then normalize. We have $|\widehat k|\le1$ and $\widehat k(t)=1+O(t^2)$.
+
+Put
+\[
+                 H=\max(1,\sqrt{V_Y}\,m^{-1/10}).
+\]
+Then $H^2=o(V_Y)$ and $V_Y/H^2\le m^{1/5}$. Since the coefficients of $X$ are nonnegative, so is the test
+\[
+ I_X=\frac{L}{H}\sum_i (1+\sigma(-1)^i)\frac{X_i}{X(1)}
+                  k\left(\frac{i-\deg X/2-L x_j}{H}\right).
+\]
+Here $Lx_j+\deg X/2$ can be an arbitrary real number. We do not require it to be on the lattice of the selected parity.
+
+Fourier inversion and the change of variable $y=Lt$ give
+\[
+ I_X=\int_{|y|\le L/H}
+       \left(\Acal_X(y/L)+\sigma\Bcal_X(y/L)\right)
+        e^{-\ii x_j y}\widehat k(Hy/L)\,\frac{\dd y}{2\pi}.   \tag{16}
+\]
+On $|y|\le c\sqrt m$ we may omit $\widehat k(Hy/L)$ with an integrated error $O(H^2/L^2)=o(u)$ by the Gaussian bounds in (5)--(6). This includes any part on which the transform of $k$ is zero.
+
+\pdfbookmark[2]{Dividing outside the two arcs}{pga.12}
+\subheading{Dividing away from the two arcs}
+We claim that (16) outside $|t|=|y|/L\le c/m$ is $o(u)$. Only $|t|\le1/H\le1$ matters. Delete points whose circular distance to a root angle of order at most $2Cm$ is less than $m^{-30}$. The deleted intervals have total length $O(m^{-28})$ in $t$, costing $O(Lm^{-28})=o(u)$ since both transforms of $X$ have modulus at most one.
+
+For each factor $\Phi_n$ of $Y$, the substitution $-e^{\ii t}$ merely changes its index as in (4). At either sign, if $n|t|\le c_0$ for a sufficiently small absolute $c_0$, the logarithmic loss relative to the value at that sign is $O(n^2t^2)$ by (5).
+
+For each other factor it is $O(\sqrt m\log m)$ outside the deleted intervals. Indeed, after the index change the divisor formula uses at most $2\sqrt{2Cm}$ terms $\log|1-e^{\ii j t}|$, each $O(\log m)$ in absolute value by the deletion. The normalizing log at one satisfies the same bound by the product of the corresponding $j$'s with M\"obius exponents.
+
+There are $O(V_Y t^2)$ such other factors by (3). Hence for each sign,
+\[
+ \log\frac{Y(\pm1)}{|Y(\pm e^{\ii t})|}
+       \ll (1+\sqrt m\log m)V_Y t^2\ll m^{7/10}\log m=o(m).
+\]
+Since $b\to1$, division preserves exponential decay from (9) for both transforms of $X$. This proves the claim, including the factor $L$ in the integration measure.
+
+\newpage
+\pdfbookmark[2]{The sign of the test}{pga.13}
+\subheading{The sign of the test}
+On bounded $y$ the fourth moment estimate and (14) give
+\[
+\begin{split}
+ 1-\Acal_Y(y/L)&=u y^2/2+O(u^2 y^4),\\
+ 1-\Bcal_Y(y/L)&=d+u y^2/2+o(u).
+\end{split}
+\]
+For the second line the quadratic coefficient is $bW_Y/(2L^2)$. In each case the remainder after the actual quadratic term is bounded by $\EE T^4\, y^4/(24L^4)$.
+
+Subtract (11) from (16). Inside $|y|\le c\sqrt m$ use
+\[
+         \Acal_X-\Acal_P=\Acal_X(1-\Acal_Y),\qquad
+         \Bcal_X-\Bcal_P=\Bcal_X(1-\Bcal_Y).
+\]
+After division by $u+d$, (15) and the Gaussian envelopes give an integrable majorant independent of $m$. Thus we may replace the differences in the integrals by
+\[
+      e^{-v y^2/2}\frac{u y^2}{2},\qquad
+      A_\ell(v,w)(-\ii y)^\ell e^{-w y^2/2}
+                              \left(d+\frac{u y^2}2\right)
+\]
+with integrated error $o(u+d)$. Indeed the normalized errors tend to zero on bounded sets and the majorant controls both tails. We may also replace $x_j$ by $x_*$ in these difference integrals.
+
+Multiplication by $y^2$ corresponds to the negative second derivative. It follows that
+\[
+ I_X=\frac{L P_j}{P(1)}-\frac u2 f''(x_*)+
+                d\,\sigma g_-(x_*)+o(u+d)<0
+\]
+by (10), (12) and (13). This contradicts (16) and proves Proposition 2.
+
+\pdfbookmark[1]{5. A two-factor angular inequality}{pga.14}
+\heading{5. A two-factor angular inequality}
+We turn to constructing the products required by Proposition 2. For a polynomial $R$ positive on the positive radius write
+\[
+ D_R(r,\theta)=\log\frac{R(r)}{|R(re^{\ii\theta})|},
+                   \qquad 0<r\le1,
+\]
+with value $+\infty$ at a zero in the denominator. This function adds under multiplication and is nonnegative for polynomials with nonnegative coefficients.
+
+Put
+\[
+ \begin{gathered}
+ A(z)=1+z+z^2,\qquad B(z)=1-z+z^2-z^3+z^4,\\
+ \beta=\log 5/\log 3,\qquad
+ D_\lambda=\lambda D_A+D_B\quad(\lambda>0).
+ \end{gathered}
+\]
+Our notation $D_\lambda$ for a real subscript always refers to these two polynomials. The value $\beta$ gives equal moduli at the two endpoints of the real diameter of the unit circle.
+
+\lead{Lemma 3.}
+For $0<r\le1$ and $0\le\theta\le\pi$, $D_\beta(r,\theta)\ge0$. Equality holds only for $\theta=0$ or $(r,\theta)=(1,\pi)$. There are absolute $c,c_0>0$ such that for $0\le u\le1$
+\[
+\begin{split}
+ D_\beta(e^{-u},\theta)&\ge c\sin^2\theta,\\
+ D_\beta(e^{-u},\pi-t)&\ge c(u^2+t^2)\qquad (0\le t\le c_0).
+\end{split}                                                  \tag{17}
+\]
+For all $\alpha<\beta$ sufficiently close to $\beta$ we have $D_\alpha(r,\theta)\ge0$ when $r\le e^{-1}$, and $D_\alpha(r,\theta)\ge c\theta^2$ when $e^{-1}\le r\le1$, $0\le\theta\le c_0$.
+
+\newpage
+\pdfbookmark[2]{The real diameter}{pga.15}
+\subheading{Comparison on the real diameter}
+For odd $p>1$ put $[p](z)=1+z+\cdots+z^{p-1}$ and
+\[
+ C_p(r)=\log\frac{[p](r)}{[p](-r)}
+       =\log\coth(u/2)-\log\coth(pu/2),\qquad r=e^{-u}<1.
+\]
+This is positive, increasing with $r$, and tends to $\log p$ at $1$. Indeed
+\[
+                      C_p(r)=\int_0^{\log p}
+                         \frac{u e^t}{\sinh(u e^t)}\,\dd t .
+\]
+The integrand decreases strictly in $u>0$ and in $t$. Hence
+\[
+ D_\beta(r,\pi)=\beta C_3(r)-C_5(r)>0\quad (0<r<1).
+\]
+Its expansion at $u=0$ starts with $(2-2\beta/3)u^2+O(u^4)$.
+
+\lead{Angular coordinates.}
+Put $s=r+r^{-1}\ge2$ and $x=\cos\theta$. For $z=r e^{\ii\theta}$ the squared moduli of $A(z)/z$ and $B(z)/z^2$ are respectively
+\[
+\begin{split}
+ a(x)&=s^2-3+2sx+4x^2,\\
+ b(x)&=16x^4-8s x^3+(4s^2-20)x^2\\
+     &\qquad +(-2s^3+10s)x+s^4-5s^2+5 .
+\end{split}
+\]
+This follows by writing the two Laurent polynomials as $w+1$ and $w^2-w-1$ for $w=z+z^{-1}$. We compare $a(x)^\beta b(x)$ with $a(1)^\beta b(1)$.
+
+\pdfbookmark[2]{The algebraic comparison}{pga.16}
+\subheading{An algebraic comparison on most of the circle}
+For $-3/4\le x<1$ we have
+\[
+                         a(x)b(x)<a(1)b(1).
+\]
+To see this, put $T=(a(1)b(1)-a(x)b(x))/(s^4(1-x))$. For $s>2$ write $y=2/(s-2)$. Direct expansion of $(1+y)^4 T$ in ascending powers of $y$ gives
+\[
+\begin{array}{c|l}
+ 0 & 4+4x\\
+ 1 & 15+12x-4x^2\\
+ 2 & 17+8x-8x^2+4x^3\\
+ 3 & (11-2x-2x^2+16x^3)/2\\
+ 4 & (1-2x^2+8x^4(1+x))/2 .
+\end{array}
+\]
+The first two rows are positive by the endpoints and concavity. In rows two and three in powers of $y$, bound the negative terms separately on $[-3/4,0]$ and $[0,1]$. In the last row use $8(1+x)\ge2$ and $1-2x^2+2x^4\ge1/2$. The last row is also the value of $T$ at $s=2$.
+
+Thus $D_\lambda\ge(\lambda-1)D_A$ here for $\lambda>1$. Since
+\[
+                    a(1)-a(x)=(1-x)(2s+4+4x),
+\]
+this proves uniform quadratic control near $\theta=0$ for $r\ge e^{-1}$ and $\lambda$ close to $\beta$.
+
+For $-1\le x\le-3/4$ and $2\le s\le3$, we instead have $a'(x)=2s+8x\le0$ and $b'(x)\le-27-27+8+4<0$. The largest product on this interval is at $x=-1$, already treated.
+
+\newpage
+\pdfbookmark[2]{The remaining rectangle}{pga.17}
+\subheading{The remaining rectangle}
+Take $s\ge3$, $-1\le x\le-3/4$ and $t=-x$. Both $\log a$ and $\log b$ are convex in $x$. For $a$, use
+\[
+          8a-(a')^2=4s^2-24-16sx-32x^2>0.
+\]
+For $b$, up to a constant independent of $x$, its logarithm is
+\[
+       \log(1+2 r^5 T_5(x)+r^{10})-\log(1+2rx+r^2),
+             \qquad T_5(x)=16x^5-20x^3+5x .
+\]
+The second derivative of the negative logarithm is $4/(s-2t)^2$. The absolute second derivative of the first term is at most
+\[
+        \frac{2r^5|T_5''(x)|}{(1-r^5)^2}
+                 +\frac{4r^{10}\,25^2}{(1-r^5)^4},
+\]
+since $T_5(\cos\theta)=\cos(5\theta)$ and $|T_5'|\le25$.
+
+Multiply by $(s-2t)^2$. Now $r\le r_0=(3-\sqrt5)/2$ and
+$(s-2t)^2r^5=r^3(1-2tr+r^2)^2$ increases up to $r_0$, since $3-10tr+7r^2>0$ there. Use $s=3$, $r=r_0$, $r_0^5<1/120$. Further,
+\[
+                   (3-2t)^2(320t^3-120t)\le200 .
+\]
+Its derivative divided by $3-2t$ is the concave cubic
+$-3200t^3+2880t^2+720t-360$, positive at both endpoints of $[3/4,1]$. Thus the maximum is at $t=1$.
+
+\pdfbookmark[2]{Completing the angular estimate}{pga.18}
+\subheading{Completing the angular estimate}
+Using also $(3-2t)^2\le9/4$, the bound after multiplication is at most
+\[
+ \frac{400/120}{(1-1/120)^2}
+  +\frac{4\cdot625\cdot(9/4)/120^2}{(1-1/120)^4}
+            =\frac{760728000}{200533921}<4.
+\]
+This proves convexity of $\log b$. Therefore on this interval of $x$ it suffices to compare the two endpoints for $\beta\log a+\log b$. Both are already covered.
+
+The comparison is strict except at the stated equality points. Near $(r,\theta)=(1,\pi)$ the radial expansion on page 8 and the strictly negative derivative in $x$ of the product near $x=-1$ give a lower bound $c(u^2+t^2)$ in (17). The modulus there is nonzero. Near $\theta=0$ use the quadratic bound on page 8. On the remaining compact sets strictness gives uniform lower bounds, since a zero of a factor only increases the logarithmic difference to $+\infty$. This proves (17).
+
+Finally, on $x\le-3/4$, $r\le e^{-1}$, the difference $D_\beta$ stays positive, and as $r\downarrow0$ we have
+\[
+        D_\alpha(r,\theta)=(\alpha-1)r(1-\cos\theta)+O(r^2)
+\]
+uniformly for $\alpha$ close to $\beta$. On $r$ bounded away from zero compactness therefore permits a small decrease of the exponent. On $x\ge-3/4$ use $D_\alpha\ge(\alpha-1)D_A$. This proves all of Lemma 3.
+
+The comparison by convexity is useful because it treats every radius without an interval computation. The arithmetic in this proof can also be checked by the accompanying program.
+
+\newpage
+\pdfbookmark[1]{6. A correction at one scale}{pga.19}
+\heading{6. A correction at one scale}
+Fix a rational $\alpha<\beta$ sufficiently close to $\beta$, and write $\gamma=\beta-\alpha>0$. For an integer $h$ use the formal product
+\[
+          M_h(z)=\prod_{\substack{1\le d\le h\\d\ {\rm odd}}}
+                  \big(A(z^d)^\alpha B(z^d) A(z)^\gamma\big).    \tag{18}
+\]
+At this stage real powers mean only weighted sums of logarithms of moduli and of positive radial values. The core factor $A(z)^\gamma$ is included for each $d$. The values at $1$ and $-1$ of the full expression are equal because $3^\beta=5$.
+
+\lead{Lemma 4.}
+Write $u=-\log r\in[0,1]$, $H=\min(h,1/u)$, with $H=h$ at zero, and $t=\min(\theta,\pi-\theta)$ on $[0,\pi]$. For all sufficiently large $H$,
+\[
+ D_{M_h}(r,\theta)\ge
+   c H\left(\min(1,H^2t^2)+\one_{\{\theta\ge\pi/2\}}(uH)^2\right). \tag{19}
+\]
+The constants are absolute once $\alpha$ has been fixed.
+
+\lead{Proof.}
+When $d>H$, $du>1$, and Lemma 3 gives $D_\alpha(r^d,d\theta)\ge0$. Its core term is nonnegative as well. We can thus restrict the sum to odd $d\le H$.
+
+Suppose first that $Ht\le c_0$ with $c_0$ from Lemma 3, decreased if necessary. At the end $\theta=t$ use $D_\alpha(r^d,d\theta)\ge c d^2t^2$. Summing over odd $d\le H$ gives the first term of (19).
+
+\pdfbookmark[2]{All other angles}{pga.20}
+\subheading{Near the second maximum and on the other arcs}
+At $\theta=\pi-t$ with $Ht\le c_0$ use
+\[
+ D_\alpha=\frac\alpha\beta D_\beta+\frac{\gamma}{\beta}D_B,\qquad
+ D_B(r^d,d\theta)\ge-C_5(r^d).
+\]
+Indeed $B(z)=[5](-z)$, so $|B(z)|\le B(-|z|)$. Also
+\[
+ C_5(r^d)/\beta\le C_3(r^d)\le C_3(r),\qquad
+ D_A(r,\pi-t)\ge C_3(r)-C t^2 .
+\]
+The last bound follows by Taylor expansion near the negative radius. Since $d$ is odd, (17) at the angle $\pi-dt$ gives a lower bound per term of
+\[
+                   c d^2(u^2+t^2)-C\gamma t^2 .
+\]
+Summation proves (19) in this case.
+
+If $Ht\ge c_0$ then
+\[
+                  \sum_{d\le H,\ d\ {\rm odd}}\sin^2(d\theta)
+                          \ge c_1 H .
+\]
+For $Ht$ in a fixed compact subset of $(0,\infty)$ this follows by a Riemann sum. If $H(\pi/2-t)$ is bounded use the analogous sum of squared cosines. When both are large the geometric progression with ratio $e^{4\ii t}$ bounds the error from half the number of terms by $O(1/|\sin(2t)|)$.
+
+By (17) the sum of the $D_\beta$ terms is at least $c c_1 H$, while $D_B\ge-\log 5$. Choose $\gamma$ small after fixing $c_1$, taking $\alpha$ in a fixed left neighborhood of $\beta$ throughout. This proves (19), since $uH\le1$.
+
+\newpage
+\pdfbookmark[1]{7. The high-entropy part}{pga.21}
+\heading{7. The high-entropy part}
+We give the precise modification of Sections 3--6 of [2]. The scale $m$ may be real. Fix a large $X\ge2$ and an accuracy $\eps>0$. Choose a prime cutoff $P_0\ge2$, bounds $A_0,U\in\NN$ and $0<\delta<1<C_0$. Write each label $n$ as $ad$ where $a$ is its entire part supported on primes up to $P_0$. Put
+\[
+              a^\circ=\begin{cases}a/2& a\equiv2\bmod4,\\
+                                       a&\text{otherwise}.\end{cases}
+\]
+Keep precisely the labels satisfying
+\[
+ \#\{p\mid a:p\text{ odd prime}\}\ge2,\qquad
+ a^\circ\le A_0,\qquad \delta m\le a^\circ d\le C_0m .
+\]
+Take independent multiplicities with probabilities proportional to $e^{-jb}$ for $0\le j\le U$, where $b=d\varphi(a)/m$. With $N_n$ the selected multiplicity, set
+\[
+                         F(z)=\prod_{n=ad}\Phi_a(z^d)^{N_n}.
+\]
+The retained labels form a finite set for each $m$. We have $a\le2A_0$ and $\delta/(2A_0)\le d/m\le C_0$. By coprimality $\Phi_a(z^d)=\prod_{t\mid d}\Phi_{at}(z)$. All these indices contain two different odd primes, so their totients are divisible by four and their values at $1,-1$ are one. Different arrays give different polynomials, by considering the largest label where the arrays differ.
+
+\pdfbookmark[2]{Symmetry and angular estimates}{pga.22}
+\subheading{Symmetry and the estimates needed from the labels}
+The law of $F$ is invariant under $z\mapsto-z$. Indeed $d$ is odd. For odd $a$, the labels $ad,2ad$ occur together with the same cost, and their factors are interchanged. Labels with $4\mid a$ are unchanged. We keep the multiplicities of paired labels independent.
+
+\lead{Lemma 5.}
+For sufficiently broad fixed truncations the following estimates hold simultaneously with probability tending to one. There are constants $C_F,v_F$ and a constant $M\ge1$ independent of the truncations in the bound (22) below, with
+\[
+ |C_F-K|<\eps,\quad
+ \deg F=C_F m^2+O(m^{3/2}\log m),\quad
+ -\log\PP(\text{array})\ge(2K-\eps)m .                        \tag{20}
+\]
+Also $V_F/L^2,W_F/L^2\to v_F$. Here and below convergence on a good event means the error there is bounded by a deterministic quantity tending to zero.
+
+Put $r=e^{-s/m}$ and use either $G(z)=F(z)$ or $G(z)=F(-z)$. For $0\le x\le\pi m$ let $\gap_G(s,x)=D_G(r,x/m)$ and $T=\max(s,x)$. Then
+\[
+ \gap_G(s,x)\ge c_X m x^2\qquad (0\le s,x\le X),              \tag{21}
+\]
+and, for an absolute $C_1$,
+\[
+ \gap_G(s,x)\ge -C_1 M m\sqrt T\log(2T)(x/T)^2
+                                  \qquad(T\ge1).            \tag{22}
+\]
+In particular these inequalities apply on both halves of the circle, each measured from its nearer real endpoint.
+
+\newpage
+\pdfbookmark[2]{Changing the cutoffs}{pga.23}
+\subheading{Changing the cutoffs}
+For constants now allowed to depend on the fixed truncations,
+\[
+\begin{split}
+ \gap_G(s,x)&\ge-C_2m \qquad (s,x\ge0),\\
+ \gap_G(s,x)&\ge-C_3m e^{-c_3s}\min(1,x^2)\qquad(s\ge1).
+\end{split}                                                  \tag{23}
+\]
+In this display $x\le\pi m$. Write $R_F(s)=\log F(r)-\log F(-r)$. Then $R_F(s)=O(m e^{-c_3 s})$ for $s\ge1$. On any prescribed fixed $[0,S]$, we may impose
+\[
+             |R_F(s)|\le C_S\sqrt m\log m\cdot s^2 .          \tag{24}
+\]
+
+\lead{Proof of Lemma 5.}
+We detail the changes to [2]. For fixed truncations there are finitely many types $a$. Within each type use Riemann sums on the residue classes specifying the valuations up to $P_0$. Each type is restricted to one fixed interval in $n/m$. The contributions per label to $\deg F/m$, the information and $V_F/m^2,W_F/m^2$ are uniformly bounded random variables. Their means are smooth on the respective intervals. Thus the sums divided by $m$ have limits with errors $O(1/m)$ in expectation, and variances $O(1/m)$. Chebyshev gives the stated concentration, and the two limiting variance constants agree by symmetry.
+
+As in [2, Section 3], first remove the type bound, then increase $P_0,C_0,U$ and decrease $\delta$. Almost surely infinitely many odd primes occur in the independent prime model. Since $a^\circ/a$ is either $1/2$ or $1$, the new indicator tends to one at every fixed positive scaled label, almost surely.
+
+\pdfbookmark[2]{The radial difference}{pga.24}
+\subheading{The compact bounds and the radial difference}
+The integrable majorants in [2, (6)--(8)] still apply, since the indicator is at most one. In particular $C_F\to K$, the limiting information per $m$ tends to $2K$, and the two moments in [2, (8)] are bounded by a common absolute $M$ with high probability. The same statements hold for the permuted array for $F(-z)$.
+
+The average sign in [2, Lemma 2] is unchanged. In [2, Lemma 3] the indicator now restricts $\delta\le n/m\le2C_0$ and $a\le2A_0$. The uniform majorant in [2, (17)] and the tail bound for the second moment are unchanged. The positive mass on $1\le n/m\le2$ persists by the same integral limit. Thus the compact argument, including comparison with a smaller radius near $s=0$, gives (21). Equation (22) follows exactly as in [2, (21)--(22)]. For (23) use the lower bound on $d/m$ and the finitely many types as in [2, (23), (27)]. Their logarithms are analytic near zero and vanish there, also giving the stated exponential estimate for $R_F$.
+
+For (24), pair odd $a$ with $2a$. Each contribution to $R_F$ is a difference of two independent identically distributed multiplicities times a smooth function of $s$. That function vanishes to order at least two at zero by the values at the endpoints and reciprocity. After division by $s^2$ it and its derivative are uniformly bounded on $[0,S]$. Apply the exponential bound for independent bounded sums on a mesh of spacing $m^{-2}$. The failure probability is $O_S(m^2 e^{-c_S\log^2 m})$. A derivative bound $O_S(m)$ for the whole sum interpolates. Intersect the finitely many good events for both arrays.
+
+\newpage
+\pdfbookmark[1]{8. Combining the scales}{pga.25}
+\heading{8. Combining the scales}
+For the last step of (24), the estimate follows directly from $\EE e^{tZ}\le e^{C t^2}$ for any centered summand bounded in absolute value by a fixed constant and $|t|\le1$, by Taylor's formula. Use independence and the exponential Markov inequality at $t=\pm c\log m/\sqrt m$.
+
+For $j=0,\dots,J$ take
+\[
+ T_j=2^j X,\qquad h_j=\fl{m/T_j},\qquad
+ R_j\in[C_4 M T_j^{3/2}\log(2T_j),\, C_4 M T_j^{3/2}\log(2T_j)+b_0),
+\]
+where $b_0$ is the denominator of $\alpha$ and $R_j$ is a multiple of $b_0$. Here $C_4$ is a sufficiently large absolute constant. Set
+\[
+                Y=T_J,\qquad S_m=\prod_{j=0}^J M_{h_j}^{R_j}.
+\]
+The only exponent still to be made integral is that of $A(z)$ in the core. Define degrees and variances of this formal product by linearity in the exponents.
+
+Let $k_0$ be the total multiplicity of $B$ including its dilations. The total multiplicity of $A$ is $\beta k_0$. The core of undilated $A$ factors contributed by the compensations alone has size $\gamma k_0=\kappa m+O(1)$ with $\kappa>0$. All these assertions follow by counting the odd $d\le h_j$.
+
+In each fixed construction, $\deg S_m=C_S m^2+O(m)$ and
+\[
+       C_S\ll\sum_{j=0}^J R_j/T_j^2\ll M\log(2X)/\sqrt X.    \tag{25}
+\]
+The implied constants in the bound on $C_S$ are independent of $J$ and of the label truncations.
+
+\pdfbookmark[2]{Order of the choices}{pga.26}
+\subheading{Order of the choices and the two angular margins}
+Choose $\alpha$ as in Lemma 4 and then $C_4$. The absolute moment bound $M$ comes from [2, (8)]. Choose $X$ large enough for $C_S<\eps$ by (25). Fix the label parameters in Lemma 5 for this $X$ and accuracy $\eps$. Only now choose $J$ large enough for the estimates below. Impose (24) with $S=Y$. All these choices precede the limit in $m$.
+
+Write $\theta\in[0,\pi]$, $t=\min(\theta,\pi-\theta)$, $x=mt$ and $T=\max(s,x)$. For $0\le s\le Y$, we claim that for some fixed $c>0$
+\[
+ D_{F S_m}(r,\theta)\ge c m
+       \left(\min(1,x^2)+\one_{\{\theta\ge\pi/2\}} s^2\right).
+                                                                    \tag{26}
+\]
+For the two choices of $G$ in Lemma 5 we use
+\[
+ D_F(r,\theta)=
+ \begin{cases}
+    \gap_F(s,x)&\theta\le\pi/2,\\
+    \gap_{F(-z)}(s,x)+R_F(s)&\theta\ge\pi/2 .
+ \end{cases}
+\]
+Here $\gap_{F(-z)}$ is normalized by $F(-r)$. For $T\le X$, use (21) and (19) at the first scale with $H=h_0$. The added radial margin on the second half is at least $c_X m s^2$, absorbing (24). All other scales contribute nonnegatively by (19).
+
+For $X\le T\le Y$ take the first $T_j\ge T$. We have $T\le T_j\le2T$, $H=h_j$, and $h_j\ge m/(2T_j)$ for large $m$.
+
+\newpage
+\pdfbookmark[2]{Beyond the first scale}{pga.27}
+\subheading{Beyond the first scale}
+At the chosen scale, (19) with exponent $R_j$ gives a lower bound
+\[
+           c_4 C_4 M m\sqrt T\log(2T)
+                \left((x/T)^2+\one_{\{\theta\ge\pi/2\}}(s/T)^2\right)
+\]
+with $c_4>0$ absolute. Choose $C_4$ to cover twice the possible loss in (22). Since $Y$ is fixed, the second term absorbs (24) on the negative half of the circle. The remaining bound implies (26).
+
+If $x\ge Y$ and $s\le Y$, use the last scale in (19) to gain $\gg C_4 M m\sqrt Y\log(2Y)$. By (23), the loss for $F$ is at most $C_2 m$ on the entire circle, using $G=F$ and $m\theta\le\pi m$. Thus (26) holds with a possibly smaller $c$ once $Y$ is large.
+
+We also choose $Y$ so that for $s\ge Y$ and $H=m/s$ sufficiently large, (23) on the positive half costs at most half the bound from the last scale in (19). Indeed $m=Hs$ and
+\[
+           \min(1,m^2\theta^2)\le s^2\min(1,H^2\theta^2).
+\]
+When $H>h_J$ due to rounding, $h_J\ge H/2$ for $H$ large, which suffices. On the other half use the radial term of (19) to absorb $C_3m e^{-c_3s}$. We may require both comparisons with a fixed extra margin, since $s^3 e^{-c_3s}\to0$.
+
+\pdfbookmark[2]{The variance difference}{pga.28}
+\subheading{The variance difference}
+The limits of $V_{S_m}/m^3$ and $W_{S_m}/m^3$ exist by summing squares of odd integers. A block at dilation $d$ contributes $d^2$ times the variance of its basic polynomial at the corresponding sign. The contributions per undilated copy are
+\[
+\begin{array}{c|rr}
+     &V&W\\ \hline
+  A&2/3&2\\
+  B&6&2
+\end{array}
+\]
+by (3)--(4). Thus
+\[
+        (V_{F S_m},W_{F S_m})/m^3\longrightarrow(v_0,w_0),
+                       \qquad v_0>w_0>0 .                  \tag{27}
+\]
+Indeed the label limits agree. Each weighted pair at dilation $d$ contributes $(4-4\alpha/3)d^2$ to the difference, and the core contributes only $O(m)$. Since $X,J,R_j$ are fixed, already the first scale gives a positive difference in the limit.
+
+For the integer construction recall that $A=\Phi_3$ and $B=\Phi_{10}$. For odd $d=3^a h$, $3\nmid h$,
+\[
+                  A(z^d)=\prod_{e\mid h}\Phi_{3^{a+1}e}(z).
+\]
+Similarly, for odd $d=5^b h$, $5\nmid h$,
+\[
+                 B(z^d)=\prod_{e\mid h}\Phi_{2\cdot5^{b+1}e}(z).
+\]
+These follow by division of $1-z^{3d}$ by $1-z^d$ and the corresponding identity at $-z$ for five. Only $e=1$ has a nontrivial evaluation in (2), respectively $3$ at one and $5$ at minus one.
+
+\newpage
+\pdfbookmark[1]{9. The integer products}{pga.29}
+\heading{9. The integer products}
+Fix a small $\eta>0$, to be chosen after the margins above, with $8\eta<\eps$. For the required degree $D$ define
+\[
+ C_* = C_F+C_S+8\eta,\qquad m_0=\sqrt{D/C_*},\qquad
+ m=m_0-m_0^{4/5},\qquad d_0=\fl m .
+\]
+Use this scale in the preceding construction. Put $\ell=D\bmod2$ and $n_0=\fl{\eta m}$. We will include $n_0$ pairs
+\[
+   N_{d_0-t_i}(z)N_{d_0+t_i}(z),\qquad
+   N_d(z)=\Phi_{12}(z^d)=1-z^{2d}+z^{4d},\quad
+                 0\le t_i\le \fl{d_0/2}.                    \tag{28}
+\]
+All offsets are integral. Each irreducible index $n$ of $N_d$ satisfies $n/(n,d)=12$, hence is divisible by $12$ and at most $12d$. Both evaluations are one. Each pair has degree $8d_0$ and contributes $16d_0^2+16t_i^2$ to each variance, since $V_{N_d}=W_{N_d}=8d^2$.
+
+Consequently the possible limiting variance pairs of the enlarged products are
+\[
+        (v+z,w+z),\quad
+ v=v_0+16\eta,\quad w=w_0+16\eta,\quad 0\le z\le4\eta.         \tag{29}
+\]
+Here $z$ denotes a real increment. The two endpoints are attained in the limit by setting all offsets to their respective extremes. The remaining corrections below have $o(m^3)$ variance.
+
+\pdfbookmark[2]{Choosing the amplitude}{pga.30}
+\subheading{Choosing the amplitude}
+By (8), $A_\ell(v+z,w+z)$ increases strictly in $z$ because $v-w$ is fixed and positive. Choose $a_*$ strictly between the two endpoint thresholds. The choices for $\ell=0,1$ can be made separately.
+
+Choose integers $h,k$ so that
+\[
+ \sqrt m\le k-k_0\le2\sqrt m,\quad
+ 2h+\ell\equiv D\pmod4,\qquad
+       \frac{5^k}{2^\ell 3^h L^\ell}\longrightarrow a_*.     \tag{30}
+\]
+Indeed $\log5/(2\log3)$ is irrational by unique factorization. The maximal circular gap of any block of $N$ consecutive multiples modulo one tends to zero as $N\to\infty$. The gap is unchanged by translation, and density gives a finite net for every prescribed accuracy. Use this with the target log modulo $2\log3$ dictated by the parity of $h$. No quantitative approximation rate is needed.
+
+Starting with $S_m$, add $k-k_0$ copies of $B(z)$ and increase the undilated $A(z)$ exponent by $h-\beta k_0$. Denote the resulting product by $S'_m$. Both increments are positive for large $m$, since
+\[
+             h-\beta k_0=\beta(k-k_0)+O(\log m).
+\]
+They are $O(\sqrt m)$. The second increment is real but the resulting exponent is an integer. Indeed the dilated $A$ exponents from $\alpha R_j$ were already integers, and $h$ is the desired total. This adjustment concerns actual multiplicities only at $d=1$.
+
+Because all dilations are odd, $\deg S'_m\equiv2h\bmod4$ and $S'_m(1)=3^h$, $S'_m(-1)=5^k$.
+
+\newpage
+\pdfbookmark[2]{Exact degree}{pga.31}
+\subheading{Exact degree}
+Take $F$ from the good event of Lemma 5. Include $S'_m$, the $n_0$ pairs of (28) and $(1+z)^\ell$. The degree is
+\[
+                     C_*m^2+O(m^{3/2}\log m),
+\]
+independent of the offsets. It is congruent to $D$ modulo four. Since $D=C_*m_0^2$ and $m_0-m=m_0^{4/5}$, the remaining degree is a positive multiple of four of size $\asymp m^{9/5}$.
+
+Write this remaining degree as $4(d_0 q+i)$ with $0\le i<d_0$. Append $q$ copies of $N_{d_0}$ and, if $i>0$, one $N_i$. Their total contribution to either variance is $O(m^{14/5})=o(m^3)$. Call the product of the pairs and this filling $U_m$. We have
+\[
+                    Q=F S'_m U_m,\qquad P=(1+z)^\ell Q.      \tag{31}
+\]
+All products have degree exactly $D$ and satisfy (2) on $Q$. All indices are $O(m)$. The amplitude $a_P$ is exactly the ratio in (30) and is independent of all offsets.
+
+The signs of the coefficients still need to be established. We prove bounds for \emph{every} setting of the offsets, with constants independent of that setting and of the good realization of the labels. We need a local approximation in the central window and strict positivity outside it. The latter must hold even when an index grows much more slowly than $m$.
+
+\pdfbookmark[1]{10. Uniform angular bounds}{pga.32}
+\heading{10. Uniform angular bounds}
+For $r=e^{-s/m}$, $0\le s\le Y$, $\theta\in[0,\pi]$, $t=\min(\theta,\pi-\theta)$ and $x=mt$, we have
+\[
+              D_{U_m}(r,\theta)\ge
+                  -C(\eta m+m^{4/5}+1)\min(1,x^2).          \tag{32}
+\]
+Indeed $N_d(r)\ge3/4$ and $|N_d(re^{\ii\theta})|\le3$. For $x$ sufficiently small use Taylor expansion around the nearer axis. All $d\le2m$, the functions are even in $z$, and the logarithmic loss is $O(d^2 t^2)$ there. The absolute implied constant is uniform in $r$ by compactness in the variable $r^d$.
+
+Choose $\eta$ sufficiently small to absorb the first term of (32) into a quarter of the angular part of (26). The same choice can meet the extra bound below for $s\ge Y$. The other terms are absorbed for large $m$.
+
+On the positive half of the circle, the changes from $S_m$ to $S'_m$ cost at most $C\sqrt m\min(1,\theta^2)$ by Taylor expansion near zero and $D_B\ge-\log5$. On the negative half their loss relative to the value at $s=0,\theta=\pi$ is at most
+\[
+                 C\sqrt m\big((s/m)^2+t^2\big).
+\]
+For small $t$ use the smooth logarithms at both signs. The radial difference has zero first derivative at $s=0$ by reciprocity. For larger $t$, use the global lower bounds $D_A\ge0$ and $D_B\ge-\log5$.
+
+\newpage
+\pdfbookmark[2]{The opposite point}{pga.33}
+\subheading{The amplitude at the opposite point}
+At $s=0,\theta=\pi$ the change in logarithmic difference from the two increments is exactly $\log(Q(1)/Q(-1))$. The labels, pairs and filling are neutral and $S_m$ was balanced. Thus (26), (32) and (30) give, for suitable $c,C>0$ and all $0\le s\le Y$,
+\[
+\begin{split}
+ \frac{|P(r e^{\ii t})|}{P(r)}&\le
+                          e^{-cm\min(1,m^2 t^2)},\\
+ \frac{|P(-r e^{\ii t})|}{P(r)}&\le
+ C\big[L(s/m+|t|)\big]^\ell
+                 e^{-cm(s^2+\min(1,m^2 t^2))},
+                   \qquad |t|\le\pi/2 .
+\end{split}                                                    \tag{33}
+\]
+Here $0^0=1$. In the second bound the factor $1+z$, if present, contributes $|1-r e^{\ii t}|/(1+r)\le s/m+|t|$. Keeping it is essential since (30) gives $Q(-1)/Q(1)$ of order $L$ in odd degree.
+
+In particular (9) holds at every setting, absorbing the polynomial factor in the exponential. At the positive axis the logarithm has second derivative in $t$ at most $-c m^3$ by (33). Equivalently, if
+\[
+       \mu_P(r)=rP'(r)/P(r),\qquad V_P(r)=r\mu_P'(r),
+\]
+then $V_P(r)\gg m^3$. These expressions are well defined since each factor is positive on the positive radius. Here $V_P(1)=V_P$.
+
+\pdfbookmark[2]{Increasing radial parameter}{pga.34}
+\subheading{The regime of increasing $s$}
+For $s\ge Y$ with $H=m/s$ sufficiently large, (19) at the last scale and the choice just before (27) give
+\[
+\begin{array}{ll}
+ D_{F S_m}(r,\theta)\ge c H\min(1,H^2\theta^2)
+                            & (0\le\theta\le\pi/2),\\
+ D_{F S_m}(r,\theta)\ge c H & (\pi/2\le\theta\le\pi).
+\end{array}                                                    \tag{34}
+\]
+The two estimates hold also if we discard the compensators at $d>H$ in any scale, since the proof of (19) did not use them.
+
+For each $N_d$ with $d_0/2\le d\le 2d_0$ the loss is at most $C e^{-c' s}\min(1,m^2 t^2)$. Use the logarithm of $1-z^2+z^4$ near zero, increasing $Y$ beforehand if necessary. The $2n_0+q$ such factors therefore cost on the positive half at most
+\[
+     C(\eta+O(m^{-1/5})) s^3 e^{-c's}\,H\min(1,H^2\theta^2).
+\]
+On the negative half omit the minimum and use the same upper bound for the cost. Choose $\eta$ small enough to keep half the margin in (34), in addition to the preceding requirements.
+
+For the single $N_i$ with $i<d_0$ the loss is $O(\min(1,H^2 t^2))$. If $i\le H$ use (32) for this single factor with $i$ replacing the length scale. If $i>H$ use $O(e^{-c i/H}\min(1,i^2t^2))$. This is absorbed by further increasing the lower cutoff for $H$.
+
+\newpage
+\pdfbookmark[2]{Reserving part of the core}{pga.35}
+\subheading{Reserving part of the core}
+For $s\ge Y$ sufficiently large, say $s\ge 4Y$, there are $\gg m$ odd $d>H$ already at the first scale. The unused compensators supply an additional gain $\gg m\theta^2$ on the positive half and $\gg m$ on the negative half. Indeed $D_A(r,\theta)\gg 1-\cos\theta$ for $r\ge e^{-1}$ by the formula for $a(1)-a(x)$ on page 8. This covers all losses from the $O(\sqrt m)$ amplitude increments.
+
+For $Y\le s\le4Y$ use (34) directly to absorb the increments, since $H\asymp m$ and $Y$ is fixed. Decreasing constants gives, throughout $s\ge Y$ with $H$ sufficiently large,
+\[
+\begin{aligned}
+ D_P(r,\theta)&\ge c\big[H\min(1,H^2\theta^2)+m\theta^2\big]
+                                     &&(0\le\theta\le\pi/2),\\
+ D_P(r,\theta)&\ge c m              &&(\pi/2\le\theta\le\pi).
+\end{aligned}                                                     \tag{35}
+\]
+The possible factor $1+z$ causes no loss.
+
+\lead{Bounded radii below one.}
+Fix $0<r_0<1$. For $0<r\le r_0$ the core $\kappa m+O(1)$ of copies of $A$ has angular gain at least $c m r(1-\cos\theta)$. To see this, normalize $1,r,r^2$ to probabilities and bound the squared characteristic function using just the cross term between positions zero and one.
+
+\pdfbookmark[2]{Control near zero}{pga.36}
+\subheading{Uniform control as $r$ tends to zero}
+For a polynomial $E$ from any fixed finite set of cyclotomic products the logarithm of $E(z)$ vanishing at zero is analytic for $|z|<1$. On $|z|\le r_0<1$, the absolute value of the logarithmic difference for $E(z^d)$ is at most
+\[
+                       C d^2 r^d(1-\cos\theta)
+\]
+by its convergent series and $1-\cos(k\theta)\le k^2(1-\cos\theta)$. Its logarithmic derivatives of orders $j=1,2,3$ in the angular variable are $O(d^j r^d)$.
+
+Apart from the core and $O(\sqrt m)$ added copies at $d=1$, the multiplicities from the scales at each $d$ are bounded by a fixed constant. So $\sum_{d\ge1}d^j r^d=O_{r_0}(r)$ covers those terms and the single residual factor. The labels, pairs and full-size filling use $O(m)$ factors with $d\gg m$ and only finitely many polynomials $E$, hence contribute $o(r)$ to the derivative bounds. The amplitude increments cost $O(\sqrt m\,r)$ in those bounds. The total possible angular loss from all these terms is $O(\sqrt m\,r(1-\cos\theta))$.
+
+Consequently for $0<r\le r_0$ and all sufficiently large $m$,
+\[
+ \begin{split}
+ D_P(r,\theta)&\ge c m r(1-\cos\theta),\\
+ \mu_P(r)&\asymp m r,\qquad V_P(r)\asymp m r .
+ \end{split}                                                   \tag{36}
+\]
+For the last line use the mean and variance of the weights $1,r,r^2$, each comparable to $r$. The third angular derivative of the logarithm is $O(mr)$.
+
+\newpage
+\pdfbookmark[1]{11. Positivity outside the center}{pga.37}
+\heading{11. Coefficients outside a central window}
+\lead{Lemma 6.}
+There is a fixed $B_0$ such that every product (31), for all sufficiently large $m$ and all offsets in (28), has positive coefficients at every $0\le j\le D$ with $|j-D/2|\ge B_0 L$.
+
+\lead{Local derivative bounds.}
+For $s\le Y$, $V_P(r)\asymp m^3$. The lower bound follows from (33). For $|t|\le c/m$, angular logarithmic derivatives of orders $k=2,3$ satisfy $O(m^{k+1})$. Indeed, in the expression as $O(m)$ factors $E(z^d)$ with $d=O(m)$ the possible $E$ form a fixed finite list, none zero on $[0,1]$. Take a small complex neighborhood of that segment and differentiate there.
+
+For $s\ge Y$, $H=m/s$ large, we have
+\[
+           V_P(r)\asymp H^3+m,\qquad
+     \left|\partial_t^3\log P(r e^{\ii t})\right|\ll H^4+m
+                       \quad(|t|\le c/H).                    \tag{37}
+\]
+The lower bound follows from (35). For the upper bounds, an individual factor has derivative of order $k$ bounded by $C d^k e^{-c'd/H}$. For $d\le H$ use the neighborhood above and for $d>H$ the disk of radius $e^{-1}$. The dilated factors of bounded multiplicity cost $O(H^{k+1})$. The core and extra copies at $d=1$ cost $O(m)$. The labels and pairs with dilation comparable to $m$ cost $O(m^{k+1} e^{-c''s})=O(H^{k+1})$.
+
+\pdfbookmark[2]{Choosing the radius}{pga.38}
+\subheading{Choosing the radius}
+These estimates also cover the filling, since a single term with arbitrary $d$ costs $O(H^k)$. Thus (33), (35) and (36) give $V_P(r)>0$ throughout $0<r\le1$ for all sufficiently large $m$. Indeed, after fixing the lower cutoff $H_0$ in (35) take $r_0=\exp(-1/H_0)$ in (36).
+
+By reciprocity it suffices to treat $0\le j\le D/2$. For bounded $j$,
+\[
+                       P(z/(\kappa m))\longrightarrow e^z
+\]
+locally uniformly on compact disks. This follows by taking logarithms near zero. There are $\kappa m+O(\sqrt m)$ undilated $A$ factors, $O(\sqrt m)$ undilated $B$ factors and at most one copy of $1+z$. All other factors start at degree at least two for large $m$, with bounded coefficients in the finitely many basic polynomials and $O(m)$ terms in the logarithmic sum. The limit gives positivity for each fixed index.
+
+For $j\to\infty$ choose the unique $r$ with $\mu_P(r)=j$. This exists because the mean increases from zero to $D/2$ by the variance bound and reciprocity. Set $\sigma^2=V_P(r)$. Coefficient extraction is
+\[
+           \frac{r^j P_j}{P(r)}
+           =\frac1{2\pi}\int_{-\pi}^{\pi}
+                 \frac{P(r e^{\ii t})}{P(r)}e^{-\ii j t}\,\dd t.
+\]
+In each of the regimes below, $\sigma\to\infty$ and on bounded $y=\sigma t$ the integrand tends to $e^{-y^2/2}$. The linear term cancels by choice of $r$, and the third derivative bound divided by $\sigma^3$ tends to zero.
+
+\newpage
+\pdfbookmark[2]{The integral estimates}{pga.39}
+\subheading{The integral estimates}
+If $r\le r_0<1$ then $m r\to\infty$ by (36) and $j\to\infty$. The third derivative ratio is $O((m r)^{-1/2})$. The same display gives a Gaussian majorant after rescaling on the whole interval, hence the integral with its factor $1/(2\pi)$ is asymptotic to $1/(\sqrt{2\pi}\sigma)$.
+
+If $s\ge Y$ and $r\to1$, then $H\to\infty$. Equation (37) gives a third derivative ratio
+\[
+                    O((H^4+m)/(H^3+m)^{3/2})=o(1).
+\]
+On $|t|\le1/H$ use (35) for the Gaussian majorant. We have $\sigma/H\to\infty$. The rest of the positive half contributes in absolute value
+\[
+       O\left(e^{-cH}\int_{\RR}e^{-c m t^2}\dd t\right)
+             = O(m^{-1/2}e^{-cH})=o(1/\sigma).
+\]
+The last step holds even for very slow growth of $H$, since $\sigma/\sqrt m\ll1+H^{3/2}$. The other half costs $O(e^{-cm})$. Again the main term is positive.
+
+If $s\le Y$, we have $\sigma\asymp L$, and the third derivative ratio is $O(m^{-1/2})$. By (33), the integral over $|t|\le\pi/2$ alone is asymptotic to $1/(\sqrt{2\pi}\sigma)$. Indeed for $|t|\le1/m$ it has a Gaussian bound and elsewhere the loss is exponential. Now the negative half needs separate treatment.
+
+\pdfbookmark[2]{Suppressing the opposite contribution}{pga.40}
+\subheading{Suppressing the other half of the circle}
+Write $q=s\sqrt m$. From the second line of (33), the absolute contribution of the negative half is
+\[
+                O\big(L^{-1}(1+q)^\ell e^{-c q^2}\big)
+                             +O(e^{-c' m}).
+\]
+This follows by putting $y=Lt$ at the opposite point when $|t|\le1/m$, since $L(s/m+|t|)=q+|y|$. On the remaining angles the polynomial factor can be absorbed in the exponential bound.
+
+Moreover, since the mean at one equals $D/2$,
+\[
+             \frac{D/2-j}{L}
+               =\frac{1}{mL}\int_0^s V_P(e^{-a/m})\dd a
+                         \le C s\sqrt m=C q .                \tag{38}
+\]
+Choose $B_0$ large enough that for $q\ge B_0/C$ the bound on the opposite contribution is less than half the main term for large $m$. This works because $\sigma\asymp L$ with uniform constants. It covers a fixed large displacement as well as displacements tending to infinity.
+
+These cases prove Lemma 6. More explicitly, a sequence of failures for arbitrarily large $m$ would have a subsequence of bounded indices or indices tending to infinity. In the second case either $s\le Y$ on a further subsequence, or $s\ge Y$ and one can take $r\to1$ or $r$ bounded away from one. Each gives a contradiction.
+
+The undilated core is important for the second alternative. At a fixed radius less than one it supplies a mean of order $m$, so indices tending to infinity need not have a radius tending to one.
+
+\newpage
+\pdfbookmark[1]{12. Reaching the required precision}{pga.41}
+\heading{12. Reaching the required precision}
+It remains to choose the offsets in (28). On any sequence on which the normalized variances converge to $(v',w')=(v+z,w+z)$ in (29), the bounds (5), (9) give, uniformly for bounded $x_j=(j-D/2)/L$,
+\[
+         L P_j/P(1)=g_{v'}(x_j)
+                +(-1)^j a_* g_{w'}^{(\ell)}(x_j)+o(1).       \tag{39}
+\]
+Indeed the two rescaled transforms converge in $L^1$ on the arcs by the Gaussian bound. This inversion does not assume any coefficient signs.
+
+At $z=0$ the amplitude exceeds the threshold (8), so the limiting expression is strictly negative on an open interval for one parity. Each parity lattice in $x_j$ has mesh $2/L$, and the central indices are in the available range since $D/L\to\infty$. Thus some coefficients are negative at the initial setting.
+
+At the other endpoint, $z=4\eta$, the amplitude is strictly below threshold. Both limiting expressions are strictly positive and have a positive minimum on $[-B_0,B_0]$. By Lemma 6 all coefficients are positive for large $m$ at any terminal setting with this limiting variance increment.
+
+We will pass between these endpoints in a polynomial number of steps. If each step changes every $L P_j/P(1)$ by at most $O(m^{-3})$, the first strictly positive setting automatically supplies (10). The parity structure of the auxiliary pairs makes this possible while preserving the exact degree.
+
+\pdfbookmark[2]{Steps of fixed variance}{pga.42}
+\subheading{Steps of fixed variance}
+Put $b=\fl{d_0/2}$. Reserve three pairs for each $j=0,\ldots,\fl{\log_4(2b+1)}$. Each reserved offset is either $0$ or $2^j$. All these offsets are at most $b$ for large $m$. The other $n_0-O(\log m)$ pairs will be changed one at a time, each running from offset zero to $b$ before the next begins.
+
+An ordinary change from $t$ to $t+1$ increases the sum of squares of the offsets by $2t+1$. Before making that change, use the reserved pairs to increase the sum by the successive amounts
+\[
+                              0,1,\ldots,2t .
+\]
+Represent each amount in base four, setting as many of the three offsets at $2^j$ as the digit at $4^j$ prescribes. At the ordinary change reset all reserved offsets to zero. The total sum of squares therefore increases by exactly one at each step, including every reset.
+
+The number of steps is at most $n_0 b^2=O(m^3)$. The reserved pairs always contribute $O(m)$ in sum of squared offsets, and at the terminal setting the omission of $O(\log m)$ ordinary pairs changes the normalized increment by $o(1)$. Thus the path attains the limiting endpoints of (29). At each step $V_P,W_P$ both increase by exactly $16$.
+
+This last identity controls the quadratic term of a logarithm. A separate bound for its higher terms is needed, since several offsets can change on the same step.
+
+\newpage
+\pdfbookmark[2]{A uniform coefficient bound}{pga.43}
+\subheading{A uniform step bound on coefficients}
+For a single $N_d$ at either sign the centered transform near that sign is $2\cos(2d\theta)-1$. It is positive on $|\theta|\le c/m$ for $c$ sufficiently small. Write
+\[
+                 \log(2\cos(2z)-1)=-4z^2+R(z),
+                 \qquad R(z)=O(z^4)
+\]
+with $R$ analytic near zero. The change in the sum of quadratic terms over all pairs in one step is exactly $-8\theta^2$.
+
+For an ordinary change use
+\[
+              |\partial_d R(d\theta)|\ll m^3\theta^4
+\]
+throughout the dilation range. This costs $O(m^3\theta^4)$ for the two terms changed by one. For a reserved offset $t$, the difference of its pair from the zero-offset pair is bounded in the remainder terms by
+\[
+      t^2\sup_{d_0-t\le d\le d_0+t}
+                       |\partial_d^2 R(d\theta)|\ll t^2 m^2\theta^4 .
+\]
+The sums of squared reserved offsets before and after the step are $O(m)$. Thus the total change in the centered logarithm of the pairs is
+\[
+                         O(\theta^2+m^3\theta^4).             \tag{40}
+\]
+This tends uniformly to zero on the indicated arcs. It bounds the relative change of the product of the pairs there as well. All other factors are unchanged. In particular, when a factor $1+z$ vanishes at the opposite point we only use the ratio of the pair products.
+
+\pdfbookmark[2]{The first strictly positive setting}{pga.44}
+\subheading{The first strictly positive setting}
+For the two products at successive settings, Fourier inversion on the two arcs and (5), (40) bound the change of $L P_j/P(1)$ in absolute value, for every $j$, by
+\[
+   C\int_{\RR}\left(\frac{y^2}{L^2}+\frac{m^3 y^4}{L^4}\right)
+                (1+|y|)e^{-c' y^2}\dd y+O(L e^{-c''m})
+                         =O(m^{-3}).
+\]
+The extra factor $1+|y|$ includes the possible linear zero at $-1$. The error outside the two arcs uses the uniform (9) for both settings. The values $P(1)$ along the path are identical.
+
+Consider the first setting at which every coefficient is strictly positive. By the preceding setting there is an index $j$ satisfying the size bound (10). Lemma 6 shows that $|x_j|\le B_0$ since that same coefficient was previously nonpositive.
+
+Take any subsequence on which the normalized variances converge, $\ell$ and the parity of $j$ are fixed and $x_j$ converges. Both limiting expressions in (39) are nonnegative everywhere, by the density of the two parity lattices in every fixed compact interval. At least one has a zero by (10). Therefore $a_*=A_\ell(v',w')$ by (8), and all hypotheses of Proposition 2 hold. Thus the chosen product is an atom for all sufficiently large $m$.
+
+This conclusion is uniform over the good label arrays. Otherwise an infinite sequence of failures would admit just such a subsequence by (29) and the central window bound.
+
+\newpage
+\pdfbookmark[1]{13. Counting the outputs}{pga.45}
+\heading{13. Counting the outputs}
+At the selected index $j$ the two neighbors $j\pm1$ have the opposite parity. On every converging subsequence as above their normalized coefficients tend to $2g_{v'}(x_*)>0$ by (39), while the selected coefficient tends to zero. These indices are interior for large $m$ since $D/L\to\infty$. This proves the strict local minimum in Theorem 1.
+
+The good arrays have total probability $1-o(1)$ and individual probabilities at most $e^{-(2K-\eps)m}$ by (20). The labels are injective before the corrections. After those corrections the multiplicity of an output is at most polynomial in $m$. Indeed $S'_m$ can be fixed independently of the array, the filling depends only on $\deg F=O(m^2)$, and the path has $O(m^3)$ settings. Once these data are fixed we can cancel the common factors and recover the array.
+
+It follows that in every sufficiently large degree, for the strengthened atom count,
+\[
+ \liminf_{D\to\infty}\frac{\log a_D}{\sqrt D}
+       \ge\frac{2K-\eps}{\sqrt{K+3\eps}},
+\]
+since $m/\sqrt D\to1/\sqrt{C_*}$ and $C_F<K+\eps$, $C_S<\eps$, $8\eta<\eps$. Use the construction on each parity. Send $\eps\downarrow0$ and apply the unrestricted cumulative upper bound [2, (4)]. This proves Theorem 1, including the assertions for elements and cumulative counts.
+
+A consequence for [3, Theorem 2] is that the algorithm enumerating all atoms of $\pos$ through degree $D$ also takes $A_D^{1+o(1)}$ bit operations, where $A_D$ is the number listed. The argument uses the full set of indices.
+
+\pdfbookmark[1]{14. Prescribed multiplicity at minus one}{pga.46}
+\heading{14. Prescribing the multiplicity at $-1$}
+\lead{Theorem 7.}
+Fix any nonnegative integer $\ell$. In degree $D\equiv\ell\bmod 2$, require multiplicity \emph{exactly} $\ell$ at $-1$. Impose also (2) on the other factors and require positive coefficients with a strict local minimum. The number of atoms of $\pos$ with these restrictions still satisfies (1).
+
+We give the changes to the proof, including the possibility that both factors of a proposed split vanish at $-1$. Use $Z=(1+z)^b Z_0$ in Section 2 with any fixed $0\le b\le\ell$. Equations (3)--(6) hold as stated, with the envelope in (6) replaced by $C(1+|y|)^b e^{-c y^2}$. The expression in (7) now involves a derivative of order $b$.
+
+For $v>w>0$ put
+\[
+             A_b(v,w)=
+             \left(\max_{x\in\RR}
+                \frac{|g_w^{(b)}(x)|}{g_v(x)}\right)^{-1}.     \tag{41}
+\]
+The maximum is finite and positive. Indeed $g_w^{(b)}/g_w$ is a polynomial of degree $b$, and $g_w/g_v$ decays as a Gaussian. The same nonnegativity criterion as in (8) follows. The formulas in (8) are its first two cases.
+
+\newpage
+\pdfbookmark[2]{Zeros and variance increments}{pga.47}
+\subheading{Zeros and the dependence on variance}
+The polynomial $g_w^{(b)}/g_w$ has $b$ simple real roots. Induct on $b$, using Rolle's theorem between successive roots and one further critical point in each unbounded interval since the function tends to zero at either end. The step from the Gaussian itself to its first derivative is immediate.
+
+Writing the roots as $r_i$, the second derivative of the logarithm of the quotient inside the maximum in (41), away from the roots, is
+\[
+                    -\left(\frac1w-\frac1v\right)
+                                  -\sum_i\frac1{(x-r_i)^2}<0.
+\]
+Consequently all its maxima are nondegenerate. At the threshold at least one of the two densities in (7) has a zero, and every such zero is isolated with positive second derivative, exactly as required in (12).
+
+Also $A_b(v+z,w+z)$ increases strictly with $z\ge0$. At a threshold both densities are nonnegative and neither vanishes identically. Convolve each with a Gaussian of any variance $h>0$. The results are strictly positive everywhere and are the densities at the same amplitude with both variances increased by $h$, since differentiation commutes with convolution. The new maximum in (41) is attained, so the old amplitude is strictly below the new threshold.
+
+These facts allow us to choose $a_*$ and detect the crossing by (39) without locating a particular root or extremum of a high-degree polynomial.
+
+\pdfbookmark[2]{Inheritance of the zero}{pga.48}
+\subheading{How a factor can inherit a zero at $-1$}
+For a nonconstant nonnegative factor $Z=(1+z)^bZ_0$ of $P$ we have
+\[
+                     a_Z\ll_\ell (V_Z/L^2)^{b/2}.             \tag{42}
+\]
+For $b=0$ use $Z(-1)\le Z(1)$. For $b>0$ every index in $Z$ is $O(\sqrt{V_Z})$ by (3), so we may take $t=c/\sqrt{V_Z}$ in the expansion leading to (5), using $\sqrt{V_Z}$ as index scale there. Choose $c>0$ small and absolute. Since $W_Z\le 3V_Z$ the centered contribution from $Z_0(-e^{\ii t})/Z_0(-1)$ has modulus bounded below by an absolute positive constant. Also $|\sin(t/2)|\gg1/\sqrt{V_Z}$ since $V_Z\ge1/4$. Now $|\Bcal_Z(t)|\le1$ proves (42).
+
+In a split $P=XY$, take $V_X\ge V_Y$ and pass to fixed multiplicities $b_X+b_Y=\ell$. We have $a_P=a_X a_Y$ and both individual amplitudes are bounded by (42), hence also bounded away from zero at contact. If $V_Y/L^2$ has positive limit, the convolution argument on page 5 applies unchanged to (7) for both multiplicities. We obtain $V_Y=o(L^2)$, and (42) now forces $b_Y=0$. Thus $Y$ is again free of $\Phi_2$.
+
+Equations (13)--(16) and the sign argument apply with the polynomial factor in the Gaussian envelope increased to power $\ell$. This proves the required extension of Proposition 2.
+
+\newpage
+\pdfbookmark[2]{Finishing the fixed-multiplicity proof}{pga.49}
+\subheading{Completing the fixed-multiplicity argument}
+Take $D\equiv\ell\bmod 2$. Keep the congruence $2h+\ell\equiv D\bmod4$ in (30). The approximation uses the same irrational rotation. For each fixed $\ell$, the shift $\ell\log L$ in the target is still $O_\ell(\log m)$, and the total degree and amplitude arguments remain valid.
+
+All estimates in Sections 10--11 hold with the chosen $\ell$. Indeed the extra copies of $1+z$ have nonnegative angular differences and bounded logarithmic derivatives near the positive axis. For $r\le r_0<1$ their derivatives of positive order are $O_\ell(r)$. On the opposite arc use $|1-r e^{\ii t}|^\ell$ as in (33). The quantity $(1+q)^\ell e^{-c q^2}$ again tends to zero, giving the uniform central window.
+
+The step integral on page 22 uses $(1+|y|)^\ell$ in place of $1+|y|$, preserving its order. Sections 12--13 now give the claimed count and the strict local minimum. This proves Theorem 7. Its constants may depend on $\ell$. We do not assert uniformity in a multiplicity growing with $D$.
+
+\lead{A finite illustration.}
+The degree-$64$ product $(1+z)^2\Phi_3^{11}\Phi_{10}^{10}$ has positive coefficients. At indices $31,32,33$ they are $46665,20860,46665$. The accompanying program tests all $3\cdot12\cdot11-2=394$ proper nontrivial exponent subvectors and finds no split in $\pos$.
+
+\pdfbookmark[2]{Scope and references}{pga.50}
+\subheading{Relation to the questions}
+The counts in (1) are for the minimal generators in the full nonnegative monoid. The construction gives atoms with a strict local minimum despite positivity at every index. In particular they lie outside the two narrower monoids. The obstruction to splitting them uses positivity of the possible factors only in the weak sense of nonnegativity, allowing gaps.
+
+The three companion results answer the growth questions in [1, Problems 49--50] at the level of the leading logarithm. They leave open finer asymptotics for the counts, including their ratios to one another. The algorithm in [3] is a decision and enumeration procedure. Its complexity estimate allows a subpower of the output size as overhead. It gives no polynomial delay guarantee or simple structural description of all the atoms.
+
+\lead{References.}
+\begin{enumerate}[label={[\arabic*]}]
+\item S.~C. Billey and J.~P. Swanson. \emph{Cyclotomic generating functions}. Electronic Journal of Combinatorics \textbf{31} (2024), no.~4, P4.4.
+\source{https://doi.org/10.37236/12687}{doi:10.37236/12687}.
+See \source{https://arxiv.org/pdf/2305.07620v3\#page=33}{arXiv:2305.07620v3, p.~33}, in particular Problem 50, and the corresponding sequence \source{https://oeis.org/A361441}{A361441}.
+\item \emph{Counting unimodal and log-concave cyclotomic products}. Companion paper. We use its upper bound, prime model, average sign inequality and independent multiplicities.
+\item \emph{The first examples and an algorithm for the generators}. Companion paper. See Theorem 2 for the ranked binomial transform.
+\end{enumerate}
+
+The accompanying program checks finite identities and the variance adjustments. The convergence, positivity and irreducibility arguments are analytic.
+
+\end{document}

@@ -10,10 +10,16 @@ A basic cyclotomic generating function is monic with constant coefficient one, h
 | --- | --- | --- |
 | 2. Minimum degree | Exactly three minimizers in degree **60**. Two independent exhaustive searches give all 24 products through degree 66. | [Atoms, Theorem 1 and Section 2](Atoms.pdf#page=1) |
 | 3. Which quadruples work? | An exact test using 36 preceding coefficients, finite bounds on each coordinate fiber, and an effective classification of **all** the multiples on any given ray. The latter set is either just zero or a computable numerical semigroup. | [Cones, Sections 2–3](Cones.pdf#page=2) |
-| 4. All generators through a bound | Use a ranked binomial transform on the lower set of exponent vectors. The general cost is its size times a polynomial in the bound. For $U$ and $L$ this is $A_D^{1+o(1)}$ bit operations in terms of the number of generators listed. | [Atoms, Theorem 2](Atoms.pdf#page=7) |
+| 4. All generators through a bound | Use a ranked binomial transform on the lower set of exponent vectors. The general cost is its size times a polynomial in the bound. For $U$, $L$ and the full nonnegative monoid $\Phi^+$ this is $A_D^{1+o(1)}$ bit operations in terms of the number of generators listed. | [Atoms, Theorem 2](Atoms.pdf#page=7) |
 | 5. Growth | If $N(D)$ counts the nonconstant members of $U$ through degree $D$ excluding prime indices, then $\log N(D)\sim\sqrt{105\zeta(3)D}/\pi$. | [CyclotomicGrowth, Theorem 1 and (2)](CyclotomicGrowth.pdf#page=1) |
 
-The last result holds already in **exact even degree** for both $U$ and $L$, for elements and for atoms. With all indices allowed it holds in every sufficiently large degree. For odd degree the construction needs only one copy of $\Phi_2$ among all prime indices. This gives the leading term for the logarithms in Problem 49 of Billey and Swanson and addresses the corresponding growth and algorithm questions for $U,L$ in Problem 50. It does not give a multiplicative equivalent for the counts themselves. The algorithm in *Atoms* also applies to the full nonnegative monoid. The asymptotic argument for atoms uses the coefficient conditions specific to $U,L$.
+The last result holds already in **exact even degree** for both $U$ and $L$, for elements and for atoms. With all indices allowed it holds in every sufficiently large degree. For odd degree the construction needs only one copy of $\Phi_2$ among all prime indices. This gives the leading term for the logarithms in Problem 49 of Billey and Swanson and addresses the corresponding growth and algorithm questions for $U,L$ in Problem 50. It does not give a multiplicative equivalent for the counts themselves.
+
+## Atoms with arbitrary nonnegative factors
+
+[PositiveAtoms, Theorems 1 and 7](PositiveAtoms.pdf#page=1) extends the same leading logarithmic term to the atoms of the full nonnegative monoid $\Phi^+$ ([A361441](https://oeis.org/A361441)). These are the minimal generators in the other part of Problem 50. An atom in a narrower class might split into nonnegative factors with gaps. Here the proof rules out every such split.
+
+In exact degree $D$ the result holds even with **any fixed multiplicity** $\ell$ at $-1$ on the parity $D\equiv\ell\bmod 2$, with positive coefficients throughout and a strict interior local minimum. See [Section 14](PositiveAtoms.pdf#page=23). The proof finds a coefficient near a quadratic zero of one limiting parity density. A convolution argument excludes two factors of comparable variance, and a test with compact Fourier support excludes a smaller factor. For the full monoid this also gives the stated bound on the cost of listing the generators. The results leave finer count asymptotics and a structural classification open.
 
 ## Further results
 
@@ -87,10 +93,13 @@ python -X utf8 four_factors.py ray 0 1 1 5
 python -X utf8 check_family.py
 python -X utf8 check_volume.py
 python -X utf8 check_growth.py
+python -X utf8 check_positive.py
 ```
 
 [The ranked algorithm](ranked_atoms.py) uses `--class unimodal --no-prime --list` for Task 4. Its full table grows rapidly. Near the minimum use the smaller-memory alternative in [Atoms, Section 5](Atoms.pdf#page=9). The option `--check` adds a direct divisor check and is meant for small bounds.
 
 [The ray algorithm](four_factors.py) returns the generators 2 and 5 for $(2,2,1,1)$ and a rational obstruction for $(0,1,1,5)$. The algebraic witness search proves termination and can be very slow. [The family tests](check_family.py) compare finite instances with direct coefficient expansions. [The volume certificate](check_volume.py) checks 183 inner products and 100 supporting inequalities and computes both bounding volumes with rational arithmetic. [The growth checks](check_growth.py) verify arithmetic identities and bounds used in the proof.
 
-Each PDF has a standalone source. Run `latexmk -pdf` on [Atoms.tex](Atoms.tex), [Cones.tex](Cones.tex) or [CyclotomicGrowth.tex](CyclotomicGrowth.tex) to rebuild it. The notes, proof files and programs were developed with AI assistance.
+[The nonnegative atom checks](check_positive.py) verify the angular expansion and convexity bound, the moment and dilation identities on finite ranges, 131,553 states of the variance adjustment, and nine explicit atoms for $\ell=0,\ldots,8$ by testing every proper nontrivial divisor. For example $\Phi_3^5\Phi_{10}^3$ in degree 22 has central coefficients $29,3,29$ and $(1+z)^2\Phi_3^{11}\Phi_{10}^{10}$ in degree 64 has $46665,20860,46665$. The analytic arguments are in the manuscripts.
+
+Each PDF has a standalone source. Run `latexmk -pdf` on [Atoms.tex](Atoms.tex), [Cones.tex](Cones.tex), [CyclotomicGrowth.tex](CyclotomicGrowth.tex) or [PositiveAtoms.tex](PositiveAtoms.tex) to rebuild it. The notes, proof files and programs were developed with AI assistance.
