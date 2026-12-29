@@ -1,0 +1,433 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt,headsep=9mm,footskip=13mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=0.95]{sourcesanspro}
+\usepackage{microtype,enumitem,booktabs,fancyhdr,xcolor}
+\definecolor{navy}{HTML}{142E49}
+\definecolor{teal}{HTML}{006B68}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\small\color{teal}\project}
+\fancyhead[R]{\sffamily\small\color{navy}Research note\enspace / \enspace December 2026}
+\fancyfoot[L]{\sffamily\small\color{navy}\shortname}
+\fancyfoot[R]{\sffamily\bfseries\small\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlist{leftmargin=*,itemsep=4pt,topsep=3pt,parsep=0pt}
+\newcommand{\heading}[1]{\par\addvspace{8pt}{\color{navy}\sffamily\bfseries\Large #1\par}\nopagebreak}
+\newcommand{\topline}[1]{{\color{navy}\sffamily\bfseries\fontsize{23}{25}\selectfont #1\par}\vspace{3pt}}
+\newcommand{\lead}[1]{\textcolor{teal}{\sffamily\bfseries #1}\enspace}
+\newcommand{\source}[2]{\href{#1}{#2}}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\fr}[1]{\{#1\}}
+\newcommand{\cl}[1]{\lceil #1\rceil}
+\newcommand{\ds}{\displaystyle}
+\allowdisplaybreaks[1]
+\raggedbottom
+
+\newcommand{\subheading}[1]{\par\addvspace{6pt}{\color{navy}\sffamily\bfseries\large #1\par}\nopagebreak}
+
+\newcommand{\project}{CYCLOTOMIC GENERATING FUNCTIONS\enspace / \enspace 358386}
+\newcommand{\shortname}{The first examples and an algorithm for the generators}
+\hypersetup{pdftitle={The first examples and an algorithm for the generators},pdfsubject={Exact finite results for MathDB 358386 and the cyclotomic monoids}}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\bits}{\operatorname{poly}}
+\linespread{1.065}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\begin{document}
+\pdfbookmark[1]{The first examples}{atom.1}
+\topline{The first examples and an algorithm\\for the generators}
+A monic integer polynomial with constant term one, nonnegative coefficients and only roots of unity as roots is called a basic cyclotomic generating function. We ask how small a nonconstant example can be if it is unimodal and no $\Phi_p$ for prime $p$ divides it.
+
+\lead{Theorem 1.}
+The minimum degree is $60$, with precisely three examples. They are
+\[
+ \begin{gathered}
+ A=\Phi_4^5\Phi_8\Phi_9^3\Phi_{25}\Phi_{30},\qquad
+ B=\Phi_4^4\Phi_8^2\Phi_9^2\Phi_{12}\Phi_{25}\Phi_{30},\\
+ C=\Phi_4^3\Phi_8^2\Phi_9^3\Phi_{25}\Phi_{30}.
+ \end{gathered}
+\]
+With log-concavity and no internal zeros the minimum is $110$. With strict log-concavity it is $116$. Both minima are unique, respectively
+\[
+ L=\Phi_4^6\Phi_8^4\Phi_9^7\Phi_{16}^2\Phi_{30}^3,\qquad
+ S=\Phi_4^5\Phi_8^4\Phi_9^7\Phi_{16}^3\Phi_{30}^3.
+\]
+These are computer-assisted minimum statements. Exact searches exclude all lower degrees. Lean checks the displayed examples themselves.
+
+We also give a general algorithm for the minimal generators using a binomial transform on exponent vectors. Its bit cost for the unimodal and log-concave classes is $A_D^{1+o(1)}$ when $A_D$ is the number of generators output through degree $D$.
+
+\pdfbookmark[1]{1. Finite reduction}{atom.2}
+\heading{1. Finite reduction}
+Let $\Phi^+$ denote the monoid of basic cyclotomic generating functions. Write $\UU$ for its unimodal members and $\LL$ for the log-concave members with no internal zeros. In the latter condition $p_j=[z^j]P$ satisfies $p_j^2\ge p_{j-1}p_{j+1}$ at interior indices, and all coefficients are positive. Strictness means strict inequalities at all such indices.
+
+By irreducibility every member of $\Phi^+$ is a unique product of $\Phi_n$ with $n\ge2$, as its value at one is positive. Hence it is reciprocal. For the excluded-prime problem only composite $n$ can occur, so all degrees are even. For degree $d$, membership in $\UU$ reduces to
+\[
+                        1=p_0\le p_1\le\cdots\le p_{d/2}.
+\]
+This implies positivity everywhere. A positive reciprocal log-concave sequence is unimodal by monotonicity of its successive ratios.
+
+If $\varphi(n)\le D$ then $n\le2D^2$. Indeed
+\[
+       \frac{\varphi(n)^2}{n}
+          =\prod_{p^j\parallel n}p^{j-2}(p-1)^2\ge\frac12 .
+\]
+Only the factor $p^j=2$ can be less than one. Thus both the factor list and all multiplicities have explicit finite bounds. Partial products can have negative or non-unimodal coefficients even when the target is admissible. The searches below allow such partial products.
+
+\newpage
+\pdfbookmark[1]{2. Unimodal searches}{atom.3}
+\heading{2. Two exhaustive unimodal searches}
+For $n>1$ the first nonconstant term of $\Phi_n$ is
+\[
+       -\mu(\rad n) z^{w(n)},\qquad
+       w(n)=n/\rad n,\qquad \rad n=\prod_{p\mid n}p.           \tag{1}
+\]
+Indeed $\Phi_n(z)=\Phi_{\rad n}(z^{w(n)})$ by M\"obius inversion in the divisor identity. For squarefree $n>1$ the linear coefficient is $-\mu(n)$. The linear coefficient of a product is additive because every constant coefficient is one.
+
+\lead{Search by linear coefficient.}
+List the factors of degree at most $D$ by the sign of their linear coefficient. In the order positive, negative, zero, enumerate multisets of each group in nondecreasing order within the group, respecting the degree budget. Take at least one positive factor and fewer negative than positive factors. This visits exactly the products with $p_1\ge1$, each once.
+
+Independently tabulate their number for every degree. Starting at $T(0,0)=1$ and zero elsewhere, for each factor of degree $d$ and linear coefficient $s$ update in ascending order of $u$,
+\[
+                  T(u,v)\ \gets\ T(u,v)+T(u-d,v-s)
+                            \qquad (d\le u\le D).
+\]
+Ascending order includes any multiplicity. This is coefficient extraction from $\prod_n(1-x^{\varphi(n)}y^{-\mu(n)})^{-1}$. The total over $v>0$ is checked against the number visited, separately at each degree. The full sum over $v$ counts all multisets.
+
+\pdfbookmark[2]{Integer encoding and direct convolution}{atom.4}
+\subheading{Checking all differences by one integer}
+The first program, \texttt{cyclotomic\_census.py}, evaluates the factors at $b=2^{D+3}$. It obtains $\Phi_n(b)$ by dividing $b^n-1$ by all proper divisor factors, recursively and exactly. The signed linear coefficient is the balanced residue modulo $b$ of $\fl{\Phi_n(b)/b}$.
+
+For a product of degree $d\le D$, put $q_j=[z^j](1-z)P$. Each $|p_j|$ is at most $\binom dj$ by the elementary symmetric functions of unit-modulus roots, so $|q_j|\le 2^{D+1}<b/2$. For
+\[
+ M_d=\frac b2\sum_{j=0}^{d/2}b^j,\qquad x=(1-b)P(b),
+\]
+the digits of $x+M_d$ through index $d/2$ are exactly $q_j+b/2$, with neither borrow nor carry. Higher terms, even in a negative integer, do not affect these low bits. The bitwise condition
+\[
+                         (x+M_d)\ \mathbin{\&}\ M_d=M_d
+\]
+therefore tests every required inequality at once.
+
+\lead{Search by first change.}
+The second program, \texttt{prefix\_census.py}, constructs each $\Phi_n$ by monic polynomial long division and multiplies full coefficient lists. Sort the rows by $(w(n),\varphi(n),n)$. Starting with the unit, append any row at or after the last one selected, allowing repetition. Every sorted multiset appears on a unique path. At every nonempty node test all increases to the midpoint, and continue searching whether or not this test succeeds.
+
+\newpage
+\pdfbookmark[2]{Pruning and counts}{atom.5}
+\subheading{Safe pruning and counts}
+For a current degree $d$, let $j\le d/2$ be the first index with $p_j<p_{j-1}$, if any. A first new row with $w>j$ cannot help. No later row changes these two entries, and $j$ remains in the first half.
+
+When considering a row of weight $w$ and degree $c$ with $2w\le d+c$, the new product must eventually have $p_w\ge p_{w-1}$ to qualify. Only further rows of weight $w$ can change that comparison and each costs at least $c$ and adds at most one to $p_w$. Thus one can skip this choice when
+\[
+          p_w+\fl{(D-d)/c}<p_{w-1},
+\]
+using the entries \emph{before} the choice and taking missing entries as zero. This includes the possible contribution of the row under consideration.
+
+For $D=66$ the two searches give the following counts. The first line groups the lower degrees, excluding the unit.
+\begin{center}
+\begin{tabular}{r r r r}
+\toprule
+Degree & All multisets & $p_1>0$ & Unimodal\\
+\midrule
+$2$--$58$ & $15\,917\,280$ & $511\,917$ & 0\\
+60 & $7\,157\,248$ & $226\,591$ & 3\\
+62 & $10\,175\,296$ & $313\,856$ & 1\\
+64 & $14\,451\,865$ & $449\,107$ & 8\\
+66 & $20\,362\,927$ & $618\,000$ & 12\\
+\bottomrule
+\end{tabular}
+\end{center}
+There are $109$ rows. The first search tests $2\,119\,471$ multisets. The second visits $278\,705$ nodes including the unit. Both return exactly the same $24$ products.
+
+\pdfbookmark[2]{Minimizers and the original family}{atom.6}
+\subheading{The minimizers and the source family}
+The degree-$60$ rows are precisely $A,B,C$ on the first page. A direct check is short using
+\[
+ \begin{array}{ll}
+ \Phi_4=1+z^2,\quad\Phi_8=1+z^4,& \Phi_9=1+z^3+z^6,\\
+ \Phi_{12}=1-z^2+z^4,&
+ \Phi_{25}=\sum_{j=0}^4 z^{5j},\\
+ \multicolumn{2}{l}{\Phi_{30}=1+z-z^3-z^4-z^5+z^7+z^8.}
+ \end{array}
+\]
+Their middle coefficients are $308,100,152$, respectively. All three have $p_1=1$ and $p_2>1$, so none is log-concave.
+
+The degree-$66$ example of [2] is the unique minimum within its four-index family. Among the $24$ hits, only
+\[
+                        \Phi_4^7\Phi_9^4\Phi_{25}\Phi_{30}
+\]
+uses a subset of $\{4,9,25,30\}$. In particular a minimum search restricted to those four rows would miss all three global minimizers.
+
+An atom of a monoid is a nonunit that cannot be split into two nonunits of that monoid. If a product has no prime-index factor, then neither can either factor of a splitting. A split in $\UU$ would thus cost at least $60+60$ in degree. All $24$ hits are atoms in $\UU$.
+
+This last argument also explains why the restricted and full monoids give the same atom test for an individual product with no prime-index factors.
+
+\newpage
+\pdfbookmark[1]{3. The log-concave census}{atom.7}
+\heading{3. The log-concave census}
+For a positive reciprocal log-concave product the successive ratios are nonincreasing. If $p_1=1$, all entries equal one by comparison with the two endpoints. Such a product is $(1-z^{d+1})/(1-z)$, divisible by $\Phi_p$ for any prime divisor $p$ of $d+1$. Thus the restricted search may start at $p_1\ge2$.
+
+Fix $K=12$ and first seek degrees $2K\le d\le144$. The lower degrees are already excluded by Section 2. Process the rows in groups of increasing weight $w$ as in (1). After finishing group $w$, no later factor changes any coefficient through $w$. In particular, for $2\le w\le K$ require
+\[
+             p_{w-1}\le p_w\le
+                  \left\lfloor \frac{p_{w-1}^2}{p_{w-2}}\right\rfloor.
+                                                               \tag{2}
+\]
+The denominator is positive by the preceding tests. The restrictions apply only at the end of a group. Within that group the current $p_w$ changes by exactly one with the sign in (1). All lower coefficients stay fixed.
+
+The program \texttt{lcc\_census.cpp} takes the positive contributions in degree order, then the negative ones in degree order. Each side allows arbitrary multiplicities. We can move to the negative side only once the lower bound is met. We cannot add another negative term when the lower bound is attained. We allow positive overshoot beyond the upper bound, since later negative terms can reduce it.
+
+\pdfbookmark[2]{Logarithmic derivatives}{atom.8}
+\subheading{Completing the search}
+If $b$ more unit changes of the current sign are still necessary and the smallest available cost on that side is $c$, reserve at least $bc$ of the budget. This is used for a deficit on the positive side and for excess on the negative side. The weaker initial test that a change cannot exceed the whole remaining degree is also safe. All remaining groups with $w>K$ are enumerated without a prefix test.
+
+For a product $P=\sum_j p_j z^j$ with multiplicities $e_n$ compute
+\[
+ \frac{zP'(z)}{P(z)}=\sum_{j\ge1}s_j z^j,\qquad
+             j p_j=\sum_{i=1}^j s_i p_{j-i}.                 \tag{3}
+\]
+A factor $\Phi_n$ contributes the negative Ramanujan sum
+\[
+ -\sum_{a\mid(n,j)} a\mu(n/a)
+       =-\mu(u)\frac{\varphi(n)}{\varphi(u)},\qquad
+                         u=n/(n,j).
+\]
+The divisor expression follows from the logarithmic derivative of the divisor product. The second identity follows on prime powers and then by multiplicativity in $n$. The absolute value is at most $\varphi(n)$ by the sum of powers of the primitive roots.
+
+These contributions are additive and vanish unless $w(n)\mid j$. Maintain them through $K$ during prefix enumeration. At each completed multiset, recompute them from its factors and apply (3) to the midpoint, checking all divisions. Stop at the first failed increase or curvature inequality. The central curvature test is just $p_{d/2}\ge p_{d/2-1}$ by reciprocity. Record strictness only if this comparison and all other curvature comparisons are strict.
+
+\newpage
+\pdfbookmark[2]{Arithmetic bounds}{atom.9}
+\subheading{Why the integers fit}
+The first program uses signed 64-bit prefix coefficients and signed 128-bit arithmetic in (3). For $j\le12$ the unit-root bound gives
+\[
+       |p_j|\le\binom{144}{12}=103\,619\,293\,824\,707\,388<2^{60}.
+\]
+In particular capping the upper bound in (2) at $2^{60}$ changes no decision, and the prefix squares fit in signed 128 bits.
+
+To bound (3) without assuming the validity of the computation, first consider an individual factor. The divisor product for $\Phi_n$ bounds the absolute value of its coefficient at $j$ by the partition number $p(j)$. Indeed either $1-z^a$ or its reciprocal, with absolute coefficients, is bounded coefficientwise by $(1-z^a)^{-1}$. Thus $p(j)\le p(72)=5\,392\,783$ for the half of any row we need. Its computation by (3) costs at most $72\cdot144\,p(72)$ in absolute partial sums.
+
+The program now checks $\|\Phi_n\|_1\le3^{\varphi(n)/2}$ for every row, using reciprocity. The independent Python check uses long division. Hence for every intermediate product,
+\[
+    \|P\|_1\le3^{72},\qquad
+    \sum_{i=1}^j |s_i p_{j-i}|\le144\cdot3^{72}<2^{127}-1.
+\]
+All curvature products of nonnegative entries fit in 256 bits. The code forms four base-$2^{64}$ limbs by schoolbook multiplication and compares them from the high end. Each intermediate multiplies two limbs and adds at most two limbs, at most $2^{128}-1$.
+
+\pdfbookmark[2]{An independent implementation}{atom.10}
+\subheading{A second implementation}
+There are $255$ composite indices through degree $144$. Univariate multiplication of the geometric series for their degrees gives $6\,144\,347\,328\,022$ multisets including the unit. This upper bound also applies to each prefix count, since a completed partial multiset at a given weight has a unique path. The counters are 64-bit integers.
+
+\lead{Independent check through $116$.}
+The program \texttt{lcc\_division.cpp} builds the $194$ rows by monic division of $z^n-1$, checking zero remainders. It uses nine prefix positions, allows $p_1=1$, and sorts each weight group by degree without separating signs. For a current value at distance $b$ from the allowed interval, at least $b$ further factors of that weight are needed. Thus the absolute distance gives a valid stopping test against the remaining degree.
+
+Below degree $18$ it enumerates every multiset directly. From degree $18$ on it uses (2) and completes every surviving multiset by ordinary integer convolution. For strictness it compares positive ratios by Euclidean division, reversing the comparison after reciprocation of the fractional remainders. This avoids any wide cross product.
+
+During convolution every partial sum at index $j$ is bounded in absolute value by $\binom dj$, by the unit-root bound and Vandermonde's identity. The prefix bound $\binom{116}{9}$ fits signed 64 bits, and the full coefficients are bounded by $2^{116}$. The divisions used to initialize this search separately check their intermediate coefficient ranges.
+
+Both implementations give exactly the same twelve hits through degree $116$, including their factor lists and strictness flags. At degree $116$ they test $92\,059$ and $328\,116$ completed products, respectively.
+
+\newpage
+\pdfbookmark[2]{Counts through degree 144}{atom.11}
+\subheading{The complete counts through 144}
+Both counts in the next table require positivity and exclude all prime indices. The weak column includes the strict cases. All degrees below $110$ give zero. Every listed product is an atom in $\LL$, since $144<2\cdot110$.
+\begin{center}
+\begin{tabular}{rrr@{\qquad\qquad}rrr}
+\toprule
+Degree & Weak & Strict & Degree & Weak & Strict\\
+\midrule
+110 & 1 & 0 &128 &245 &94\\
+112 & 0 & 0 &130 &336 &137\\
+114 & 3 & 0 &132 &581 &245\\
+116 & 8 & 1 &134 &807 &355\\
+118 & 9 & 1 &136 &1\,208 &573\\
+120 &26 & 6 &138 &1\,793 &866\\
+122 &49 &14 &140 &2\,555 &1\,288\\
+124 &80 &25 &142 &3\,595 &1\,853\\
+126 &138 &50 &144 &5\,277 &2\,826\\
+\bottomrule
+\end{tabular}
+\end{center}
+The check \texttt{check\_lcc.py} re-expands all $16\,711$ recorded products by integer convolution and tests every adjacent triple. Exactly $8\,334$ are strict. The degree-$110$ product starts with $1,3,9$, with equality only at indices $1$ and $109$. Replacing one $\Phi_4$ by $\Phi_{16}$ gives the strict minimizer, which starts with $1,3,8$.
+
+There are just $19$ cases with $p_1=2$ in this range. They start at degree $134$ and none is strict. No restriction on the possible factor indices other than degree and compositeness was used to find these cases.
+
+\pdfbookmark[2]{Four-factor consequences}{atom.12}
+\subheading{Reading the two minima}
+The two log-concave minimizers need not wait for a minimum search to certify their irreducibility in $\LL$. If a factorization there has linear coefficients $u,v\ge1$ in its factors, then
+\[
+           p_1=u+v,\qquad p_2\le u^2+uv+v^2
+                           \le p_1^2-p_1+1.
+\]
+For $p_1=3$ the upper bound is $7$. Both $L$ and $S$ violate this bound. The same argument extends to the construction in [4].
+
+Within the four-index family
+\[
+                    \Phi_4^a\Phi_9^b\Phi_{25}^c\Phi_{30}^d
+\]
+the first nonconstant log-concave examples have degree $144$. The full list at that degree consists of the two tuples
+\[
+             (10,12,1,4)\quad\text{and}\quad(9,9,2,4).
+\]
+Only the second is strict. This follows by restricting the census to the four indices. Both the ordinary and the strict minimum within the family therefore differ from the unrestricted answers.
+
+The searches in Sections 2 and 3 can be reproduced with the commands in the accompanying guide. The proofs of the bounds explain which arithmetic is sufficient. They do not require trusting a numerical root finder or a floating-point comparison.
+
+The companion note on four factors gives an independent membership test and an eventual threshold along a class of growing fibers.
+
+\newpage
+\pdfbookmark[1]{4. Finding all the generators}{atom.13}
+\heading{4. Finding all the generators}
+Fix a degree bound $D$ and allow all indices $n\ge2$ with $\varphi(n)\le D$, or just the composite ones. For a vector $e$ of their multiplicities write
+\[
+ P_e=\prod_n\Phi_n^{e_n},\qquad
+ E_D=\{e\ge0:\ \textstyle\sum_n e_n\varphi(n)\le D\},\qquad
+ |e|=\sum_n e_n .
+\]
+All vectors here are integral. The set $E_D$ is closed under decreasing coordinates. Test each $P_e$ by integer arithmetic, setting $f(e)=1$ if $P_e$ is a nonunit in the chosen class $\MM$ and $0$ otherwise. In particular $f(0)=0$.
+
+\lead{Theorem 2.}
+For $\MM=\Phi^+,\UU,\LL$, all atoms of degree at most $D$ can be listed in $|E_D|\bits(D)$ bit operations, with the same bound for space. For $\UU$ and $\LL$ this is $A_D^{1+o(1)}$ where $A_D$ is the number of atoms listed. These assertions hold with either choice of allowed indices.
+
+In any of these monoids all nonunits are products of atoms by induction on degree. Every generating set contains every atom, because a representation by two or more nonunits would split it. Thus this procedure also gives the unique minimal generating set in the specified degree range.
+
+Each factor of a split corresponds to a subvector by unique cyclotomic factorization. The idea is to process all the split tests together. We use the ranked subset convolution of [3] on copies of each factor and collect equal copies by binomial coefficients.
+
+\pdfbookmark[2]{Counting splits by rank}{atom.14}
+\subheading{Counting all the splits at once}
+Use the notation $\binom ea=\prod_n\binom{e_n}{a_n}$ and introduce a rank variable $t$. Form two tables of polynomials by
+\[
+\begin{split}
+ g_e(t)&=\sum_{a\le e}\binom ea f(a)t^{|a|},\\
+ h_e(t)&=\sum_{v\le e}(-1)^{|e|-|v|}\binom ev g_v(t)^2 .
+\end{split}\tag{4}
+\]
+We claim that
+\[
+  [t^{|e|}]h_e(t)=\sum_{a+b=e}\binom ea f(a)f(b).            \tag{5}
+\]
+Label each of the $e_n$ copies of type $n$. For a chosen labeled subcollection of type vector $v$, the square counts ordered pairs of allowed labeled subsets of that subcollection. The power of $t$ records their total cardinality, counting the intersection twice.
+
+Alternating over subcollections in (4) is inclusion-exclusion. A pair with union $W$ survives precisely when $W$ is the whole collection, since its weight is $(1-1)^{|e|-|W|}$. Now total cardinality $|e|$ forces disjointness. The first subset has $\binom ea$ possible labelings for type vector $a$, and the second is its complement. This proves (5).
+
+In particular the answer is independent of the labels. Output $e$ exactly when $f(e)=1$ and (5) vanishes. Both factors must be nonunits, and both must pass the same membership test. This last requirement matters when a cyclotomic divisor itself has negative coefficients.
+
+\newpage
+\pdfbookmark[2]{Cost of the transforms}{atom.15}
+\subheading{Cost of the transforms}
+Perform each transform in (4) one coordinate at a time. On a fiber with other coordinates fixed, replace a list $x_m$ by
+\[
+                y_m=\sum_{j=0}^m \sigma^{m-j}\binom mj x_j ,
+\]
+using $\sigma=1$ in the first transform and $-1$ in the second. Processing $m$ in descending order permits in-place updates. All shorter coordinates needed in the sum belong to $E_D$. The product of the one-coordinate kernels is the desired kernel in (4).
+
+There are at most $2D^2$ coordinates, fibers have length at most $D+1$, and each polynomial has degree at most $2D$ in $t$. Each forward step multiplies an absolute coefficient bound by at most $2^{e_n}$. In total $g_e$ has coefficient sum at most $2^{|e|}$ and its square at most $4^{|e|}$. Partial inverse transforms have absolute coefficient sum at most $8^{|e|}$. Thus all integer entries have polynomial bit length.
+
+The implementation evaluates at $t=2^{2D+1}$ throughout, with exact signed integers. The final $h_e$ counts covering pairs degree by degree and has nonnegative coefficients at most $4^{|e|}<t$. Reading the $|e|$-th block gives (5) exactly. Each coefficient has $O(D)$ bits and the signed packed integers have $O(D^2)$ bits.
+
+The set $E_D$ can be built by adding one type at a time and keeping every permitted multiplicity. Each intermediate set is contained in the final one. Polynomial long division for the rows and ordinary convolution for the members have polynomial bit cost by the unit-root bound and $n\le2D^2$.
+
+\pdfbookmark[2]{The size of the output}{atom.16}
+\subheading{The size of the output}
+Use a balanced search tree for deterministic access to exponent vectors, charging for all bits of the keys, addresses and values. In particular $\log|E_D|$ is polynomial in $D$ even by the crude bound $(D+1)^{2D^2}$. One can enumerate $E_D$ by scanning each stage, or use recursive enumeration with positive degree costs. This proves the first assertion of Theorem 2. The sample program uses Python dictionaries. Its optional \texttt{--check} does extra work outside the bound.
+
+For $\UU$ or $\LL$, [4, Theorem 1] gives
+\[
+      \log A_D\sim\frac{\sqrt{105\,\zeta(3)\,D}}{\pi}.
+\]
+Indeed for the lower bound use the single largest allowed degree at most $D$, even if prime indices are excluded. The unrestricted upper bound of [4] gives
+\[
+ \log A_D\le\log|E_D|
+        \le (1+o(1))\frac{\sqrt{105\,\zeta(3)\,D}}{\pi}.
+\]
+Since $\log D=o(\sqrt D)$, the extra polynomial factors do not affect the equivalent. This proves Theorem 2. It also proves the same cost in terms of the number of atoms of exact degree $D$ if one outputs just that degree and takes $D$ along the allowed parity.
+
+The exponent $1+o(1)$ concerns the number of outputs. It allows factors larger than any fixed power of $D$ and does not guarantee short delay between successive outputs. In particular a complete table can require very large memory well before the degree is large enough for the asymptotic estimate to be accurate.
+
+For $\Phi^+$ the transform and the first cost bound still apply. The argument here makes no comparison between $|E_D|$ and the number of atoms of $\Phi^+$.
+
+\newpage
+\pdfbookmark[1]{5. Reproduction and comparison}{atom.17}
+\heading{5. Reproduction and comparison}
+Here are counts by exact degree with all indices allowed. In each pair the first column counts nonunits and the second counts atoms in the same monoid.
+\begin{center}
+\begin{tabular}{r rr rr rr}
+\toprule
+ &\multicolumn{2}{c}{$\Phi^+$} & \multicolumn{2}{c}{$\UU$}
+ &\multicolumn{2}{c}{$\LL$}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+$d$&Elements&Atoms&Elements&Atoms&Elements&Atoms\\
+\midrule
+16 & 1\,492 & 37 & 641 & 82 & 418 & 66\\
+17 & 1\,767 & 9 & 860 & 125 & 548 & 87\\
+18 & 2\,937 & 46 & 1\,205 & 126 & 799 & 132\\
+19 & 3\,495 & 33 & 1\,660 & 222 & 1\,029 & 157\\
+20 & 5\,692 & 87 & 2\,361 & 294 & 1\,490 & 252\\
+21 & 6\,725 & 67 & 3\,128 & 416 & 1\,919 & 304\\
+22 & 10\,655 & 107 & 4\,207 & 366 & 2\,739 & 453\\
+23 & 12\,538 & 99 & 5\,724 & 732 & 3\,495 & 553\\
+24 & 19\,716 & 280 & 7\,973 & 962 & 4\,971 & 844\\
+\bottomrule
+\end{tabular}
+\end{center}
+For each monoid, the outputs agree with [1, Section 7] for elements in degrees $1$ through $18$ and atoms in degrees $1$ through $20$. The three pairs of sequences there are A360620 and A361441, A360621 and A361440, A360622 and A361439, respectively.
+
+Through $18$, the direct divisor check in \texttt{ranked\_atoms.py} recomputes (5) for all $15\,010$ vectors, including the unit, in each of the three monoids. This gives $45\,030$ comparisons of exact integers. The degree-$24$ run works on $115\,966$ vectors.
+
+\pdfbookmark[2]{An alternative restricted search}{atom.18}
+\subheading{A smaller-memory alternative for the restricted problem}
+For Task 4 of [2] one can also proceed as follows.
+\begin{enumerate}
+\item Use either search in Section 2 through the input bound $D$, recording all the nonconstant successes as sorted tuples of indices.
+\item For each recorded tuple $e$, go through all recorded $a$ of degree at most half the degree of $e$. For every $a$ that is a submultiset of $e$, look up the complementary tuple $e-a$.
+\item Output $e$ if and only if no lookup succeeds.
+\end{enumerate}
+If there is a split, a smaller side occurs on the list and its complement is also there. Conversely, a successful lookup gives a split into nonunits. This proves correctness. The first program of Section 2 uses this procedure. Its output includes the count of atoms at every degree and their factor lists on request.
+
+This method can be useful near the minimum, where successes are rare. It stores the successes and polynomially many data for the search itself. The transform stores data for all of $E_D$ but has the stronger worst-case time bound proved above. Both algorithms can be implemented with explicit stacks for arbitrarily large bounds. The supplied depth-first searches use recursion for the small bounds in the minimum certificates.
+
+The absence of prime indices is inherited by both sides of any split. A condition such as strict log-concavity of the input would require specifying separately which monoid the factors belong to.
+
+\newpage
+\pdfbookmark[1]{6. What the formal proofs certify}{atom.19}
+\heading{6. What the formal proofs certify}
+The Lean files use Mathlib's $\Phi_n$ over $\ZZ[X]$. A table on the positive divisor closure of the needed indices is checked with
+\[
+                       \prod_{m\mid n}\Phi_m(X)=X^n-1.
+\]
+Induction and cancellation of the proper-divisor product identify all its entries. A separate lemma links multiplication of integer lists with multiplication in $\ZZ[X]$. Applying both steps proves the coefficient tables for $A,B,C,L,S$ and the example of [2].
+
+The structure \texttt{Example} records the degree, monicity, constant term, positivity on the entire support, reciprocity and increase to the midpoint. It also proves that every complex root is primitive of a specified nonprime order and that no prime-index cyclotomic divides the product. The curvature field is enabled for $L$ and $S$. For $L$ a separate theorem rules out strictness. For $A,B,C$ the polynomials themselves are proved pairwise distinct.
+
+The results \texttt{linear\_obstruction} and \texttt{saturation\_obstruction} exclude even more splits than required. Their potential factors need only have constant term one and positive linear coefficient, with the extra first curvature bound in the second result. Every nonunit in $\UU$ has such a positive first coefficient, including the degree-one case. Every nonunit in $\LL$ satisfies the extra bound as well.
+
+\lead{Scope.}
+Lean verifies these six examples and the algebraic obstructions to splitting them. The exclusions below the minima and the uniqueness counts use the exhaustive searches. The algorithmic and asymptotic proofs are mathematical arguments independent of the Lean checker.
+
+\pdfbookmark[2]{Sources and scope}{atom.20}
+\subheading{Sources and relation to the questions}
+Conjecture 48 of [1] was refuted in [2]. Theorem 1 here resolves its proposed minimum question, Task 2, and adds the log-concave minima. Theorem 2 provides the enumeration requested in Task 4 and an algorithm for the three monoids in Problem 50 of [1]. The companion papers treat the four-index family and logarithmic growth. We make no claim to settle all aspects of Problem 50.
+
+\lead{References.}
+\begin{enumerate}[label={[\arabic*]}]
+\item S.~C. Billey and J.~P. Swanson. \emph{Cyclotomic generating functions}.
+Electronic Journal of Combinatorics \textbf{31} (2024), no.~4, P4.4.
+\source{https://doi.org/10.37236/12687}{doi:10.37236/12687}.
+See also \source{https://arxiv.org/pdf/2305.07620v3\#page=33}{arXiv:2305.07620v3}, pp.~33 and 39.
+\item Principia Math In Progress.
+\source{https://principia-math.com/api/ws/files/cf1f684c9877f63c2815a2bdc4528745}{\emph{A unimodal cyclotomic generating function with no prime-index cyclotomic factor}}.
+MathDB 358386, 27 September 2026.
+\item A. Bj\"orklund, T. Husfeldt, P. Kaski and M. Koivisto.
+\source{https://arxiv.org/abs/cs/0611101}{\emph{Fourier meets M\"obius: fast subset convolution}}.
+STOC 2007. See especially \source{https://www.cs.helsinki.fi/u/mkhkoivi/publications/stoc-2007.pdf\#page=4}{Section 2.4}.
+\item \emph{Counting unimodal and log-concave cyclotomic products}. Companion paper in this submission, Theorem 1.
+\end{enumerate}
+
+\end{document}

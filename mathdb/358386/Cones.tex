@@ -1,0 +1,1138 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt,headsep=9mm,footskip=13mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=0.95]{sourcesanspro}
+\usepackage{microtype,enumitem,booktabs,fancyhdr,xcolor}
+\definecolor{navy}{HTML}{142E49}
+\definecolor{teal}{HTML}{006B68}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\small\color{teal}\project}
+\fancyhead[R]{\sffamily\small\color{navy}Research note\enspace / \enspace December 2026}
+\fancyfoot[L]{\sffamily\small\color{navy}\shortname}
+\fancyfoot[R]{\sffamily\bfseries\small\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlist{leftmargin=*,itemsep=4pt,topsep=3pt,parsep=0pt}
+\newcommand{\heading}[1]{\par\addvspace{8pt}{\color{navy}\sffamily\bfseries\Large #1\par}\nopagebreak}
+\newcommand{\topline}[1]{{\color{navy}\sffamily\bfseries\fontsize{23}{25}\selectfont #1\par}\vspace{3pt}}
+\newcommand{\lead}[1]{\textcolor{teal}{\sffamily\bfseries #1}\enspace}
+\newcommand{\source}[2]{\href{#1}{#2}}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\fr}[1]{\{#1\}}
+\newcommand{\cl}[1]{\lceil #1\rceil}
+\newcommand{\ds}{\displaystyle}
+\allowdisplaybreaks[1]
+\raggedbottom
+
+\newcommand{\subheading}[1]{\par\addvspace{6pt}{\color{navy}\sffamily\bfseries\large #1\par}\nopagebreak}
+
+\newcommand{\project}{CYCLOTOMIC GENERATING FUNCTIONS\enspace / \enspace 358386}
+\newcommand{\shortname}{Unimodality in a four-factor family}
+\hypersetup{pdftitle={Unimodality in a four-factor family},pdfsubject={Rays, coordinate fibers, a counting theorem and a parity threshold}}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\gap}{\mathcal D}
+\newcommand{\lone}[1]{\left\lVert #1\right\rVert_1}
+\newcommand{\as}[1]{\left|#1\right|}
+\linespread{1.065}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\begin{document}
+\pdfbookmark[1]{Unimodality in a four-factor family}{cone.1}
+\topline{Unimodality in a four-factor family}
+For $x=(a,b,c,d)\in\NN^4$, including zero coordinates, put
+\[
+ P_x(z)=\Phi_4(z)^a\Phi_9(z)^b\Phi_{25}(z)^c\Phi_{30}(z)^d,
+ \qquad n(x)=2a+6b+20c+8d .
+\]
+When is its coefficient sequence unimodal? This is Task 3 of [1], prompted by the example $q=(7,4,1,1)$ of degree $66$. We give an exact classification on every ray, finite bounds on all coordinate fibers and a recurrence for individual inputs.
+
+There is also a counting law. Among the products of degree at most $D$, the number that are unimodal but fail log-concavity is
+\[
+                    \boxed{\displaystyle
+                  \frac{D^{7/2}}{3150}+O(D^3\log D).}
+\]
+The first curvature inequality alone determines the leading term of this difference. The two classes have the same positive leading term of order $D^4$.
+
+\pdfbookmark[1]{1. Main results}{cone.2}
+\heading{1. Main results}
+Write $p_j=[z^j]P_x$ and $n=n(x)=2m$. Denote by $\UU$ the set of unimodal products and by $\LL$ the log-concave products without internal zeros, requiring positive coefficients on the support interval. In $\LL$ one has $p_j^2\ge p_{j-1}p_{j+1}$ for $1\le j<n$. Write $\LL_s$ when all these inequalities are strict.
+
+\lead{Theorem 1.}
+For every nonzero $x$, the set of $k\in\NN$ such that $kx\in\UU$ is either $\{0\}$ or a numerical semigroup, an additive submonoid with finite complement. Section 3 gives a terminating decision and computes the complete set in either case. Each coordinate separately has only finitely many allowed values when the other three are fixed.
+
+\lead{Theorem 2.}
+There is a closed convex cone $\CC$ of necessary conditions. For absolute constants $K,L$, if $n\ge2$ and
+\[
+                   x-K\log(n+2)\,q\ \in\CC ,
+\]
+then $x\in\UU$. If also $d\ge L\max(b^{1/3},c^{1/5})$ then membership in $\LL$ is equivalent to $d(d+1)\ge2a$, with strict inequality for $\LL_s$.
+
+Sections 6 and 7 deduce the counting laws and bounds on minimal generators. Section 9 gives a more precise threshold near the $a$-axis. In a logarithmic range for $b,c$ and for fixed $d$, the answer depends on the parity of $a+b$. The threshold includes its additive constant.
+
+We identify vectors with products by uniqueness of cyclotomic factorization. All logarithms are natural.
+
+\newpage
+\pdfbookmark[1]{2. Exact tests and finite fibers}{cone.3}
+\heading{2. Exact tests and finite fibers}
+In the indicated order the four factors $Q_1,\ldots,Q_4$ are
+\[
+ \begin{split}
+ &1+z^2,\qquad 1+z^3+z^6,\qquad 1+z^5+z^{10}+z^{15}+z^{20},\\
+ &1+z-z^3-z^4-z^5+z^7+z^8 .
+ \end{split}
+\]
+All are reciprocal. Thus $x\in\UU$ exactly when $1=p_0\le p_1\le\cdots\le p_m$. This implies positivity everywhere. Conversely positive log-concavity implies unimodality by monotonicity of the ratios of successive coefficients.
+
+\lead{One tuple.}
+Define $R=\prod_i Q_i$ and $S=\sum_i x_i z Q_i'\prod_{h\ne i}Q_h$. Both have degree at most $36$. Writing $R_\ell,S_\ell$ for their coefficients, the identity $RzP_x'=SP_x$ gives
+\[
+ jp_j=\sum_{\ell=1}^{\min(j,36)}
+            \bigl(S_\ell-(j-\ell)R_\ell\bigr)p_{j-\ell}.           \tag{1}
+\]
+The initial value is $p_0=1$. Compute to $m$ or stop at the first descent. This needs $O(n)$ integer operations and a buffer of $36$ coefficients. Each integer used has $O(n+1)$ bits by the bound $|p_j|\le\binom nj$ from the unit-modulus roots.
+
+In particular
+\[
+       p_1=d,\quad p_2=a+\binom d2,\quad
+       p_3=b+ad+\binom d3-d .
+\]
+Any nonconstant solution requires $d\ge1$. For $d=1$ one has $p_3-p_2=b-1$.
+
+\pdfbookmark[2]{An interval decomposition}{cone.4}
+\subheading{An interval decomposition}
+With $p_{-1}=0$, every reciprocal unimodal polynomial of even degree $2m$ with nonnegative coefficients has the expansion
+\[
+          \sum_{j=0}^m(p_j-p_{j-1})z^j(1+z+\cdots+z^{2m-2j}).
+                                                               \tag{2}
+\]
+The coefficients in a product of two centered intervals count pairs of integers having a given sum. For radii $u\ge v$ the count at absolute offset $h$ is $2v+1$ up to $h=u-v$, then $u+v-h+1$ up to $h=u+v$, then zero. Thus $\UU$ is closed under addition of vectors.
+
+The sum of the nonnegative weights in (2) is the maximum coefficient $p_m$. Each consecutive interval has absolute value at most one at $-1$ or at a primitive cube root. At a primitive fifth root its absolute value is at most two, by removing blocks of length five and taking a complement if necessary.
+
+\lead{Varying $d$.}
+We have $P_x(1)=2^a3^b5^c$ and $P_x(-1)=2^a$. The sum of the $m$ odd-indexed coefficients is at least $m$ in $\UU$. Hence
+\[
+                 2^a(3^b5^c-1)\ge 2a+6b+20c+8d.               \tag{3}
+\]
+This bounds $d$ and requires $b+c\ge1$ for a nonunit. These conditions need not suffice. The tuple $(6,4,1,1)$ gives $p_{31}=905$ and $p_{32}=874$. Even increasing $a$ from the source solution by one gives $(8,4,1,1)$ with $p_{33}=3547$ and $p_{34}=3492$.
+
+\newpage
+\pdfbookmark[2]{The other coordinates}{cone.5}
+\subheading{Bounding the three remaining coordinates}
+If $P_x=Q_i^e H$, write $J=\lone H$ for the sum of absolute coefficients of the remaining product. The largest coefficient of $P_x$ is bounded above by $J$ times the largest coefficient of $Q_i^e$ for $i=1,2,3$.
+
+\lead{Varying $a$.}
+By (2),
+\[
+  2^a=|P_x(-1)|\le p_m\le J\binom a{\fl{a/2}}\le
+               \frac{J2^a}{\sqrt{a+1}} .
+\]
+For even $a=2h$ the normalized binomial coefficient is the product of $(2j-1)/(2j)$ for $1\le j\le h$. Bound each factor by $\sqrt{(2j-1)/(2j+1)}$ and telescope. For odd $a$ the normalized maximum equals that at $a+1$. Hence
+\[
+                 a+1\le J^2\le (3^b5^c7^d)^2 .
+\]
+
+\lead{A uniform digit bound.}
+For $U_l(z)=1+\cdots+z^{l-1}$ and $l\ge2$ put $u(t)=U_l(e^{\ii t})/l$. Using the pairs of adjacent digits in the square gives, for $|t|\le\pi$,
+\[
+    1-|u(t)|^2\ge \frac{2(l-1)}{l^2}(1-\cos t)
+                       \ge \frac{4(l-1)t^2}{l^2\pi^2}.
+\]
+In Fourier inversion integrate the resulting Gaussian upper bound on $|u(t)|^e$ over the whole line. Every coefficient of $U_l^e$, for $e\ge1$, is at most
+\[
+                        l^e\frac{l\sqrt\pi}{2\sqrt{2(l-1)e}}.    \tag{4}
+\]
+
+\pdfbookmark[2]{Third and fifth roots}{cone.6}
+\subheading{Third and fifth roots of unity}
+\lead{Varying $b$.}
+At a primitive cube root $\omega$, $Q_2(\omega)=3$, and $Q_1,Q_3,Q_4$ all have modulus one there by substitution. Thus (2) and (4), applied to $Q_2=U_3(z^3)$, give for $b\ge1$
+\[
+       3^b\le p_m\le J3^b\frac{3\sqrt\pi}{4\sqrt b},
+       \qquad b\le\frac{9\pi}{16}J^2<2(2^a5^c7^d)^2.
+\]
+
+\lead{Varying $c$.}
+Let $\xi$ be a primitive fifth root. Then $Q_3(\xi)=5$ and $\rho=|H(\xi)|>0$, as none of the remaining factors has a root of order five. The algebraic integer $H(\xi)$ has nonzero integral norm. Its other three conjugates have modulus at most $J$, so $\rho\ge J^{-3}$. For $c\ge1$ the two bounds give
+\[
+       5^c\rho\le 2p_m\le 2J5^c\frac{5\sqrt\pi}{2\sqrt{8c}},
+       \qquad c\le\frac{25\pi}{8}(J/\rho)^2
+                  <10(2^a3^b7^d)^8 .
+\]
+
+Together with (3), these give finite search limits for any one unknown exponent with the other three fixed. One may use the integer upper estimates and (1) without evaluating real algebraic numbers. The bounds can be very large.
+
+A test that rejects a signed intermediate product would lose valid inputs. For instance $(30,0,4,2)$ is unimodal even though $Q_3^4 Q_4^2$ has coefficient $-2$ at degree three.
+
+\newpage
+\pdfbookmark[1]{3. Classifying every multiple}{cone.7}
+\heading{3. Classifying every multiple of a vector}
+Fix a nonzero $x$ and write $P=P_x$. Since the factors have no positive real roots and constant term one, $P(r)>0$ for $r>0$. Consider the strict condition
+\[
+       |P(re^{\ii\theta})|<P(r)
+       \quad(0<r\le1,\quad 0<|\theta|\le\pi).                \tag{5}
+\]
+Reciprocity extends it to all $r>0$. Write $S_x=\{k\in\NN:P^k\in\UU\}$.
+
+If $d=0$ then $S_x=\{0\}$. If a positive power is unimodal, it has positive coefficients in every degree from zero to its degree. The triangle inequality is strict away from the positive axis, since even its constant and linear monomials have different phases there. Taking the root of the modulus inequality proves (5).
+
+Conversely suppose $d>0$ and (5) holds. Now $P$ is strongly positive in the sense of De Angelis [2], and the two coefficients at each end are $1,d$ in inward order. Hence there are no initial or final gaps. By [2, Theorem 4] all sufficiently high powers have positive log-concave coefficients. This proves that $S_x$ is cofinite. It is closed under addition by (2).
+
+\lead{An effective test.}
+Writing $t=\cos\theta$ and $T_j$ for the Chebyshev polynomials, (5) requires
+\[
+          P(r)^2-\sum_{i,j}p_i p_j r^{i+j}T_{|i-j|}(t)>0
+          \quad(0<r\le1,\ -1\le t<1).                      \tag{6}
+\]
+This is decidable by real quantifier elimination [3]. The implementation below also gives a direct search using only rational arithmetic.
+
+\pdfbookmark[2]{Residue minima and gaps}{cone.8}
+\subheading{Residue minima and gaps}
+If (5) passes and $d>0$, find the least positive member $s$ of $S_x$ by testing powers in order. For each $i=0,\ldots,s-1$, find the first member $w_i$ congruent to $i$ modulo $s$, including $w_0=0$. These searches terminate by cofiniteness. Then
+\[
+               S_x=\bigcup_{i=0}^{s-1}(w_i+s\NN),\qquad
+               \text{conductor}=\max_i w_i-s+1 .             \tag{7}
+\]
+Indeed addition of $s$ preserves membership and all smaller entries in that residue are missing. The conductor is the least integer from which on every integer occurs.
+
+Only $s$ and the positive $w_i$ can be minimal generators. Remove a candidate $v$ if a smaller candidate $u$ gives $v-u\ge w_{(v-u)\bmod s}$. This discards only splits into two positive members. Every split contains a minimal generator on one side after refining by induction, so the test is complete.
+
+\begin{center}
+\begin{tabular}{@{}l l l@{}}
+\toprule
+Vector $x$ & Residue minima & Minimal generators\\
+\midrule
+$(7,4,1,1)$ & $0$ & $1$\\
+$(6,4,1,1)$ & $0,3$ & $2,3$\\
+$(2,2,1,1)$ & $0,5$ & $2,5$\\
+$(3,2,0,1)$ & $0,13,8,15,10,11$ & $6,8,10,11,13,15$\\
+$(1,1,1,1)$ & $0,7,8,9,10,11$ & $6,7,8,9,10,11$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus a successful exponent can be followed by a failure, as with $2$ and $3$ for the third row. The descriptions are exact for all multiples, including those beyond the finite checks.
+
+\newpage
+\pdfbookmark[2]{A rational decision procedure}{cone.9}
+\subheading{A decision procedure over the rationals}
+The program \texttt{four\_factors.py} alternates the first search for a positive multiple with a search for failure of (6). A successful power proves (5), so then one need only fill (7). In the opposite direction a negative value in (6) has a rational witness by continuity. At stage $k$ test all $r=i/k$ and $t=j/k$ in the indicated ranges. This also finds every rational equality.
+
+There may a priori be an equality with no rational witness and no negative values. The real algebraic numbers form a real closed field. By quantifier elimination, existence of a real equality with these domain conditions implies existence of one with both coordinates real algebraic. By the primitive element theorem they can both be written as rational polynomials in a single real algebraic number $\alpha$.
+
+Take a rational interval isolating $\alpha$ from all other roots of its minimal polynomial. Change the variable affinely to put this interval at $[0,1]$. After clearing denominators the new defining polynomial $h$ satisfies $h(0)h(1)<0$, since the root is simple. Write $r=R(u)$ and $t=T(u)$ in the new variable, each of degree less than $\deg h$.
+
+Shrink the original interval if necessary. Every strict domain inequality now follows from the bounds on $[0,1]$ obtained by adding to the constant term all negative, or all positive, nonconstant coefficients. This works because the nonconstant coefficients tend to zero with the interval length. Exact endpoints $r=1$ or $t=-1$ can use constant representatives.
+
+\pdfbookmark[2]{Failure certificates}{cone.10}
+\subheading{Verifying a failure certificate}
+In addition to the rational grid and one power test at stage $k$, try one more triple $h,R,T$ from a fixed enumeration by increasing height. Bound all degrees, integer coefficients and the common positive denominator at each height. Check the bracket, domain bounds and the vanishing of the left side of (6) modulo $h$ after substitution.
+
+This last test is sufficient even if a candidate $h$ is reducible. The bracket ensures a real root in the interval, and the identity holds at every root. Conversely, for the equality just constructed the substituted polynomial vanishes modulo the transformed minimal polynomial. Thus some trial will succeed. Linear minimal polynomials are already covered by the rational grid.
+
+For evaluation one can avoid Chebyshev tables. Work with $z^2=2tz-1$ and write the running Horner value at $rz$ as $U+Vz$. For a new coefficient $p$ update
+\[
+            (U,V)\ \longmapsto\ (p-rV,\ r(U+2tV)).
+\]
+Its squared modulus on the unit circle is $U^2+2tUV+V^2$. The same calculation works in the rational polynomial quotient.
+
+This proves termination in all cases, completing Theorem 1. The search is an existence algorithm. In particular an exhaustive search for exceptional algebraic equalities can be expensive. The direct test (1) suffices for any single tuple.
+
+\lead{A failed ray.}
+For $x=(0,1,1,5)$ the rational test $r=1$, $t=1/2$ fails. No positive multiple works, even though both $d$ and $b+c$ are positive.
+
+\newpage
+\pdfbookmark[1]{4. The angular cone}{cone.11}
+\heading{4. The angular cone}
+For a real vector $x\ge0$ extend $n(x)$ by linearity and put
+\[
+ \gap_x(r,\theta)=\sum_{i=1}^4 x_i
+          \left(\log Q_i(r)-\log|Q_i(re^{\ii\theta})|\right).
+\]
+Define $\CC$ by $x\ge0$ and $\gap_x(r,\theta)\ge0$ for every $0<r<1$ and $|\theta|\le\pi$. The open disk avoids all roots, so these are well-defined linear inequalities in $x$.
+
+The resulting closed convex cone contains the first three coordinate rays. It contains every vector giving a polynomial with nonnegative coefficients. It misses an open set of directions. Indeed $Q_4(1)=1$, while the circular mean of $|Q_4|^2$ at radius one is $7$ by its seven nonzero coefficients. A strict violation persists at a radius below one and in nearby directions.
+
+\lead{An interior vector.}
+Since $P_q$ has positive coefficients with $p_0=p_1=1$, expansion of the square gives
+\[
+  1-\frac{|P_q(re^{\ii\theta})|^2}{P_q(r)^2}
+  \ge \frac{2r(1-\cos\theta)}{P_q(1)^2}.
+\]
+It follows that $\gap_q(r,\theta)\ge c_0 r\theta^2$ for some $c_0>0$. Each individual gap is bounded below by $-C r\theta^2$. Near $r=0$ use the log series and $1-\cos(j\theta)\le j^2(1-\cos\theta)$. On radii bounded away from zero use Taylor expansion at zero angle, uniformly by positivity on the real interval. Away from zero angle use boundedness of $|Q_i|/Q_i(r)$.
+
+\pdfbookmark[2]{Curvature of the real logarithm}{cone.12}
+\subheading{Curvature, including boundary directions}
+To perturb $q$ in an arbitrary direction, take $y=q+h$ and $\eta=2\|h\|_\infty$. Write $y=(1-\eta)q+v$ where $v=\eta q+h$ has entries between zero and $15\|h\|_\infty$. The lower bounds give $\gap_y\ge c_0r\theta^2/2$ for sufficiently small $h$. Thus $q$ is an interior point.
+
+For integral $x$ with $x-kq\in\CC$ this gives, using continuity also at $r=1$,
+\[
+        |P_x(re^{\ii\theta})|/P_x(r)\le
+              \exp(-c_0 k r\theta^2) \quad(0<r\le1).          \tag{8}
+\]
+
+For nonzero $x\in\CC$ put $F(s)=\sum_i x_i\log Q_i(e^s)$. These logarithms have analytic branches near every real $s$. For small $v$ the cone inequality implies
+\[
+                  F(s)\ge \Re F(s+\ii v)
+\]
+even at $s=0$ by continuity and at $s>0$ by reciprocity.
+
+We claim $F''(s)>0$ for every real $s$. There must be a first nonlinear term in the Taylor series, since a locally affine $F$ would have equal limiting slopes at both ends of the real line. The slopes are $0$ and $n(x)>0$. Let that term have degree $h\ge2$ and coefficient $A\ne0$.
+
+\newpage
+\pdfbookmark[2]{Uniform estimates}{cone.13}
+\subheading{Uniform estimates on compact intervals}
+Apply the preceding inequality at $s+t\cos u$ with $v=t\sin u$, for small $t>0$. The difference has leading expression
+\[
+           A t^h\bigl(\cos^h u-\cos(hu)\bigr)+O(t^{h+1}).
+\]
+For $h\ge3$ the bracket is positive near zero and negative at $2\pi/h$. Thus $h=2$, and $A>0$ as claimed. This argument uses only weak angular domination.
+
+Set $\mu(r)=F'(\log r)$ and $V(r)=F''(\log r)$. By compactness of the section $x\in\CC$, $n(x)=1$, and homogeneity in $x$, for any fixed $\delta>0$ one has
+\[
+      V(r)\asymp_\delta n,\qquad
+      |F^{(j)}(\log r)|=O_{\delta,j}(n)
+      \quad(\delta\le r\le1,\ j\ge1).
+\]
+The derivative bounds persist in a fixed small complex neighborhood because the four polynomials have no positive real roots.
+
+\lead{Choosing the radius.}
+For an integer $1\le j\le m$ choose $0<r\le1$ with $\mu(r)=j$. This exists uniquely since $V>0$, $\mu(0+)=0$ and $\mu(1)=m$ by reciprocity. Put $\sigma^2=V(r)$ and
+\[
+            b_h=\frac{p_{j+h}r^{j+h}}{P_x(r)},\qquad
+            G(\theta)=\frac{P_x(re^{\ii\theta})}{P_x(r)}
+                              e^{-\ii j\theta}.
+\]
+These definitions do not assume $p_j\ge0$. Fourier inversion expresses $b_h$ as the integral of $G(\theta)e^{-\ii h\theta}$ with measure $\dd\theta/(2\pi)$ on $[-\pi,\pi]$.
+
+\pdfbookmark[1]{5. Proof of the saturation theorem}{cone.14}
+\heading{5. Proof of the saturation theorem}
+We prove Theorem 2 by ruling out sequences of failures with $k/\log(n+2)\to\infty$ and $x-kq\in\CC$. For the log-concavity assertions we also let $b/d^3,c/d^5\to0$. If there were no constants as stated, one could take such a sequence with both required constants increasing through the integers, passing to one type of failure. Necessarily $n\to\infty$ since $66k\le n$.
+
+\lead{Radii bounded below.}
+For $r\ge\delta>0$ the estimates above imply, near the origin,
+\[
+       \log G(\theta)=-\sigma^2\theta^2/2+O_\delta(n|\theta|^3).
+\]
+Consequently $G(y/\sigma)\to e^{-y^2/2}$ for fixed $y$, dominated by $e^{-c y^2}$ up to a fixed small angle. Beyond this angle (8) gives $\sigma^3|G(\theta)|=o(1)$ uniformly. Inversion and dominated convergence yield
+\[
+ \begin{split}
+       \sigma b_h&\longrightarrow(2\pi)^{-1/2}
+                                      \quad(h=-1,0,1),\\
+       \sigma^3(2b_0-b_{-1}-b_1)&\longrightarrow(2\pi)^{-1/2}.
+ \end{split}                                                     \tag{9}
+\]
+For the second limit insert $\sigma^2(2-2\cos(y/\sigma))\le y^2$, tending to $y^2$. Its integral against the standard Gaussian density is one in the limit.
+
+Thus the three coefficients are positive and $b_0^2>b_{-1}b_1$ by the arithmetic-geometric mean inequality. The powers of $r$ cancel, giving strict log-concavity at $j$.
+
+\newpage
+\pdfbookmark[2]{Unimodality near the lower edge}{cone.15}
+\subheading{Unimodality near the lower edge}
+At the midpoint strict log-concavity gives $p_m>p_{m-1}$ by symmetry. The indices with $r\ge\delta$ form a terminal interval of the first half. Positivity and strict log-concavity throughout this interval give strict increase there, by comparing successive ratios downwards from the center. All the assertions here are uniform, since the preceding argument applies to any sequence of indices in that interval.
+
+It remains to exclude a failing increase along a sequence with $r\to0$. Write $H=Q_4$, $W=(1-z)H^d$ and $w_l=[z^l]W$. At small $r$, set
+\[
+        u(r)=rH'(r)/H(r),\qquad v(r)=r u'(r).
+\]
+Both $u(r)$ and $v(r)$ are asymptotic to $r$. Uniformly for $0<r\le r_0$ with $r_0$ sufficiently small,
+\[
+ \begin{split}
+    |H(re^{\ii\theta})|/H(r)&\le e^{-c r\theta^2}
+                                            \quad (|\theta|\le\pi),\\
+    \log\frac{H(re^{\ii\theta})}{H(r)}
+          &=\ii u(r)\theta-v(r)\theta^2/2+O(r|\theta|^3)
+                                          \quad (|\theta|\ \text{small}).
+ \end{split}                                                    \tag{10}
+\]
+For the first inequality the term $z$ in $\log H(z)$ contributes the gap $r(1-\cos\theta)$. The whole remainder costs $O(r^2(1-\cos\theta))$ by the cosine inequality in Section 4. The same convergent series gives the expansion in (10).
+
+\pdfbookmark[2]{Prefix and tail}{cone.16}
+\subheading{A positive prefix with a small absolute tail}
+There exists $\eps>0$ such that for all large $d$,
+\[
+                          w_l>0\qquad (0\le l\le\eps d).
+\]
+For fixed $l$, $w_l\sim d^l/l!$ by the linear term of $\log H$. If $l\to\infty$, choose $\rho$ by $du(\rho)=l$ with $\rho\le r_0<1$, taking $\eps$ small. Now $d v(\rho)\asymp l$. The integral proof of (9), with (10) for the angular bound and extra factor $1-\rho e^{\ii\theta}$, gives
+\[
+         \frac{w_l\rho^l}{H(\rho)^d}
+              =\frac{1-\rho+o(1)}{\sqrt{2\pi d v(\rho)}}>0 .
+\]
+Indeed after scaling, the cubic error on bounded intervals is $O(l^{-1/2})$ and the factor differs from $1-\rho$ by $o(1)$ there.
+
+For the radius $r\to0$ belonging to $j$, take an integer $l=du(r)+O(1)$ with $l\ge0$. If $dr\to\infty$ the last estimate holds at $r$ itself with numerator $1-r+o(1)$, since a bounded displacement only adds a phase tending to one. If $dr$ is bounded, pass to fixed $l$ and use $w_l\sim d^l/l!$ and $H(r)^d=O(1)$. In both cases $w_l r^l/H(r)^d$ is at least an inverse power of $n$ along the sequence, since $1\le j=\mu(r)\le Cnr$.
+
+On the other hand the absolute normalized tail above $\eps d$ is at most $2\cdot7^d r^{\eps d}/H(r)^d$. It decays faster than every inverse power of $n$ because $r\to0$ and $d\ge k$ with $k/\log(n+2)\to\infty$.
+
+\newpage
+\pdfbookmark[2]{A polynomial lower bound}{cone.17}
+\subheading{A contribution of polynomial size}
+For each of the first three factors, the coefficients of $Q_i(rz)/Q_i(r)$ give a probability law on digits. In its group of $N=x_i$ copies take the floor of each expected count of a nonzero digit, assigning the leftover copies to zero. Empty groups require no choice.
+
+For each nonempty group the probability of the prescribed counts is at least $(n+1)^{-C}$. Indeed, write $\pi_h$ for the digit probabilities and $f_h$ for the empirical frequencies. The multinomial formula and $\log(t!)=t\log t-t+O(\log(t+2))$ give log probability
+\[
+              -N\sum_{h:f_h>0} f_h\log(f_h/\pi_h)
+                             +O(\log(N+1)).
+\]
+Each nonzero digit has $f_h\le\pi_h$. For zero, $N(f_0-\pi_0)\le4$ and $\pi_0\ge1/5$, so even the positive part of the sum multiplied by $N$ is bounded.
+
+Let $j-l$ be the combined digit sum for these three choices. Their total expected value is $j-du(r)$ by logarithmic differentiation. Rounding down gives
+\[
+             0\le l-du(r)\le 2+3+6+5+10+15+20=61 .
+\]
+Thus $l=o(d)$. The selected counts and this $l$ give a positive contribution of inverse polynomial size to
+\[
+            \frac{r^j}{P_x(r)}[z^j](1-z)P_x(z).
+\]
+All terms with $l\le\eps d$ are nonnegative. The absolute contribution of all other terms is bounded by the preceding tail since the digits have total probability one. This proves strict increase for the remaining indices and completes the unimodality assertion.
+
+\pdfbookmark[2]{Curvature near the lower edge}{cone.18}
+\subheading{Log-concavity near the lower edge}
+The necessary first inequality is $d^2\ge a+\binom d2$. Assume it holds and $b/d^3,c/d^5\to0$. It remains to prove positivity and strict curvature at every $j\ge2$ in the first half. We can restrict to $r\to0$ by (9).
+
+The first powers of $z$ after the constant terms in $Q_i$ are $z^{h_i}$ with $h_i=2,3,5,1$, respectively. Put
+\[
+                   T=a r^2+b r^3+c r^5+d r .
+\]
+The first two logarithmic derivatives of $\log Q_i$ in the variable $s=\log r$ are asymptotic to $h_i r^{h_i}$ and $h_i^2 r^{h_i}$. Higher derivatives of any fixed order are $O(r^{h_i})$ near the small circle. Thus
+\[
+          j\asymp V(r)\asymp T,\qquad
+          T=O\bigl(dr+(dr)^2+(dr)^3+(dr)^5\bigr).
+\]
+The last bound uses $a\le d(d+1)/2$ and $b=o(d^3)$, $c=o(d^5)$.
+
+If $j\to\infty$, then $dr\to\infty$. Near zero angle the log of the centered integrand is $-\sigma^2\theta^2/2+O(T|\theta|^3)$. Since $\sigma^2\asymp T$, the real part is at most $-cT\theta^2$ for all sufficiently small angles, giving Gaussian domination as in (9). Away from zero angle the first three factors have modulus ratios at most one and the fourth gives $e^{-c dr}$ by (10). Since $\sigma^3$ grows at most polynomially in $dr$, the tail again tends to zero in both integrals. This proves (9) and the strict comparison also in this range.
+
+For bounded $j$ the limiting coefficients come from a different power series.
+
+\newpage
+\pdfbookmark[2]{The bounded coefficients}{cone.19}
+\subheading{The bounded coefficients}
+Pass to a subsequence with $2a/d^2\to t\in[0,1]$. Since $b/d^3,c/d^5\to0$, the four log series give coefficientwise convergence
+\[
+            P_x(z/d)\longrightarrow e^{z+tz^2/2}=\sum_{j\ge0}u_j z^j .
+\]
+Only the fourth factor contributes to the linear term in the logarithm. Only the first contributes to its limiting quadratic term.
+
+The $u_j$ are positive. Set $R_j=u_j/u_{j-1}$ and let $f_j$ be the positive root of $j f_j^2=f_j+t$. Differentiation gives
+\[
+             R_1=1,\qquad R_j=(1+t/R_{j-1})/j\quad (j\ge2).
+\]
+We have $f_2\le R_1\le f_1$. Inductively, if $f_j\le R_{j-1}\le f_{j-1}$ then
+\[
+      f_{j+1}<\frac{j-1}{j}f_{j-1}\ \le R_j\le f_j.
+\]
+For the strict comparison, at $y=(j-1)f_{j-1}/j$ one finds
+\[
+               (j+1)y^2-y-t=\frac{f_{j-1}}{j}(1-y)>0.
+\]
+Here $f_1<2$ and $f_{j-1}\le1$ for $j\ge3$. Thus $R_j>R_{j+1}$ for $j\ge2$. The limiting curvature is strictly positive at every such fixed index, and scaling by $d$ preserves the comparisons.
+
+At $j=1$ we use the exact test including equality. Reciprocity supplies the upper half. This proves Theorem 2.
+
+\pdfbookmark[1]{6. The counting law}{cone.20}
+\heading{6. The counting law}
+Define the compact convex sections
+\[
+ \begin{split}
+ \Omega&=\{x\in\CC:n(x)\le1\},\\
+ \Sigma&=\{(b,c,d)\in\RR^3:
+             (1-3b-10c-4d,b,c,d)\in\CC\}.
+ \end{split}
+\]
+Both have nonempty interior by Section 4. Use ordinary coordinate volumes $v=\vol_4\Omega$ and $w=\vol_3\Sigma$. Write $U(D)$ and $L(D)$ for counts through degree $D$ in the two classes, and $U_{2M},L_{2M}$ for counts of degree exactly $2M$. Omitting the unit from cumulative counts is immaterial.
+
+\lead{Theorem 3.}
+As $D,M\to\infty$,
+\[
+ \begin{split}
+ U(D)&=vD^4+O(D^3\log D),\\
+ L(D)&=vD^4-\frac{D^{7/2}}{3150}+O(D^3\log D),\\
+ U_{2M}&=w M^3+O(M^2\log M),\\
+ L_{2M}&=w M^3-\frac{(2M)^{5/2}}{450}+O(M^2\log M).
+ \end{split}                                                      \tag{11}
+\]
+Both estimates for $L$ hold also for strict log-concavity. Both estimates for $U$ hold also if we only require all coefficients to be nonnegative.
+
+For comparison, $v$ and $w$ are strictly smaller than the corresponding unrestricted simplex volumes by failure of the angular test on an open set. Thus a positive fraction is excluded even before imposing unimodality.
+
+\newpage
+\pdfbookmark[2]{The leading volume}{cone.21}
+\subheading{Lattice points and the leading volume}
+The number of lattice points in $tB$ for a fixed convex body $B$ with interior in dimension $h$ is $\vol_h(B)t^h+O_B(t^{h-1})$. To see this, center a unit cube at each lattice point. The difference between the union for points in $tB$ and $tB$ itself is confined to a boundary layer of fixed thickness. Comparing homothetic copies about the center of an interior ball, at scales $t\pm O_B(1)$, bounds the layer by $O_B(t^{h-1})$ in volume.
+
+All our products with nonnegative coefficients have vectors in $\CC$. For the lower bound for $U(D)$ translate by $kq$ with $k=\cl{K\log(D+2)}$. Every lattice point of $(D-66k)\Omega$ translates into $\UU$ by Theorem 2. The difference of the fourth powers is $O(D^3\log D)$.
+
+For exact degree $2M$, eliminate $a=M-3b-10c-4d$. This uses every lattice point of $M\Sigma$ as a candidate without a congruence condition. Translation by $kq$ now costs $33k$ in $M$, giving the stated $O(M^2\log M)$ loss. In both arguments the translated cone includes all points with the indicated margin.
+
+The change of coordinates from $(a,b,c,d)$ to $(n/2,b,c,d)$ has determinant one. Integrating its sections gives $v=w/64$. The unrestricted section has volume $1/(6\cdot3\cdot10\cdot4)=1/720$. Thus the common limiting fraction in the full family, for both types of count and all these coefficient restrictions, is
+\[
+                         0<720 w=46080 v<1 .
+\]
+
+\pdfbookmark[2]{Computability of the volumes}{cone.22}
+\subheading{The volumes are computable}
+We record a way to approximate the volumes with convergent rational bounds. The argument requires no numerical value for $K$ or $L$.
+
+For an outer approximation to $\Sigma$, start with the unrestricted simplex and intersect with finitely many angular half-spaces. Take a dense enumeration of rational pairs $(r,t)$ with $0<r<1$ and $-1\le t\le1$, putting $t=\cos\theta$. The squared moduli are rational by (6), so the logarithmic coefficients admit rational enclosing intervals of arbitrarily small width. For example use the convergent power series of $\log((1+u)/(1-u))$ with a geometric tail bound for $|u|<1$.
+
+Before eliminating $a$, round each coefficient of the gap upwards. This preserves all admissible points because every coordinate is nonnegative. Increase precision on earlier pairs as the list grows, keeping each previous cut. A strict violation on the real domain persists at a rational pair by continuity, hence is eventually removed. The decreasing outer polytopes therefore have intersection $\Sigma$.
+
+For an inner approximation enumerate integer products with strictly positive coefficients and take the convex hull of their normalized vectors in the section $n/2=1$. Every rational interior direction occurs. Indeed an integral representative in that direction lies in the interior of $\CC$, and multiplying it by a large integer supplies a margin growing linearly, exceeding the logarithmic one in Theorem 2. The normalized points are dense in the section. Their increasing convex hulls eventually contain each compact subset of its interior, by enclosing interior points in small simplices and using a finite cover.
+
+Rational polytopes have computable rational volumes by triangulation. Inner and outer volumes converge to the same limit because the boundary has measure zero. This also computes $v$, without a rate of convergence.
+
+\newpage
+\pdfbookmark[2]{The first curvature layer}{cone.23}
+\subheading{The loss at the first inequality}
+Outside the translated cone the number of candidates in $\CC$ is already within our errors. Inside, Theorem 2 makes the first curvature test sufficient except possibly when $d=O(D^{1/3})$. Among cases passing the test, $a\le d(d+1)/2=O(D^{2/3})$ there. Counting $b,c$ freely gives $O(D^3)$ exceptions. At fixed degree $2M$ one can eliminate $b$ after choosing $a,c,d$, giving $O(M^2)$.
+
+It remains to count the failure layer
+\[
+                         d(d+1)<2a .                           \tag{12}
+\]
+Including equality for strict log-concavity has no effect on the main term. Throughout this layer $d=O(\sqrt D)$. If $a\ge7d$, $b\ge4d$ and $c\ge d$, subtracting $dq$ leaves a vector in the first three coordinate rays' convex cone, so $x\in\CC$. The parts of the layer outside those bounds contribute at most $O(D^3)$ before imposing any angular constraint. Indeed two coordinates have ranges $O(\sqrt D)$ and the other two $O(D)$. At fixed degree one remaining coordinate is determined, giving $O(M^2)$.
+
+Thus we may count (12) with just the full simplex constraint. For fixed $a,b,c$ the number of nonnegative $d$ satisfying (12) is $\sqrt{2a}+O(1)$, apart from degree truncation. The latter can occur only for $2a+6b+20c$ within $O(\sqrt D)$ of $D$. There are $O(D^{5/2})$ such triples, each costing at most $O(\sqrt D)$ terms.
+
+\pdfbookmark[2]{The two secondary constants}{cone.24}
+\subheading{Evaluation of the two constants}
+It follows that the cumulative loss, within $O(D^3\log D)$, is $D^{7/2}$ times
+\[
+  \int_{\substack{a,b,c\ge0\\2a+6b+20c\le1}}\sqrt{2a}\,\dd a\,\dd b\,\dd c
+           =\frac1{480}\int_0^1 u^{1/2}(1-u)^2\,\dd u
+           =\frac1{3150}.
+\]
+Here $u=2a$ and the other coordinates are scaled by $6$ and $20$. The Riemann sum error is $O(D^3)$ after restoring the scale. On each unit cell the unscaled square root changes by a bounded amount. Boundary cells contribute at most $O(D^2\sqrt D)$.
+
+For exact degree $2M$, set $a_0=M-3b-10c$ so $a=a_0-4d$. The failure condition becomes $d^2+9d<2a_0$. For $a_0\ge0$ this gives $\sqrt{2a_0}+O(1)$ choices with $a\ge0$, uniformly. The constraint $4d\le a_0$ is automatic for all sufficiently large $a_0$.
+
+This time the sum equals $M^{5/2}$ times
+\[
+ \int_{\substack{b,c\ge0\\3b+10c\le1}}
+          \sqrt{2(1-3b-10c)}\,\dd b\,\dd c
+     =\frac{\sqrt2}{30}\int_0^1 u\sqrt{1-u}\,\dd u
+     =\frac{2\sqrt2}{225},
+\]
+up to $O(M^2)$ by the same argument. Since $2\sqrt2/225=2^{5/2}/450$, this completes (11). Summing the secondary term over just the even degrees recovers the cumulative constant.
+
+The two leading volume terms cancel in $U-L$. Thus the first curvature test explains the leading difference even though it need not decide any particular input outside Theorem 2.
+
+\newpage
+\pdfbookmark[1]{7. How many products are atoms?}{cone.25}
+\heading{7. How many products are atoms?}
+An atom of a monoid is a nonunit with no factorization into two nonunits of that monoid. If a product in our family splits in the full basic cyclotomic monoid, its factors use only the same indices by irreducibility of the cyclotomic polynomials. Consequently the atom test within this family agrees with the test in the corresponding full class.
+
+\lead{Theorem 4.}
+In each of $\UU$ and $\LL$ the number of atoms of this family through degree $D$ is $\Theta(D^3)$. In each sufficiently large even degree $2M$ it is at least a positive constant times $M^2$. Both monoids of tuples are infinitely generated.
+
+For $\UU$ closure was proved using (2). For $\LL$ recall the elementary convolution argument. Extend a positive log-concave list by zero. Its bi-infinite matrix $(p_{j-i})_{i,j\in\ZZ}$ has nonnegative two-row, two-column minors. This follows by comparing successive ratios wherever the opposite product is positive, with no gap in the support. The matrix for the convolution is the matrix product. Cauchy--Binet preserves nonnegativity of these minors, with only finite sums for any fixed minor. Adjacent minors give log-concavity, and the convolution is positive on the whole sum interval.
+
+\lead{Upper bound by translation.}
+Choose a fixed nonunit of the monoid of degree $h$. Use $q$ for $\UU$ and $(10,12,1,4)$ for $\LL$. Translation by this vector injects every nonunit of degree at most $D-h$ into the decomposable products through degree $D$. The number of atoms is at most the number of all tuples in the last $h$ degrees, which is $O(D^3)$ by fixing three coordinates.
+
+\pdfbookmark[2]{Last coordinate one}{cone.26}
+\subheading{Unimodal products when the last coordinate is one}
+Suppose $d=1$ and $N\le a,b\le B N$, $0\le c\le B N$, with $B$ fixed and $N\to\infty$. We claim uniform eventual unimodality. It implies atomhood, since each nonconstant unimodal factor must have linear coefficient at least one.
+
+Write $Q=Q_1^a Q_2^b Q_3^c=\sum u_j z^j$. For small fixed $\eps>0$ and $j\le\eps N$,
+\[
+       u_{j-2}\le\frac{j/2}{a-j/2}\,u_j,\qquad
+       u_{j-3}\le\frac{j/3}{b-j/3}\,u_j .
+\]
+For the first bound change a zero digit in a binary factor to its nonzero digit. There are at least $a-j/2$ available and each result has at most $j/2$ preimages. For the second change a zero to the first nonzero digit in a ternary factor. Missing entries are zero.
+
+Every integer $l\ge2$ is a sum of twos and threes, so $u_{j-l}\le\eta u_j$ for all such $l$, with $\eta$ arbitrarily small by shrinking $\eps$. Now $(1-z)Q_4(z)=1+\sum_{l\ge2}v_l z^l$ has zero linear coefficient. Taking $\eta\sum |v_l|<1$ proves $[z^j](1-z)P_x\ge0$ throughout this prefix.
+
+For $j\ge\eps N$ in the first half we use the interior argument of Section 5 with a fixed signed factor. The choice of radius uses just $Q$ and the center of $Q_4$, as detailed next.
+
+\newpage
+\pdfbookmark[2]{An entire slice of atoms}{cone.27}
+\subheading{The interior of a fixed slice}
+Choose $r$ so the logarithmic derivative of $Q$ has value $j-4$, the shift being half the degree of $Q_4$. This is possible for large $N$ by the increase from zero to $m-4$. The radius is bounded below since the tilted mean of $Q$ is $O_B(Nr)$. Its variance is comparable to $N$ and the higher derivatives near zero angle are $O_B(N)$.
+
+In the normalized Fourier integral, the additional term is
+\[
+             e^{-4\ii\theta}Q_4(re^{\ii\theta})/Q_4(r).
+\]
+It is uniformly bounded and tends to one on the scaled central interval at each fixed rescaled angle. For $Q$, the first two groups alone give the bound
+\[
+ \frac{|Q(re^{\ii\theta})|}{Q(r)}
+      \le e^{-c N(1-\cos(2\theta)+1-\cos(3\theta))}
+      \le e^{-c' N\theta^2}.
+\]
+The first inequality uses pairs of digits as in Section 2. For the second, the only common zero on $[-\pi,\pi]$ is zero and the sum vanishes quadratically there. Thus the proof of (9) applies with $\sigma$ from $Q$, giving strict log-concavity and increase up to the center. Together with the prefix this proves the claim.
+
+The number of $d=1$ atoms is therefore asymptotic to
+\[
+                  \frac{D^3}{1440}\quad\text{through degree }D,\qquad
+                  \frac{M^2}{60}\quad\text{at degree }2M .
+\]
+Indeed these are the leading simplex counts for all tuples on this slice. Excluding $a$ or $b$ below a small fixed fraction of the budget loses a fraction tending to zero with that cutoff.
+
+\pdfbookmark[2]{The first log-concave slices}{cone.28}
+\subheading{The first log-concave slices}
+For any fixed $d\ge2$, splitting $a,b,c$ into $d$ shares differing by at most one in each coordinate gives the opposite behavior for $\UU$. In the interior just considered each share with last coordinate one works eventually, so asymptotically almost all tuples on that slice are decomposable.
+
+For $\LL$ each fixed $d\ge1$ admits only finitely many tuples. The first two curvature tests give
+\[
+     a\le d(d+1)/2,\qquad
+     b\le \frac{a^2}{d}-a+\frac{d(d^2+11)}{12} .               \tag{13}
+\]
+Indeed $p_2^2-dp_3=a^2-ad+d^2(d^2+11)/12-db$. For each such $a,b$, let $B_j$ be the coefficients of $Q_1^a Q_2^b Q_4^d$. The factor $Q_3^c$ leaves them unchanged through index four and adds $c$ at five. Require $1\le B_1\le\cdots\le B_4$, the three curvature comparisons through index three, and
+\[
+                         0\le c\le\fl{B_4^2/B_3}-B_5 .         \tag{14}
+\]
+All these tests are necessary since $m\ge4$. This leaves a finite search with no external degree cutoff. Test every remaining product to its midpoint, including the middle curvature by reciprocity.
+
+The resulting bounds also give $a=O(d^2)$, $b=O(d^3)$ and $c=O(d^5)$ for every member of $\LL$. For the last estimate, $p_5\le d^5$ by decreasing ratios and $|B_5|=O(d^5)$ by multiplication using the first two bounds. This avoids a division by a potentially small $B_3$ in the estimate of order.
+
+\newpage
+\pdfbookmark[2]{Census through linear coefficient seven}{cone.29}
+\subheading{An exhaustive census through linear coefficient seven}
+The tested column counts the remaining tuples after (13)--(14), including the increases through index four and curvature comparisons at one through three. The two degree columns give the largest degree before and after the full test. The weak count includes the strict count.
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$d$ & Tested & Max.\ degree & Weak & Strict & Max.\ accepted\\
+\midrule
+1 &0& --- &0&0& ---\\
+2 &6&74&0&0& ---\\
+3 &238&336&0&0& ---\\
+4 &2\,547&1\,052&1\,021&672&680\\
+5 &18\,848&2\,950&12\,939&10\,379&1\,994\\
+6 &105\,998&7\,090&86\,001&74\,022&4\,948\\
+7 &470\,289&15\,092&408\,536&366\,336&10\,736\\
+\bottomrule
+\end{tabular}
+\end{center}
+The program \texttt{fixed\_linear.py} uses (1) for the short prefixes, ordinary convolution for the base at $c=0$, and the update
+\[
+        (1-z^5)P_{a,b,c+1,d}=(1-z^{25})P_{a,b,c,d}.
+\]
+For this display the four subscripts denote the tuple. At each step the new first half uses only the old first half and reciprocity. The separate program \texttt{linear\_independent.py} grows $a,b$ by direct prefix tests and uses full convolutions, adding five shifted copies at each step in $c$.
+
+There is no nonunit in $\LL$ with $d<4$. Consequently all $508\,497$ successes in this table are atoms in $\LL$, including $451\,409$ that have strict log-concavity.
+
+\pdfbookmark[2]{A layer of log-concave atoms}{cone.30}
+\subheading{A whole layer of log-concave atoms}
+Write $T(d)=d(d+1)/2$. In a split of an element of $\LL$ both nonunits have last coordinates $d_1,d_2\ge4$. By (13),
+\[
+   a\le T(d_1)+T(d_2)=T(d)-d_1d_2
+                             \le T(d)-4(d-4) .
+\]
+Thus every member of $\LL$ with
+\[
+                        0\le T(d)-a<4(d-4)                    \tag{15}
+\]
+is an atom. The number of such members through degree $D$ is $\gg D^3$. For instance take
+\[
+ \frac{\sqrt D}{4}\le d\le\frac{\sqrt D}{3},\qquad
+ T(d)-d\le a<T(d),\qquad
+                 D/100\le b,c\le D/80.
+\]
+The degree is at most $D$ for large $D$. Also $x-dq\in\CC$ by nonnegativity of the first three remaining coordinates and vanishing of the last one. Both conditions of Theorem 2 hold for large $D$, including the strict test. The number of choices is of order $\sqrt D\cdot\sqrt D\cdot D^2$.
+
+For degree exactly $2M$, take the same $d$ range with $M$ in place of $D$, and $M/100\le c\le M/80$. For each pair choose $b$ so that $a=M-3b-10c-4d$ falls in $[T(d)-d,T(d))$. There are $\asymp\sqrt M$ choices, all with $b\asymp M$. The same proof gives $\gg M^2$ atoms. This finishes Theorem 4.
+
+In particular almost every element in either class through degree $D$ is decomposable, even though there are order $D^3$ distinct generators.
+
+\newpage
+\pdfbookmark[1]{8. Counting by the linear coefficient}{cone.31}
+\heading{8. Counting by the linear coefficient}
+For fixed $d$ we can go further for $\LL$. The limits and the number of generators have different exponents in this grading. Define
+\[
+ f(z)=\exp(z+A z^2+B z^3+C z^5)=\sum_{j\ge0}u_j z^j
+\]
+and let $E$ be the set of $(A,B,C)\ge0$ for which $u_j^2\ge u_{j-1}u_{j+1}$ at every $j\ge1$. The coefficients are positive. Denote its ordinary volume by $V_*$.
+
+\lead{Theorem 5.}
+The set $E$ is bounded, semialgebraic and has positive volume. With last coordinate exactly $d$, the number of members of $\LL$ in the four-index family is
+\[
+                         V_* d^{10}+O(d^9).                  \tag{16}
+\]
+The same formula holds for $\LL_s$. The number of atoms of $\LL$ with that coordinate is $\Theta(d^9)$.
+
+The three scales $d^2,d^3,d^5$ come from the first nonconstant terms of the three unsigned factors. The fourth factor fixes the coefficient of $z$ in $P_x(z/d)$ at one. The main point is that a fixed number of inequalities suffices outside a set of controlled size, and that perturbing these polynomial inequalities changes the volume by a controlled amount.
+
+\lead{The limiting series.}
+In $E$ one has $u_0=u_1=1$, hence each $u_j\le1$ by successive ratios. In particular $A,B,C\le1$ by looking at the coefficients of indices two, three and five. Choose a fixed box $[0,R]^3$ with $R>2$ large enough also to contain all $(a/d^2,b/d^3,c/d^5)$ arising from $\LL$ by (13)--(14).
+
+\pdfbookmark[2]{A fixed number of inequalities}{cone.32}
+\subheading{A finite list of inequalities suffices in the limit}
+In this box, for all sufficiently large $j$ the inequality at $j$ for $f$ is strict, uniformly in the parameters. Choose $r>0$ from
+\[
+        r+2A r^2+3B r^3+5C r^5=j .
+\]
+The left side is strictly increasing, and $r\to\infty$ uniformly as $j\to\infty$. The variance parameter $r+4Ar^2+9Br^3+25Cr^5$ lies between $j$ and $5j$. The centered logarithm on the circle has cubic error $O(j|\theta|^3)$ and real part bounded above by $-c j\theta^2$ near zero, using $1-\cos(h\theta)$ for $h=1,2,3,5$.
+
+Outside a small fixed arc the term $z$ alone gives exponential decay $e^{-c r}$ after normalization, and $j=O_R(r^5)$ for $r\ge1$. Thus exactly the two Gaussian integrals of (9) prove strict curvature for all sufficiently large $j$.
+
+It follows that inside the box $E$ is described by finitely many polynomial inequalities
+\[
+              D_j=u_j^2-u_{j-1}u_{j+1}\ge0,\quad 1\le j\le J.
+\]
+Each $D_j$ is strictly positive at $(0,0,0)$ since the series there is $e^z$. So $E$ has positive volume, with an entire small nonnegative cube at the origin. This is a finite description in the sense of existence of $J$. We have not computed the least sufficient cutoff.
+
+The corresponding finite statement for the integer polynomials needs a small restriction on the coordinates to ensure angular decay.
+
+\newpage
+\pdfbookmark[2]{Transfer to the integer polynomials}{cone.33}
+\subheading{Transferring the finite cutoff}
+Within the box of normalized coordinates discard the strips
+\[
+                         a<7d,\qquad b<4d,\qquad c<d
+\]
+by removing any tuple meeting one of the three conditions. There are $O(d^9)$ such integer triples, by the three side lengths $O(d^2),O(d^3),O(d^5)$. Outside them $x-dq\in\CC$, the degree is $O(d^5)$ and $d/\log(n+2)\to\infty$. Section 5 gives positivity for large $d$.
+
+There are also $J$ and $d_0$, enlarged as necessary, such that all curvature tests for $J<j\le m$ are strict for $d\ge d_0$ in this remaining region. Otherwise choose both $d$ and an offending $j$ tending to infinity. For radii bounded below use (9). For $r\to0$ repeat the unbounded-index argument with
+\[
+   T\le C_R\bigl(dr+(dr)^2+(dr)^3+(dr)^5\bigr).
+\]
+Only this polynomial bound and $j\asymp T\to\infty$ were used there. This proves the finite cutoff for the integer polynomials as well.
+
+\lead{The correct shift.}
+Up to any fixed order, uniformly in the box, write
+\[
+ \begin{split}
+ \log P_x(z/d)&=z+A' z^2+B'z^3+C'z^5+O_J(d^{-2}),\\
+  A'&=\frac{a}{d^2}-\frac{1}{2d},\qquad
+  B'=\frac{b}{d^3},\qquad C'=\frac{c}{d^5}.
+ \end{split}                                                     \tag{17}
+\]
+The error is coefficientwise through order $J+1$. Indeed $\log Q_4(z)=z-z^2/2+O(z^3)$, and the next powers after the leading terms in the other logs have degrees at least $4,6,10$.
+
+\pdfbookmark[2]{Small values of the curvature polynomials}{cone.34}
+\subheading{A bound on small values of each curvature polynomial}
+Exponentiation of a truncated series with constant term zero is polynomial in its coefficients. Thus the $j$-th curvature of $P_x(z/d)$ equals $D_j(A',B',C')+O_J(d^{-2})$ for $1\le j\le J$. We claim that for each fixed $j$ the volume in the box where $|D_j|\le\eps$ is $O_j(\sqrt\eps)$.
+
+Introduce a variable $\lambda_1$ multiplying $z$ in the exponent, and write $(\lambda_2,\lambda_3,\lambda_5)=(A,B,C)$. Evaluate all derivatives at $\lambda_1=1$. At any zero of $D_j$, either a first derivative in $A,B,C$ is nonzero or the second derivative in $A$ is positive. To see this suppose the first three vanish. The weighted degree of $D_j$ is $2j$ for weights $1,2,3,5$. Euler's identity at a zero implies that the derivative in $\lambda_1$ vanishes as well.
+
+Put $u_i=0$ for $i<0$ and set
+\[
+        \rho=\frac{u_j}{u_{j-1}}=\frac{u_{j+1}}{u_j}>0,\qquad
+        E_l=u_{j-l}-\rho u_{j-1-l}.
+\]
+At this point $E_0=0$. Since $\partial_{\lambda_h}u_i=u_{i-h}$, direct differentiation gives
+\[
+          \partial_{\lambda_h} D_j
+                         =u_{j-1}(\rho E_h-E_{h-1}).
+\]
+Taking $h=1,2,3$ in order gives $E_1=E_2=E_3=0$. The missing fourth power in the exponent is relevant to what follows.
+
+\newpage
+\pdfbookmark[2]{Second derivatives at a zero}{cone.35}
+\subheading{Second derivatives at a singular zero}
+The recurrence $i u_i=\sum_h h\lambda_h u_{i-h}$ follows by differentiating the generating function. Subtract $\rho$ times the recurrence at $j$ from the one at $j+1$. The result is
+\[
+           \rho u_j=\sum_{h=1,2,3,5}h\lambda_h E_{h-1}
+                     =5 C E_4 .
+\]
+In particular $E_4>0$ since $C\ge0$. Taking a second derivative directly in the original definition of $D_j$ gives at this zero
+\[
+ \begin{split}
+    \partial_A^2 D_j
+     &=u_{j-1}(\rho E_4-E_3)+2(u_{j-2}^2-u_{j-3}u_{j-1})\\
+     &=u_{j-1}\rho E_4>0 .
+ \end{split}
+\]
+The second equality uses $E_1=E_2=E_3=0$. The calculation also covers small $j$ with the zero convention. In particular if one of the required vanishings is impossible, the singular case cannot occur.
+
+Cover the compact zero set by finitely many small coordinate boxes. On each, one chosen first or second coordinate derivative is bounded away from zero and has constant sign. Outside these boxes there are no sufficiently small values. On each line parallel to the chosen axis a first derivative bound gives length $O(\eps)$ for $|D_j|\le\eps$. With a second derivative bound, the portion where the first derivative is at most $\sqrt\eps$ in absolute value has length $O(\sqrt\eps)$. On each of the two remaining monotone parts the same length bound follows from the first derivative. Integration gives the claimed $O(\sqrt\eps)$ volume.
+
+\pdfbookmark[2]{The shifted cell count}{cone.36}
+\subheading{Counting the shifted cells}
+Associate to each $(A',B',C')$ in (17) its half-open grid cell, with side lengths $d^{-2},d^{-3},d^{-5}$ and volume $d^{-10}$. The deletion of the coordinate strips and the shift at the box edges together affect volume $O(1/d)$. Indeed they move those edges by $O(1/d)$ at most. The limiting set is contained in the interior of the upper bounds of the box.
+
+The finite collection of $D_j$ has bounded first derivatives on the box, and each cell has diameter $O(d^{-2})$. If integer membership differs from membership in $E$ at any point of the cell, (17) and the finite cutoffs give some $j\le J$ with $|D_j|=O_J(d^{-2})$ throughout the cell. The preceding volume bound shows that all such cells together occupy $O(1/d)$. This works for weak or strict comparisons and proves (16).
+
+For the upper bound on atoms, translate by the fixed log-concave tuple $(10,12,1,4)$. For $d>4$ this injects all members of the slice $d-4$ into decomposable members of the slice $d$. Subtracting their estimates (16) gives $O(d^9)$.
+
+For the lower bound choose $T(d)-d\le a<T(d)$, and choose $b,c$ in
+\[
+            [\eta d^3,2\eta d^3]\quad\text{and}\quad
+            [\eta d^5,2\eta d^5],
+\]
+respectively, with $\eta>0$ sufficiently small for Theorem 2. The margin is automatic since $x-dq\in\CC$ and $n=O(d^5)$. The strict first test holds and (15) forces atomhood. There are $\gg d^9$ choices. This completes Theorem 5.
+
+\newpage
+\pdfbookmark[1]{9. A sharp parity threshold}{cone.37}
+\heading{9. A sharp threshold near the first coordinate axis}
+The coefficient of $z^2$ may be arbitrarily large while $d$ stays fixed. The signs near the center then depend on interference between two contributions of opposite parity. The following result resolves this regime down to the additive constant.
+
+\lead{Theorem 6.}
+Fix an integer $d\ge1$ and a real $C_0>0$. Uniformly for integers $0\le b,c\le C_0\log a$ and all sufficiently large $a$, put
+\[
+            M=3^b5^c,\qquad m=a+3b+10c+4d,\qquad
+            X=4a+256d+4 .
+\]
+Here $M$ denotes the odd factor of $P_x(1)$ within this section. Then $x\in\UU$ exactly when both of the following hold.
+\begin{enumerate}
+\item Either $d\ge2$ or $b\ge1$.
+\item If $a+b$ is odd, $M>X$. If $a+b$ is even, $3M>X$.
+\end{enumerate}
+The comparison cannot be an equality because $M$ is odd. The threshold for $a$ implicit in the theorem may depend on $C_0,d$. Some small tuples satisfying both conditions do fail.
+
+The first condition is forced by $p_3-p_2=b-1$ at $d=1$. To prove the second, write
+\[
+       G=Q_2^b Q_3^c,\qquad H=G Q_4^d,\qquad t=3b+10c+4d .
+\]
+Then $P_x=(1+z^2)^a H$, $H(1)=M$ and $H(-1)=1$. In this section put $l=1+b+c$, so $t=O_d(l)$.
+
+\pdfbookmark[2]{The two central contributions}{cone.38}
+\subheading{The two central contributions}
+For $j\le m$ put $\Delta_j=p_j-p_{j-1}$. At $j=m-s$ the secondary contribution to this difference has sign $(-1)^{m-s}$. The adverse comparison closest to the center therefore has $s=0$ for odd $m$, and $s=1$ for even $m$. The parity of $m$ is the parity of $a+b$.
+
+Indeed Fourier inversion, after centering, gives for integer $y$
+\[
+ p_{m+y}=\frac{2^a}{2\pi}\int_{-\pi}^{\pi}
+       (\cos\theta)^a e^{-\ii y\theta}e^{-\ii t\theta}
+                    H(e^{\ii\theta})\,\dd\theta .
+\]
+Only neighborhoods of radius $a^{-2/5}$ about $0$ and $\pi$ modulo $2\pi$ matter. Away from them $|\cos\theta|^a\le e^{-c_1a^{1/5}}$ and $|H|\le7^d M$ with $M$ polynomially bounded in $a$.
+
+In either neighborhood use the signed local displacement $u$ from its center. By reciprocity the two functions
+\[
+       e^{-\ii tu}H(e^{\ii u})/M,\qquad
+       e^{-\ii tu}H(-e^{\ii u})
+\]
+are real and even. They equal $1-V_\pm u^2/2+O_d(l^2 u^4)$, respectively, where
+\[
+                    V_+=6b+50c+48d,\qquad
+                    V_-=18b+150c+16d .
+\]
+These values follow by summing the centered squared indices against the signed coefficients, normalized by the value at the center, for each factor. The moments add under multiplication. Expanding the logs of the three fixed normalized functions gives an $O_d(l u^4)$ log remainder, hence the stated bound since $l u^2=o(1)$.
+
+\newpage
+\pdfbookmark[2]{The additive constant}{cone.39}
+\subheading{The additive constant}
+Let $\mathcal B_a=2^a/\sqrt{2\pi a}$. For the respective adverse parities the two expansions are
+\[
+\begin{aligned}
+ \frac{\Delta_m}{\mathcal B_a}
+   &= M\left(\frac1{2a}-\frac{3V_++3}{4a^2}
+                 +O\left(\frac{l^2}{a^3}\right)\right)
+       -2+\frac{V_-+1}{a}+O\left(\frac{l^2}{a^2}\right)
+                &&(m\text{ odd}),\\
+ \frac{\Delta_{m-1}}{\mathcal B_a}
+   &= M\left(\frac3{2a}-\frac{9V_++15}{4a^2}
+                 +O\left(\frac{l^2}{a^3}\right)\right)
+       -2+\frac{V_-+3}{a}+O\left(\frac{l^2}{a^2}\right)
+                &&(m\text{ even}).
+\end{aligned}                                                    \tag{18}
+\]
+Here and below the constants may depend on $d,C_0$. To check (18), take the real parts. The multiplier at zero is $\cos(su)-\cos((s+1)u)$, and at $\pi$ it is $(-1)^{m-s}$ times their sum. The extra phase in the latter is $(-1)^{a+t}=(-1)^m$ from the centered integrand.
+
+For $s=0,1$ the two main multipliers start with $u^2/2-u^4/24$ and $3u^2/2-15u^4/24$. The sums start with $2-u^2/2$ and $2-5u^2/2$. Multiply these by their centered factors and by
+\[
+       (\cos u)^a=e^{-a u^2/2}
+           \left(1-\frac{a u^4}{12}+O(a u^6+a^2u^8)\right).
+\]
+After $u=y/\sqrt a$, the Gaussian even moments of orders $2,4,6$ are $1,3,15$. The omitted terms give the errors in (18) by integration against the same Gaussian.
+
+\pdfbookmark[2]{The eventual sign}{cone.40}
+\subheading{The exact eventual sign}
+Write $s_*=0$ for odd $m$ and $s_*=1$ for even $m$, and $Y=(2s_*+1)M$. For bounded $M/a$, (18) first gives
+\[
+          \Delta_{m-s_*}/\mathcal B_a=(Y-4a)/(2a)+O(l/a).
+\]
+If $M/a\to\infty$, the positive term dominates and the second condition of Theorem 6 holds. Thus any discrepancy in sign must occur in the band $Y=4a+O(\log a)$.
+
+Within that band substitute $M=4a/(2s_*+1)+O(\log a)$ only in the correction terms. For both parities the result is
+\[
+ \frac{\Delta_{m-s_*}}{\mathcal B_a}
+          =\frac{Y-4a-256d-4}{2a}
+                    +O\left(\frac{\log^2 a}{a^2}\right).       \tag{19}
+\]
+Indeed $3V_+-V_-=128d$. Contributions of $b,c$ cancel at this order. The numerator in (19) is an odd integer. Its absolute value is at least one, so the stated error cannot affect the sign for sufficiently large $a$.
+
+This proves the necessity of the second condition. For the rest of the proof suppose both conditions hold. In particular $M>4a/3$, $l\asymp\log a$ and $a$ is large. It remains to check the whole first half, since even a strict increase at the critical center would not rule out an earlier descent.
+
+We consider a short prefix, an intermediate range and a window within $(\log a)^4$ of the center. The estimates for these ranges are uniform in $b,c$ under the stated bounds.
+
+\newpage
+\pdfbookmark[2]{The parity split}{cone.41}
+\subheading{The prefix and the parity split}
+Put $W=(1-z)H=\sum_i w_i z^i$ and $B_k=\binom ak$, extended by zero outside $0\le k\le a$. We now use $B_k$ only for binomial coefficients. Direct extraction gives
+\[
+        \Delta_{2k}=\sum_{h\ge0}w_{2h}B_{k-h},\qquad
+        \Delta_{2k+1}=\sum_{h\ge0}w_{2h+1}B_{k-h}.             \tag{20}
+\]
+The even list starts with $w_0=1$. In the odd list let $u$ be the first index with $w_u\ne0$. Direct multiplication through degree five gives
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Case&$u$&$w_u$\\
+\midrule
+$d\ge2$&1&$d-1$\\
+$d=1,\ b\ge2$&3&$b-1$\\
+$d=b=1,\ c\ge2$&5&$c-1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the last case $c\ge2$ eventually follows from $M>4a/3$. These cases exhaust the possibilities under our assumptions. In particular all three leading entries are positive.
+
+Writing $W=(1-z)Q_4^d G$, the first multiplier is fixed and every nonconstant selection in $G$ costs at least three degrees and has at most four choices per factor. Thus, by summing the choices of at most $\fl{i/3}$ factors,
+\[
+                     |w_i|\le C_d(5l)^{\fl{i/3}+1}.
+\]
+This crude coefficientwise estimate is sufficient at very small $k$.
+
+\pdfbookmark[2]{Prefix and middle ranges}{cone.42}
+\subheading{The first range and the start of the middle}
+Take $k\le a/l^{10}$. For $0\le h\le k$,
+\[
+             B_{k-h}/B_k\le \tau^h,\qquad
+                    \tau=k/(a-k+1)\le 2/l^{10}.
+\]
+For $u'=0$ and for the first odd index $u'=u$ just found, we have
+\[
+       \sum_{h\ge1}|w_{u'+2h}|\tau^h
+           \le C_d(5l)^{1+u'/3}
+                 \sum_{h\ge1}\bigl((5l)^{2/3}\tau\bigr)^h
+                      =o(1).
+\]
+Therefore the even differences are positive. The odd differences are zero if $k<(u-1)/2$, and positive otherwise by comparison to $w_u B_{k-(u-1)/2}$. Here one applies the same ratio bound at the smaller binomial index.
+
+\lead{Middle range.}
+Now take $k=\fl{j/2}\ge a/l^{10}$ and $j\le m-T$, where $T=(\log a)^4$. Thus $k\le a/2-T/4$ for large $a$. Define
+\[
+            r^2=\frac{k}{a-k},\qquad
+            l^{-5}\le r<1,\qquad 1-r\ge c_2 T/a .
+\]
+Set $J_0=\deg W=2t+1=O_d(l)$. Uniformly for $0\le h\le J_0$, multiplying the successive ratios $(k-i)/(a-k+i+1)$ for $0\le i<h$ gives
+\[
+           \frac{B_{k-h}}{B_k}=r^{2h}(1+O(J_0^2/k)).
+\]
+Indeed the relative errors sum to $O(J_0^2/k)=O(l^{12}/a)=o(1)$.
+
+\newpage
+\pdfbookmark[2]{Comparing the parity sums}{cone.43}
+\subheading{Comparing the even and odd sums}
+Let $E(r)=(W(r)+W(-r))/2$ and $F_o(r)=(W(r)-W(-r))/(2r)$. The absolute coefficient sum of $W$ weighted by $r^i$ is at most $C_d G(r)$ because $G$ has nonnegative coefficients. Hence (20) gives
+\[
+ \begin{split}
+       \Delta_{2k}/B_k&=E(r)+O(G(r)J_0^2/k),\\
+       \Delta_{2k+1}/B_k&=F_o(r)+O(G(r)J_0^2/(kr)).
+ \end{split}                                                     \tag{21}
+\]
+Both $W(r),W(-r)>0$ for $0<r<1$, since no factor vanishes inside the unit disk. As $Q_4$ is positive on $[0,1]$, $E(r)/G(r)\ge c_d(1-r)$.
+
+For the odd part, put $L(u)=\log((1+u)/(1-u))$ and $Z(r)=\log(W(r)/W(-r))$. Exact division of the factors gives
+\[
+ \begin{split}
+ Z(r)={}&(d-1)L(r)+(b-d)L(r^3)+(c-d)L(r^5)\\
+            &-bL(r^9)-cL(r^{25})+dL(r^{15}).
+ \end{split}                                                     \tag{22}
+\]
+For example $Q_4(z)=(1+z^{15})(1+z)/((1+z^3)(1+z^5))$. The coefficients of $b,c$ in (22) are the strictly positive functions
+\[
+          B(r)=L(r^3)-L(r^9),\qquad C(r)=L(r^5)-L(r^{25}) .
+\]
+Therefore increasing either $b$ or $c$ only increases the log ratio at any fixed interior radius.
+
+\pdfbookmark[2]{Bounds for the odd part}{cone.44}
+\subheading{Three bounds for the odd part}
+Fix a small $\delta>0$ depending on $C_0,d$.
+
+\lead{Small radii.}
+For $r\le\delta$, $Z(r)\ge c_d r^u$ where $u$ is the index of the first odd coefficient above. Indeed by monotonicity in $b,c$ we may take $(b,c)=(0,0),(2,0),(1,2)$ respectively in the three cases. For each fixed pair the Taylor series starts with $2w_u r^u$ since $W(0)=1$. Thus
+\[
+                 F_o(r)/G(r)\ge c_d' r^{u-1}\ge c_d' r^4 .
+\]
+This uses $F_o=W(r)(1-e^{-Z})/(2r)$ and the lower bound on $W(r)/G(r)$ for small $r$.
+
+\lead{Compact interior.}
+On $[\delta,1-\delta]$, $B(r)$ and $C(r)$ have positive minima. Since $b+c\to\infty$ the log ratio tends uniformly to infinity. This gives a fixed positive lower bound for $F_o(r)/G(r)$.
+
+\lead{Near one.}
+The logarithm of $H(r)/H(-r)$ has derivative zero at one, by reciprocity. In detail, the two logarithmic derivatives at arguments $1$ and $-1$ both equal $t$ after multiplication by the respective arguments. All three normalized logs are analytic near these points with bounded derivatives before taking powers. Therefore for $1-\delta\le r<1$,
+\[
+             Z(r)=\log\frac{M(1-r)}{1+r}+O_d(l(1-r)^2).
+\]
+The lower bound on $1-r$ in the middle range is what prevents this expression from changing sign too close to one.
+
+\newpage
+\pdfbookmark[2]{Finishing the middle range}{cone.45}
+\subheading{Finishing the middle range}
+If $1-r\le a^{-1/2}$, then $M>4a/3$ and $1-r\ge c_2 T/a$ imply
+\[
+                      Z(r)\ge4\log\log a-O(1).
+\]
+If $a^{-1/2}\le1-r\le\delta$, the logarithmic main term is at least $\tfrac12\log a-O(1)$. By taking $\delta$ small enough in terms of the fixed constants, the error is at most $\tfrac14\log a$ for large $a$. Hence $W(-r)\le W(r)/2$ throughout this last range near one, and $F_o(r)/G(r)\ge c_d'(1-r)$ there.
+
+These bounds all dominate the errors in (21). At the small end the odd margin is at least a constant times $l^{-20}$ and the relative error on the scale $G(r)$ is $O(l^{17}/a)$. The even margin stays bounded below there. Both errors tend to zero on the fixed compact interval. Near one we have $k\asymp a$, giving error $O(l^2/a)$ against a margin at least a constant times $(\log a)^4/a$. This proves positive differences in the entire middle range.
+
+\lead{Central window.}
+It remains to treat $j=m-s$ with $0\le s\le T+1$. The same two integrals as in (18) give
+\[
+ \frac{\Delta_{m-s}}{\mathcal B_a}
+    =\frac{(2s+1)M}{2a}(1+o(1))+2(-1)^{m-s}(1+o(1))            \tag{23}
+\]
+uniformly. Each relative error is $O((1+l+s)^2/a)$, so this also covers unbounded $M/a$.
+
+\pdfbookmark[2]{The critical comparison}{cone.46}
+\subheading{Why only one central comparison is critical}
+For the first integral of (23) the difference multiplier is
+\[
+ \begin{split}
+   \cos(su)-\cos((s+1)u)
+     &=2\sin((2s+1)u/2)\sin(u/2)\\
+     &=\frac{2s+1}{2}u^2\bigl(1+O((s+1)^2u^2)\bigr).
+ \end{split}
+\]
+At the second peak the corresponding sum is $2+O((s+1)^2u^2)$. The centered factors have errors $O(lu^2)$ near the two peaks. Combining these expansions with the Gaussian integrals gives precisely the stated uniform error, since $s=O((\log a)^4)$.
+
+All differences with favorable secondary sign are positive. For the adverse sign, except at $s=s_*$, one has $s\ge2$, so the first term is at least $10/3+o(1)$ by $M>4a/3$. This exceeds the adverse contribution of size $2+o(1)$. The single remaining difference is positive by the sign calculation (18)--(19).
+
+The three ranges cover every $1\le j\le m$, proving sufficiency and Theorem 6. In particular the leading threshold in $M/a$ is $4$ or $4/3$ according to parity. The term $256d+4$ locates the integer comparison when the leading orders nearly cancel.
+
+\lead{A finite exception.}
+For $(238,5,1,1)$ the center is odd and $M-4a-256d-4=3$. The central difference is nevertheless negative. For $(100,0,5,1)$ the second condition holds but the first fails, with $p_3-p_2=-1$. The recurrence (1) applies to both cases without asymptotic qualifications.
+
+\newpage
+\pdfbookmark[1]{10. Finite checks}{cone.47}
+\heading{10. Reproducing the finite checks}
+The central comparison can be computed exactly even if $a$ is very large. Write $H=\sum h_i z^i$, put $k_0=\fl{a/2}$ and for $0\le k\le a$ use
+\[
+ \frac{\binom ak}{\binom a{k_0}}=
+       \prod_{v=\min(k,a-k)+1}^{k_0}\frac{v}{a-v+1}.
+\]
+Use zero outside the range. In computing $p_j/\binom a{k_0}$, sum $h_i$ times this ratio at $k=(j-i)/2$, omitting nonintegral $k$. Central indices use only a short interval of binomial ratios.
+
+The following table reports the sign of $\Delta_{m-s_*}$, with $s_*$ chosen as in (19). The comparison column gives $Y-X$ before division by $2a$.
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$a$&$b$&$c$&$d$&$Y-X$&Sign\\
+\midrule
+132\,795&12&0&1&1&$+$\\
+132\,797&12&0&1&$-7$&$-$\\
+398\,514&12&0&1&7&$+$\\
+398\,516&12&0&1&$-1$&$-$\\
+1\,195\,613&14&0&2&1&$+$\\
+1\,195\,615&14&0&2&$-7$&$-$\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are central tests only. In a separate finite scan with $a=40,80,\ldots,400$, $0\le b\le6$, $0\le c\le4$ and $d=1,2$, the two conditions of Theorem 6 hold for $348$ tuples. Among them $13$ fail unimodality, all only at the critical central comparison.
+
+\pdfbookmark[2]{Additional checks and scope}{cone.48}
+\subheading{Additional checks and their scope}
+The script \texttt{check\_family.py} compares the recurrence to ordinary expansion on the $625$ tuples with all four coordinates between zero and four. It checks the signed moments in Section 9 and tests the exponentiated identity (22) at $180$ rational inputs. It compares both scaled central differences to full expansions for $480$ tuples. The six larger central tests use rational arithmetic throughout.
+
+For the enumeration in Section 3 it checks each row of (7)'s example table independently by multiplication of polynomials through the last residue minimum and one further cycle. It also tests both a rational failure certificate and the algebraic equality mechanism.
+
+A direct enumeration with $d\ge1$ gives the following larger finite comparison.
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+Degree bound & Tuples tested & Unimodal\\
+\midrule
+120 & 6\,297 & 664\\
+250 & 100\,329 & 39\,214\\
+\bottomrule
+\end{tabular}
+\end{center}
+The $220\,780$ unordered pairs with repetition from the first list of successes all give a tuple on the second list when added. This also follows from the proof of closure, since their total degree is at most $240$.
+
+The experiments serve to verify the individual examples, counts and formulas. The existence of the constants $K,L$, the uniform cutoff $J$ in Section 8 and the threshold for Theorem 6 follow from the analytic arguments. These constants have not been evaluated numerically.
+
+\newpage
+\pdfbookmark[1]{11. A rational enclosure}{cone.49}
+\heading{11. A rational enclosure of the limiting fraction}
+The following finite certificate complements the volume formula in Section 6. It bounds the common limiting fraction of the full four-index family, taken over all nonnegative integer tuples by degree. In particular it concerns the limits for $\UU$ and $\LL$, independently of the secondary term.
+\[
+                  \boxed{0.74203<720\,w<0.74281.}              \tag{24}
+\]
+The program \texttt{check\_volume.py} contains all input points and cuts. Numerical exploration selected them. The proof of both bounds uses only integer and rational calculations.
+
+\lead{Coordinates.}
+On the section $a+3b+10c+4d=1$ use $y=(3b,10c,4d)$. The unconstrained region is the unit simplex $y\ge0$, $\sum y_i\le1$. The change of variables has determinant $120$, so $720\,w$ is six times the volume in these coordinates.
+
+\lead{Inner polytope.}
+The certificate gives $183$ nonzero integer tuples. For each one, verify that all coefficients through the midpoint are nonnegative by (1), checking exact division, and use reciprocity for the rest. The triangle inequality puts the corresponding point
+\[
+              \frac{(3b,10c,4d)}{a+3b+10c+4d}
+\]
+in the transformed section. The first three points are the vertices of the face $d=0$. Zeros in the coefficient lists are allowed in this test since only angular domination is required.
+
+Take the convex hull. The membership of these points and convexity certify the entire inner inclusion. Its volume provides the lower bound on $720\,w$ after multiplication by six.
+
+\pdfbookmark[2]{The outer polytope}{cone.50}
+\subheading{Outer polytope and exact arithmetic}
+For each of $100$ rational pairs $(r,t)$ in the certificate, with $t=\cos\theta$, compute
+\[
+           g_i=\tfrac12\log\left(Q_i(r)^2/
+                         |Q_i(re^{\ii\theta})|^2\right).
+\]
+The arguments are positive rationals by (6) and direct checks of the denominators. Radii equal to one are valid here by continuity.
+
+For any rational $v>0$, divide or multiply by a power of two to reduce its log to an integer multiple of $\log 2$ plus the log of a number $u\in[1,2]$. With $h=(u-1)/(u+1)$ use
+\[
+  0\le\log u-2\sum_{j=0}^{19}\frac{h^{2j+1}}{2j+1}
+                    \le\frac{2h^{41}}{41(1-h^2)} .
+\]
+This follows from the convergent series and $0\le h\le1/3$. Apply it also to $2$, using the appropriate interval endpoint when the integer multiplier is negative.
+
+Let $G_i$ be the ceiling of $10^9$ times the resulting upper endpoint for $g_i$. Each rounded inequality $\sum x_iG_i\ge0$ is necessary since $x_i\ge0$. In the section it becomes
+\[
+ 60G_1+(20G_2-60G_1)y_1+
+            (6G_3-60G_1)y_2+(15G_4-60G_1)y_3\ge0 .
+\]
+Intersect all these half-spaces with the unit simplex. Enumerate triples of independent boundary planes and retain their intersection exactly when it satisfies every inequality. These are all the vertices, since at a vertex the active normals span the three-dimensional space.
+
+\newpage
+\pdfbookmark[2]{Volume computations}{cone.51}
+\subheading{The two rational volume computations}
+For the inner hull enumerate planes through all triples of noncollinear points, retaining a plane if all points lie on one side. This recovers every facet. Repeated faces are identified by the set of coplanar point indices. For the outer polytope take the supporting planes from its defining inequalities, using the retained vertices to identify the facets.
+
+In each face drop a coordinate with nonzero normal component, compute the planar convex hull by the monotone chain algorithm using exact orientation signs, and orient the resulting boundary consistently with the outward normal. Check that every oriented edge is paired with its reverse. A fan triangulation of the face gives outward oriented triangles $(p,q',s)$.
+
+Both polytopes contain the origin. Summing tetrahedra from the origin to all these triangles gives six times the volume as
+\[
+                        \sum_{(p,q',s)}\det(p,q',s).
+\]
+The triangles in faces through the origin contribute zero. A ray from the origin through an interior point exits through one of the other faces, uniquely except for boundaries of measure zero.
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Polytope & Input & Facets & $10^9$ times six-volume\\
+\midrule
+Inner & 183 points & 324 & $\ge742\,037\,470$\\
+Outer & 100 cuts & 104 & $\le742\,804\,999$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The outer intersection has $204$ vertices. The last column rounds outwards, proving (24). The enclosure concerns an asymptotic proportion. It need not contain the observed proportion at a finite degree bound.
+
+\pdfbookmark[2]{Sources}{cone.52}
+\subheading{Sources and companion results}
+\begin{enumerate}[label={[\arabic*]}]
+\item Principia Math In Progress.
+\source{https://principia-math.com/api/ws/files/cf1f684c9877f63c2815a2bdc4528745}{\emph{A unimodal cyclotomic generating function with no prime-index cyclotomic factor}}.
+MathDB 358386, 27 September 2026. The example and proposed Task 3 specify the four factors studied here.
+\item V. De Angelis.
+\source{https://vdeangel.xula.edu/Publications/asy.pdf\#page=17}{\emph{Asymptotic expansions and positivity of coefficients for large powers of analytic functions}}. Theorem 4, p.~17, for the passage from strong positivity and the two end conditions to eventual log-concavity on each ray.
+\item S. Basu.
+\source{https://arxiv.org/abs/1409.1534}{\emph{Algorithms in real algebraic geometry: a survey}}.
+See the discussion of quantifier elimination over real closed fields in Section 2.
+\item S.~C. Billey and J.~P. Swanson. \emph{Cyclotomic generating functions}. Electronic Journal of Combinatorics \textbf{31} (2024), no.~4, P4.4.
+\source{https://doi.org/10.37236/12687}{doi:10.37236/12687}.
+See also \source{https://arxiv.org/pdf/2305.07620v3\#page=33}{arXiv:2305.07620v3, p.~33}.
+\end{enumerate}
+
+The companion paper \emph{The first examples and an algorithm for the generators} treats the minimum degree when all composite indices are allowed. \emph{Counting unimodal and log-concave cyclotomic products} gives the leading logarithmic growth in the full monoids. The polynomial counting laws in this paper apply to the four specified factors only.
+
+\end{document}
