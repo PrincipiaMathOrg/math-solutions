@@ -1,0 +1,533 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt,headsep=9mm,footskip=13mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=0.95]{sourcesanspro}
+\usepackage{microtype,enumitem,booktabs,fancyhdr,xcolor}
+\definecolor{navy}{HTML}{142E49}
+\definecolor{teal}{HTML}{006B68}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\small\color{teal}\project}
+\fancyhead[R]{\sffamily\small\color{navy}Research note\enspace / \enspace December 2026}
+\fancyfoot[L]{\sffamily\small\color{navy}\shortname}
+\fancyfoot[R]{\sffamily\bfseries\small\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlist{leftmargin=*,itemsep=4pt,topsep=3pt,parsep=0pt}
+\newcommand{\heading}[1]{\par\addvspace{8pt}{\color{navy}\sffamily\bfseries\Large #1\par}\nopagebreak}
+\newcommand{\topline}[1]{{\color{navy}\sffamily\bfseries\fontsize{23}{25}\selectfont #1\par}\vspace{3pt}}
+\newcommand{\lead}[1]{\textcolor{teal}{\sffamily\bfseries #1}\enspace}
+\newcommand{\source}[2]{\href{#1}{#2}}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\fr}[1]{\{#1\}}
+\newcommand{\cl}[1]{\lceil #1\rceil}
+\newcommand{\ds}{\displaystyle}
+\allowdisplaybreaks[1]
+\raggedbottom
+
+\newcommand{\subheading}[1]{\par\addvspace{6pt}{\color{navy}\sffamily\bfseries\large #1\par}\nopagebreak}
+
+\newcommand{\project}{POWER RANKS\enspace / \enspace 366795}
+\newcommand{\shortname}{Perfect powers in the ranks of simple recurrences}
+\hypersetup{pdftitle={Perfect powers in the ranks of simple recurrences},pdfsubject={Recurrences with simple roots and exact sparse corrections}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cE}{\mathcal E}
+\linespread{1.065}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\begin{document}
+\pdfbookmark[1]{Perfect powers in the ranks of simple recurrences}{prk.1}
+\topline{Perfect powers in the ranks of\\simple recurrences}
+Let $R_s(M)$ be the order of the shortest eventual constant-coefficient linear recurrence for $(s(n)^M)_{n\ge0}$. The exponent $M$ is a positive integer. Write $\cI_d(M)=1$ if $M$ is a perfect $d$th power and $0$ otherwise. In particular $\cI_d(1)=1$.
+
+\lead{Theorem 1.}
+For every integer $d\ge2$ there is an explicit integer sequence $s_d$ with a monic integral recurrence, all its characteristic roots simple, real and positive, such that
+\[
+             \boxed{\ R_{s_d}(M)=(M+1)^{d+1}(2M+1)^2-\cI_d(M)\ } .
+\]
+The initial rank is $9\cdot 2^{d+1}-1$. The rank sequence in $M$ satisfies no nontrivial eventual homogeneous linear recurrence with polynomial coefficients.
+
+A power of a sum of exponentials has one candidate root per product of bases. The construction labels these products by integer indices. One slice has a coefficient that vanishes precisely at a central index with
+\[
+             a_0=\cdots=a_{d-1}=a,\qquad a^d=M^{d-1}.
+\]
+All other slices are full. The single missing root gives the correction in the formula.
+
+\pdfbookmark[2]{Smaller examples}{prk.2}
+\subheading{Smaller examples}
+\lead{Theorem 2.}
+Both integer sequences
+\begin{align*}
+ v(n)&=1+2^n+(3^n-6^n)\big((1+\ii)^n+(1-\ii)^n\big),\\
+ w(n)&=1+2^n+(3^n-6^n)(1+5^n+3125^n)
+\end{align*}
+have only simple characteristic roots. The ranks are six and eight respectively. Neither power-rank sequence is eventually quasipolynomial. All eight roots of $w$ are positive integers.
+
+Here \emph{eventually quasipolynomial} means polynomial on each residue class modulo a fixed positive period, beyond a finite initial segment. We follow [2] in interpreting the term \emph{pseudo-polynomial} of Rowland and Sistos Barr\'on [1, Conjecture 5.3] this way.
+
+\lead{Scope.}
+These theorems answer Tasks 5 and 3 of [2]. The September example [2] of rank eight and the November example [3] of rank six both use repeated roots. We give examples with simple roots, and prove a restriction on smaller examples in Section 8. The minimum rank in Task 2 remains undetermined. The companion note [5] concerns the rank-four example in Task 4.
+
+\newpage
+\pdfbookmark[1]{1. When products of roots coincide}{prk.3}
+\heading{1. When products of roots coincide}
+If $s(n)=\sum_\lambda P_\lambda(n)\lambda^n$ eventually, with finitely many distinct nonzero bases and nonzero polynomials, then
+\[
+                 R_s(1)=\sum_\lambda(\deg P_\lambda+1).
+\]
+In fact, for the forward shift $E$, applying $E-\mu$ to a term of base $\lambda$ replaces the polynomial by $\lambda P_\lambda(n+1)-\mu P_\lambda(n)$. This preserves degree for $\mu\ne\lambda$ and lowers it by one for $\mu=\lambda$, killing constants in the latter case. Applying enough factors for all other bases isolates a single surviving term, so different bases are independent even on a tail. The formula follows by reading off the multiplicity required at each base of an annihilator.
+
+For a polynomial evaluated on exponential inputs, a monomial contributes a single base. When several monomials give the same base we first add their coefficients and then count the nonzero sums. This is where the distinction between general and particular ranks in [1] matters.
+
+\lead{A common array.}
+Write $u(n)=1+2^n+3^n-6^n$. Unique factorization identifies $R_u(M)$ with the number of nonzero coefficients in
+\[
+                \big((1+x)+y(1-x)\big)^M.
+\]
+For $0\le j\le M$, denote by $N_j$ the number of nonzero coefficients of $(1+x)^{M-j}(1-x)^j$, so that $R_u(M)=\sum_j N_j$.
+
+\pdfbookmark[2]{Three accessible rows}{prk.4}
+\subheading{Three accessible rows}
+Replacing $x$ by $-x$ gives $N_{M-j}=N_j$. Put $\cE(M)=\one_{2\mid M}$ and let
+\[
+                K_j(i)=[z^j](1-z)^i(1+z)^{M-i}.
+\]
+By double counting pairs of subsets of respective sizes $i$ and $j$ in an $M$-set, with weight $(-1)$ to the power of their intersection size, we have
+\[
+    \binom Mi K_j(i)=\binom Mj K_i(j).
+\]
+Thus $N_j$ also counts the indices $i$ with $K_j(i)\ne0$. The coefficients in degrees zero, one and two are
+\[
+                    1,\qquad M-2i,\qquad \tfrac12\big((M-2i)^2-M\big).
+\]
+At $M\ge2$ the last expression vanishes at two indices precisely when $M$ is square, since $\sqrt M$ then has the parity of $M$. Consequently
+\[
+       N_0=M+1,\qquad N_1=M+1-\cE(M),\qquad
+       N_2=M+1-2\cI_2(M).
+\]
+The remaining rows may also lose entries. We will read the square indicator from a weighted sum without presupposing anything about those losses.
+
+\newpage
+\pdfbookmark[1]{2. A filter of order four}{prk.5}
+\heading{2. A filter of order four}
+Put $\alpha=1+\ii$ and $\beta=1-\ii$, so $\alpha/\beta=\ii$. The sum $\alpha^n+\beta^n$ is an integer by conjugation. In $v(n)^M$ select the summand containing $(3^n-6^n)$ exactly $j$ times and collect the degree $r$ in $2^n$. The resulting expression is
+\[
+       \binom Mj K_r(j)\sum_{l=0}^j\binom jl
+             \big(2^r3^j\beta^j\ii^l\big)^n .
+\]
+The squared absolute value of a base is $2^{2r+j}3^{2j}$. It recovers $j$ and $r$, so different pairs never share a base. At fixed $(r,j)$ with $K_r(j)\ne0$, the coefficients for $l$ in any one residue class modulo four have the same sign. The number of surviving bases is therefore $\min(j+1,4)$.
+
+In particular the rank at $M=1$ is $2+4=6$, and the six bases are distinct. Each is an algebraic integer and the set is closed under conjugation. The minimal monic polynomial thus has integer coefficients. For $M\ge2$ we obtain
+\begin{align*}
+ R_v(M)&=4R_u(M)-3N_0-2N_1-N_2\\
+       &=4R_u(M)-6(M+1)+2\cE(M)+2\cI_2(M).
+\end{align*}
+The last term is exactly half the modulus, so we can read it even without knowing $R_u(M)$.
+
+\pdfbookmark[2]{Reduction modulo an integer}{prk.6}
+\subheading{Reduction of integer-valued quasipolynomials}
+\lead{Lemma.}
+If an eventually quasipolynomial sequence takes integer values, its reduction modulo any fixed positive integer $m$ is eventually periodic.
+
+\emph{Proof.}
+On each of the finitely many progressions interpolate the constituent polynomial at sufficiently many integral arguments beyond the threshold. Its coefficients are rational. For a common denominator $D$ and period $p$, a shift by $pmD$ preserves the progression and the value of the polynomial multiplied by $D$ modulo $mD$. Divide by $D$ to conclude. \hfill$\square$
+
+In particular, the congruence
+\[
+       R_v(M)+6(M+1)-2\cE(M)\equiv 2\cI_2(M)\pmod4
+\]
+precludes eventual quasipolynomiality. The gaps between successive squares grow without bound, while any eventually periodic set with infinitely many members has bounded gaps on its tail.
+
+The phase $\ii$ has served two purposes. It allowed the two coefficients at $j=1$ to come from an integral trace. It also made the number of distinct phases constant from $j=3$ onwards, leaving the $j=2$ contribution visible in the residue. The next construction dispenses with phases altogether.
+
+\newpage
+\pdfbookmark[1]{3. A filter with positive integer roots}{prk.7}
+\heading{3. A filter with positive integer roots}
+For $w$ use $x=2^n$, $y=3^n$ and $z=5^n$. The polynomial before evaluation is
+\[
+                 (1+x)+y(1-x)A(z),\qquad A(z)=1+z+z^5 .
+\]
+No two monomials give the same base. The eight distinct initial bases are $1,2,3,6,15,30,9375,18750$. In the $M$th power the row of $y$-degree $j$ contributes $N_j L_j$ roots, where $L_j$ is the size of the support of $A^j$.
+
+A support exponent is $a+5b$ for $a,b\ge0$ with $a+b\le j$. Replacing five ones by a five decreases the number of terms. Each attainable exponent therefore has a unique such representation with $0\le a\le4$. We obtain
+\[
+ L_j=\sum_{a=0}^{\min(j,4)}(j-a+1)=5j-5+e_j,\qquad
+ (e_0,e_1,e_2,e_3,\ldots)=(6,3,1,0,\ldots).
+\]
+The initial three deviations from this linear formula now isolate the desired rows. Since $N_j=N_{M-j}$, we have $2\sum_j jN_j=M R_u(M)$. For $M\ge2$,
+\begin{align*}
+ R_w(M)&=(5M/2-5)R_u(M)+6N_0+3N_1+N_2\\
+       &=(5M/2-5)R_u(M)+10(M+1)-3\cE(M)-2\cI_2(M).
+\end{align*}
+
+\pdfbookmark[2]{A growing modulus}{prk.8}
+\subheading{A modulus that grows with the exponent}
+Put $P(M)=2R_w(M)-20(M+1)+6\cE(M)$. The identity gives
+\[
+              P(M)=(5M-10)R_u(M)-4\cI_2(M).
+\]
+For $M\ge4$ the residues $0$ and $-4$ modulo $5M-10$ are distinct. To turn this into an obstruction we need an extra step, as the fixed-modulus lemma no longer applies.
+
+Suppose $R_w$ were eventually quasipolynomial. Restrict to sufficiently large multiples of a common period $p$ of its constituents and parity. By interpolation $P$ there agrees with a polynomial over $\QQ$. Divide the polynomial by $5M-10$, with quotient $Q$ and constant remainder $b$. On that progression
+\[
+               (5M-10)\big(R_u(M)-Q(M)\big)=b+4\cI_2(M).
+\]
+The difference in parentheses tends to zero and belongs to $D^{-1}\ZZ$ for a fixed denominator $D$ of $Q$. It must eventually vanish. But the right side cannot be zero at both $(pt)^2$ and $(pt)^2+p$ for large integers $t$. This proves Theorem 2. \hfill$\square$
+
+\newpage
+\pdfbookmark[1]{4. Positive bases that separate the indices}{prk.9}
+\heading{4. Positive bases that separate the indices}
+We turn to Theorem 1. The key is to use the same real conjugates twice. They distinguish the bases of the recurrence multiplicatively. In a coefficient they force a list of indices to be equal by linear independence.
+
+Fix $d\ge2$. Choose a prime $\ell\equiv1\pmod{2d}$. For an elementary choice take any prime divisor of $\Phi_{2d}(2d)$, where $\Phi_m$ denotes the $m$th cyclotomic polynomial. This value exceeds one by the product over primitive roots, and is coprime to $2d$ by its constant term. For any such divisor the order of $2d$ modulo $\ell$ is $2d$, since $X^{2d}-1$ is separable modulo $\ell$ and the factors for smaller orders cannot share a root with $\Phi_{2d}$.
+
+Let $g$ generate the nonzero residues modulo $\ell$, let $H=\langle g^d\rangle$ have order $h=(\ell-1)/d$, and set
+\[
+         \zeta=\exp(2\pi\ii/\ell),\qquad
+         \eta_j=\sum_{u\in g^jH}\zeta^u\qquad(j\in\ZZ/d\ZZ).
+\]
+These periods are real since $-1\in H$. They are algebraic integers, have sum $-1$, and the substitutions $\zeta\mapsto\zeta^{g^i}$ shift their indices by $i$.
+
+\pdfbookmark[2]{The two separation properties}{prk.10}
+\subheading{The two separation properties}
+Let $E=(\eta_{i+j})_{0\le i,j<d}$. Summing first over the ratio $v$ of two nonzero residues gives
+\[
+ \sum_i\eta_i\eta_{i+j}
+   =\sum_{v\in g^jH}\ \sum_{a=1}^{\ell-1}\zeta^{a(1+v)}
+   =\ell\one_{j=0}-h .
+\]
+Indeed $v=-1$ gives $\ell-1$ in place of $-1$. Thus $E^{\mathsf T}E=\ell I-hJ$ with $J$ the all-ones matrix. This matrix has eigenvalue $1$ on constants and $\ell$ on their orthogonal complement $W$. In particular:
+\begin{enumerate}[label=(\roman*)]
+\item The periods are linearly independent over $\QQ$. A rational relation and its cyclic conjugates give a vector in the kernel of $E$.
+\item For $\lambda=\ell^3$ and $\theta_i=\lambda+\eta_i$, every rational value of $\prod_i\theta_i^{e_i}$ with $e_i\in\ZZ$ requires all $e_i$ equal.
+\end{enumerate}
+We prove (ii) next. All $\theta_i$ exceed one since $|\eta_i|\le h$. Their product $N$ is a Galois-invariant algebraic integer greater than one, so $N$ is an ordinary integer. Equal exponents in (ii) really do give a rational product.
+
+\newpage
+\pdfbookmark[1]{5. No unintended collisions}{prk.11}
+\heading{5. No unintended collisions}
+Define $L_{ij}=\lambda\log(1+\eta_{i+j}/\lambda)$. For $|u|<1$ we have
+\[
+         |\log(1+u)-u|\le \frac{|u|^2}{2(1-|u|)} .
+\]
+Since $h/\lambda<1/2$, the entries of $L-E$ are bounded by $h^2/\lambda$ in absolute value. The Euclidean operator norm is at most $dh^2/\lambda<1$. For $z\in W$ this gives
+\[
+               \|Lz\|\ge(\sqrt\ell-1)\|z\|.
+\]
+The row and column sums of $L$ are constant, so it preserves both $W$ and the constants. If the product in (ii) is rational, take logarithms of all its cyclic conjugates. Subtracting the common term $(\sum e_i)\log\lambda$ and scaling gives $Le$ constant. The component of $e$ in $W$ must be zero. This proves (ii).
+
+\lead{Independent conjugations.}
+Put $\rho_\pm=2\pm\sqrt2$, both positive algebraic integers. In the cyclotomic field of order $8\ell$ there is an automorphism fixing $\zeta$ and interchanging $\rho_+$ and $\rho_-$. Indeed $\sqrt2=\zeta_8+\zeta_8^{-1}$ for $\zeta_8=\exp(2\pi\ii/8)$, and we can use an exponent congruent to $3$ modulo $8$ and $1$ modulo $\ell$. Similarly all shifts of the periods can fix $\sqrt2$.
+
+\pdfbookmark[2]{Evaluation of monomials}{prk.12}
+\subheading{Evaluation of monomials}
+Take distinct primes $p,q$ not dividing $N$ and evaluate variables at
+\[
+          x_i=\theta_i^n,\qquad v_\pm=\rho_\pm^n,\qquad
+          y=p^n,\qquad t=q^n.
+\]
+For fixed $M$ the candidate bases will have the form
+\[
+       \rho_+^b\rho_-^{2M-b}\left(\prod_{i=0}^{d-1}\theta_i^{a_i}\right)p^j q^k .
+\]
+They are distinct for distinct tuples $(b,a_0,\ldots,a_{d-1},j,k)$. Indeed, divide an equality by its image under the interchange of the two $\rho$'s. This forces the $b$'s to agree since $\rho_+/\rho_->1$. After cancelling these factors, property (ii) forces every difference in the $a_i$'s to be the same integer $m$. We are left with
+\[
+                      N^m p^{j-j'}q^{k-k'}=1.
+\]
+Valuations at $p$ and $q$ give $j=j'$ and $k=k'$. Now $N>1$ gives $m=0$. The fixed total $v$-degree $2M$ is essential to this argument.
+
+\newpage
+\pdfbookmark[1]{6. The coefficient with one possible zero}{prk.13}
+\heading{6. The coefficient with one possible zero}
+Let $S=v_++v_-$, $\Delta=v_+-v_-$ and $P=\prod_i(1+x_i)$. Define
+\begin{align*}
+ A&=S^2P,\\
+ B&=4v_+v_-\prod_i x_i+2\Delta^2P+\sqrt2\,\Delta S P
+       +S^2\sum_i (d\eta_i+1)x_i\prod_{h\ne i}(1+x_h).
+\end{align*}
+All coefficients are algebraic integers and the support of $B$ is contained in that of $A$. The evaluated polynomials are fixed by every conjugation. In the last sum each $\eta_i$ is permuted with the base of its $x_i$, and interchanging $v_+$ and $v_-$ changes the signs of both $\sqrt2$ and $\Delta$.
+
+For $0\le a_i\le M$ and $0\le b\le2M$ let $[a,b]$ extract the coefficient of $(\prod_i x_i^{a_i})v_+^bv_-^{2M-b}$. The denominator
+\[
+              [a,b]A^M=\binom{2M}b\prod_i\binom M{a_i}
+\]
+is positive. Write
+\[
+         \delta_b=\frac{2M-(2b-2M)^2}{2M(2M-1)},\qquad
+         T(a)=\sum_i(d\eta_i+1)\frac{a_i}M .
+\]
+Then direct coefficient comparison gives
+\[
+ \boxed{\ \frac{[a,b]A^{M-1}B}{[a,b]A^M}
+   =(1+\delta_b)\prod_i\frac{a_i}M-2\delta_b+
+                     \sqrt2\,\frac{b-M}M+T(a).\ }
+\]
+
+\pdfbookmark[2]{Reading the zero condition}{prk.14}
+\subheading{Reading the zero condition}
+Indeed, a selected factor $x_i$ in place of $(1+x_i)$ contributes $a_i/M$. For the two $v$ variables the multipliers of $S^{2M}$ are $\Delta/S$ and $-\Delta^2/S^2$. Their normalized coefficients are the expected sign on one draw and the negative expected product of signs on two distinct ordered draws from $b$ pluses and $2M-b$ minuses. These are $(b-M)/M$ and $\delta_b$. Finally $4v_+v_-=S^2-\Delta^2$.
+
+If the displayed ratio vanishes, changing the sign of $\sqrt2$ alone forces $b=M$. Now $T(a)$ has average zero over the cyclic shifts, since $\sum_i\eta_i=-1$. The remaining terms are rational, so they and $T(a)$ must vanish separately. We have
+\[
+          M T(a)=\sum_i\bigg(d a_i-\sum_h a_h\bigg)\eta_i.
+\]
+Property (i) forces all $a_i$ to equal a common $a$. As $\delta_M=1/(2M-1)$, the rational equation reduces to
+\[
+                (a/M)^d=1/M,\qquad\text{or}\qquad a^d=M^{d-1}.
+\]
+Every prime exponent in $M$ must be divisible by $d$. Conversely, for $M=m^d$, $a=m^{d-1}$ is the unique possible index, belongs to $[0,M]$, and gives zero at $b=M$. This includes $M=1$.
+
+\newpage
+\pdfbookmark[1]{7. Filling all remaining slices}{prk.15}
+\heading{7. Filling all remaining slices}
+With $C=1000\ell^2$ and $U(t)=1+t+t^3+t^4$, put
+\[
+               G=CAU(t)+t^2B,\qquad F=A+yG .
+\]
+Define $s_d(n)$ by evaluating $F$ as in Section 5. The Galois invariance in Section 6 proves integrality for every $n\ge0$. In $F^M$ the slice $y^j$ is $\binom Mj A^{M-j}G^j$. At $j=0$ we have the full support of $A^M$. At $j=1$ all five $t$ degrees have this support except possibly degree two, which loses exactly the one coefficient described in Section 6 when $M$ is a perfect $d$th power.
+
+\lead{Positivity for $j\ge2$.}
+Fix a single monomial in $x_i,v_\pm$ from the support of $A$. As a polynomial in $t$, its coefficient in $G$ is a positive scalar multiple of
+\[
+                     U(t)+\varepsilon t^2,\qquad |\varepsilon|<1/32.
+\]
+Indeed the coefficient ratio for $B$ versus $A$ at $M=1$ is bounded in absolute value by $4+\sqrt2+d^2h+d<C/32$, using $|\eta_i|\le h$. The perturbations $\varepsilon$ may vary between factors.
+
+Both $U^2$ and $U^3$ have every coefficient at least one between their extreme degrees. Products of two or three perturbed factors remain strictly positive in these ranges.
+
+\pdfbookmark[2]{Counting the bases}{prk.16}
+\subheading{Counting the bases}
+For two factors the change in any coefficient is bounded by $2/32+1/32^2$. For three it is bounded by $12/32+3/32^2+1/32^3$, since the largest coefficient of $U^2$ is four. Both bounds are below one. Every $j\ge2$ is a sum of twos and threes. Grouping into such blocks gives strict positivity at each degree from $0$ to $4j$.
+
+Any vector $(a,b)$ in the box of Section 6 is a sum of $M$ vectors from the support of $A$. Choose the $M$ binary digits of each $a_i$ independently and write $b$ as a sum of $M$ digits from $\{0,1,2\}$. For each choice the $j$ factors of $G$ give a positive contribution at every required $t$ degree. Thus each slice has $(4j+1)(2M+1)(M+1)^d$ candidate bases, with precisely the possible loss at $j=1$.
+
+By Section 5 different indices give distinct bases. Their surviving set is closed under Galois conjugation, so the minimal monic characteristic polynomial has integer coefficients. Summing over $j$ gives
+\[
+ R_{s_d}(M)=(2M+1)(M+1)^d\sum_{j=0}^M(4j+1)-\cI_d(M)
+           =(M+1)^{d+1}(2M+1)^2-\cI_d(M).
+\]
+There are no polynomial factors in $n$, and every base is positive.
+
+\newpage
+\pdfbookmark[2]{Why no polynomial recurrence survives}{prk.17}
+\subheading{Why no polynomial recurrence survives}
+To finish Theorem 1 suppose that $\sum_{i=0}^k f_i(M)R_{s_d}(M+i)=0$ for all sufficiently large $M$, with $f_i$ polynomials and $f_k\ne0$. Substitute the formula just proved. The polynomial part of the left side vanishes whenever $M,\ldots,M+k$ are all outside the perfect $d$th powers. There are infinitely many such intervals, so this polynomial vanishes identically.
+
+We are left with the homogeneous relation for $\cI_d$. Take $M=m^d-k$ with $m$ so large that $(m-1)^d<M$ and $f_k(M)\ne0$. The only surviving term is $f_k(M)$, a contradiction. This also handles $k=0$. Every eventually quasipolynomial sequence satisfies a constant-coefficient recurrence on a tail, by taking high enough differences at its period. \hfill$\square$
+
+\pdfbookmark[1]{8. How small can the initial rank be?}{prk.18}
+\heading{8. How small can the initial rank be?}
+\lead{Theorem 3.}
+The minimum in [2, Task 2] is between three and six inclusive. It is three if and only if some integer trinomial
+\[
+  T(X)=a+bX^u+cX^v,\qquad 0<u<v,\quad \gcd(u,v)=1,\quad
+  \frac{a^{v-u}c^u}{b^v}<0
+\]
+has a number of nonzero coefficients in $T^M$ that is not eventually quasipolynomial. In that case the positive integer bases $1,2^u,2^v$ suffice, with the very same rank sequence as the original example of rank three.
+
+\lead{Conventions.}
+We factor out a common exponential whenever convenient, since at each power it multiplies all bases by the same nonzero number. The zero tail has rank zero. For an integer sequence the shortest monic eventual recurrence is rational. Indeed an infinite consistent system for its coefficients over $\QQ$ with a unique solution has a finite subsystem of full column rank. Uniqueness follows by subtraction and minimality.
+
+Consequently all characteristic roots are algebraic. The coefficients of the exponential polynomial are also algebraic by solving for them on a tail using independence. Each Galois automorphism permutes bases together with their polynomial coefficients by uniqueness. The same reasoning shows that the rank computed over $\mathbb C$ equals that over $\QQ$ for these sequences.
+
+\newpage
+\pdfbookmark[2]{Repeated roots and periodic factors}{prk.19}
+\subheading{Repeated roots and periodic factors}
+One root of multiplicity $m$ gives rank $(m-1)M+1$. For a double root and a single root we may write the sequence up to a common exponential as $(A n+B)+D\gamma^n$ with $AD\ne0$ and $\gamma\ne1$. Taking $j$ copies of the linear polynomial contributes degree $j$ at the base $\gamma^{M-j}$. If $\gamma$ has infinite order, the rank is $\sum_{j=0}^M(j+1)$. For finite order $h$, only the largest $j$ in each nonempty residue class modulo $h$ matters. Its leading term cannot cancel. Thus the rank is
+\[
+                     \sum_{j=\max(0,M-h+1)}^{M}(j+1),
+\]
+eventually linear.
+
+For simple roots whose pairwise ratios are roots of unity, divide by their common modulus raised to $n$. The result on a tail is a real periodic function $f(n)$, since every root $\lambda$ satisfies $\lambda/\overline\lambda$ torsion, and thus $\lambda/|\lambda|$ torsion. For a period $h$ and $\xi=\exp(2\pi\ii/h)$ the coefficient at $(\xi^r)^n$ in $f(n)^M$ is
+\[
+                 \frac1h\sum_{m=0}^{h-1}\xi^{-mr}f(m)^M.
+\]
+On each parity combine equal absolute values. The largest surviving positive base dominates, unless there are none. Thus each frequency is eventually present or absent on that parity. For two simple roots with ratio of infinite order the rank is $M+1$. This proves the lower bound.
+
+\pdfbookmark[2]{Reduction to one relation}{prk.20}
+\subheading{Reduction to a single multiplicative relation}
+For three simple roots, if just one pair has a ratio of finite order the sequence reduces to $f(n)+D\gamma^n$, with $f$ real periodic, $D\ne0$ and $\gamma$ of infinite order. Indeed the unique torsion pair is closed under complex conjugation. Divide by its common modulus raised to $n$. Selecting $j$ copies of $f$ gives disjoint sets of bases for different $j$. The rank is the sum from $j=0$ to $M$ of the ranks of $f^j$, using $f^0=1$. This is eventually quasipolynomial by the preceding paragraph and summation of a periodic sequence.
+
+Assume now that no ratio is torsion. Label the bases $\lambda_0,\lambda_1,\lambda_2$ and coefficients $a_0,a_1,a_2$. Consider all $z\in\ZZ^3$ such that
+\[
+             \sum_i z_i=0,\qquad \prod_i\lambda_i^{z_i}
+                          \text{ is a root of unity}.
+\]
+This is a saturated subgroup of the plane lattice, since a number having a torsion power is torsion. Its rank cannot be two, as then it would contain nonzero multiples of pairwise differences of unit vectors. Rank zero gives $\binom{M+2}{2}$ distinct bases. In rank one the primitive generator has three nonzero coordinates. After possibly negating and permuting it we may write it as
+\[
+                     z=(v-u,-v,u),\qquad 0<u<v,\quad\gcd(u,v)=1.
+\]
+
+\newpage
+\pdfbookmark[2]{One rational parameter}{prk.21}
+\subheading{One rational parameter}
+The Galois group preserves the lattice just defined. It must fix $z$ because a permutation cannot send $z$ to $-z$, which has two negative coordinates. Thus both
+\[
+             \omega=\prod_i\lambda_i^{z_i},\qquad
+             Q=\prod_i a_i^{z_i}
+\]
+are rational, and $\omega=1$ or $-1$. Write $h$ for its order. Among triples of nonnegative integers of sum $M$, the ones giving the same base form a chain with step $hz$. The weights of successive triples have ratio $Q^h$ times a positive rational number, obtained by dividing their multinomial coefficients.
+
+If $Q^h>0$, no chain cancels. The number of chains, for $M\ge hv$, is
+\[
+                  \binom{M+2}2-\binom{M-hv+2}2 .
+\]
+Indeed a triple can be followed by adding $hz$ precisely when its middle entry is at least $hv$. Subtract the number of such triples to count the ends of the chains. The remaining possibility is $\omega=1$ and $Q<0$. In this case equality of bases is exactly equality of $u m_1+v m_2$ for triples $(m_0,m_1,m_2)$ of the same total.
+
+\pdfbookmark[2]{A rational trinomial gives the same losses}{prk.22}
+\subheading{A rational trinomial gives the same losses}
+Choose integers $r,s$ with $(v-u)r+us=1$. The trinomial
+\[
+                     Q^r+X^u+Q^s X^v
+\]
+has the same ratio of weights on each chain as the original expansion. The common multiplicative factor on the chain is nonzero, so each chain cancels exactly when the corresponding coefficient of the trinomial power vanishes. Clear denominators by a single nonzero integer factor. This gives the claimed $T$ with the required ratio, for all $M$ at once.
+
+Conversely, for any such integer trinomial the rank-three integer sequence $T(2^n)$ has power ranks equal to the support sizes of $T^M$. This proves Theorem 3. \hfill$\square$
+
+\lead{A further restriction.}
+The number of exponents missing from $T^M$ in $[0,vM]$ is always $o(M)$. Consequently Theorem 3 can be restated with \emph{failure of eventual periodicity of the number of missing coefficients} as its test. Indeed a nonnegative eventually quasipolynomial sequence that is $o(M)$ must be constant on each sufficiently late residue class. The estimate follows from the quantitative theorem in the companion paper [6].
+
+\newpage
+\pdfbookmark[1]{9. All power ranks starting at two}{prk.23}
+\heading{9. All power ranks starting at two}
+\lead{Theorem 4.}
+Exactly seven sequences occur for initial rank two. The five general sequences in [1, Theorem 5.4] are $M+1$ and $\min(M+1,h)$ for $h=2,3,4,6$. The remaining two are
+\[
+                \min(M+1,h)-\one_{\{M\ge h,\ M\equiv h\pmod 2\}},
+                \qquad h=2,3.
+\]
+A general sequence here and below has no loss from cancellation at the highest available degree of any product base.
+
+\emph{Proof.}
+Only the case of two simple roots with ratio $\zeta$ of finite order $h$ needs further attention. After division by a nonzero scalar and an exponential we have $1+z\zeta^n$, with $z\ne0$. A real pair gives $h=2$ and $z$ real. Otherwise the roots are nonreal quadratic conjugates, and their coefficients are conjugate in the same imaginary quadratic field by uniqueness. Hence $|z|=1$ and $h\in\{2,3,4,6\}$, since $\varphi(h)\le2$.
+
+For $0\le r<h$ the coefficient at $(\zeta^r)^n$ is $z^r B_{r,M}(z^h)$, where
+\[
+                 B_{r,M}(X)=\sum_{\ell\ge0}\binom M{r+h\ell}X^\ell .
+\]
+There is no merging for $M<h$. We show that for $M\ge h-1$ each polynomial $B_{r,M}$ has only strictly negative real zeros.
+
+\pdfbookmark[2]{A sector argument}{prk.24}
+\subheading{A sector argument}
+Fix $X$ in the upper half-plane with argument $\theta\in(0,\pi)$. At $M=h-1$ all values are positive. Inductively choose arguments satisfying
+\[
+           \phi_0\ge\phi_1\ge\cdots\ge\phi_{h-1}\ge\phi_0-\theta .
+\]
+The next values are $B_0+XB_{h-1}$ and $B_r+B_{r-1}$ for $r>0$, with $M$ suppressed. The first new argument is between $\phi_0$ and $\phi_{h-1}+\theta$, and the others between $\phi_r$ and $\phi_{r-1}$. The sums cannot vanish, and the same inequalities hold with the new arguments. Conjugation and positive coefficients finish the claim. This proves real-rootedness of these binomial sections directly.
+
+Consequently the real pair cannot lose terms. In the conjugate case cancellation requires $z^h=-1$. For $h=4$ this would require a primitive eighth root in $\QQ(\ii)$. For $h=6$ it would require a root of order four or twelve in $\QQ(\sqrt{-3})$. Both are impossible.
+
+For $h=2,3$ and $M\ge1$, averaging $(1+w)^M w^{-r}$ over $w^h=-1$ gives
+\[
+ B_{r,M}(-1)=\frac2h\bigg(2\cos\frac{\pi}{2h}\bigg)^M
+                           \cos\frac{(M-2r)\pi}{2h}.
+\]
+For $M\ge h$ exactly one $r$ is lost if $M\equiv h\pmod2$, and none otherwise.
+
+\newpage
+\pdfbookmark[1]{10. General ranks starting at three}{prk.25}
+\heading{Realizations and the next rank}
+The general lists are realized by $1+2^n$ and by $\lambda^n+\overline\lambda^n$ with $\lambda=\ii,\exp(\ii\pi/3),1+\ii,3+\ii\sqrt3$ in order of increasing $h$. For the two exceptions use the repeated word $1,1,-1,-1$ of [1, Example 5.1] and $\ii\sqrt3(\zeta^n-\zeta^{-n})$ for a primitive cube root $\zeta$. These are integral and have the claimed ratios. \hfill$\square$
+
+\heading{10. All general power ranks starting at three}
+Let $D_\infty(M)=\binom{M+2}2$ and for $k\ge2$ set
+\[
+           D_k(M)=\binom{M+2}2-\binom{M-k+2}2,
+\]
+where the second binomial is zero for $M<k$.
+
+\lead{Theorem 5.}
+The general sequences of initial rank three are exactly
+\[
+         D_\infty,\qquad D_k\ (k=2,3,\ldots),\qquad
+                       \min(2M+1,h)\ (h=3,4,6).
+\]
+In particular the eight rank-three lists of [1, Table 2] extend by allowing every $k\ge2$, including $k=5$.
+
+\emph{Proof.}
+A triple root gives $D_2$. A double and a single root are rational because their multiplicities distinguish them. Their ratio either has infinite order, giving $D_\infty$, or equals $-1$, giving $D_2$ as in Section 8.
+
+\pdfbookmark[2]{Three simple roots}{prk.26}
+\subheading{Three simple roots}
+If exactly one pair has torsion ratio of order $h$, taking $j$ terms from that pair gives $\min(j+1,h)$ bases in the absence of cancellation. The sum over $0\le j\le M$ is $D_h(M)$. With no torsion pair, the lattice in Section 8 gives $D_\infty$ in rank zero and $D_{hv}$ in rank one by the chain count, with $h$ now the order of $\omega$.
+
+If all ratios are torsion then all three roots have the same modulus. They cannot all be real. They must be $\gamma,\gamma\zeta,\gamma\zeta^{-1}$ with $\gamma$ real and $\zeta$ of order $h>2$. The first two elementary symmetric functions are
+\[
+            \gamma(1+\zeta+\zeta^{-1}),\qquad
+            \gamma^2(1+\zeta+\zeta^{-1}).
+\]
+Both are rational. If the first vanishes then $h=3$. Otherwise their quotient gives $\gamma\in\QQ$, so $\zeta$ has degree at most two, giving $h=3,4,6$. The exponents of $\zeta$ cover $[-M,M]$ modulo $h$, as required.
+
+For realizations take $1+2^n+3^n$, $1+2^n+2^{kn}$, and $1+\zeta^n+\zeta^{-n}$ respectively. All have positive exponential coefficients, integral values and the indicated products. \hfill$\square$
+
+\newpage
+\pdfbookmark[1]{11. Torsion ratios at arbitrary rank}{prk.27}
+\heading{Infinitely many lists without cancellation}
+For every $r\ge3$, adjoining $r-3$ exponential bases at distinct odd primes to $1+2^n+2^{kn}$ gives a rank-$r$ integer sequence with power ranks
+\[
+            \binom{M+r-1}{r-1}-\binom{M-k+r-1}{r-1}
+\]
+under the same convention. The odd prime exponents agree in any collision. Chains have step $(k-1,-k,1,0,\ldots,0)$ and a nonterminal tuple has second coordinate at least $k$. This proves the formula. The first departure from the unrestricted count is at $M=k$, so all lists are distinct.
+
+The separate fixed-rank finiteness conjecture in [1, Section 1] was already refuted in [4] using particular cancellations in $(1+X-pX^2)^M$. Here infinitely many lists occur even for positive integer roots and no cancellations. This is consistent with eventual polynomiality of each individual general list.
+
+\heading{11. Torsion ratios at arbitrary rank}
+\lead{Proposition 6.}
+If all ratios of characteristic roots of an integer recurrence are roots of unity, the power ranks are eventually affine separately on odd and even exponents. Repeated roots are allowed.
+
+As in Section 8, divide by the common modulus raised to $n$. Choose a common period $H$ of all normalized bases. On residue $j$ the resulting tail is a real polynomial $P_j(n)$, since it takes real values infinitely often there.
+
+\pdfbookmark[2]{Stabilization of the highest surviving degree}{prk.28}
+\subheading{Stabilization of the highest surviving degree}
+For $\xi=\exp(2\pi\ii/H)$ the polynomial at frequency $r$ is
+\[
+                H^{-1}\sum_{j=0}^{H-1}\xi^{-jr}P_j(X)^M .
+\]
+Fix a parity of $M$. Ignore zero polynomials. Make leading coefficients positive by changing signs, absorbing the corresponding parity factors into the weights. Combine identical polynomials and discard zero weights. If nothing remains this frequency is absent.
+
+Otherwise let $d$ be the largest remaining degree. Group the degree-$d$ terms by leading coefficient $a>0$ and write each as $a X^d U_j(1/X)$ with $U_j(0)=1$. In one group with weights $w_j$, for fixed $k$ the expression
+\[
+                  [Z^k]\sum_j w_j U_j(Z)^M
+\]
+is a polynomial in $M$ by binomial expansion. For a group of size $t$ at least one such polynomial for $0\le k\le d(t-1)$ is nonzero. Otherwise evaluating at $M=0,\ldots,t-1$ would give $t$ vanishing polynomial sums, since their degrees are at most $d(t-1)$. This is impossible by the Vandermonde determinant on the distinct $U_j$ over $\mathbb C(Z)$.
+
+Take the least such $k$ over all leading groups. For $M>k$ the coefficient at degree $dM-k$ is a sum of distinct $a^M$ times polynomials in $M$. The largest $a$ with nonzero polynomial dominates eventually. Higher degrees have vanished, and lower input degrees cannot reach this one. Summing $dM-k+1$ over the surviving frequencies proves the proposition. \hfill$\square$
+
+\newpage
+\pdfbookmark[1]{12. Scope and checks}{prk.29}
+\heading{12. Scope and checks}
+Theorems 1 and 2 are statements about particular ranks. Theorem 5 concerns the general case at one initial rank. These results leave open the minimum in Task 2 of [2] and the complete zero classification in Task 4. In particular a formula for $R_u$ would immediately give formulas for both $R_v$ and $R_w$ in Sections 2 and 3, whereas the proofs of Theorem 2 only require the first three rows.
+
+\lead{An example of the distinction.}
+At $M=9$ both row $j=2$ and its reflection have two zeros, and transposition gives further zeros. The formula for $R_v$ reads the square indicator without assuming that this accounts for every missing entry. For the sequence of Theorem 1, $d=2$ gives $R_{s_2}(9)=10^3\cdot19^2-1=360999$ with exactly one missing base, at $a_0=a_1=3$ and $b=9$ in the slice $(j,k)=(1,2)$.
+
+\lead{Reproduction.}
+The program \texttt{power\_examples.py} uses exact arithmetic for the two filters, the small-rank lists and instances of Theorem 1. In the latter construction one may use $(\ell,g)=(5,2)$ for $d=2$ and $(7,3)$ for $d=3$. The program checks coefficients in the cyclotomic ring with $\sqrt2$ adjoined. The finite comparisons are separate from the all-exponent proofs.
+
+\pdfbookmark[2]{References}{prk.30}
+\subheading{References}
+\begin{enumerate}[label={[\arabic*]}]
+\item E.~Rowland and J.~Sistos Barr\'on. \emph{Complexity of powers of a constant-recursive sequence}. \source{https://arxiv.org/pdf/2501.14643v1\#page=15}{arXiv:2501.14643v1} (2025), Sections 1, 2, 5 and 6, in particular Table 2, Conjecture 5.3 and Theorem 5.4.
+\item Principia Math in Progress. \emph{A recurrence whose power ranks detect perfect squares}. \source{https://github.com/PrincipiaMathOrg/math-solutions/blob/a1b33719539381f690f2658716ce496d796bd7c9/site-backup/mathdb-366795/mathdb-366795-solution.tex}{MathDB 366795}, 28 September 2026. Tasks 2--5 are the follow-up questions.
+\item Solved conjectures. \emph{Power ranks of the rank-six recurrence}. \source{https://itsdavis.com/solved-conjectures/docs/rank-six-power-ranks/proof/}{Proof and calculation}, 20 November 2026.
+\item trureturing. \source{https://the-omega-institute.github.io/trureturing-mdbook/Blueprint/D5/S1/Recurrence/RowlandSistosBarronRankSequences.html}{\emph{Infinitely many rank sequences of initial rank three}}. See the discussion of parameter-dependent cancellation.
+\item \emph{Binary Krawtchouk zeros on a set of density above two thirds}. Companion note, \texttt{BinaryZeros.pdf}.
+\item \emph{Missing coefficients of polynomials with fixed roots}. See \texttt{MissingCoefficients.pdf}.
+\end{enumerate}
+
+\end{document}

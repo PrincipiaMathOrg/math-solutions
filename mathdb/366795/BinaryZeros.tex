@@ -1,0 +1,353 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt,headsep=9mm,footskip=13mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=0.95]{sourcesanspro}
+\usepackage{microtype,enumitem,booktabs,fancyhdr,xcolor}
+\definecolor{navy}{HTML}{142E49}
+\definecolor{teal}{HTML}{006B68}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\small\color{teal}\project}
+\fancyhead[R]{\sffamily\small\color{navy}Research note\enspace / \enspace December 2026}
+\fancyfoot[L]{\sffamily\small\color{navy}\shortname}
+\fancyfoot[R]{\sffamily\bfseries\small\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlist{leftmargin=*,itemsep=4pt,topsep=3pt,parsep=0pt}
+\newcommand{\heading}[1]{\par\addvspace{8pt}{\color{navy}\sffamily\bfseries\Large #1\par}\nopagebreak}
+\newcommand{\topline}[1]{{\color{navy}\sffamily\bfseries\fontsize{23}{25}\selectfont #1\par}\vspace{3pt}}
+\newcommand{\lead}[1]{\textcolor{teal}{\sffamily\bfseries #1}\enspace}
+\newcommand{\source}[2]{\href{#1}{#2}}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\fr}[1]{\{#1\}}
+\newcommand{\cl}[1]{\lceil #1\rceil}
+\newcommand{\ds}{\displaystyle}
+\allowdisplaybreaks[1]
+\raggedbottom
+
+\newcommand{\subheading}[1]{\par\addvspace{6pt}{\color{navy}\sffamily\bfseries\large #1\par}\nopagebreak}
+
+\newcommand{\project}{BINARY ZEROS\enspace / \enspace 366795}
+\newcommand{\shortname}{Binary Krawtchouk zeros on a set of density above two thirds}
+\hypersetup{pdftitle={Binary Krawtchouk zeros on a set of density above two thirds},pdfsubject={Simultaneous nonvanishing for entire grids and power ranks}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\one}{\mathbf 1}
+
+\newcommand{\cD}{\mathcal D}
+\linespread{1.065}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\begin{document}
+\pdfbookmark[1]{Binary Krawtchouk zeros on a set of density above two thirds}{bze.1}
+\topline{Binary Krawtchouk zeros on a set\\of density above two thirds}
+Consider the full grid
+\[
+       K_j(i;n)=[z^j](1-z)^i(1+z)^{n-i},
+        \qquad 0\le i,j\le n.
+\]
+For even $n=2c$ we call $(c,j)$ with $j$ odd and $(i,c)$ with $i$ odd the \emph{central zeros}. The terminology here includes both the row and its transpose.
+
+\lead{Theorem 1.}
+There is an explicit set $\cD$ of positive integers with natural density
+\[
+            \delta(\cD)\ \ge\ \frac{43767}{65536}-\frac{74346}{2^{41}}
+            \ >\ 0.667831\ >\ \frac23
+\]
+such that for every $n\in\cD$ the whole grid has exactly the central zeros when $n$ is even, and no zeros when $n$ is odd. Membership requires $O(\log n)$ tests on binary digit sums.
+
+\lead{Power ranks.}
+Let $R(n)$ denote the minimal order of an eventual constant-coefficient recurrence in $m$ for $(1+2^m+3^m-6^m)^n$. For $n\in\cD$,
+\[
+ R(n)=\begin{cases}
+     (n+1)^2,&n\text{ odd},\\
+     (n+1)^2-n+\one_{n\equiv2\pmod4},&n\text{ even}.
+ \end{cases}
+\]
+
+\pdfbookmark[2]{The rank interpretation}{bze.2}
+\subheading{Why the grid gives the rank}
+Expand $\big((1+x)+y(1-x)\big)^n$ and set $x=2^m,\ y=3^m$. The coefficient at $x^iy^j$ is $\binom njK_i(j;n)$. Distinct monomials give distinct bases $2^i3^j$. Their exponentials are linearly independent on every tail by the Vandermonde determinant. An annihilator in the shift must vanish at every surviving base and their product of linear factors suffices. The rank is the number of nonzero entries.
+
+For $n=2c$ the central row has generating polynomial $(1-z^2)^c$. The normalized grid is symmetric by the identity below. Each central line thus contributes $c$ zeros, with one overlap exactly when $c$ is odd.
+
+The question in [1, Task 4] asks for all sizes. We give a partial answer, simultaneous across both indices at each admitted size. The lower bound applies to the size parameter, with no claim that a failed test implies an additional zero.
+
+\newpage
+\pdfbookmark[1]{1. The set of admitted sizes}{bze.3}
+\heading{1. The set of admitted sizes}
+Write $v=\nu_2$ on the rationals, $v(0)=+\infty$. For $n\ge40$ put
+\[
+ a=v(n),\quad b=v(n-2),\quad D_r=v\binom nr,\quad
+ \ell_r=\lfloor\log_2 r\rfloor,\quad o_r=\one_{r\ {\rm odd}} .
+\]
+The set $\cD$ consists of the $n\ge40$ passing one of the following tests. Each indicated inequality must hold for \emph{every} $r$ in its range.
+\begin{description}[leftmargin=1.7em,style=nextline,itemsep=8pt]
+\item[\textcolor{teal}{A.}] $a=0$. For $1\le r\le n$ require
+\[
+                            D_r\le r-1.
+\]
+\item[\textcolor{teal}{B.}] $a=1$ and $b\in\{2,3,4\}$. For $4\le r\le n$ require
+\[
+                  D_r\le\min\{r-1,\ r-2\ell_r+b-2\}.
+\]
+\item[\textcolor{teal}{C.}] $a\in\{2,3,4\}$, with $n\equiv48\pmod{64}$ additionally required if $a=4$. For $4\le r\le n$ require
+\[
+          D_r\le\min\{r-1-\one_{a=4}+2o_r,\ r-\ell_r+a-2+o_r\}.
+\]
+\end{description}
+The cutoff at 40 simplifies the bookkeeping for density. For the grid proof only the small values of $r$ explicitly used below need be available.
+
+\pdfbookmark[2]{The symmetric kernel}{bze.4}
+\subheading{The symmetric kernel}
+In the rest of the proof suppress $n$ in $K_j(i;n)$ and set
+\[
+   H(i,j)=\frac{K_j(i)}{\binom nj}
+        =\sum_{r=0}^n (-2)^r
+                   \frac{\binom ir\binom jr}{\binom nr}.            \tag{1}
+\]
+To verify (1), expand $(1-z)^i(1+z)^{n-i}$ as
+$\sum_r\binom ir(-2z)^r(1+z)^{n-r}$ and take the coefficient of $z^j$. In particular $H$ is symmetric. Binomial coefficients with bottom larger than the nonnegative top are zero.
+
+Our arguments use only rational arithmetic. A finite sum with a unique term of least valuation has that valuation. Congruences modulo $2^k$ of rationals with odd denominators use inversion of those denominators.
+
+\lead{Case A.}
+The term at $r=0$ equals one. Each later term in (1) has valuation at least $r-D_r\ge1$. Thus $v(H(i,j))=0$ throughout the grid. For even $n$, subtracting central values will reveal different dominant terms.
+
+\newpage
+\pdfbookmark[1]{2. Subtraction at the center}{bze.5}
+\heading{2. Subtraction at the center}
+Suppose $n=2c$. For $i\ne c$ put $s=v(i-c)$ and
+\[
+                  \Delta_r(i)=\binom ir-\binom cr .
+\]
+With $m=\min(i,c)$ and $d=|i-c|$, Vandermonde's identity gives
+\[
+               \Delta_r(i)=\pm\sum_{k=1}^r\binom dk\binom m{r-k}.
+\]
+Since $\binom dk=(d/k)\binom{d-1}{k-1}$ for $k\ge1$, we have
+\[
+                  v(\Delta_r(i))\ge s-\ell_r .                    \tag{2}
+\]
+If $r\ge3$ is odd and both $i$ and $c$ are even, this improves to
+\[
+                  v(\Delta_r(i))\ge s-\ell_r+1 .                  \tag{3}
+\]
+Indeed the only possible $k\le r$ with $v(k)=\ell_r$ is $2^{\ell_r}$. It is even, so the remaining binomial has even top and positive odd bottom. Such a binomial is even by the same identity. Every other summand already has the extra factor of two.
+
+When $i,c$ are odd and $i\ne c$ we have the exact value
+\[
+       \Delta_3(i)=\frac{(i-c)\big(i^2+ic+c^2-3(i+c)+2\big)}6,
+       \qquad v(\Delta_3(i))=s-1,                                \tag{4}
+\]
+because the quadratic factor is odd.
+
+\pdfbookmark[2]{Case B. The odd center}{bze.6}
+\subheading{Case B. The center is odd}
+Here $D_1=1$, $D_2=0$ and $D_3=b$ by the factorial formulas. If either index is even, all terms after the constant in (1) have positive valuation. For $r=1$ the even index supplies a factor two. For $r=3$ we use
+\[
+              v\binom{2x}3\ge2,\qquad 3-D_3+2=5-b\ge1.
+\]
+The first inequality follows from the two consecutive even factors in the numerator, one divisible by four. The bounds for $r=2$ and $r\ge4$ are immediate.
+
+Suppose now that $i,j$ are odd and neither equals $c$. Put $t=v(j-c)$. The three values $H(c,j)$, $H(i,c)$, $H(c,c)$ vanish. Subtracting the first two and adding back the third therefore leaves
+\[
+                        H(i,j)=\sum_{r=1}^n
+                    \frac{(-2)^r\Delta_r(i)\Delta_r(j)}{\binom nr}.
+\]
+The terms at $r=1,2$ have valuations at least $s+t$ by (2). By (4) the term at $r=3$ has valuation exactly $s+t+1-b$. The rest have valuations at least $s+t+2-b$ by (2) and the second bound of B. Thus
+\[
+                       v(H(i,j))=s+t+1-b .
+\]
+This covers all entries except the central zeros.
+
+\newpage
+\pdfbookmark[1]{3. Case C and the even center}{bze.7}
+\heading{3. Case C and the even center}
+We have $D_1=a$, $D_2=a-1$ and $D_3=a$ since $v(n-2)=1$. Recall that $2\le a\le4$.
+
+\lead{Two odd indices.}
+The term of (1) at $r=1$ has valuation $1-a<0$. The terms at $r=2,3$ have valuations at least $3-a$. For $r\ge4$ the second bound of C gives
+\[
+                   r-D_r\ge\ell_r-a+2-o_r>1-a.
+\]
+Thus $v(H(i,j))=1-a$.
+
+\lead{One even and one odd.}
+By symmetry take $i$ even and $j$ odd. When $i=c$ this is a central zero. Otherwise subtract $H(c,j)=0$ in (1). The constant term disappears and the factor $\binom ir$ is replaced by $\Delta_r(i)$. For $s=v(i-c)$, the $r=1$ term has valuation exactly $s+1-a$. The next two terms have valuations at least $s+2-a$ and $s+3-a$ by (2) and (3). The same improved bound for odd $r$ yields, for $r\ge4$,
+\[
+         r-D_r+v(\Delta_r(i))
+                    \ge(\ell_r-a+2-o_r)+(s-\ell_r+o_r)=s+2-a .
+\]
+The unique minimum proves $v(H(i,j))=s+1-a$.
+
+\lead{Two even indices.}
+Neither central line forces a zero here. The linear and quadratic terms may have equal valuation, so we combine them before making estimates.
+
+\pdfbookmark[2]{The even-even entries}{bze.8}
+\subheading{The two low terms together}
+The sum of the terms at $r=1,2$ is
+\[
+               S=\frac{2ij(ij-i-j-n+2)}{n(n-1)}.
+\]
+Its valuation is at least $4-a$ since $i,j$ and the parenthesis are even. The term at $r=3$ has valuation at least $7-a$. For $r\ge4$ the two binomials in the numerator together supply at least $2o_r$ factors of two, so the first bound of C gives valuation at least $1+\one_{a=4}$. Thus $H$ is a unit when $a=2,3$.
+
+For $a=4$ it remains a unit unless $i=2x$ and $j=2y$ with both $x,y$ odd. In this last case
+\[
+              S=\frac{xy(2xy-x-y+1-n/2)}{(n/16)(n-1)}.
+\]
+The numerator is congruent to $2-x-y+xy=1+(x-1)(y-1)\equiv1\pmod4$. The denominator is $1\bmod4$ because $n\equiv48\pmod{64}$. All terms at $r\ge3$ vanish modulo four. Hence $H\equiv1+S\equiv2\pmod4$. This completes the proof of the asserted zero pattern.
+
+\newpage
+\pdfbookmark[1]{4. Why the tests are short}{bze.9}
+\heading{4. Why the tests are short}
+Let $s_2(k)$ count the ones in the base-two expansion of $k$. For $0\le r\le n$,
+\[
+                D_r=s_2(r)+s_2(n-r)-s_2(n).                      \tag{5}
+\]
+Indeed the exponent of two in $k!$ is $\sum_{j\ge1}\lfloor k/2^j\rfloor=k-s_2(k)$. Equivalently, (5) is the number of carries in the addition of $r$ and $n-r$, or borrows in subtracting $r$ from $n$. A carry reduces the digit sum by one. In particular
+\[
+                            D_r\le\lfloor\log_2 n\rfloor ,
+\]
+since there is no final borrow out of the highest bit.
+
+A failure of any of the inequalities in A, B or C at $r>40$ requires
+\[
+                D_r\ge L_r,\qquad L_r=r-2\ell_r+1>r/2.          \tag{6}
+\]
+The first assertion follows by comparing the stated bounds, the second from $2\log_2 r<r/2$ in this range. Thus testing only up to
+\[
+             \min\{n,\ \max(40,\,2(1+\lfloor\log_2n\rfloor))\}
+\]
+is sufficient. This counts tests of digit sums, with no assumption of constant bit cost for unbounded $n$.
+
+\pdfbookmark[2]{Failure sets for large indices}{bze.10}
+\subheading{Failure sets for large indices}
+If $n\bmod 2^{L_r}\ge r$ and $r>40$, all borrows end within the lowest $L_r$ bits. There can be at most $L_r-1$ borrows. Consequently the failure set at $r$ lies inside
+\[
+                       n\bmod 2^{L_r}<r .                       \tag{7}
+\]
+Here $r<2^{L_r}$ by (6).
+
+For $R\ge40$ consider all failures at $r>R$ with $r\le n\le X$. Only $r\le2\log_2 X$ can contribute. Counting complete periods and a possible final partial period in (7) bounds their union in $[1,X]$ by
+\[
+           X\sum_{r>R}\frac r{2^{L_r}}+O\big((\log X)^2\big).
+\]
+In particular its upper natural density is at most
+\[
+          \sum_{r>R}\frac r{2^{L_r}}
+          \le \sum_{r>R}\frac{r^3}{2^{r+1}}
+          =\frac{R^3+6R^2+18R+26}{2^{R+1}} .                  \tag{8}
+\]
+The equality follows by differencing in $R$ and checking the limit at infinity. Keeping the incomplete periods in the count is necessary to control the infinite union.
+
+\newpage
+\pdfbookmark[1]{5. Density of the admitted sizes}{bze.11}
+\heading{5. Density of the admitted sizes}
+For any fixed cutoff $R\ge40$, impose the preliminary conditions of A, B, C and only the inequalities with $r\le R$, still restricted to $r\le n$. The resulting set is periodic apart from a finite initial segment. The preliminary data are read modulo $64$. For fixed $r$ and a fixed integer bound $D\ge0$, the test $D_r\le D$ depends only on
+\[
+                             n\bmod 2^{D+1+\ell_r}.
+\]
+Indeed (2), whose Vandermonde proof works for any two nonnegative top indices, gives equality of the two binomial coefficients modulo $2^{D+1}$ for indices in the same class. This settles the threshold test.
+
+The densities of the truncated sets decrease to a limit. By (8), the upper and lower densities of $\cD$ differ from the truncated density by at most a quantity tending to zero with $R$. Hence the natural density exists.
+
+\lead{A finite lower bound.}
+For the count at $R=40$, keep only residues $n_0=n\bmod 65536$ with $40\le n_0<65536$. This auxiliary restriction is used only to obtain a lower bound. Subtracting $r\le40$ has no borrow beyond the lowest sixteen bits. Thus $D_r(n)=D_r(n_0)$ for that whole range. The preliminary conditions are unchanged as well.
+
+The following table uses only the finite set of $n_0$ and formula (5), without inspection of any entries of the Krawtchouk grid.
+
+\pdfbookmark[2]{Reproducible count}{bze.12}
+\subheading{Reproducible count}
+\begin{center}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Case&Parameter&First $r$&Residues passing through $40$\\ \midrule
+A&$a=0$&1&22\,992\\
+B&$b=2$&4&4\,031\\
+ &$b=3$&4&3\,583\\
+ &$b=4$&4&2\,044\\
+C&$a=2$&4&6\,126\\
+ &$a=3$&4&3\,967\\
+ &$a=4$&4&1\,024\\ \midrule
+\multicolumn{3}{l}{Total}&43\,767\\ \bottomrule
+\end{tabular}
+\end{center}
+For each successive $n_0=40,\ldots,65535$, discard it if no preliminary case applies. Otherwise start at the indicated $r$, rejecting the residue at the first digit sum (5) above the bound in Section 1. Increment the appropriate counter if $r=40$ passes as well. The function \texttt{density} in \texttt{power\_grid.py} implements the count.
+
+These residues give a set of density $43767/65536$. By (8) we lose at most $74346/2^{41}$ in upper density to larger $r$. The difference is $734288375499/1099511627776>2/3$, proving Theorem 1. \hfill$\square$
+
+\newpage
+\pdfbookmark[1]{6. Two exact families}{bze.13}
+\heading{6. Two exact families}
+\lead{Corollary 2.}
+For $n=2^e-1$, $e\ge1$, there are no zeros. For $n=2^e-2$, $e\ge3$, there are exactly $n-1$ zeros. In the latter case, for odd $i,j$ different from $c=n/2$,
+\[
+                 v(H(i,j))=v(i-c)+v(j-c)-1 .
+\]
+
+\emph{Proof.}
+Modulo two the generating polynomial for every row is $(1+z)^n$. If $n=2^e-1$, this is $1+z+\cdots+z^n$ modulo two by repeated squaring and division by $1+z$. This classical parity test gives the first assertion.
+
+For $n=2^e-2$, the identity
+\[
+           \binom nr=\frac{r+1}{n+1}\binom{n+1}{r+1}
+\]
+gives $D_r=v(r+1)$ by the first case. Here $a=1$, $b=2$ and $c$ is odd. To use the proof for Case B directly, it suffices to check
+\[
+                 v(r+1)\le r-2\lfloor\log_2 r\rfloor\qquad(r\ge4).
+\]
+For $r=4,5,6,7$ the valuations are $0,1,0,3$. For $r=2^\ell$ with $\ell\ge3$ the valuation is zero. If $2^\ell<r<2^{\ell+1}-1$ then $v(r+1)\le\ell$ and $r\ge3\ell$. At the upper endpoint $2^{\ell+1}-1\ge3\ell+1$ for $\ell\ge3$. Thus all required bounds hold, even at sizes below 40. \hfill$\square$
+
+\pdfbookmark[2]{Limits of the tests}{bze.14}
+\subheading{What the inequalities do not decide}
+Here are examples calculated directly from the row recurrence
+\[
+       (j+1)K_{j+1}(i)=(n-2i)K_j(i)-(n-j+1)K_{j-1}(i)
+\]
+obtained by differentiating the generating polynomial, with $K_0=1$ and $K_1=n-2i$.
+
+\begin{center}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$n$&9&16&17&49&62&67\\ \midrule
+Central zeros&0&16&0&0&61&0\\
+All zeros&8&24&16&16&61&32\\
+Power rank&92&265&308&2484&3908&4592\\ \bottomrule
+\end{tabular}
+\end{center}
+For example $K_2(i)=((n-2i)^2-n)/2$ gives two zeros when $n>1$ is square. There are other mechanisms, as at $n=67$, where $K_5(22;67)=0$. The corollary and the square condition do not by themselves preclude eventual quasipolynomiality of the rank. For instance large $2^e-1$ and squares lie in disjoint classes modulo four.
+
+\newpage
+\pdfbookmark[1]{7. Relation to earlier work}{bze.15}
+\heading{7. Relation to earlier work}
+Task 4 of [1] asks for the rank of every power of one integer recurrence. The normalizing identity (1), transposition, the parity argument and the low-degree formulas belong to the standard theory of Krawtchouk polynomials. Chihara and Stanton [2] study integral zero families. Krasikov and Litsyn [3] give both upper bounds and nonexistence criteria, including binary digit and prime-power tests. See also the account in [4, Chapter 1].
+
+Our test uses a common bound on valuations of binomial denominators to cover every pair of indices at once. In the even cases, subtraction of one or two central entries separates the lowest-valuation term. At $v(n)=4$ the two initial nonconstant terms must be combined. A count of the admitted sizes then uses the number of borrows and a uniform bound for the tail.
+
+The distance argument of [3, Section 4] gives an upper bound of order $n^{2/3}$ for the number of integral zeros in a noncentral row. A generalization to polynomials with fixed roots appears in [5]. In particular the total number of missing entries is $O(n^{5/3})$. If the power rank were eventually quasipolynomial, the number missing would therefore be eventually of degree at most one on each residue class of some fixed period. We have no conclusion here that decides this possibility.
+
+\lead{Verification.}
+The script \texttt{power\_grid.py} checks the exact counts for Theorem 1, all grids through $n=300$, and the valuations predicted at every noncentral entry of the admitted grids in that range. It also compares the row recurrence with direct binomial sums through $n=30$.
+
+\pdfbookmark[2]{References}{bze.16}
+\subheading{References}
+\begin{enumerate}[label={[\arabic*]}]
+\item Principia Math in Progress. \emph{A recurrence whose power ranks detect perfect squares}. \source{https://github.com/PrincipiaMathOrg/math-solutions/blob/a1b33719539381f690f2658716ce496d796bd7c9/site-backup/mathdb-366795/mathdb-366795-solution.tex}{MathDB 366795}, 28 September 2026, Task 4.
+\item L.~Chihara and D.~Stanton. \emph{Zeros of generalized Krawtchouk polynomials}. \source{https://doi.org/10.1016/0021-9045(90)90072-X}{J. Approx. Theory \textbf{60} (1990), 43--57}.
+\item I.~Krasikov and S.~Litsyn. \emph{On integral zeros of Krawtchouk polynomials}. \source{https://doi.org/10.1006/jcta.1996.0038}{J. Combin. Theory Ser. A \textbf{74} (1996), 71--99}, Sections 4 and 6.
+\item A.~M.~Alenezi. \emph{Integral zeroes of Krawtchouk polynomials}. \source{https://bura.brunel.ac.uk/handle/2438/7495}{Brunel University, 2012}.
+\item \emph{Missing coefficients of polynomials with fixed roots}. See \texttt{MissingCoefficients.pdf}, Theorem 1 and Section 10.
+\end{enumerate}
+
+\end{document}
